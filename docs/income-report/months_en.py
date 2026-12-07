@@ -284,4 +284,44 @@ MONTHS_EN = {
         ],
         "closing": "Both apps that grew this month came from Threads. In November I'll see whether the people who came stay, and try to stop UNCHIKUN's fall 💩",
     },
+    "2026-11": {
+        "desc": "November 2026 revenue was ¥563,002, my third-highest month. It fell 15.8% as the Oshi Island wave settled down, but Mokumoku doubled. I also released 97 new apps.",
+        "highlights": [
+            ("UNCHIKUN", "¥53,001 in purchases, ¥66,158 from iOS ads, ¥9,001 from Android ads and ¥1,744 from Play. October was ¥129,245."),
+            ("Oshi Island", "¥93,447 in purchases, ¥19,116 from iOS ads and ¥291 from Android ads. October was ¥304,959."),
+            ("TravelMemoryMap", "¥96,059 in purchases, ¥10,615 from iOS ads, ¥2,079 from Android ads and ¥2,414 from Play. October was ¥101,477."),
+            ("Mokumoku", "¥71,333 in purchases and ¥17,671 from Play. October was ¥43,342."),
+        ],
+        "analysis": """
+<p>¥563,002! My third-highest month, after March and October 🎉</p>
+<p>It's down from last month because the Oshi Island wave settled. It went from about ¥305,000 to ¥113,000. Very much the month after going viral.</p>
+<h3>Mokumoku doubled</h3>
+<p>Mokumoku made me happiest! It went from ¥43,342 in October to ¥89,004.</p>
+<p>In the October issue I said I'd see whether the 8,000 people who came would stay. I don't have a count of who stayed, but revenue doubled. Thank you 🙏</p>
+<p>It got 2,286 new downloads in November.</p>
+<h3>UNCHIKUN stopped sliding</h3>
+<p>After a big drop in October, UNCHIKUN made ¥129,904, about the same. It held on 💩</p>
+<p>New downloads still dropped from 10,039 to 8,859, so I can't relax yet. In November I added room decorating and UnStep.</p>
+<h3>More downloads for TravelMemoryMap</h3>
+<p>TravelMemoryMap's new downloads went from 3,486 to 6,357. I don't know why yet (someone tell me)</p>
+<h3>I released 97 new apps</h3>
+<p>I released 97 new apps in November. Even writing it, the number makes no sense to me.</p>
+<p>Together the 97 got 211 new downloads and made ¥9,604 on the App Store orz</p>
+<p>Just releasing them doesn't get them to anyone.</p>
+<h3>Best month ever on Google Play</h3>
+<p>Google Play made ¥41,325, more than any month before. Mokumoku and YOU Receipt were the big ones.</p>
+<h3>100,000 views on TikTok</h3>
+<p>My TikTok account got 101,837 views in November! That's up again from 66,251 in October 🔥 Likes went from 1,007 to 2,453.</p>
+<p>On Threads, from November 7 to December 6 I got 36,276 views and 35 more followers.</p>
+<p>In the October issue I said I'd report downloads from TikTok, but that turned out to be impossible. I can't put a tappable link on my TikTok, so there's no telling which downloads came from there. I also haven't started making it easier to post Oshi Island screens 🙇</p>
+<h3>What I did in November</h3>
+<p>2,999 commits across 41 repositories. I also rebuilt this site to look like a capsule toy machine.</p>
+""",
+        "next_actions": [
+            "Pick the new apps that got a response and work on them",
+            "Find out why TravelMemoryMap's downloads went up",
+            "Stop the drop in UNCHIKUN's new downloads",
+        ],
+        "closing": "I built too much in November. I want December to be the month I get what I built to people.",
+    },
 }

@@ -133,6 +133,13 @@ for ym in months:
     }
 
 out = os.path.join(SCRATCH, "revenue_master.json")
+# 公開済みの号の数字を動かさない。前に集計した月はそのまま残し（Apple の月次レポートは古い月から取れなくなる）、
+# いちばん新しい月だけ作り直す
+if os.path.exists(out):
+    latest = max(master)
+    with open(out) as f:
+        kept = {k: v for k, v in json.load(f).items() if k != latest}
+    master = dict(sorted({**master, **kept}.items()))
 with open(out, "w") as f:
     json.dump(master, f, ensure_ascii=False, indent=2)
 
