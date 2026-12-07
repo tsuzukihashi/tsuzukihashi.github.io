@@ -71,6 +71,11 @@ for (const [id, v] of targets) {
       entry.broken = true;
       break;
     }
+    // Notion は本文が出るまで時間がかかる（読み込み中の輪だけを撮らないように）
+    if (new URL(url).hostname.endsWith('notion.site')) {
+      await page.waitForFunction(() => (document.body?.innerText || '').trim().length > 100, null, { timeout: 60000 })
+        .catch(() => console.log(`${id} ${lang} Notion の本文が出なかった。撮った絵を確かめる`));
+    }
     await page.waitForTimeout(2500);
     // 200 を返しても「ページが見つかりません」を出すところがある（Notion の消したページなど）
     const text = await page.evaluate(() => (document.body ? document.body.innerText : '').slice(0, 2000)).catch(() => '');

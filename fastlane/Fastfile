@@ -213,6 +213,13 @@ platform :ios do
         # iTunes Search APIを使用
         uri = URI("https://itunes.apple.com/lookup?bundleId=#{app.bundle_id}&country=jp")
         response = Net::HTTP.get_response(uri)
+        # 200 以外が返ると、そのアプリが黙って一覧から落ちる（2026-12-07 いたきり）。待って取り直し、だめなら名指しで残す
+        3.times do |retry_index|
+          break if response.code.to_i == 200
+          sleep(5 * (retry_index + 1))
+          response = Net::HTTP.get_response(uri)
+        end
+        UI.important("  ⚠️ 取得できなかった（HTTP #{response.code}）: #{app.bundle_id}") if response.code.to_i != 200
 
         if response.code.to_i == 200
           result = JSON.parse(response.body)

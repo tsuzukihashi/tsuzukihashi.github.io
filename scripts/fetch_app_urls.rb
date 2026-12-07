@@ -12,6 +12,9 @@ require 'spaceship'
 Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.create(
   key_id: ENV['ASC_KEY_ID'], issuer_id: ENV['ASC_ISSUER_ID'], filepath: ENV['ASC_KEY_FILEPATH'])
 
+# Notion の公開先を変えたので、ASC に残っている古いドメインは開けない（2026-12-07 確認）。同じページは新しいドメインにある
+moved = ->(url) { url&.sub('//panoramic-clematis-d8b.notion.site', '//tsuzuki817.notion.site') }
+
 out = {}
 apps = Spaceship::ConnectAPI::App.all
 apps.each_with_index do |app, i|
@@ -23,8 +26,8 @@ apps.each_with_index do |app, i|
   en = pick.('en-US') || pick.('en-GB') || ja
   out[app.id] = {
     'bundle_id' => app.bundle_id,
-    'marketing_url' => { 'ja' => ja&.marketing_url, 'en' => en&.marketing_url },
-    'support_url' => { 'ja' => ja&.support_url, 'en' => en&.support_url }
+    'marketing_url' => { 'ja' => moved.(ja&.marketing_url), 'en' => moved.(en&.marketing_url) },
+    'support_url' => { 'ja' => moved.(ja&.support_url), 'en' => moved.(en&.support_url) }
   }
   $stderr.puts "#{i + 1}/#{apps.size} #{app.name}"
 end

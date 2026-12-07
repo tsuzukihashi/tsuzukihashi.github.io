@@ -82,6 +82,13 @@
     return h;
   }
 
+  // 横長のスクショ（らくタグなど）は3列に並べると字が読めないので、1列で大きく出す
+  document.addEventListener('load', function (e) {
+    var img = e.target;
+    var box = img.closest && img.closest('.ga-shots');
+    if (box && img.naturalWidth > img.naturalHeight) box.classList.add('ga-shots--wide');
+  }, true);
+
   function renderShots(app, name) {
     var shots = (app.screenshots || []).slice(0, 3);
     if (!shots.length) return '';
