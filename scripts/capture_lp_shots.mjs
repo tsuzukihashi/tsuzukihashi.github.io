@@ -73,7 +73,10 @@ for (const [id, v] of targets) {
     }
     // Notion は本文が出るまで時間がかかる（読み込み中の輪だけを撮らないように）
     if (new URL(url).hostname.endsWith('notion.site')) {
-      await page.waitForFunction(() => (document.body?.innerText || '').trim().length > 100, null, { timeout: 60000 })
+      const shown = () => page.waitForFunction(() => (document.body?.innerText || '').trim().length > 100, null, { timeout: 60000 });
+      // 読み込み中のまま止まる回があるので、1回だけ開き直す
+      await shown()
+        .catch(() => page.reload({ timeout: 30000 }).catch(() => {}).then(shown))
         .catch(() => console.log(`${id} ${lang} Notion の本文が出なかった。撮った絵を確かめる`));
     }
     await page.waitForTimeout(2500);
