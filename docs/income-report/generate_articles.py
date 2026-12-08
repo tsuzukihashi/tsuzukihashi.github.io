@@ -4,6 +4,7 @@
 文言はCLAUDE.md「文章スタイル【全文章共通・絶対遵守】」の編集ルール適用済み。
 新しい月を足すときも同ルールを通した文章にすること。
 """
+import calendar
 import hashlib
 import html as html_lib
 import json
@@ -120,6 +121,77 @@ def name_cell(kind, name):
     """日本語の名前だけ英語と並べる。もともと英語の名前はそのまま"""
     en = name_en(kind, name)
     return _cell(name) if en == name else _t(_cell(name), _cell(en))
+
+
+# 日ごとの合算グラフ。daily_revenue.json にある号だけ出す（2026年11月号から）
+DAILY_SERIES = (("admob", "AdMob", "#1f8bff"), ("appstore", "App Store", "#ff3d7f"), ("play", "Google Play", "#e89a00"))
+
+
+def _daily_block(ym, days, lang):
+    rate = 1 if lang == "ja" else FX_USD[ym]["jpy_per_usd"]
+
+    def amount(jpy):
+        return f"¥{jpy:,}" if lang == "ja" else f"${jpy / rate:,.0f}"
+
+    def day_label(date):
+        mm, dd = int(date[5:7]), int(date[8:10])
+        return f"{mm}/{dd}" if lang == "ja" else f"{calendar.month_abbr[mm]} {dd}"
+
+    totals = [sum(d[k] for k, _, _ in DAILY_SERIES) for d in days]
+    step = 10000 if lang == "ja" else 50
+    top = (int(max(totals) / rate // step) + 1) * step
+    w, h, n = 1000, 300, len(days)
+
+    def x(i):
+        return round(i * w / (n - 1), 1)
+
+    def y(jpy):
+        return round(h - jpy / rate / top * h, 1)
+
+    areas, base = [], [0] * n
+    for key, _, color in DAILY_SERIES:
+        upper = [base[i] + days[i][key] for i in range(n)]
+        pts = [f"{x(i)},{y(upper[i])}" for i in range(n)] + [f"{x(i)},{y(base[i])}" for i in reversed(range(n))]
+        areas.append(f'<polygon points="{" ".join(pts)}" fill="{color}" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>')
+        base = upper
+    grid = "".join(f'<line x1="0" x2="{w}" y1="{y(t * rate)}" y2="{y(t * rate)}" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/>'
+                   for t in range(0, top + 1, step))
+    hover = []
+    for i, d in enumerate(days):
+        tip = day_label(d["date"]) + "  " + amount(totals[i]) + "\n" + "\n".join(f"{name} {amount(d[k])}" for k, name, _ in DAILY_SERIES)
+        left = max(0, x(i) - w / (n - 1) / 2)
+        hover.append(f'<rect x="{round(left, 1)}" y="0" width="{round(w / (n - 1), 1)}" height="{h}" fill="transparent"><title>{tip}</title></rect>')
+
+    def tick(t):
+        if lang == "en":
+            return f"${t:,}"
+        return f"{t // 10000}万" if t else "0"
+
+    y_labels = "".join(f'<span style="top:{round(100 - t / top * 100, 2)}%">{tick(t)}</span>' for t in range(0, top + 1, step))
+    x_labels = "".join(f'<span style="left:{round(i / (n - 1) * 100, 2)}%">{day_label(days[i]["date"])}</span>' for i in (0, 7, 14, 21, n - 1))
+    legend = "".join(f'<span><i style="background:{c}"></i>{name}</span>' for _, name, c in DAILY_SERIES)
+    head = ("日付", "合計", "日ごとの数字を表で見る") if lang == "ja" else ("Date", "Total", "See the daily numbers")
+    rows = "".join("<tr><td>" + day_label(d["date"]) + "</td>" + "".join(f"<td>{amount(d[k])}</td>" for k, _, _ in DAILY_SERIES)
+                   + f"<td>{amount(totals[i])}</td></tr>" for i, d in enumerate(days))
+    return (f'<div class="i18n-{lang}">\n'
+            f'<div class="daily-legend">{legend}</div>\n'
+            f'<div class="daily-chart"><div class="daily-y">{y_labels}</div>'
+            f'<svg viewBox="0 0 {w} {h}" preserveAspectRatio="none" role="img">{grid}{"".join(areas)}{"".join(hover)}</svg>'
+            f'<div class="daily-x">{x_labels}</div></div>\n'
+            f'<details class="daily-table"><summary>{head[2]}</summary><table class="platform-table detail"><thead><tr><th>{head[0]}</th>'
+            + "".join(f"<th>{name}</th>" for _, name, _ in DAILY_SERIES)
+            + f'<th>{head[1]}</th></tr></thead><tbody>{rows}</tbody></table></details>\n</div>\n')
+
+
+def daily_chart(ym):
+    with open(os.path.join(DATA_DIR, "daily_revenue.json")) as f:
+        days = json.load(f).get(ym)
+    if not days:
+        return ""
+    return ('            <h1>' + _t("日ごとの収益（3つの合算）", "Revenue by day (all three combined)") + '</h1>\n'
+            + _daily_block(ym, days, "ja") + _daily_block(ym, days, "en")
+            + '            <p style="font-size: 13px; color: var(--color-text-light);">'
+            + _t("日付の区切りは各サービスの集計のままです。", "Each service cuts the day in its own way.") + '</p>\n')
 
 
 def detail_tables(ym):
@@ -659,6 +731,20 @@ HEAD_TEMPLATE = """<!DOCTYPE html>
             .platform-table.detail .product-col {{ display: none; }}
             .platform-table.detail .product-inline {{ display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.5; color: var(--color-text-light); }}
         }}
+        .daily-legend {{ display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--color-secondary); margin: 8px 0 14px; }}
+        .daily-legend i {{ display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }}
+        .daily-chart {{ position: relative; padding: 8px 8px 26px 46px; }}
+        .daily-chart svg {{ display: block; width: 100%; height: 260px; overflow: visible; }}
+        .daily-y {{ position: absolute; left: 0; width: 40px; top: 8px; height: 260px; }}
+        .daily-y span {{ position: absolute; right: 0; transform: translateY(-50%); font-size: 11px; color: var(--color-text-light); white-space: nowrap; }}
+        .daily-x {{ position: absolute; left: 46px; right: 8px; bottom: 0; height: 20px; }}
+        .daily-x span {{ position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--color-text-light); white-space: nowrap; }}
+        .daily-x span:first-child {{ transform: none; }}
+        .daily-x span:last-child {{ transform: translateX(-100%); }}
+        .daily-table summary {{ cursor: pointer; font-size: 13px; font-weight: 700; margin-top: 12px; }}
+        @media (max-width: 640px) {{
+            .daily-table .platform-table.detail th, .daily-table .platform-table.detail td {{ padding: 6px 4px; font-size: 11px; }}
+        }}
         .app-highlight {{ background: var(--color-surface); border: 2px solid var(--color-ink); box-shadow: 5px 5px 0 var(--color-ink); border-radius: 16px; padding: 20px 24px; margin: 24px 0; }}
         .app-highlight.shadow-purple {{ box-shadow: 5px 5px 0 var(--color-ink); }}
         .app-highlight.shadow-cyan {{ box-shadow: 5px 5px 0 var(--color-ink); }}
@@ -856,7 +942,7 @@ def build_article(i, m):
                 </tbody>
             </table>
             <p style="font-size: 13px; color: var(--color-text-light);">{play_note}</p>
-
+{daily_chart(ym)}
             <h1>{_t("今月のアプリ別ハイライト", "This month's highlights by app")}</h1>
 {highlights_html}
 
