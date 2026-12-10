@@ -1,0 +1,45 @@
+/*
+ * リジェクト集（/rejections/）の組み方。部品は gacha.css（docs/gacha-design.md）。rj- …
+ */
+body.g .rj-wrap { max-width: 920px; }
+body.g .rj-hero { display: grid; grid-template-columns: 170px 1fr; gap: 24px; align-items: center; margin-top: 14px; }
+body.g .rj-hero-char { width: 170px; height: auto; display: block; }
+body.g .rj-chips { display: flex; flex-wrap: wrap; gap: 12px 10px; margin: 34px 0 24px; }
+body.g .rj-list { display: grid; gap: 22px; }
+
+body.g .rj-card { padding: 0; min-width: 0; }
+body.g .rj-card[hidden] { display: none; }
+body.g .rj-card summary { display: block; cursor: pointer; list-style: none; padding: 18px 58px 18px 22px; position: relative; }
+body.g .rj-card summary::-webkit-details-marker { display: none; }
+body.g .rj-card summary::after {
+  content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--g-k); background: var(--g-y);
+  display: grid; place-items: center; font: 800 20px/1 var(--g-body);
+}
+body.g .rj-card[open] summary::after { content: "−"; }
+body.g .rj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+body.g .rj-tag, body.g .rj-status {
+  border: 2.5px solid var(--g-k); border-radius: 999px; padding: 1px 10px; background: #fff;
+  font: 800 12px/1.6 var(--g-body);
+}
+body.g .rj-status--passed { background: #8fe3a8; }
+body.g .rj-status--pending { background: var(--g-y); }
+body.g .rj-status--failed { background: #ffb3c0; }
+body.g .rj-status--unknown { background: #e5e0e3; }
+body.g .rj-card h2 { font: 400 21px/1.5 var(--g-head); margin: 10px 0 2px; overflow-wrap: anywhere; }
+body.g .rj-meta { font: 800 12px/1.6 var(--g-body); color: var(--g-mute); }
+
+body.g .rj-body { border-top: 3px dashed var(--g-k); padding: 6px 22px 22px; font: 500 15px/1.9 var(--g-body); overflow-wrap: anywhere; }
+body.g .rj-body h3 { font: 400 16px/1.5 var(--g-head); margin: 18px 0 4px; }
+body.g .rj-body p { margin: 0; }
+body.g .rj-body ol { margin: 0; padding-left: 1.4em; list-style: decimal; }
+body.g .rj-body li { margin-bottom: 4px; }
+body.g .rj-next { background: var(--g-paper); border: 3px dashed var(--g-k); border-radius: 16px; padding: 0 16px 14px; margin-top: 18px; }
+
+@media (max-width: 640px) {
+  body.g .rj-hero { grid-template-columns: 1fr; justify-items: start; gap: 8px; }
+  body.g .rj-hero-char { width: 110px; }
+  body.g .rj-card summary { padding: 14px 50px 14px 16px; }
+  body.g .rj-card h2 { font-size: 17px; }
+  body.g .rj-body { padding: 4px 16px 18px; font-size: 14px; }
+}
