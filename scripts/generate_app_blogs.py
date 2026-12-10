@@ -318,13 +318,14 @@ def illustration_html(slug):
             f'alt="{alt_ja}" data-en-alt="{alt_en}" fetchpriority="high"></figure>\n')
 
 
-def generate_page(app, slug):
+def generate_page(app, slug, article):
+    """article は書き下ろしの本文（docs/app-articles/<slug>.json）。説明文から作るページは None。"""
     name = app['name']
     icon_url = app.get('icon_url', '')
     app_store_url = app.get('app_store_url', '')
     screenshots = app.get('screenshots', [])
     genre_jp = GENRE_MAP.get(app.get('primary_genre', ''), app.get('primary_genre', ''))
-    price = app.get('formatted_price', '無料')
+    price = app['price']
     rating = app.get('rating', 0)
     rating_count = app.get('rating_count', 0)
     release_date = app.get('release_date', '')
@@ -351,6 +352,9 @@ def generate_page(app, slug):
     desc_clean = re.sub(r'\n+', ' ', description).strip()
     desc_clean = re.sub(r'\s+', ' ', desc_clean)
     meta_desc = escape_html(desc_clean[:160])
+    if article is not None:
+        meta_desc = escape_html(article['excerpt_ja'])
+        meta_desc_en = escape_html(article['excerpt_en'])
 
     # Rating HTML
     rating_html = ""
@@ -382,8 +386,12 @@ def generate_page(app, slug):
     </section>'''
 
     # 記事本文（App Storeの説明文をそのままHTML化）
-    article_body = description_to_html(description, 'ja')
-    article_body_en = description_to_html(en_description, 'en')
+    if article is None:
+        article_body = description_to_html(description, 'ja')
+        article_body_en = description_to_html(en_description, 'en')
+    else:
+        article_body = article['body_ja']
+        article_body_en = article['body_en']
 
     html = f'''<!DOCTYPE html>
 <html lang="ja">
@@ -546,23 +554,28 @@ def generate_page(app, slug):
 # ============================================================
 # メイン実行
 # ============================================================
-generated = 0
-missing = []
+def main():
+    generated = 0
+    missing = []
 
-for app in APPS:
-    name = app['name']
-    if name in SLUG_MAP:
-        slug = SLUG_MAP[name]
-        filepath = generate_page(app, slug)
-        generated += 1
-        ss_count = len(app.get('screenshots', []))
-        print(f"OK: {name} (SS:{ss_count}) -> {os.path.basename(filepath)}")
-    else:
-        missing.append(name)
-        print(f"MISSING SLUG: {name}")
+    for app in APPS:
+        name = app['name']
+        if name in SLUG_MAP:
+            slug = SLUG_MAP[name]
+            filepath = generate_page(app, slug, None)
+            generated += 1
+            ss_count = len(app.get('screenshots', []))
+            print(f"OK: {name} (SS:{ss_count}) -> {os.path.basename(filepath)}")
+        else:
+            missing.append(name)
+            print(f"MISSING SLUG: {name}")
 
-print(f"\nGenerated: {generated}/{len(APPS)}")
-if missing:
-    print(f"Missing: {len(missing)} apps")
-    for m in missing:
-        print(f"  - {m}")
+    print(f"\nGenerated: {generated}/{len(APPS)}")
+    if missing:
+        print(f"Missing: {len(missing)} apps")
+        for m in missing:
+            print(f"  - {m}")
+
+
+if __name__ == '__main__':
+    main()

@@ -13,7 +13,6 @@
 """
 import json
 import os
-import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -83,8 +82,8 @@ def to_webp(key):
     src = os.path.join(GEN_DIR, key + ".png")
     dst = os.path.join(OUT_DIR, key + ".webp")
     os.makedirs(OUT_DIR, exist_ok=True)
-    subprocess.run(["magick", src, "-resize", "1200x800", "-strip", "-quality", "72",
-                    "-define", "webp:method=6", dst], check=True)
+    from PIL import Image  # magick の無いマシンでも動くように Pillow で変換する
+    Image.open(src).convert("RGB").resize((1200, 800), Image.LANCZOS).save(dst, "WEBP", quality=72, method=6)
     print(os.path.relpath(dst, REPO), os.path.getsize(dst), "bytes")
 
 
