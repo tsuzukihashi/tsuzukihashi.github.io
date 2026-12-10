@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <title>とりだし - ヘルスデータ書き出し CSV・JSON - アプリ紹介 | Ryo Tsuzukihashi</title>
+    <meta name="title-en" content="Toridashi: Health Data Export - App Spotlight | Ryo Tsuzukihashi">
+    <meta name="description" content="ヘルスケアにたまった自分のデータを、項目と期間を選んでCSVやJSONに書き出すとりだし。表計算や自分の分析に使える形になります。">
+    <meta name="description-en" content="Toridashi exports your Apple Health data to CSV or JSON. Pick the metrics and date range, then open it in a spreadsheet.">
+
+    <!-- OGP -->
+    <meta property="og:title" content="とりだし - ヘルスデータ書き出し CSV・JSON - アプリ紹介">
+    <meta property="og:description" content="ヘルスケアにたまった自分のデータを、項目と期間を選んでCSVやJSONに書き出すとりだし。表計算や自分の分析に使える形になります。">
+    <meta property="og:image" content="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3f/b6/ca/3fb6caf4-edcf-8652-2393-14ff3a08d121/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/app-healthexport.html">
+    <meta property="og:type" content="article">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（持ち主の確認だけ。このページに広告は出さない。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/app-intro.css">
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Hero -->
+    <section class="app-hero-section">
+        <div class="app-hero-inner">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3f/b6/ca/3fb6caf4-edcf-8652-2393-14ff3a08d121/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="とりだし - ヘルスデータ書き出し CSV・JSON" data-en-alt="Toridashi: Health Data Export" class="app-hero-icon">
+            <div class="app-hero-text">
+                <h1 class="app-hero-title"><span class="i18n-ja">とりだし - ヘルスデータ書き出し CSV・JSON</span><span class="i18n-en">Toridashi: Health Data Export</span></h1>
+                <div class="app-hero-meta">
+                    <span class="app-hero-badge"><span class="i18n-ja">ヘルスケア/フィットネス</span><span class="i18n-en">Health &amp; Fitness</span></span>
+                    <span class="app-hero-badge">¥480</span>
+                </div>
+                <div class="app-hero-download">
+                    <a href="https://apps.apple.com/jp/app/%E3%81%A8%E3%82%8A%E3%81%A0%E3%81%97-%E3%83%98%E3%83%AB%E3%82%B9%E3%83%87%E3%83%BC%E3%82%BF%E6%9B%B8%E3%81%8D%E5%87%BA%E3%81%97-csv-json/id6835221214?uo=4" target="_blank" rel="noopener noreferrer">
+                        <img src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" data-en-alt="Download on the App Store">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+        <figure class="post-illustration"><img src="/assets/images/posts/app-healthexport.webp" width="1200" height="800" alt="健康データを取り出して表に並べるキャラクター" data-en-alt="The character pulling health data out of a heart-shaped box and arranging it into a table" fetchpriority="high"></figure>
+
+    <!-- Screenshots -->
+    <section class="app-screenshots-section">
+        <div class="app-screenshots-track">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/pJnW_EclJIgTVmvW2K5-HQ/626x0w.webp" data-en-src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/78/d7/59/78d75987-4024-6d18-507a-5c771bc53472/01_01_pick.png/626x0w.webp" alt="とりだし - ヘルスデータ書き出し CSV・JSON スクリーンショット 1" data-en-alt="Toridashi: Health Data Export screenshot 1" loading="lazy">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/seJHTT4_Ti_VFE65dJJk5Q/626x0w.webp" data-en-src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0f/0f/e8/0f0fe813-cfac-8612-582c-ee4cae25305f/02_02_shape.png/626x0w.webp" alt="とりだし - ヘルスデータ書き出し CSV・JSON スクリーンショット 2" data-en-alt="Toridashi: Health Data Export screenshot 2" loading="lazy">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/V6K6LvN64BoMT6xevKovNg/626x0w.webp" data-en-src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/51/5d/52/515d52db-568c-0f05-77e5-024dfb5ad0dc/03_03_preview.png/626x0w.webp" alt="とりだし - ヘルスデータ書き出し CSV・JSON スクリーンショット 3" data-en-alt="Toridashi: Health Data Export screenshot 3" loading="lazy">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/2i9R4DzzeQMMzYG-i4zEoA/626x0w.webp" data-en-src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/4f/a8/ec/4fa8ecd7-4450-3838-a4d7-48300088496d/04_04_missing.png/626x0w.webp" alt="とりだし - ヘルスデータ書き出し CSV・JSON スクリーンショット 4" data-en-alt="Toridashi: Health Data Export screenshot 4" loading="lazy">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/IS0atVwI9-uTeiXLRkHxUw/626x0w.webp" data-en-src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/53/75/98/537598a4-b0d8-6eeb-c4db-ee88c6b3b049/05_05_presets.png/626x0w.webp" alt="とりだし - ヘルスデータ書き出し CSV・JSON スクリーンショット 5" data-en-alt="Toridashi: Health Data Export screenshot 5" loading="lazy">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/ZUWzH0TwuZFjN9F8Jqsa2g/626x0w.webp" data-en-src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3a/d8/29/3ad829bf-4be1-6b7a-443a-ac1b2c0b8276/06_06_share.png/626x0w.webp" alt="とりだし - ヘルスデータ書き出し CSV・JSON スクリーンショット 6" data-en-alt="Toridashi: Health Data Export screenshot 6" loading="lazy">
+        </div>
+    </section>
+
+    <!-- Article -->
+    <article class="app-article">
+        <div class="app-description i18n-ja">
+<p class="lead">何年ぶんもの歩数がヘルスケアに入っている。なのに、表計算ソフトで開く手段がすぐ見当たらない。</p>
+<p>とりだしは、ヘルスケアのデータを CSV か JSON のファイルにするアプリです。歩数、体重、心拍、血圧、睡眠、ワークアウトなどから欲しい項目を選んで、期間を決めて書き出します。</p>
+<h2>開いたあとが楽な形で</h2>
+<p>まとめ方は3つあります。</p>
+<ul>
+<li>日ごと。合計や、最小・平均・最大が項目ごとの行に</li>
+<li>1日1行。日付が行で項目が列なので、そのままグラフにできます</li>
+<li>1件ずつ。記録した時刻と値をそのまま</li>
+</ul>
+<p>歩数の合計は、iPhone と Apple Watch で重なった分を除いた値です。数字が倍になって驚くことはありません。区切り文字や kg と lb も選べます。</p>
+<h2>毎回選び直さない</h2>
+<p>項目と期間の組み合わせは保存できます。ショートカットからも呼べるので、定期的に取り出す人は楽です。長い期間は少しずつ読んで、途中でやめることもできます。</p>
+<p>アプリはヘルスケアを読むだけで、書きこみません。医療の判断もしません。</p>
+<p>健康のデータをアプリが iCloud やサーバーに送ることはなく、書き出したファイルの行き先は共有の画面で自分で選びます。広告もアカウントも追加の課金もないです。</p>
+        </div>
+        <div class="app-description i18n-en">
+<p class="lead">Years of step counts are sitting in Apple Health, and there's no obvious way to open them in a spreadsheet.</p>
+<p>Toridashi turns Health data into CSV or JSON files. Choose from steps, weight, heart rate, blood pressure, sleep, workouts and more, set a date range and export.</p>
+<h2>Shaped for what comes next</h2>
+<p>There are three layouts.</p>
+<ul>
+<li>Daily: totals, or min, average and max, one row per metric</li>
+<li>One row per day: dates down, metrics across, ready to chart</li>
+<li>Every record: each timestamp and value as is</li>
+</ul>
+<p>Step totals remove the overlap between iPhone and Apple Watch, so you won't be startled by doubled numbers. You can pick the CSV separator and choose kg or lb.</p>
+<h2>Set it up once</h2>
+<p>Save a combination of metrics and period and reuse it. It works with Shortcuts too, which helps if you export regularly. Long ranges are read in chunks, and you can cancel partway.</p>
+<p>The app only reads from Health and never writes to it. It doesn't make medical judgments.</p>
+<p>It never sends your health data to iCloud or a server. You decide where the file goes from the share sheet. No ads, no account, no extra charges.</p>
+        </div>
+
+        <!-- App Info -->
+        <div class="app-info-section">
+            <h2><span class="i18n-ja">アプリ情報</span><span class="i18n-en">App Info</span></h2>
+            <div class="app-info-grid">
+                <div class="app-info-item">
+                    <div class="app-info-label"><span class="i18n-ja">カテゴリ</span><span class="i18n-en">Category</span></div>
+                    <div class="app-info-value"><span class="i18n-ja">ヘルスケア/フィットネス</span><span class="i18n-en">Health &amp; Fitness</span></div>
+                </div>
+                <div class="app-info-item">
+                    <div class="app-info-label"><span class="i18n-ja">価格</span><span class="i18n-en">Price</span></div>
+                    <div class="app-info-value">¥480</div>
+                </div>
+                <div class="app-info-item">
+                    <div class="app-info-label"><span class="i18n-ja">バージョン</span><span class="i18n-en">Version</span></div>
+                    <div class="app-info-value">1.1.1</div>
+                </div>
+                <div class="app-info-item">
+                    <div class="app-info-label"><span class="i18n-ja">リリース日</span><span class="i18n-en">Release Date</span></div>
+                    <div class="app-info-value"><span class="i18n-ja">2026年11月28日</span><span class="i18n-en">November 28, 2026</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="app-cta-section">
+            <h2><span class="i18n-ja">ダウンロードはこちら</span><span class="i18n-en">Get the App</span></h2>
+            <p><span class="i18n-ja">気になった方はぜひお試しください</span><span class="i18n-en">If it caught your eye, give it a try.</span></p>
+            <a href="https://apps.apple.com/jp/app/%E3%81%A8%E3%82%8A%E3%81%A0%E3%81%97-%E3%83%98%E3%83%AB%E3%82%B9%E3%83%87%E3%83%BC%E3%82%BF%E6%9B%B8%E3%81%8D%E5%87%BA%E3%81%97-csv-json/id6835221214?uo=4" target="_blank" rel="noopener noreferrer" class="app-cta-btn">
+                <span class="i18n-ja">App Storeで見る</span><span class="i18n-en">View on the App Store</span>
+            </a>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <div class="app-post-footer">
+        <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+        <a href="/blog/"><span class="i18n-ja">← ブログ一覧に戻る</span><span class="i18n-en">← Back to Blog</span></a>
+    </div>
+
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        if (navToggle) {
+            navToggle.addEventListener('click', function() {
+                navToggle.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>
