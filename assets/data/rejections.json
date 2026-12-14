@@ -1,5 +1,35 @@
 [
   {
+    "id": "2026-12-14-crash-after-launch-2-1-updates",
+    "date": "2026-12-14",
+    "store": "App Store",
+    "app": "Late Echo: Delayed Feedback / Karamu: CSV Viewer & Editor",
+    "guideline": "2.1",
+    "status": "pending",
+    "title_ja": "アップデート2本が「起動後にクラッシュした」で却下",
+    "title_en": "Two updates rejected for crashing after launch",
+    "said_ja": "自動のメッセージで、起動後にアプリがクラッシュしたと指摘されました。クラッシュログは付いていませんでした。",
+    "said_en": "An automated message said the app crashed after the initial launch. No crash log was attached.",
+    "cause_ja": "手元で2つの落ち方を再現しました。音声アプリは、マイクの入力の系統に高さを変える部品を置いていて、開始ボタンで必ず落ちました。表アプリは、最後の列を削除すると範囲の外を読んで落ちました。審査でこの操作を通ったかは分からないので、原因は推定です。どちらも公開中の版にもありました。",
+    "cause_en": "I reproduced two crashes. The audio app had a time-pitch unit in the microphone input chain and always crashed on the start button. The table app crashed with an out-of-range read after deleting the last column. I can't tell whether review hit these exact steps, so the cause is presumed. Both bugs were also in the released versions.",
+    "fix_ja": [
+      "提出したコミットを Release ビルドして、起動だけでなく主な操作まで通して再現しました。",
+      "音声アプリは入力をバッファにためて、別の系統から高さの処理へ流すようにしました。",
+      "表アプリは、範囲の外の読み書きで落ちないようにしました。",
+      "テストを足し、ビルド番号を上げて再提出しました。"
+    ],
+    "fix_en": [
+      "Built the submitted commit in Release and reproduced the crashes by using the main features, not just launching.",
+      "Audio app: buffered the input and fed the pitch unit from a separate source node.",
+      "Table app: made out-of-range reads and writes harmless.",
+      "Added tests, bumped the build number and resubmitted."
+    ],
+    "result_ja": "再提出して審査待ちです。",
+    "result_en": "Resubmitted and waiting for review.",
+    "prevention_ja": "提出前に、起動だけでなく主な操作と削除の操作まで実際に動かします。音声エンジンは偽物だけでなく本物を組むテストを持ちます。",
+    "prevention_en": "Before submitting, exercise the main actions and delete actions, not just launch. Test the real audio graph, not only a fake engine."
+  },
+  {
     "id": "2026-12-10-promo-image-2-3-2",
     "date": "2026-12-10",
     "store": "App Store",
