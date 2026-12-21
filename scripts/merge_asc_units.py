@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """App Store Connect のトレンド（ユニット数）の表を、assets/data/app-ranking.json の apps に入れる。
 
-表は Playwright で ASC の画面から書き出したもの（手順は .claude/skills/update-portfolio-info/SKILL.md の 4章）。
+表は scripts/fetch_asc_units.py が書き出したもの（手順は .claude/skills/update-portfolio-info/SKILL.md の 4章）。
 - 全期間の表: 必須。ASC は上から100行で切るので、100行に入らなかったアプリが出る
 - 過去30日間の表: 任意。全期間の表に無いアプリのうち、30日以内に出したアプリはこちらの数を使う
 

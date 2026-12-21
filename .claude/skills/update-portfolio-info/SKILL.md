@@ -6,7 +6,8 @@ description: tsuzukit.com のアプリの情報と数字を全部最新にする
 # ポートフォリオ最新化スキル
 
 **呼ばれたら、1章から8章まで毎回全部やる。** ランキングとDL数の更新を「必要なら」で飛ばさない。
-ユーザーに頼むのはログインだけ（ASC の Playwright のログインと `! gcloud auth login`）。
+ユーザーに頼むのはログインだけ（`asc web auth login` と `gcloud auth login`）。
+**Playwright は使わない（2026-12-22 指示）。** 画面を開くときは Claude in Chrome、LP の撮影は Chrome の headless。
 ログインを待つあいだに、ログインの要らない章（1・2・3）を先に終わらせる。
 **ログインのコマンドはこちらで起動しておく（2026-11-23「ログインして欲しいならコマンド用意しろ」）。** gcloud は `run_in_terminal` で `gcloud auth login` を Terminal パネルに出して起動し、本人はブラウザで承認するだけにする。`! ` を貼らせない。頼んだあとも返答を終えずに他の章を進める。
 
@@ -15,7 +16,7 @@ description: tsuzukit.com のアプリの情報と数字を全部最新にする
 | 1 | App Store の公開情報を取る | `apps_public.json` |
 | 2 | apps.json へ同期 | アプリ数・評価・レビュー数（portfolio・トップ・私について・アプリのページ） |
 | 3 | 新しいアプリの LP を撮る（新規があったとき） | トップのシートの絵 |
-| 4 | App Store の全期間のユニット数を取る（Playwright） | `app-ranking.json` の apps |
+| 4 | App Store の全期間のユニット数を取る（`asc web`） | `app-ranking.json` の apps |
 | 5 | Google Play の累計インストールを取る | `app-ranking.json` の android |
 | 6 | ランキングを作り、数字を全部そろえる | ランキングのページ・レア度・総ダウンロード・代表作のDL数 |
 | 7 | 画面で確かめて、コミットして push | |
@@ -54,36 +55,24 @@ cd /Users/tsuzuki817/workspace/TsuzuKit/tsuzukit.com && python3 .claude/skills/u
 トップでアイコンを押すと出るシートは、ASC に登録した「マーケティングURL」の最初の画面を見切れさせて出す（LP が無いアプリはストアのスクショ）。
 ```bash
 cd fastlane && bundle exec ruby ../scripts/fetch_app_urls.rb && cd ..   # ASC の LP とサポートの URL → assets/data/app_urls.json
-node scripts/capture_lp_shots.mjs <新しいアプリの App Store の ID>   # 引数なしなら全部撮る
+node scripts/capture_lp_shots.mjs <新しいアプリの ID をカンマでつなぐ>   # 引数なしなら全部撮る。1本15秒ほど
 python3 scripts/build_top_apps.py
 ```
-playwright が無い環境では `PLAYWRIGHT_MODULE=<playwright の index.mjs>` を付けて動かす。撮った画像（`assets/images/lp/`）は目で見てから入れる。
+このマシンの Google Chrome を headless で起動して撮る（python3 に PIL が要る）。撮った画像（`assets/images/lp/`）は一覧にまとめて目で見てから入れる。
+Claude in Chrome は撮った画像をファイルに保存できないので、撮影には使わない。
 
-## 4. App Store の全期間のユニット数（Playwright で ASC の画面から）
+## 4. App Store の全期間のユニット数（`asc web`）
 
-**API では取れない。** 月次 salesReports は直近8ヶ月、YEARLY は2025年しか返らない。画面から取る。
-ログイン画面が出たら、Playwright のウィンドウでログインしてもらう（Claude in Chrome は使わない）。
+公開 API の salesReports では全期間が取れない（月次は直近12ヶ月）。`asc web analytics overview` は1アプリずつ全期間の数を返す。
 
-1. `https://appstoreconnect.apple.com/trends/sales` を開く
-2. 指標を **ユニット数**、期間を **全期間（配信開始日から昨日まで）**、**コンテンツ** タブにする。画面に出る「〜まで」の日を控える（`--until` に使う）
-3. フィルタの **コンテンツタイプ** を「iOS, watchOS, tvOS, and visionOS App Purchases」にする（URL に `filter_content_type=22` が付く）。課金商品の行を外すため
-4. `browser_run_code_unsafe` で「さらに表示」を押し切る:
-   ```js
-   async (page) => { for (let i = 0; i < 20; i++) { const b = page.getByText('さらに表示', { exact: true }); if (!(await b.count())) break; await b.first().click(); await page.waitForTimeout(2000); } return await page.locator('tr').count(); }
-   ```
-5. `browser_evaluate` に `filename: ".playwright-mcp/asc-units-all.json"` を付けて表を書き出す（`run_code` の中では `require('fs')` が使えない）:
-   ```js
-   () => JSON.stringify([...document.querySelectorAll('tr')].map(tr => [...tr.querySelectorAll('td,th')].map(c => c.innerText.replace(/\s+/g, ' ').trim())))
-   ```
-6. **ASC の表は上から100行で切れる。** 100行あったら、期間を **過去30日間** にして 4〜5 をもう一度やり、`.playwright-mcp/asc-units-30d.json` に書き出す（最近出したアプリの数をここから取る）
-7. 取り込む:
-   ```bash
-   python3 scripts/merge_asc_units.py .playwright-mcp/asc-units-all.json --until <控えた日> --recent .playwright-mcp/asc-units-30d.json
-   ```
-   - 開発者名が **Ryo Tsudukihashi の App 行だけ**を入れる（預かりアプリ9本と課金商品は入れない）
-   - 表から切れたアプリは、30日以内に出したものは30日の表の数、それ以外は前回の数（全期間の数は減らない）
-   - 「⚠️ 配信終了のアプリが新しく入った」が出たら、`app-ranking.json` のその名前を日本語に直し、`docs/build_ranking.py` の `NAMES_EN` に英語名を足す
-   - 画面の数は3桁に丸められている（`211K` など）。入る値も概数
+```bash
+asc web auth status   # authenticated でなければ、本人に asc web auth login をしてもらう（skill asc-cli）
+python3 scripts/fetch_asc_units.py <scratchpad>/asc-units.json --until <昨日>   # 1本十数秒。裏で回す
+python3 scripts/merge_asc_units.py <scratchpad>/asc-units.json --until <昨日>
+```
+- 開発者名が **Ryo Tsudukihashi の App 行だけ**を入れる（預かりアプリと課金商品は入れない）
+- 取れなかった ID は最後に並ぶ。merge は前回の数を残す（100行を超える表なので出る「100行で切れている」は気にしない）
+- 「⚠️ 配信終了のアプリが新しく入った」が出たら、`app-ranking.json` のその名前を日本語に直し、`docs/build_ranking.py` の `NAMES_EN` に英語名を足す
 
 ## 5. Google Play の累計インストール
 ```bash
@@ -108,7 +97,7 @@ python3 docs/build_ranking.py
 出力の「⚠️」を読む。**代表作の絵（`assets/images/works/*.webp`）には「◯万DL」が焼き込まれている。** 出力の代表作の数と絵の数字が合っているかを目で見て、ずれていたら絵を作り直す。
 
 ## 7. 確かめて、コミットして push
-- ローカルサーバ（`python3 -m http.server 8765` を裏で）を立て、Playwright で PC 幅（1280）とスマホ幅（390）の `/`・`/portfolio/`・`/portfolio/ranking/`・`/about/` を開く
+- ローカルサーバ（`python3 -m http.server 8765` を裏で）を立て、Claude in Chrome で PC 幅（1280）とスマホ幅（390）の `/`・`/portfolio/`・`/portfolio/ranking/`・`/about/` を開く
   - 横はみ出し（`scrollWidth - innerWidth`）が0、壊れた画像（`src` があって `naturalWidth` が0）が無い
   - トップのレア度の一覧・総ダウンロード・ランキングの合計が 6章の出力と同じ
   - 新しいアプリがカードに出ていて、スクショが出ている
@@ -116,7 +105,7 @@ python3 docs/build_ranking.py
 - 撮った絵は SendUserFile で会話に出す
 - 自分が触ったファイルだけをコミットして push する（聞かない。skill `commit-only-my-changes`）:
 ```bash
-git add assets/data/apps.json assets/data/apps_public.json assets/data/app-ranking.json \
+git add assets/data/apps.json assets/data/apps_public.json assets/data/apps_en.json assets/data/app-ranking.json \
   index.html about/index.html portfolio/index.html portfolio/ranking/index.html portfolio/apps docs/build_ranking.py
 # LP を撮ったなら
 git add assets/data/app_urls.json assets/data/lp_shots.json assets/images/lp
