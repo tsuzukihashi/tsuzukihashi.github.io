@@ -1,26 +1,38 @@
 // トップのアプリのシートに見切れて出す、各アプリの LP の最初の画面を iPhone の幅で撮る。
 //   node scripts/capture_lp_shots.mjs            … LP のあるアプリを全部撮る
-//   node scripts/capture_lp_shots.mjs 6758856276 … 1本だけ撮り直す（App Store の ID）
+//   node scripts/capture_lp_shots.mjs 6758856276,6849610576 … 指定した ID だけ撮る（App Store の ID をカンマでつなぐ）
 //
 // - LP の行き先は assets/data/app_urls.json（scripts/fetch_app_urls.rb が ASC から取る）
 // - トップ自身・空欄・bento.me（プロフィールのページで LP ではない）は撮らない。シートはストアのスクショを出す
 // - GA・広告は読み込ませない（撮るだけで LP の閲覧数や広告の表示が増えないように）
 // - 書き出し先: assets/images/lp/<id>-ja.jpg と <id>-en.jpg、一覧は assets/data/lp_shots.json
 //
-// playwright は npm の playwright を使う。入っていない環境では PLAYWRIGHT_MODULE に index.mjs のパスを渡す。
+// Playwright は使わない。このマシンの Google Chrome を headless で起動して --screenshot で撮り、
+// macOS の sips で jpg にする（design/render.sh と同じく Chrome の headless を使う）。
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const mod = process.env.PLAYWRIGHT_MODULE ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href : 'playwright';
-const { chromium, devices } = await import(mod);
+const CHROME = process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const W = 390;
+const H = 760;
+const SCALE = 2; // 780px 幅。シートの中では 390px 以下で出すので2倍で足りる
+const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+// GA・広告のドメインを 0.0.0.0 に向けて、読み込ませない
+const BLOCK_RULES = [
+  'www.googletagmanager.com', 'www.google-analytics.com', 'analytics.google.com',
+  'pagead2.googlesyndication.com', 'googlesyndication.com', 'doubleclick.net', 'adservice.google.com',
+].map((h) => `MAP ${h} 0.0.0.0`).join(', ');
 
 const urls = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/app_urls.json'), 'utf8'));
 const outDir = path.join(ROOT, 'assets/images/lp');
 const listPath = path.join(ROOT, 'assets/data/lp_shots.json');
 fs.mkdirSync(outDir, { recursive: true });
 const list = fs.existsSync(listPath) ? JSON.parse(fs.readFileSync(listPath, 'utf8')) : {};
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lpshot-'));
 
 const isOwnLp = (u) => {
   if (!u) return false;
@@ -33,66 +45,88 @@ const isOwnLp = (u) => {
 
 // トップに出すのはポートフォリオにあるアプリだけ（ASC には配信を止めたアプリも残っている）
 const shown = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/apps.json'), 'utf8')).apps.map((a) => String(a.id)));
-const only = process.argv[2] || null;
-const targets = Object.entries(urls).filter(([id, v]) => shown.has(id) && (only === null || id === only) && isOwnLp(v.marketing_url?.ja));
+const only = process.argv[2] ? new Set(process.argv[2].split(',')) : null;
+const targets = Object.entries(urls).filter(([id, v]) => shown.has(id) && (only === null || only.has(id)) && isOwnLp(v.marketing_url?.ja));
 
-const BLOCK = /googletagmanager|google-analytics|googlesyndication|doubleclick|adservice\.google|analytics\.google/;
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+// Chrome の共通の引数。言語・UA・GA 遮断・見た目の大きさをそろえる
+function chromeArgs(url, lang, extra) {
+  const acceptLang = lang === 'ja' ? 'ja-JP' : 'en-US';
+  return [
+    '--headless=new',
+    '--disable-gpu',
+    '--hide-scrollbars',
+    `--window-size=${W},${H}`,
+    `--force-device-scale-factor=${SCALE}`,
+    `--user-agent=${UA}`,
+    `--lang=${acceptLang}`,
+    `--accept-lang=${acceptLang}`,
+    `--host-resolver-rules=${BLOCK_RULES}`,
+    '--virtual-time-budget=15000', // 読み込みが落ち着くまで仮想時間で待つ
+    '--no-first-run',
+    '--no-default-browser-check',
+    `--user-data-dir=${path.join(tmp, lang)}`,
+    ...extra,
+    url,
+  ];
+}
+
+// HTTP ステータス（curl で見る）
+function httpStatus(url) {
+  try {
+    return Number(execFileSync('curl', ['-sL', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '20', url], { encoding: 'utf8' }).trim());
+  } catch {
+    return 0;
+  }
+}
+
+// 本文を取って「見つかりません」の文言が無いか見る（200 を返しても消したページのことがある）
+function pageText(url, lang) {
+  let dom = '';
+  try {
+    dom = execFileSync(CHROME, chromeArgs(url, lang, ['--dump-dom']), { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 90000, stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch (e) {
+    dom = e.stdout ? String(e.stdout) : '';
+  }
+  return dom.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+// Chrome の headless は窓の幅が最低 500px になり、そのままだと LP が 500 幅で組まれて右が切れる。
+// そこで 390px の iframe を 500px の窓に置いて撮り、左上の 390px だけを切り出す（iPhone の幅で組まれる）。
+function shoot(url, lang, outJpg) {
+  const base = path.basename(outJpg, '.jpg');
+  const wrap = path.join(tmp, `${base}-wrap.html`);
+  const png = path.join(tmp, `${base}.png`);
+  fs.writeFileSync(wrap, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#fff;overflow:hidden}iframe{border:0;display:block;width:${W}px;height:${H}px}</style><iframe src="${url}"></iframe>`);
+  const args = chromeArgs(`file://${wrap}`, lang, [`--screenshot=${png}`]).map((a) => (a.startsWith('--window-size=') ? `--window-size=500,${H}` : a));
+  execFileSync(CHROME, args, { stdio: 'ignore', timeout: 120000 });
+  // 2倍の 1000x1520 を、左上の 780x1520 に切って jpg にする（PIL）
+  execFileSync('python3', ['-c', 'from PIL import Image; import sys; Image.open(sys.argv[1]).convert("RGB").crop((0, 0, int(sys.argv[3]), int(sys.argv[4]))).save(sys.argv[2], "JPEG", quality=78)', png, outJpg, String(W * SCALE), String(H * SCALE)], { stdio: 'ignore' });
+  fs.rmSync(png, { force: true });
+  fs.rmSync(wrap, { force: true });
+}
 
 for (const [id, v] of targets) {
   const entry = { url: { ja: v.marketing_url.ja, en: v.marketing_url.en || v.marketing_url.ja }, shots: {} };
   for (const lang of ['ja', 'en']) {
     const url = entry.url[lang];
-    const ctx = await browser.newContext({
-      ...devices['iPhone 13'],
-      deviceScaleFactor: 2, // 780px 幅。シートの中では 390px 以下で出すので2倍で足りる
-      locale: lang === 'ja' ? 'ja-JP' : 'en-US',
-      extraHTTPHeaders: { 'Accept-Language': lang === 'ja' ? 'ja-JP,ja;q=0.9' : 'en-US,en;q=0.9' },
-    });
-    // lang.js はブラウザの第一言語で出し分けるので、navigator.languages もそろえる
-    await ctx.addInitScript((l) => {
-      Object.defineProperty(navigator, 'languages', { get: () => [l] });
-      Object.defineProperty(navigator, 'language', { get: () => l });
-    }, lang === 'ja' ? 'ja-JP' : 'en-US');
-    await ctx.route('**/*', (r) => (BLOCK.test(r.request().url()) ? r.abort() : r.continue()));
-    const page = await ctx.newPage();
-    let status = 0;
-    try {
-      const res = await page.goto(url, { waitUntil: 'networkidle', timeout: 20000 });
-      status = res ? res.status() : 0;
-    } catch (e) {
-      console.log(`${id} ${lang} networkidle を待てなかった（${e.message.split('\n')[0]}）。そのまま撮る`);
-      status = 200;
-    }
-    if (status >= 400) {
+    const status = httpStatus(url);
+    if (status >= 400 || status === 0) {
       // 登録された LP が開けない。シートはストアのスクショを出す
-      console.log(`${id} ${lang} ${url} は ${status}。撮らない`);
-      await ctx.close();
+      console.log(`${id} ${lang} ${url} は ${status || '応答なし'}。撮らない`);
       entry.broken = true;
       break;
     }
-    // Notion は本文が出るまで時間がかかる（読み込み中の輪だけを撮らないように）
-    if (new URL(url).hostname.endsWith('notion.site')) {
-      const shown = () => page.waitForFunction(() => (document.body?.innerText || '').trim().length > 100, null, { timeout: 60000 });
-      // 読み込み中のまま止まる回があるので、1回だけ開き直す
-      await shown()
-        .catch(() => page.reload({ timeout: 30000 }).catch(() => {}).then(shown))
-        .catch(() => console.log(`${id} ${lang} Notion の本文が出なかった。撮った絵を確かめる`));
-    }
-    await page.waitForTimeout(2500);
-    // 200 を返しても「ページが見つかりません」を出すところがある（Notion の消したページなど）
-    const text = await page.evaluate(() => (document.body ? document.body.innerText : '').slice(0, 2000)).catch(() => '');
+    const text = pageText(url, lang);
     if (text.length < 600 && /見つかりませんでした|page not found|this page (could not|couldn't) be found|404/i.test(text)) {
       console.log(`${id} ${lang} ${url} は「見つかりません」のページ。撮らない`);
-      await ctx.close();
       entry.broken = true;
       break;
     }
+    if (text.length < 20) console.log(`${id} ${lang} ${url} は本文が空に見える。撮った絵を確かめる`);
     const file = `${id}-${lang}.jpg`;
-    await page.screenshot({ path: path.join(outDir, file), type: 'jpeg', quality: 78, clip: { x: 0, y: 0, width: 390, height: 760 } });
+    shoot(url, lang, path.join(outDir, file));
     entry.shots[lang] = `/assets/images/lp/${file}`;
     console.log(`${id} ${lang} ${url} -> ${file}`);
-    await ctx.close();
   }
   if (entry.broken) {
     for (const f of Object.values(list[id]?.shots || {})) fs.rmSync(path.join(ROOT, f), { force: true });
@@ -101,7 +135,7 @@ for (const [id, v] of targets) {
     list[id] = entry;
   }
 }
-await browser.close();
+fs.rmSync(tmp, { recursive: true, force: true });
 
 // LP が無くなったアプリは一覧から外す（画像は残さない）
 for (const id of Object.keys(list)) {
