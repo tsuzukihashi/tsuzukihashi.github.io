@@ -62,6 +62,7 @@ NAMES_EN = {
     "集中電鉄": "Focus Railway - Study Timer",
     "足利工業大学スクールバス": "Ashikaga Tech School Bus",
     "おみしり - 名刺スキャン・名刺管理・連絡先登録": "Omishiri: Business Card Scan",
+    "バスだまり": "Bus Pool: Parking Puzzle",
 }
 
 
