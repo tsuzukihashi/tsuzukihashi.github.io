@@ -1,11 +1,11 @@
 // The clear, as a picture and as a link. Each result has its own page on the site, whose preview card shows that result (tools/cards.js makes them).
 const Share=(()=>{
   const HOME='https://tsuzukit.com/unchikun-capsule/',W=1200,H=630;
-  const page=r=>!r?HOME+(JA?'':'share/en.html'):`${HOME}clear/${LEVELS[r.stage].id}-${r.stars}${r.foot?'-foot':''}${JA?'':'-en'}.html`;
+  const page=r=>!r?HOME+(JA?'':'share/en.html'):`${HOME}clear/${LEVELS[r.stage].theme||LEVELS[r.stage].id}-${r.stars}${r.foot?'-foot':''}${JA?'':'-en'}.html`;
   const words=r=>!r?(JA?'ガシャポンのうんちくんを転がして、トイレまで帰るゲーム #カプセルうんちくん':'Roll a capsule-toy poop all the way home to the toilet. #CapsuleUnchikun'):JA?`「${LEVELS[r.stage].name}」を${r.time}でクリア！ ${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)}${r.foot?' 自分の足でゴール':''} #カプセルうんちくん`:`Cleared ${tr(LEVELS[r.stage].name)} in ${r.time}! ${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)}${r.foot?' On its own feet.':''} #CapsuleUnchikun`;
   const star=(x,cx,cy,s,on)=>{x.beginPath();for(let k=0;k<10;k++){const q=k%2?s*.45:s,a=k*Math.PI/5;x.lineTo(cx+Math.sin(a)*q,cy-Math.cos(a)*q)}x.closePath();x.lineJoin='round';x.lineWidth=14;x.strokeStyle='#3b0f22';x.stroke();x.fillStyle=on?'#ffd23f':'#ffffff66';x.fill()};
   // Big lettering over the still: stage, stars, time and how it got there.
-  async function card(r){const L=LEVELS[r.stage],name=tr(L.name),big='"Dela Gothic One","Hiragino Kaku Gothic StdN",sans-serif',soft='"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif',sub=tr(r.foot?'自分の足でゴール':'カプセルのままゴール'),title=tr('カプセルうんちくん'),done=JA?'クリア！':'Cleared!';
+  async function card(r){const L=LEVELS[r.stage],name=r.name||tr(L.name),big='"Dela Gothic One","Hiragino Kaku Gothic StdN",sans-serif',soft='"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif',sub=tr(r.foot?'自分の足でゴール':'カプセルのままゴール'),title=tr('カプセルうんちくん'),done=JA?'クリア！':'Cleared!';
     try{await Promise.all([document.fonts.load(`400 80px ${big}`,name+title+done+'0123456789:'),document.fonts.load(`800 40px ${soft}`,sub)])}catch(e){}
     const c=World.photo(W,H,r.look,r.clock),x=c.getContext('2d');const g=x.createLinearGradient(0,0,W*.72,0);g.addColorStop(0,'#d92b3cf2');g.addColorStop(.6,'#d92b3cb0');g.addColorStop(1,'#d92b3c00');x.fillStyle=g;x.fillRect(0,0,W*.72,H);
     const put=(t,y,s,f,col='#fff',max=640)=>{x.font=`${f===big?400:800} ${s}px ${f}`;while(x.measureText(t).width>max)x.font=`${f===big?400:800} ${s-=2}px ${f}`;x.lineJoin='round';x.lineWidth=s*.15;x.strokeStyle='#3b0f22';x.strokeText(t,60,y);x.fillStyle=col;x.fillText(t,60,y)};
