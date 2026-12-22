@@ -83,6 +83,14 @@ const World=(()=>{
   const COL={body:0xf9659a,whites:0xffffff,pupils:0x201b1e,lids:0x9c1f55,mouth:0x6f3318},parts=[];
   const raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
   for(const k in UNCHI_MODEL){const p=new Int16Array(raw(UNCHI_MODEL[k].p)),f=new Float32Array(p.length);p.forEach((v,i)=>f[i]=v/32767);const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(f,3));geo.setIndex(new THREE.BufferAttribute(new Uint16Array(raw(UNCHI_MODEL[k].i)),1));geo.computeVertexNormals();parts.push([geo,new THREE.MeshStandardMaterial({color:C(COL[k]),roughness:k==='body'?.42:.35})])}
+  // Pink, or gold for whoever has told a friend. The materials are shared, so this repaints every figure at once.
+  const footM=plain(COL.lids,{roughness:.4});let sheen,gilt=false;
+  // Gold seen through the red half turns orange, so that half thins out.
+  const thin=()=>cap&&cap.low.children.forEach(m=>{if(m.material.transparent)m.material.opacity=(gilt?.2:.46)*(m.material.side===THREE.BackSide?.8:1)});
+  function gold(on){if(on&&!sheen){const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d'),l=x.createLinearGradient(0,0,0,128);l.addColorStop(0,'#fffdf2');l.addColorStop(.42,'#ffe9a8');l.addColorStop(.55,'#cf942c');l.addColorStop(1,'#8a5a1c');x.fillStyle=l;x.fillRect(0,0,256,128);x.fillStyle='#fff';for(const a of [20,110,190])x.fillRect(a,14,26,34);
+      const q=new THREE.CanvasTexture(c);q.mapping=THREE.EquirectangularReflectionMapping;q.encoding=THREE.sRGBEncoding;sheen=new THREE.PMREMGenerator(ren).fromEquirectangular(q).texture}
+    const put=(m,c,g,r)=>{m.color.copy(C(on?g:c));m.metalness=on?.72:0;m.roughness=on?.24:r;m.envMap=on?sheen:null;m.envMapIntensity=1.15;m.needsUpdate=true};gilt=on;thin();
+    Object.keys(UNCHI_MODEL).forEach((k,i)=>{if(k==='body'||k==='lids')put(parts[i][1],COL[k],k==='body'?0xffce38:0xe8a51a,k==='body'?.42:.35)});put(footM,COL.lids,0xe8a51a,.4)}
   function figure(s=1){const G=new THREE.Group();for(const [a,b] of parts){const m=new THREE.Mesh(a,b);m.castShadow=true;G.add(m)}G.scale.setScalar(s);return G}
 
   // --- The capsule
@@ -96,7 +104,7 @@ const World=(()=>{
     return {G,up,low,cr,sh,n:pts.length}}
 
   // --- うんちくん on foot: the figure plus two feet. Every move is a pose built from keys, blended from one to the next.
-  function runner(){const G=new THREE.Group(),S=new THREE.Group(),B=figure();G.add(S);S.add(B);B.position.y=.1;const feet=[-1,1].map(()=>{const f=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),plain(COL.lids,{roughness:.4}));f.scale.set(.095,.065,.14);f.castShadow=true;S.add(f);return f});
+  function runner(){const G=new THREE.Group(),S=new THREE.Group(),B=figure();G.add(S);S.add(B);B.position.y=.1;const feet=[-1,1].map(()=>{const f=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),footM);f.scale.set(.095,.065,.14);f.castShadow=true;S.add(f);return f});
     return {G,S,B,feet}}
   // One stride of a foot: [phase, forward, up, toe pitch].
   const STRIDE=[[0,.24,.02,-.35],[.12,.16,0,0],[.3,-.06,0,0],[.5,-.24,.03,.6],[.62,-.27,.17,1.1],[.78,0,.2,.5],[.9,.2,.13,-.2],[1,.24,.02,-.35]];
@@ -151,7 +159,7 @@ const World=(()=>{
     for(const h of L.hazards){add(new THREE.CylinderGeometry(h.r,h.r,.05,48),'pan',[h.p[0],h.p[1]+.025,h.p[2]]);const G=new THREE.Group();G.position.set(...h.p);for(let i=0;i<18;i++){const a=i/18*6.283,f=new THREE.Mesh(new THREE.ConeGeometry(.15,.85,8),new THREE.MeshBasicMaterial({color:C(i%2?0x55b7ff:0xff9a3c),transparent:true,opacity:.85}));f.position.set(Math.sin(a)*h.r*.8,.42,Math.cos(a)*h.r*.8);G.add(f)}const ring=new THREE.Mesh(new THREE.TorusGeometry(h.r*.8,.07,8,48),new THREE.MeshBasicMaterial({color:C(0xff5a2a)}));ring.rotation.x=Math.PI/2;ring.position.set(h.p[0],h.p[1]+.07,h.p[2]);scene.add(G,ring);flames.push({h,G,ring})}
     for(const f of L.flags||[]){const G=new THREE.Group();G.position.set(f[0],f[1],f[2]+.95);add(new THREE.CylinderGeometry(.03,.03,1.3,8),'woodDark',[0,.65,0],{to:G});const c=add(new THREE.PlaneGeometry(.6,.4),plain(0xffffff,{side:2}),[.32,1.08,0],{to:G});scene.add(G);flags.push({f,c})}
     paperM=new THREE.Group();paperM.position.set(...L.paper);add(new THREE.CylinderGeometry(.42,.42,.62,32),plain(0xffffff,{roughness:.9}),[0,0,0],{to:paperM});add(new THREE.CylinderGeometry(.15,.15,.64,20),plain(0xb98b5a),[0,0,0],{to:paperM});add(new THREE.PlaneGeometry(.6,.5),plain(0xffffff,{side:2}),[.12,-.2,.42],{to:paperM});scene.add(paperM);
-    shellC=color;cap=capsule(color);scene.add(cap.G);fig=figure();scene.add(fig);hero=runner();scene.add(hero.G);pose=null;sq=sv=phase=0;shellT=climb=0;reach=1;
+    shellC=color;cap=capsule(color);thin();scene.add(cap.G);fig=figure();scene.add(fig);hero=runner();scene.add(hero.G);pose=null;sq=sv=phase=0;shellT=climb=0;reach=1;
     mark=new THREE.Mesh(new THREE.RingGeometry(.2,.34,32),new THREE.MeshBasicMaterial({color:C(0x3b0f22),transparent:true,opacity:.5,depthWrite:false}));mark.rotation.x=-Math.PI/2;mark.renderOrder=1;scene.add(mark);fq=new THREE.Quaternion();fq.setFromAxisAngle(V(0,1,0),L.yaw+Math.PI);if(g.level.id)fig.quaternion.copy(fq);fw=V(0,0,0);fo=V(0,0,0);fv=V(0,0,0);lastV=V(0,0,0);size()}
 
   function tint(c){shellC=c;cap.low.children.forEach(m=>m.material.color.copy(C(c)))}
@@ -176,7 +184,7 @@ const World=(()=>{
   function clear(from,to){const n=22,q=V(0,0,0);let ok=0;for(let i=1;i<=n;i++){q.lerpVectors(from,to,i/n);for(const o of g.solids){const c=near(o,q,.22);if(c)return ok}ok=i/n}return ok}
   function near(o,q,r){if(o.cyl)return Math.abs(q.y-o.p[1])<o.h/2+r&&Math.hypot(q.x-o.p[0],q.z-o.p[2])<o.r+r;const A=o.ax;if(!A)return false;const d=[q.x-o.p[0],q.y-o.p[1],q.z-o.p[2]];for(let i=0;i<3;i++)if(Math.abs(A[i][0]*d[0]+A[i][1]*d[1]+A[i][2]*d[2])>o.s[i]/2+r)return false;return true}
 
-  let endT=0,reach=1,climb=0;
+  let endT=0,reach=1,climb=0,aim=null;
   function draw(dt,look,mode,t){
     const p=V(...g.p);hero.G.visible=!!g.foot;fig.visible=!g.foot;mark.visible=false;
     if(g.foot){if(g.state==='play')endT=0;else endT+=dt;act(dt,t);shells(dt);
@@ -205,10 +213,11 @@ const World=(()=>{
     climb+=(up-climb)*(1-Math.exp(-dt*(up>climb?15:5)));const eye=spotAt(climb),open=Math.max(.16,up-climb>.08?best:clear(at,eye)); // on the way up, keep the distance it is heading for
     reach=open<reach?open:reach+(open-reach)*Math.min(1,dt*4);eye.lerpVectors(at,eye,reach);
     if(mode==='home'){const side=innerWidth>innerHeight?-.75:0;at.add(V(Math.cos(look.yaw)*side,innerWidth>innerHeight?-.1:-.05,-Math.sin(look.yaw)*side))}
+    if(aim){eye.set(...aim.eye);at.set(...aim.at)}
     cam.position.copy(eye);cam.lookAt(at);
     const l=g.level.light;root.sun.target.position.copy(p);root.sun.position.copy(p).add(V(...l));ren.render(scene,cam)}
   // A still of the scene, w x h, with the figure to the right of the middle. Copied at once: the drawing buffer does not keep.
-  function photo(w,h,look,t){const c=document.createElement('canvas');c.width=w;c.height=h;ren.setPixelRatio(1);ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=40;cam.setViewOffset(w,h,-w*.2,-h*.04,w,h);cam.updateProjectionMatrix();
-    draw(0,look,'play',t);c.getContext('2d').drawImage(canvas,0,0,w,h);cam.clearViewOffset();size();draw(0,look,'play',t);return c}
-  return {load,draw,event,rattle,tint,cam,photo};
+  function photo(w,h,look,t,from=null){aim=from;if(from)fq.setFromAxisAngle(upv,from.turn);const c=document.createElement('canvas');c.width=w;c.height=h;ren.setPixelRatio(1);ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=40;cam.setViewOffset(w,h,-w*.2,-h*.04,w,h);cam.updateProjectionMatrix();
+    draw(0,look,'play',t);c.getContext('2d').drawImage(canvas,0,0,w,h);cam.clearViewOffset();size();aim=null;draw(0,look,'play',t);return c}
+  return {load,draw,event,rattle,tint,gold,cam,photo};
 })();

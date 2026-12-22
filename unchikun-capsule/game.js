@@ -1,6 +1,6 @@
 // Screens, input, saving and the loop.
 {const $=i=>document.getElementById(i),KEY='unchikun-capsule-v1';
-const save={open:1,rolled:0,best:{},paper:{},skin:0,bgm:true,sfx:true,vib:true,sens:1,told:false};
+const save={open:1,rolled:0,best:{},paper:{},skin:0,gold:false,who:0,bgm:true,sfx:true,vib:true,sens:1,told:false};
 try{Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if((save.rev||0)<3){if(!save.rev)delete save.best.kids;save.rev=3;delete save.best.kitchen;delete save.best.toilet}
 if(save.rev<4){save.rev=4} // six stages from here on; stages already cleared stay open, see can()
@@ -29,25 +29,28 @@ const onoff=(k,n)=>`<button data-do="flip" data-k="${k}" aria-pressed="${save[k]
 const stars=b=>'★'.repeat(b?b.s:0)+'☆'.repeat(3-(b?b.s:0));
 const show={
   stages:()=>sheet(`<h2>ステージ</h2><div class="row">${LEVELS.map((l,i)=>`<button class="stage" data-do="go" data-i="${i}" ${can(i)?'':'disabled'}><span>${can(i)?l.name:'まだ行けない'}</span><span>${stars(save.best[l.id])}</span><small>${can(i)?'ゴールは'+l.goalName:'前のステージをクリアすると開く'}</small><small>${save.best[l.id]?mmss(save.best[l.id].t):''}${save.paper[l.id]?'　紙あり':''}</small></button>`).join('')}</div><p>星は、ゴール・耐久を半分以上のこす・時間内（${LEVELS.map(l=>mmss(l.par)).join('、')}）で1つずつ。</p><button class="back" data-do="shut">もどる</button>`),
-  skins:()=>sheet(`<h2>カプセル</h2><p>かくれたトイレットペーパー ${papers()} / ${LEVELS.length}。見つけるたびに色がふえる。強さは同じ。</p><div class="skins">${SKINS.map((s,i)=>`<button class="skin" data-do="skin" data-i="${i}" aria-pressed="${save.skin===i}" ${i<=papers()?'':'disabled'} style="--c:#${s[1].toString(16).padStart(6,'0')}"><i></i>${i<=papers()?s[0]:'紙があと'+(i-papers())}</button>`).join('')}</div><button class="back" data-do="shut">もどる</button>`),
+  skins:()=>sheet(`<h2>うんちくん</h2><div class="skins"><button class="skin fig" data-do="who" data-i="0" aria-pressed="${!save.who}" style="--c:#f9659a"><i></i>ピンク</button><button class="skin fig" data-do="${save.gold?'who':'tell'}" data-i="1" aria-pressed="${!!save.who}" style="--c:#ffc52e"><i></i>${save.gold?'黄金':'友だちに紹介するともらえる'}</button></div><h2 style="margin-top:20px">カプセル</h2><p>かくれたトイレットペーパー ${papers()} / ${LEVELS.length}。見つけるたびに色がふえる。強さは同じ。</p><div class="skins">${SKINS.map((s,i)=>`<button class="skin" data-do="skin" data-i="${i}" aria-pressed="${save.skin===i}" ${i<=papers()?'':'disabled'} style="--c:#${s[1].toString(16).padStart(6,'0')}"><i></i>${i<=papers()?s[0]:'紙があと'+(i-papers())}</button>`).join('')}</div><button class="back" data-do="shut">もどる</button>`),
   set:()=>sheet(`<h2>設定</h2><div class="row">${onoff('bgm','音楽')}${onoff('sfx','効果音')}${onoff('vib','振動')}${touch?'':`<button data-do="sens">マウスの速さ　${SENS[save.sens][0]}</button>`}</div><h2 style="margin-top:20px;font-size:22px">あそびかた</h2><dl><dt>移動</dt><dd>${touch?'画面の左がわを指でなぞる':'W A S D・矢印キー'}</dd><dt>ジャンプ</dt><dd>${touch?'右下の「ジャンプ」':'スペース'}</dd><dt>見回す</dt><dd>${touch?'画面の右がわを指でなぞる':'マウスを動かす'}</dd><dt>一時停止</dt><dd>${touch?'右上のボタン':'Esc'}</dd><dt>耐久</dt><dd>強くぶつかると減って、0で割れる。進んだ距離だけ最大値がふえる（いま ${toughness()}）</dd></dl><h2 style="margin-top:20px;font-size:22px">割れたあと</h2><p>うんちくんが自分で走る。${Phys.FALL*10}cmより高いところから落ちると潰れてゲームオーバー。着地するところの輪が赤いときは危ない。</p><dl><dt>しゃがむ</dt><dd>${touch?'右下の「しゃがむ」。カプセルの中では「割る」になって、長押しすると自分から割れる':'Shift・C。カプセルの中で長押しすると、自分から割れる'}</dd><dt>戻る</dt><dd>ガシャポンの前の輪に入ると、耐久半分のカプセルに戻る</dd><dt>旗</dt><dd>潰れても、さいごの旗からやり直せる</dd><dt>3段ジャンプ</dt><dd>走りながら、着地にあわせてジャンプを3回</dd><dt>幅とび</dt><dd>${touch?'走りながら、「しゃがむ」を押したまま「ジャンプ」':'走りながら、しゃがんでジャンプ'}</dd><dt>バク宙</dt><dd>${touch?'止まって、「しゃがむ」を押したまま「ジャンプ」':'止まって、しゃがんでジャンプ'}</dd><dt>横宙がえり</dt><dd>走って、逆を向いた瞬間にジャンプ</dd><dt>壁キック</dt><dd>壁にとびついてジャンプ</dd><dt>ヒップドロップ</dt><dd>空中でしゃがむ</dd></dl><button class="back" data-do="shut">もどる</button>`),
   pause:()=>sheet(`<h2>一時停止</h2><div class="row"><button class="go" data-do="shut">つづける</button><button data-do="retry">はじめからやり直す</button>${onoff('bgm','音楽')}${onoff('sfx','効果音')}${touch?'':`<button data-do="sens">マウスの速さ　${SENS[save.sens][0]}</button>`}<button data-do="home">ホームへ</button></div>`)};
 let now='set';
 // Up again at the last flag after a squash; the clock keeps running.
 function again(){Phys.revive(g);g.ev=[];endShown=false;done=0;keys={};want=duck=false;$('end').hidden=true;$('goal').style.visibility='';$('jumpB').hidden=!touch;$('keys').hidden=touch;dress();$('c').focus();hold()}
-const acts={flag:again,sens:()=>{save.sens=(save.sens+1)%SENS.length;keep();show[now]()},shut,home,retry:()=>begin(stage,'play'),go:b=>begin(+b.dataset.i,'play'),flip:b=>{save[b.dataset.k]=!save[b.dataset.k];keep();Sound.set(save.bgm,save.sfx);Sound.wake();show[now]()},skin:b=>{save.skin=+b.dataset.i;keep();World.tint(SKINS[save.skin][1]);show.skins()},next:()=>begin(stage+1,'play'),share:()=>Share.open(result(),sheet)};
+const acts={flag:again,sens:()=>{save.sens=(save.sens+1)%SENS.length;keep();show[now]()},shut,home,retry:()=>begin(stage,'play'),go:b=>begin(+b.dataset.i,'play'),flip:b=>{save[b.dataset.k]=!save[b.dataset.k];keep();Sound.set(save.bgm,save.sfx);Sound.wake();show[now]()},skin:b=>{save.skin=+b.dataset.i;keep();World.tint(SKINS[save.skin][1]);show.skins()},next:()=>begin(stage+1,'play'),share:()=>Share.open(result(),sheet,save.gold,told),tell:()=>Share.open(null,sheet,save.gold,told),who:b=>{save.who=+b.dataset.i;keep();World.gold(!!save.who);show.skins()}};
+// Shared, posted or copied: the golden one joins and is put on at once. Whether a friend came is not known; there is no server to ask.
+const told=()=>{if(save.gold)return false;save.gold=true;save.who=1;keep();World.gold(true);Sound.play('paper');buzz([20,40,20]);return true};
 const result=()=>({stage,stars:1+(g.life>=g.max/2)+(g.t<=g.level.par),foot:g.foot,time:mmss(g.t),look,clock});
 const open=k=>{now=k;show[k]()};
 $('stagesB').onclick=()=>open('stages');$('skinsB').onclick=()=>open('skins');$('setB').onclick=()=>open('set');$('pauseB').onclick=()=>open('pause');$('playB').onclick=()=>begin(Math.min(save.open,LEVELS.length)-1,'play');
 addEventListener('pointerdown',()=>Sound.wake(),true);addEventListener('keydown',()=>Sound.wake(),true);
 
 function bank(){save.rolled+=g.dist-gained;gained=g.dist;keep()}
+const APP=`https://apps.apple.com/${JA?'jp':'us'}/app/id6758856276`;
 function finish(){endShown=true;free();const before=toughness();bank();const L=LEVELS[stage],won=g.state==='goal',up=toughness()-before;let line='';
   if(won){const s=1+(g.life>=g.max/2)+(g.t<=L.par),b=save.best[L.id];save.best[L.id]={s:Math.max(s,b?b.s:0),t:Math.min(g.t,b?b.t:1e9)};save.open=Math.max(save.open,Math.min(LEVELS.length,stage+2));if(g.paper)save.paper[L.id]=true;keep();line=`${stars({s})}　${mmss(g.t)}　${g.foot?'自分の足でゴール':`耐久 ${Math.ceil(g.life)} のこし`}${g.paper?'　紙を持ち帰った':''}`}
   else line=`${L.goalName}まで あと ${left().toFixed(1)} m`;
   $('endT').textContent=tr(won?(stage===LEVELS.length-1?'ただいま、トイレ':`${L.goalName}に着いた`):'うんちくんが潰れた').replace(/^[a-z]/,c=>c.toUpperCase());$('endP').textContent=tr(line+(up>0?`　最大耐久 +${up}`:'')).replace(/^[a-z]/,c=>c.toUpperCase());
   const b=won?[...(stage<LEVELS.length-1?[['つぎへ','next']]:[]),['シェア','share'],['もう一度','retry'],['ホームへ','home']]:[...(g.spot[0]!==L.start[0]||g.spot[2]!==L.start[2]?[['旗からやり直す','flag']]:[]),['はじめから','retry'],['ホームへ','home']];
-  $('endN').innerHTML=b.map(([t,k],i)=>`<button data-k="${k}" class="${i?'':'go'}">${tr(t)}</button>`).join('');for(const q of $('endN').children)q.onclick=()=>acts[q.dataset.k]();$('end').hidden=false;$('endN').firstChild.focus()}
+  $('endN').innerHTML=b.map(([t,k],i)=>`<button data-k="${k}" class="${i?'':'go'}">${tr(t)}</button>`).join('')+(won?`<a class="app" href="${APP}" target="_blank" rel="noopener"><img src="share/app.webp" alt="" width="36" height="36">${tr('うんちくんのアプリ')}</a>`:'');for(const q of $('endN').querySelectorAll('button'))q.onclick=()=>acts[q.dataset.k]();$('end').hidden=false;$('endN').firstChild.focus()}
 const left=()=>Math.hypot(g.p[0]-g.level.goal.p[0],g.p[1]-g.level.goal.p[1],g.p[2]-g.level.goal.p[2])/10;
 
 // --- Input
@@ -96,7 +99,7 @@ function advance(dt){clock+=dt;look.hand-=dt;if(edge&&mode==='play'&&g.state==='
   else{$('fill').style.backgroundColor='';$('fill').style.width=g.life/g.max*100+'%';$('lifeN').textContent=`${Math.ceil(g.life)} / ${g.max}`}$('time').textContent=mmss(g.t);$('dist').textContent=g.dist.toFixed(1)+' m';
   const o=g.level.goal.p;$('arrow').style.transform=`rotate(${look.yaw-Math.atan2(-(o[0]-g.p[0]),-(o[2]-g.p[2]))}rad)`}
 function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!paused)advance(dt);World.draw(paused?0:dt,look,mode,clock);requestAnimationFrame(frame)}
-Sound.set(save.bgm,save.sfx);
+Sound.set(save.bgm,save.sfx);World.gold(!!save.who);
 // Put a reloaded page back where it was, when only the page was updated under the player.
 const boot=d=>{if(d&&d.play&&LEVELS[d.stage]){begin(d.stage,'play');g.p=d.p;g.life=Math.min(d.life,g.max);g.t=d.t;g.dist=gained=d.dist;g.paper=d.paper;g.spot=d.spot;if(d.foot){Phys.hatch(g);g.v=[0,0,0];g.ev=[];g.shell=null;dress()}open('pause')}else home();$('load').remove();requestAnimationFrame(frame)};
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({play:mode==='play'&&g.state==='play',stage,p:g.p,foot:g.foot,life:g.life,t:g.t,dist:g.dist,paper:g.paper,spot:g.spot}));

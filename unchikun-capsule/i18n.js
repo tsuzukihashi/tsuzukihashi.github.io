@@ -17,6 +17,7 @@ const EN={
   '走る W A S D / 矢印　ジャンプ スペース　しゃがむ Shift　見回す マウス　やり直し R　一時停止 Esc':'Run W A S D / arrows　Jump Space　Crouch Shift　Look mouse　Restart R　Pause Esc','移動 W A S D / 矢印　ジャンプ スペース　割る Shift長押し　見回す マウス　やり直し R　一時停止 Esc':'Move W A S D / arrows　Jump Space　Break hold Shift　Look mouse　Restart R　Pause Esc',
   '落ちた高さ':'Fall','割る':'Break','左をなぞって転がる、右をなぞって見回す':'Drag on the left to roll, on the right to look','ここからやり直せる':'You can restart from here','旗からもう一度':'Back to the flag','カプセルに戻った。耐久は半分':'Back in a capsule, at half strength','かくれトイレットペーパー！ ゴールまで持って帰ろう':'Hidden toilet paper! Take it to the goal',
   '割れた！ このまま走って':'It broke! Run for the ','へ。':'. Fall more than ','cmより高く落ちると潰れる':' cm and you are squashed','ただいま、トイレ':'Home at last','に着いた':' reached','うんちくんが潰れた':'Unchi-kun was squashed','まで あと':':','最大耐久':'Max shell','のこし':'left','自分の足でゴール':'on its own feet','紙を持ち帰った':'paper brought home',
+  'きせかえ':'Looks','うんちくん':'Unchi-kun','ピンク':'Pink','黄金':'Gold','友だちに紹介するともらえる':'Tell a friend to get it','紹介すると、黄金のうんちくんがもらえる':'Tell a friend and get the golden Unchi-kun','黄金のうんちくんになった！ きせかえで戻せる':'You are golden now! Change back under Looks','うんちくんのアプリ':'The Unchi-kun app',
   'カプセルのままゴール':'still in one capsule','シェア':'Share','画像でシェア':'Share the picture','Xに投稿':'Post on X','リンクをコピー':'Copy the link','画像を保存':'Save the picture','コピーした':'Copied','コピーできなかった':'Could not copy','むらさき':'Purple','もも':'Pink',
   // stages
   'リビング':'Living Room','庭':'Garden','お風呂':'Bathroom','ネコのトイレ':'litter box','はたけ':'vegetable patch','おけ':'wash bucket',
