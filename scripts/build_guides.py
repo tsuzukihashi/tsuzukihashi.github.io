@@ -147,6 +147,10 @@ def validate(guide, path, draft):
                 for r_i, row in enumerate(block['rows']):
                     if len(row) != width:
                         errors.append(f'{where}: rows[{r_i}] の列の数が見出しと違う')
+            elif kind == 'shots':
+                for item in block['items']:
+                    if not os.path.exists(os.path.join(BASE_DIR, item['src'].lstrip('/'))):
+                        errors.append(f'{where}: 画像が無い {item["src"]}')
             elif kind not in ('p', 'list'):
                 errors.append(f'{where}: 知らない type {kind}')
     for app_id in app_ids:
@@ -236,6 +240,12 @@ def render_block(block, apps, own_id, lang):
             rest = ''.join(f'<td>{esc(cell[lang])}</td>' for cell in row[1:])
             rows += f'<tr>{first}{rest}</tr>'
         return f'''            <div class="guide-table-wrap"><table class="guide-table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'''
+    if kind == 'shots':
+        label = 'アプリの画面' if lang == 'ja' else 'Screens from the app'
+        figures = ''.join(
+            f'<img src="{esc(item["src"])}" width="{item["width"]}" height="{item["height"]}" alt="{esc(item["alt"][lang])}" loading="lazy">'
+            for item in block['items'])
+        return f'            <div class="guide-shots" role="group" aria-label="{label}">{figures}</div>'
     if kind == 'app':
         app = next(a for a in apps if a['id'] == block['id'])
         return render_app_card(app, app['id'] == own_id, lang)
