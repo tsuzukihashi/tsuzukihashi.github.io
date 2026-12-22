@@ -92,7 +92,7 @@ def validate(guide, path, draft):
     errors = []
     name = os.path.basename(path)
     required = ['slug', 'date_published', 'date_updated', 'search_phrase', 'evidence', 'title', 'description',
-                'excerpt', 'category', 'reading_minutes', 'author', 'tldr', 'disclosure', 'own_app', 'app_category',
+                'excerpt', 'category', 'reading_minutes', 'author', 'tldr', 'own_app', 'app_category',
                 'apps', 'sections', 'faq', 'closing', 'notes', 'illustration']
     for key in required:
         if key not in guide:
@@ -255,6 +255,8 @@ def render_body(guide, lang):
         'en': {'tldr': 'Short answer', 'by': 'Written by', 'pub': 'Published', 'upd': 'Updated', 'faq': 'FAQ', 'back': 'Back to the blog'},
     }[lang]
     handle = f'（@{esc(author["handle"])}）' if lang == 'ja' else f' (@{esc(author["handle"])})'
+    # 冒頭の注意書きの箱は任意。自分のアプリには「僕が作ったアプリ」の札が必ず付く
+    disclosure = f'\n            <p class="guide-disclosure">{esc(g["disclosure"][lang])}</p>' if 'disclosure' in g else ''
     parts = [f'''        <div class="post-content guide i18n-{lang}">
             <aside class="guide-tldr">
                 <p class="guide-tldr-label">{labels['tldr']}</p>
@@ -267,8 +269,7 @@ def render_body(guide, lang):
                     <p class="guide-byline-bio">{esc(author['bio'][lang])}</p>
                     <p class="guide-byline-date">{labels['pub']} <time datetime="{g['date_published']}">{fmt_date(g['date_published'], lang)}</time> · {labels['upd']} <time datetime="{g['date_updated']}">{fmt_date(g['date_updated'], lang)}</time></p>
                 </div>
-            </div>
-            <p class="guide-disclosure">{esc(g['disclosure'][lang])}</p>''']
+            </div>{disclosure}''']
     for section in g['sections']:
         parts.append(f'            <h2>{esc(section["heading"][lang])}</h2>')
         for block in section['blocks']:
