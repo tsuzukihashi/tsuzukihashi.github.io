@@ -29,9 +29,10 @@
 
   gtag('config', 'G-QERPQ1EGLH');
 </script>
-<!-- Google AdSense（持ち主の確認だけ。このページに広告は出さない。docs/ads.md） -->
+<!-- Google AdSense（広告は「あそびかた」の下の .ad-slot にだけ出す。docs/ads.md） -->
 <meta name="google-adsense-account" content="ca-pub-8240751277462688">
 <script src="/assets/js/lang.js"></script>
+<script src="/assets/js/ads.js?v=20261222" defer></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
@@ -69,7 +70,9 @@ h1,h2{font-family:"Dela Gothic One","Hiragino Kaku Gothic StdN",sans-serif;font-
 .sheet{position:fixed;inset:0;overflow:auto;background:#3b0f22a6;display:grid;place-items:center;padding:16px}
 .sheet>div{background:var(--milk);border-radius:20px;padding:22px;width:min(560px,100%)}
 .sheet h2{font-size:28px;margin-bottom:14px}.sheet .row{display:grid;gap:10px}.sheet button{background:#ffd9e4}
-.sheet button.go{background:var(--red)}.sheet .back{margin-top:16px;width:100%}
+@media (max-height:480px) and (min-width:600px){.sheet>*:has(.share){max-width:700px}.share{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto 1fr;gap:0 18px;align-items:start}.share h2{margin:0 0 6px}.share .row{grid-column:2;grid-row:1/4;margin:0;gap:6px}.share #cardI{grid-column:1;margin:0 0 8px}.share .back{grid-column:1;margin:0}}
+#cardI{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:14px}
+.sheet button.go{color:#fff;background:var(--red)}.sheet .back{margin-top:16px;width:100%}
 .stage{display:grid;grid-template-columns:1fr auto;text-align:left;gap:2px 12px;padding:12px 16px}.stage small{font-weight:500;font-size:14px}
 .stage:disabled,.skin:disabled{opacity:.55;cursor:default}
 .skins{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.skin{display:grid;justify-items:center;gap:6px;padding:12px 6px;font-size:14px}
@@ -79,9 +82,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px}dt{f
 @media (max-height:480px){#home{padding:14px 5vw 12px}#home h1{font-size:36px}#home p{margin-top:4px;font-size:15px}#menu{gap:8px}#menu .go{min-height:50px}#menu div button{min-height:44px}#say{top:86px;max-width:70vw}}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#f7a8c0;padding:24px}
 #menu #site{display:flex;gap:20px;align-items:center}#site a,#menu #site button{color:#fff;font-weight:800;font-size:15px;padding:10px 0;min-height:44px;background:none;box-shadow:none;text-shadow:0 1px 5px #3b0f22,0 0 2px #3b0f22}#site a{line-height:24px}
+body.home{overflow-y:auto;-webkit-overflow-scrolling:touch}body.home canvas{touch-action:pan-y}
+#about{display:none}body.home #about{display:block;position:absolute;top:100%;left:0;right:0;background:var(--milk);padding:40px 20px 56px;user-select:text;-webkit-user-select:text}
+#about>div{max-width:640px;margin:0 auto}#about h2{font-size:30px;margin-bottom:20px}#about h3{font-size:18px;font-weight:800;margin:20px 0 4px}#about p{margin:0;line-height:1.8}
+#about .ad-slot{margin:56px 0 40px;min-height:280px}#about .ad-slot[hidden]{display:none}.ad-slot-label{font-size:12px;text-align:center;margin-bottom:6px;opacity:.75}.ad-slot-sample{width:300px;max-width:100%;height:250px;margin:0 auto;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#eadfd6 0 12px,#f6eee7 12px 24px)}.ad-slot-box ins.adsbygoogle{max-width:336px;margin:0 auto}
+#about .links{display:flex;flex-wrap:wrap;gap:8px 24px}#about .links a{color:var(--ink);font-weight:800;line-height:44px}
 </style>
 </head>
-<body>
+<body class="home">
 <div id="load"><h1 data-t style="font-size:36px">カプセルうんちくん</h1><p id="loadT" data-t>お部屋をならべています…</p></div>
 <canvas id="c" tabindex="0" aria-label="ゲーム画面"></canvas>
 <div id="hud" hidden>
@@ -95,11 +103,15 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px}dt{f
   <button id="lowB" hidden>しゃがむ</button>
 </div>
 <div id="home" hidden><header data-t><h1>カプセル<br>うんちくん</h1><p>割れても走って、トイレへ帰ろう</p></header>
-  <div id="menu"><button class="go" id="playB">あそぶ</button><div><button id="stagesB" data-t>ステージ</button><button id="skinsB" data-t>カプセル</button><button id="setB" data-t>設定</button></div><div id="site" class="nav-menu"><a href="/"><span class="i18n-ja">TsuzuKitのトップへ</span><span class="i18n-en">More from TsuzuKit</span></a></div></div></div>
+  <div id="menu"><button class="go" id="playB">あそぶ</button><div><button id="stagesB" data-t>ステージ</button><button id="skinsB" data-t>カプセル</button><button id="setB" data-t>設定</button></div><div id="site" class="nav-menu"><a href="#about"><span class="i18n-ja">あそびかた ↓</span><span class="i18n-en">How to play ↓</span></a><a href="/"><span class="i18n-ja">TsuzuKit</span><span class="i18n-en">TsuzuKit</span></a></div></div></div>
 <div id="end" hidden><div><h2 id="endT"></h2><p id="endP"></p></div><nav id="endN"></nav></div>
 <div id="sheet" class="sheet" hidden><div id="sheetIn"></div></div>
+<section id="about"><div><h2><span class="i18n-ja">あそびかた</span><span class="i18n-en">How to play</span></h2>
+<h3><span class="i18n-ja">部屋は6つ</span><span class="i18n-en">Six rooms</span></h3><p><span class="i18n-ja">こども部屋、台所、リビング、庭、お風呂、階段とトイレ。クリアすると、つぎの部屋へ行けます。</span><span class="i18n-en">Playroom, kitchen, living room, garden, bathroom, then the stairs and the toilet. Clear one to open the next.</span></p><h3><span class="i18n-ja">道は2つ</span><span class="i18n-en">Two ways through</span></h3><p><span class="i18n-ja">カプセルのまま転がる道と、割って自分の足で走る道。赤い丸は転がる道、ピンクの足あとは走る道の目印です。</span><span class="i18n-en">Roll through in the capsule, or break out and run. Red dots mark the rolling lane, pink footprints the running lane.</span></p><h3><span class="i18n-ja">割れてもだいじょうぶ</span><span class="i18n-en">Broken is not over</span></h3><p><span class="i18n-ja">カプセルが割れたら、うんちくんが走りだします。ただし35cmより高いところから落ちると潰れます。</span><span class="i18n-en">When the capsule breaks, Unchi-kun gets up and runs. A fall of more than 35 cm squashes it, though.</span></p><h3><span class="i18n-ja">かくれた紙</span><span class="i18n-en">Hidden paper</span></h3><p><span class="i18n-ja">どの部屋にも、トイレットペーパーが1つかくれています。見つけるとカプセルの色がふえます。</span><span class="i18n-en">Every room hides one toilet roll. Each one you bring home unlocks a capsule colour.</span></p>
+<div class="ad-slot" data-ad="mid" data-age="1"></div>
+<p class="links"><a href="/"><span class="i18n-ja">TsuzuKitのトップ</span><span class="i18n-en">TsuzuKit home</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy policy</span></a></p></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="i18n.js?v=b4a59aa6"></script><script src="model.js?v=9d7daa16"></script><script src="levels.js?v=c915a4a5"></script><script src="physics.js?v=0a422968"></script>
-<script src="sound.js?v=a414754e"></script><script src="world.js?v=3734d1fe"></script><script src="game.js?v=47bff97f"></script>
+<script src="i18n.js?v=9c1e4605"></script><script src="model.js?v=9d7daa16"></script><script src="levels.js?v=60e42b09"></script><script src="physics.js?v=07bfe475"></script>
+<script src="sound.js?v=beae2837"></script><script src="world.js?v=eb14e319"></script><script src="share.js?v=937d3e1b"></script><script src="game.js?v=b952fca3"></script>
 </body>
 </html>

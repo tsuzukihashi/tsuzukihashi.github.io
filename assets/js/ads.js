@@ -73,6 +73,8 @@
                 ins.setAttribute('data-ad-slot', unit);
                 ins.setAttribute('data-ad-format', 'rectangle');
                 ins.setAttribute('data-full-width-responsive', 'false');
+                // 子どもも見るページ（目印に data-age="1"）では、子ども向けの扱いを頼む
+                if (slot.getAttribute('data-age')) ins.setAttribute('data-tag-for-age-treatment', slot.getAttribute('data-age'));
                 box.appendChild(ins);
                 hideWhenUnfilled(slot, ins);
             }

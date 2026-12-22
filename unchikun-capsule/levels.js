@@ -117,6 +117,80 @@ const LEVELS=(()=>{
       {p:[2,0,1.6],r:1.8,foot:true,say:'壁キックで、げた箱の上へ'},{p:[4.2,S,-1.6],r:1.6,foot:true,say:'柵は2段ジャンプ'},
       {p:[3.6,S,-8],r:1.5,foot:true,say:'小窓のむこうの紙の山へ、幅とび。落ちたら潰れる'},{p:[3.1,2.9,-22],r:1.2,foot:true,say:'タンクの上に、なにかある'}],
     decor:[{k:'poster',p:[-4.95,12,0],r:Math.PI/2,w:5,h:6,c:0xff8fb0},{k:'window',p:[4.95,13,-16],r:-Math.PI/2,w:5,h:5}]};
-  return [kids,kitchen,toilet];
+  // リビング: the floor is safe, so a slip only costs the climb.
+  //   ball: magazine up to the sofa, over the gap to the low table, down to the TV board, past the toy car
+  //   foot: floor cushion bounce, double jump to the shelf, long jump to the cat tower, long jump to the TV board
+  const l1=machine(0,0,8,Math.PI),l2=machine(-10.6,2,-18.2,Math.PI);
+  const living={id:'living',name:'リビング',goalName:'ネコのトイレ',hint:'左はソファをのりこえる道、右はクッションで跳ねる道',
+    bounds:[-14,14,-20,20],height:20,start:[0,.4,17],yaw:0,sky:0xffd9a8,light:[8,18,9],par:50,
+    goal:{p:[8.6,2,-17],r:1.25,h:.7,kind:'litter'},paper:[9.6,5.9,-7.2],
+    solids:[...room(-14,14,-20,20,20,'wood','wallLiving'),
+      top(0,.12,13.5,9,.12,8,'rugG',{soft:1}),
+      ramp([-8,.02,14.4],[-8,3,4.9],2.8,.18,'bookOpen'),
+      top(-8,3,1,8,3,8,'sofa'),box(-12.7,2.8,1,1.4,5.6,10,'sofa'),
+      top(-8,3,-8.6,6,.4,5.2,'table'),...legs(-10.6,-5.4,-10.8,-6.4,2.6,'woodDark'),cyl(-10,3,-7.4,.55,1.2,'cup'),
+      ramp([-8,3,-11.15],[-8,2,-14.05],2.4,.18,'ruler'),
+      top(0,2,-17,24,2,6,'woodDark'),box(0,5.4,-19.4,9,5.4,.5,'screen'),top(4.4,2.55,-17.4,1.1,.55,2.6,'pan'),
+      top(6,.5,12.6,2.4,.5,2.4,'sponge',{bounce:.9}),
+      top(6,2.2,8.05,4,2.2,5.3,'board'),top(6,3.7,2.2,4,3.7,6.4,'toybox'),
+      top(6.4,3.2,-7.6,3.6,.4,3.6,'cushion'),cyl(6.4,0,-7.6,.7,2.8,'rope'),cyl(9.6,0,-7.2,.6,4.9,'rope'),top(9.6,5.2,-7.2,2.2,.3,2.2,'cushion'),
+      body(l1),body(l2)],
+    movers:[{s:[1.1,1,1.9],m:'toycar',a:[-.4,2.5,-15],b:[-.4,2.5,-18.6],T:4.4}],hazards:[],machines:[l1,l2],
+    flags:[[-6,3,2.4,2.4],[6,3.7,3.4,1.9],[-7.4,2,-15.6,1.8],[6,2,-15,1.5]],
+    marks:[{k:'ball',a:[-3,.13,16],b:[-7.4,.03,15.2],n:5},{k:'ball',a:[-8,3,2.6],b:[-8,3,-2],n:5},{k:'ball',a:[-5.6,2,-16.6],b:[-2.4,2,-16.6],n:4},
+      {k:'foot',a:[3.2,.13,15.4],b:[5.6,.02,14.4],n:4},{k:'foot',a:[6,3.7,4],b:[6,3.7,-.4],n:6},{k:'foot',a:[6.4,3.2,-6.4],b:[6.4,3.2,-9],n:4}],
+    tips:[{p:[-8,3,-1],r:2,foot:false,say:'ソファのはしでジャンプ。テーブルへ'},{p:[-5,2,-16.6],r:2,foot:false,say:'おもちゃの車が行ったら、すりぬけよう'},
+      {p:[5.4,0,14.6],r:1.7,foot:true,say:'クッションにのると高く跳ねる'},{p:[6,2.2,9],r:1.6,foot:true,say:'走って2段ジャンプで、棚の上へ'},
+      {p:[6,3.7,1.6],r:1.8,foot:true,say:'幅とびで、キャットタワーへ'},{p:[6.4,3.2,-7.6],r:1.5,foot:true,say:'もう一回、幅とび。上の台にも、なにかある'}],
+    decor:[{k:'window',p:[-13.95,11,-8],r:Math.PI/2,w:8,h:7},{k:'poster',p:[13.95,11,2],r:-Math.PI/2,w:5,h:6,c:0x7ccf6b}]};
+
+  // 庭: a pond right across the middle. Water sends anyone back to the flag.
+  //   ball: board up to the deck, two narrow planks with a rock between, past the lawn mower
+  //   foot: backflip onto the crate, flowerpots, a drifting lily pad
+  const g1=machine(-1,0,11,Math.PI),g2=machine(10.5,1,-11.4,Math.PI/2);
+  const garden={id:'garden',name:'庭',goalName:'はたけ',hint:'池に落ちると旗まで流される。左は橋、右は植木鉢の道',
+    bounds:[-14,14,-24,22],height:30,open:1,start:[0,.4,19],yaw:0,sky:0x9fdcff,light:[10,20,7],par:55,
+    water:{x:[-14,14],z:[-10,1],y:.62},
+    goal:{p:[0,1,-21],r:1.4,h:.6,kind:'field'},paper:[10.6,4.6,5],
+    solids:[...room(-14,14,-24,22,4.5,'grass','hedge'),
+      ramp([-7,.02,16],[-7,2.4,7.9],2.6,.2,'board'),top(-7,2.4,4.5,6.4,2.4,7,'table'),
+      ramp([-7,2.4,1.05],[-7,1.8,-3.45],1.7,.2,'board'),top(-7,1.8,-4.9,4.6,1.8,3,'stone'),ramp([-7,1.8,-6.35],[-7,1,-10.05],1.7,.2,'board'),
+      top(0,1,-17,28,1,14,'soil'),
+      top(6,1.9,7,4,1.9,10,'toybox'),top(10.6,3.9,5,2.4,3.9,2.4,'blockG'),
+      cyl(6,0,-1.4,1.2,1.7,'clay'),cyl(7.6,0,-4,1.2,2.1,'clay'),
+      top(-5,1.35,-17.6,5,.35,.8,'woodDark'),top(5,1.35,-17.6,5,.35,.8,'woodDark'),
+      cyl(-10.5,1,-14,1,1.6,'can2'),body(g1),body(g2)],
+    movers:[{cyl:1,r:1.6,h:.3,m:'lily',a:[3.6,.85,-7.4],b:[8.2,.85,-7.4],T:5},{cyl:1,r:1.5,h:.9,m:'robot',a:[-6,1.47,-14.4],b:[6,1.47,-14.4],T:5.4}],
+    hazards:[],machines:[g1,g2],
+    flags:[[-7,2.4,4,2],[-7,1.8,-4.9,1.3],[6,1.9,4.4,1.8],[7.6,2.1,-4,1],[-7,1,-11.8,2.2],[7.6,1,-11.6,2.6]],
+    marks:[{k:'ball',a:[-3,0,18.4],b:[-6.6,0,16.8],n:5},{k:'ball',a:[-7,2.4,4.6],b:[-7,2.4,1.8],n:4},{k:'foot',a:[3.4,0,17],b:[6,0,13.4],n:5},{k:'foot',a:[6,1.9,10],b:[6,1.9,2.8],n:8}],
+    tips:[{p:[-7,2.4,3],r:2,foot:false,say:'橋はせまいよ。ゆっくり、まっすぐ'},{p:[6,0,13.6],r:1.8,foot:true,say:'高い段は、背中を向けてしゃがみジャンプ。バク宙で乗れる'},
+      {p:[6,1.9,3.4],r:1.6,foot:true,say:'植木鉢を、ひとつずつ'},{p:[7.6,2.1,-4],r:1.1,foot:true,say:'葉っぱが近くに来たら、とびうつろう'},{p:[0,1,-11.8],r:7,say:'草かり機に気をつけて。はたけはもうすぐ'}],
+    decor:[]};
+
+  // お風呂: the rim is wet and the tub is full.
+  //   ball: ramp to the rim, the slippery left edge, past the soap
+  //   foot: sponge bounce to the stool, hop to the rim, then across on the tray, the duck and the lid
+  const Q=3.4,b1=machine(-1.5,0,9.4,Math.PI),b2=machine(-8.6,Q,-17,-Math.PI/2);
+  const bath={id:'bath',name:'お風呂',goalName:'おけ',hint:'左のふちは、つるつる。右は水の上をわたる道',
+    bounds:[-10,10,-20,18],height:18,start:[0,.4,15.6],yaw:0,sky:0xcdf1ff,light:[7,18,8],par:55,
+    water:{x:[-8,8.4],z:[-12,4],y:2.95},
+    goal:{p:[0,Q,-17],r:1.2,h:.8,kind:'tub'},paper:[8.7,6,-16.4],
+    solids:[...room(-10,10,-20,18,18,'tileBlue','wallKitchen'),
+      ramp([-8.9,.02,14.4],[-8.9,Q,5.95],2,.18,'slide'),
+      top(0,Q,5,20,Q,2,'ceramic'),top(-9,Q,-1.4,2,Q,10.8,'ceramic'),top(-9,Q,-9.4,2,Q,5.2,'wet',{ice:1}),top(9.2,Q,-4,1.6,Q,16,'ceramic'),top(0,Q,-16,20,Q,8,'ceramic'),
+      cyl(-9.6,Q,1.4,.35,1.7,'shampoo'),cyl(-8.4,Q,-1.9,.32,1.5,'can2'),
+      top(5,.5,12.4,2.2,.5,2.2,'sponge',{bounce:.9}),top(5,2.5,8.6,3.6,2.5,3.2,'stool'),
+      cyl(4.4,2.4,-3.5,1,1.1,'duck',{bounce:.9}),cyl(4.4,2.4,-9.2,1.5,.9,'board'),
+      top(8.7,5.3,-16.4,2,1.9,2,'stool'),
+      cyl(3.4,Q,-13.6,.45,1.8,'shampoo'),cyl(-3.4,Q,-13.6,.45,1.8,'can2'),body(b1),body(b2)],
+    movers:[{cyl:1,r:1.6,h:.4,m:'plate',a:[2.8,3.1,1.1],b:[6.2,3.1,1.1],T:5},{s:[1.5,.8,1],m:'soap',a:[-9,Q+.42,-5.6],b:[-6.4,Q+.42,-5.6],T:4.4}],
+    hazards:[],machines:[b1,b2],
+    flags:[[-7.6,Q,5,1.6],[5,Q,5,1.6],[-9,Q,-3.4,1],[0,Q,-13.6,2.8],[-8.4,Q,-13.4,1.4],[4.4,Q,-13,1.2]],
+    marks:[{k:'ball',a:[-3,0,15.6],b:[-7.8,0,15.2],n:5},{k:'ball',a:[-9,Q,4],b:[-9,Q,-1],n:5},{k:'foot',a:[2.4,0,15],b:[4.6,0,14],n:4},{k:'foot',a:[5,Q,5.6],b:[4.8,Q,4.4],n:3}],
+    tips:[{p:[-9,Q,3],r:1.6,foot:false,say:'せっけんが引っこんでるときに通ろう'},{p:[-9,Q,-7.4],r:1.2,say:'ここから、つるつる。はやめにブレーキ'},
+      {p:[4.4,0,14],r:1.7,foot:true,say:'スポンジにのると高く跳ねる'},{p:[4.6,Q,5],r:1.4,foot:true,say:'おぼん、アヒル、ふた。水に落ちると旗へ'},{p:[7,Q,-15.6],r:1.8,foot:true,say:'バク宙で、いすの上へ。なにかある'}],
+    decor:[{k:'window',p:[9.95,11,-6],r:-Math.PI/2,w:6,h:5}]};
+  return [kids,kitchen,living,garden,bath,toilet];
 })();
 if(typeof module!=='undefined')module.exports=LEVELS;

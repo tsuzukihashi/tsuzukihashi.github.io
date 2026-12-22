@@ -25,6 +25,11 @@ const World=(()=>{
     rug:()=>paint('rug',x=>{fill(x,'#e8604f',0,0,512,512);[['#ffd98a',235],['#e8604f',200],['#fff0dc',165],['#58a7a4',120],['#ffd98a',60]].forEach(([c,r])=>{x.fillStyle=c;x.beginPath();x.arc(256,256,r,0,7);x.fill()})}),
     ruler:()=>paint('ruler',x=>{fill(x,'#ffe9a3',0,0,512,512);for(let i=0;i<32;i++){fill(x,'#3b2a10',0,i*16,i%4?70:150,3)}}),
     page:()=>paint('page',x=>{fill(x,'#fffaf0',0,0,512,512);fill(x,'#9bd6a5',40,250,430,150);x.fillStyle='#ffc94f';x.beginPath();x.arc(370,150,60,0,7);x.fill();x.fillStyle='#ef6f6c';x.beginPath();x.moveTo(110,270);x.lineTo(180,170);x.lineTo(250,270);x.fill();fill(x,'#fff3d8',125,270,110,80);for(let i=0;i<4;i++)fill(x,'#c9bfae',40,425+i*18,300+i%2*80,6)}),
+    grass:()=>paint('grass',x=>{fill(x,'#7cc25e',0,0,512,512);for(let i=0;i<900;i++){x.strokeStyle=`hsl(${95+rnd()*25},${45+rnd()*15}%,${45+rnd()*18}%)`;x.lineWidth=3;x.beginPath();const a=rnd()*512,b=rnd()*512;x.moveTo(a,b);x.lineTo(a+rnd()*10-5,b-10-rnd()*10);x.stroke()}}),
+    hedge:()=>paint('hedge',x=>{fill(x,'#3f8a4a',0,0,512,512);for(let i=0;i<420;i++){x.fillStyle=`hsl(${120+rnd()*22},${38+rnd()*14}%,${30+rnd()*18}%)`;x.beginPath();x.ellipse(rnd()*512,rnd()*512,20,11,rnd()*3,0,7);x.fill()}}),
+    soil:()=>paint('soil',x=>{fill(x,'#a8764c',0,0,512,512);for(let i=0;i<8;i++)fill(x,'#93633d',0,i*64,512,26);for(let i=0;i<220;i++)fill(x,rnd()<.5?'#c08d61':'#7f5433',rnd()*512,rnd()*512,5,5)}),
+    dots:()=>paint('dots',x=>{fill(x,'#f3e3c6',0,0,512,512);x.fillStyle='#e9cf9f';for(let i=0;i<8;i++)for(let j=0;j<8;j++){x.beginPath();x.arc(i*64+(j%2?48:16),j*64+32,9,0,7);x.fill()}}),
+    blue:()=>paint('blue',x=>{fill(x,'#e9f6fb',0,0,512,512);for(let i=0;i<8;i++)for(let j=0;j<8;j++)fill(x,`hsl(196,${48+rnd()*8}%,${70+rnd()*9}%)`,i*64+2,j*64+2,60,60)}),
     pack:()=>paint('pack',x=>{fill(x,'#eaf6ff',0,0,512,512);for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.fillStyle='#fff';x.beginPath();x.arc(64+i*128,64+j*128,56,0,7);x.fill();x.strokeStyle='#bcd3e4';x.lineWidth=4;for(const r of [56,42,30])x.beginPath(),x.arc(64+i*128,64+j*128,r,0,7),x.stroke();x.fillStyle='#c9a77d';x.beginPath();x.arc(64+i*128,64+j*128,18,0,7);x.fill()}}),
   };
   // look: [colour, texture, units per repeat, roughness, metal]
@@ -33,12 +38,14 @@ const World=(()=>{
     books:[0x2f6f8f,0,1,.7],bookOpen:[0xffffff,'page',0,.8],bookFlat:[0xb3384f,0,1,.6],ruler:[0xffffff,'ruler',0,.5],page:[0x5cc7e8,0,1,.25],slide:[0xffd23f,0,1,.2],can2:[0x43a866,0,1,.4],vase:[0x4f86c6,0,1,.2],pencil:[0xffb62e,0,1,.45],table:[0xffffff,'woodS',7,.4],woodDark:[0xffffff,'dark',5,.5],
     cup:[0xfff5e6,0,1,.25],can:[0xd9553f,0,1,.35],cabinet:[0x6f9c8c,0,1,.6],marble:[0xffffff,'marble',7,.18],steel:[0xaab4ba,0,1,.3,.7],chopstick:[0xa8322a,0,1,.35],sponge:[0xffd23f,0,1,1],
     pan:[0x3c4046,0,1,.35,.5],panRed:[0xc93a33,0,1,.3],board:[0xf2d3a2,'woodS',4,.7],plate:[0xf6fbff,0,1,.15],butter:[0xffe58a,0,1,.5],stair:[0xffffff,'dark',6,.4],slipper:[0x7fb7d6,0,1,.95],
-    puddle:[0x9fd8f0,0,1,.05],paperPack:[0xffffff,'pack',2.6,.8],bin:[0xf6b8c8,0,1,.5],ceramic:[0xfdfdff,0,1,.12],robot:[0x2e3138,0,1,.35],clay:[0xc96a3d,0,1,.8],potty:[0xffc93c,0,1,.3]};
+    puddle:[0x9fd8f0,0,1,.05],paperPack:[0xffffff,'pack',2.6,.8],bin:[0xf6b8c8,0,1,.5],ceramic:[0xfdfdff,0,1,.12],robot:[0x2e3138,0,1,.35],wallLiving:[0xffffff,'dots',9,.95],rugG:[0x7fb89a,0,1,1],sofa:[0x3f7f8c,0,1,.95],cushion:[0xf3b6c4,0,1,1],rope:[0xd9bf94,0,1,.95],screen:[0x20242c,0,1,.15],toycar:[0xe5483f,0,1,.3],grass:[0xffffff,'grass',9,1],hedge:[0xffffff,'hedge',7,1],stone:[0x9aa0a3,0,1,.9],soil:[0xffffff,'soil',9,1],lily:[0x4fae4e,0,1,.6],tileBlue:[0xffffff,'blue',9,.25],wet:[0x8fd6f2,0,1,.04],soap:[0xffb3cd,0,1,.2],shampoo:[0x8a5cd6,0,1,.3],duck:[0xffd23f,0,1,.35],stool:[0xf6fbff,0,1,.4],clay:[0xc96a3d,0,1,.8],potty:[0xffc93c,0,1,.3]};
   const mats={};
   const mat=k=>mats[k]||(mats[k]=(()=>{const [c,t,,r,m]=LOOK[k];const o={color:C(c),roughness:r,metalness:m||0};if(t)o.map=T[t]();if(k==='puddle'){o.transparent=true;o.opacity=.6}return new THREE.MeshStandardMaterial(o)})());
   function boxMesh(o){const [w,h,d]=o.s,geo=new THREE.BoxGeometry(w,h,d),rep=LOOK[o.m][2],uv=geo.attributes.uv;
     if(rep>0&&LOOK[o.m][1]){const f=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let i=0;i<24;i++){const q=f[i>>2|0];uv.setXY(i,uv.getX(i)*q[0]/rep,uv.getY(i)*q[1]/rep)}}
-    const m=new THREE.Mesh(geo,mat(o.m));m.position.set(...o.p);if(o.rot)m.rotation.set(o.rot[0],o.rot[1],0,'YXZ');m.castShadow=!o.wall&&!o.floor;m.receiveShadow=true;return m}
+    const m=new THREE.Mesh(geo,mat(o.m));m.position.set(...o.p);if(o.rot)m.rotation.set(o.rot[0],o.rot[1],0,'YXZ');m.castShadow=!o.wall&&!o.floor;m.receiveShadow=true;
+    if(o.m==='toycar'){for(const x of [-1,1])for(const z of [-.6,.6]){const t=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.2,24),mat('robot'));t.position.set(x*w/2,-h*.28,z);t.rotation.z=Math.PI/2;m.add(t)}const c=new THREE.Mesh(new THREE.BoxGeometry(w*.8,.45,d*.5),mat('stool'));c.position.y=h/2+.2;m.add(c)}
+    return m}
   const add=(geo,m,p,o={})=>{const q=new THREE.Mesh(geo,typeof m==='string'?mat(m):m);q.position.set(...p);if(o.r)q.rotation.set(...o.r);q.castShadow=o.c!==0;q.receiveShadow=true;(o.to||scene).add(q);return q};
   const plain=(c,o={})=>new THREE.MeshStandardMaterial({color:C(c),roughness:.5,...o});
   function cylMesh(o){const G=new THREE.Group();G.position.set(...o.p);G.add(add(new THREE.CylinderGeometry(o.r,o.m==='cup'?o.r*.82:o.r,o.h,40),o.m,[0,0,0],{to:G}));
@@ -47,6 +54,9 @@ const World=(()=>{
     if(o.m==='can'){add(new THREE.CylinderGeometry(o.r*1.01,o.r*1.01,o.h*.45,40),plain(0xfff1d0),[0,0,0],{to:G});add(new THREE.CylinderGeometry(o.r*.92,o.r*.92,.05,40),'steel',[0,t,0],{to:G})}
     if(o.m==='pan'||o.m==='panRed'){add(new THREE.CylinderGeometry(o.r*1.03,o.r*1.03,.1,40),'steel',[0,t,0],{to:G});add(new THREE.SphereGeometry(.2,20,14),'pan',[0,t+.2,0],{to:G});for(const s of [-1,1])add(new THREE.BoxGeometry(.5,.15,.7),'pan',[s*(o.r+.15),t-.35,0],{to:G})}
     if(o.m==='robot'){add(new THREE.CylinderGeometry(1.1,1.1,.06,40),plain(0xe7ebef),[0,t,0],{to:G});add(new THREE.SphereGeometry(.13,12,10),new THREE.MeshBasicMaterial({color:C(0x5effa0)}),[0,t+.05,.7],{to:G})}
+    if(o.m==='duck'){add(new THREE.SphereGeometry(o.r*.62,28,20),'duck',[0,t+.35,.75],{to:G});add(new THREE.ConeGeometry(.2,.45,16),plain(0xf0652f),[0,t+.3,1.5],{to:G,r:[Math.PI/2,0,0]});for(const s of [-1,1])add(new THREE.SphereGeometry(.09,12,10),plain(0x1d1518),[s*.28,t+.5,1.27],{to:G})}
+    if(o.m==='shampoo')add(new THREE.CylinderGeometry(.09,.09,.4,12),'steel',[0,t+.2,0],{to:G});
+    if(o.m==='lily'){add(new THREE.CylinderGeometry(o.r*.94,o.r*.94,.03,40),plain(0x7ccf6b),[0,t,0],{to:G});add(new THREE.SphereGeometry(.22,16,10),plain(0xffb3cd),[o.r*.6,t+.12,-o.r*.4],{to:G})}
     if(o.m==='plate')add(new THREE.TorusGeometry(o.r*.72,.03,8,48),plain(0x4f86c6),[0,t,0],{to:G,r:[Math.PI/2,0,0]});
     return G}
 
@@ -54,6 +64,10 @@ const World=(()=>{
     if(o.kind==='potty'){const m=mat('potty').clone();m.side=2;L([[0,.06],[1.05,.06],[1.15,.75],[1.38,.8],[1.4,.7],[1.25,0]],m);add(new THREE.SphereGeometry(.62,28,20),m,[0,1.25,-1.45],{to:G});add(new THREE.ConeGeometry(.18,.4,16),plain(0xf0652f),[0,1.2,-.75],{to:G,r:[Math.PI/2,0,0]});for(const s of [-1,1])add(new THREE.SphereGeometry(.09,12,10),plain(0x1d1518),[s*.26,1.45,-.93],{to:G})}
     if(o.kind==='pot'){const m=mat('clay').clone();m.side=2;L([[0,.35],[1.1,.35],[1.2,.82],[1.42,.82],[1.42,.55],[1.28,.5],[1.05,0]],m);add(new THREE.CylinderGeometry(1.15,1.1,.08,32),plain(0x4a2c1c,{roughness:1}),[0,.36,0],{to:G});for(let i=0;i<5;i++){const a=i*1.26;add(new THREE.SphereGeometry(.32,14,8),plain(0x4fae4e),[Math.sin(a)*.9,1.15+i%2*.25,Math.cos(a)*.9-.1],{to:G,r:[0,a,.6]}).scale.set(1,.28,.55)}}
     if(o.kind==='toilet'){const m=mat('ceramic').clone();m.side=2;L([[0,-1.4],[.5,-1.3],[1.15,-.5],[1.25,-.1],[1.55,-.08],[1.58,-.25],[1.3,-1],[.95,-1.6]],m);add(new THREE.TorusGeometry(1.42,.14,14,56),plain(0xf9a9c0),[0,-.05,0],{to:G,r:[Math.PI/2,0,0]});add(new THREE.CylinderGeometry(1.42,1.42,.12,48),plain(0xf9a9c0),[0,1.4,-1.35],{to:G,r:[Math.PI/2-.12,0,0]});add(new THREE.CylinderGeometry(.16,.16,.5,16),'steel',[1.2,1.3,-1.5],{to:G,r:[Math.PI/2,0,0]});add(new THREE.CylinderGeometry(1.08,1.08,.04,40),new THREE.MeshStandardMaterial({color:C(0x7cd0ee),transparent:true,opacity:.8,roughness:.05}),[0,-.7,0],{to:G,c:0})}
+    if(o.kind==='litter'){const w=2.7;for(const [a,b,X,Z] of [[w,.2,0,w/2],[w,.2,0,-w/2],[.2,w,w/2,0],[.2,w,-w/2,0]])add(new THREE.BoxGeometry(a+(b<1?.2:0),.55,b),plain(0x5cc7e8),[X,.28,Z],{to:G});add(new THREE.BoxGeometry(w,.3,w),plain(0xe9dcc3,{roughness:1}),[0,.15,0],{to:G});
+      const f=plain(0xf29a4a,{roughness:.9}),k=new THREE.Group();k.position.set(2.7,.9,-1);k.rotation.y=-.5;G.add(k);add(new THREE.SphereGeometry(.85,28,20),f,[0,0,0],{to:k}).scale.y=1.05;add(new THREE.SphereGeometry(.62,28,20),f,[0,1.15,.25],{to:k});for(const s of [-1,1]){add(new THREE.ConeGeometry(.22,.45,4),f,[s*.36,1.75,.2],{to:k});add(new THREE.SphereGeometry(.08,12,10),plain(0x1d1518),[s*.22,1.25,.82],{to:k})}add(new THREE.SphereGeometry(.07,10,8),plain(0xf9659a),[0,1.08,.88],{to:k})}
+    if(o.kind==='field'){add(new THREE.CylinderGeometry(1.5,1.9,.34,40),plain(0x6b4226,{roughness:1}),[0,.17,0],{to:G});for(let i=0;i<9;i++){const a=i/9*6.283,q=new THREE.Group();q.position.set(Math.sin(a)*2.9,0,Math.cos(a)*2.3);G.add(q);add(new THREE.ConeGeometry(.24,.7,14),plain(0xf0762f),[0,.12,0],{to:q,r:[Math.PI,0,0]});for(const s of [-1,0,1])add(new THREE.ConeGeometry(.09,.7,8),plain(0x4fae4e),[s*.12,.75,0],{to:q,r:[0,0,-s*.35]})}}
+    if(o.kind==='tub'){const m=plain(0xffd23f,{side:2,roughness:.3});L([[0,.08],[1,.08],[1.25,.85],[1.42,.85],[1.42,.7],[1.12,0]],m);add(new THREE.CylinderGeometry(1.12,1.08,.04,40),new THREE.MeshStandardMaterial({color:C(0x7cd0ee),transparent:true,opacity:.8,roughness:.05}),[0,.36,0],{to:G,c:0})}
     const y0=o.kind==='toilet'?-.66:.42;swirl=new THREE.Group();swirl.position.set(x,y+y0,z);swirl.visible=false;for(let k=0;k<3;k++){const c=new THREE.TorusGeometry(.35+k*.25,.045,8,40,4.4);const q=new THREE.Mesh(c,new THREE.MeshBasicMaterial({color:C(o.kind==='pot'?0xffe27a:0xffffff)}));q.rotation.set(Math.PI/2,0,k*2);swirl.add(q)}scene.add(swirl);
     const beam=new THREE.Mesh(new THREE.CylinderGeometry(o.r*.7,o.r*.9,7,32,1,true),new THREE.MeshBasicMaterial({color:C(0xffe27a),transparent:true,opacity:.16,side:2,depthWrite:false}));beam.position.set(x,y+4,z);scene.add(beam);root.beam=beam}
 
@@ -125,8 +139,9 @@ const World=(()=>{
     if(scene)scene.traverse(o=>{if(o.geometry&&!parts.some(p=>p[0]===o.geometry))o.geometry.dispose()});
     scene=new THREE.Scene();scene.background=C(L.sky);flames=[];flags=[];bits=[];moverM=[];root={};
     scene.add(new THREE.HemisphereLight(0xffffff,0xe0a890,.72));const sun=new THREE.DirectionalLight(0xfff0d6,.72);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-11,right:11,top:11,bottom:-11,near:1,far:60});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;scene.add(sun,sun.target);root.sun=sun;
-    const [x0,x1,z0,z1]=L.bounds;const roof=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),plain(0xfff7ec,{side:2}));roof.rotation.x=Math.PI/2;roof.position.set((x0+x1)/2,L.height,(z0+z1)/2);scene.add(roof);
+    const [x0,x1,z0,z1]=L.bounds;const roof=L.open?new THREE.Group():new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),plain(0xfff7ec,{side:2}));roof.rotation.x=Math.PI/2;roof.position.set((x0+x1)/2,L.height,(z0+z1)/2);scene.add(roof);
     for(const o of L.solids)if(!o.hide)scene.add(o.cyl?cylMesh(o):boxMesh(o));
+    if(L.water){const w=L.water,q=add(new THREE.PlaneGeometry(w.x[1]-w.x[0],w.z[1]-w.z[0]),new THREE.MeshStandardMaterial({color:C(0x4db7e0),transparent:true,opacity:.78,roughness:.08}),[(w.x[0]+w.x[1])/2,w.y-.05,(w.z[0]+w.z[1])/2],{c:0,r:[-Math.PI/2,0,0]});root.water=q}
     for(const m of g.movers){const q=m.cyl?cylMesh(m):boxMesh(m);scene.add(q);moverM.push(q)}
     goalMesh(L.goal);L.decor.forEach(decor);for(const m of L.machines||[]){decor({k:'machine',...m,s:.44});const f=Phys.front(m),q=add(new THREE.RingGeometry(.42,.6,36),new THREE.MeshBasicMaterial({color:C(0xffe27a),transparent:true,opacity:.9}),[f[0],f[1]+.02,f[2]],{c:0,r:[-Math.PI/2,0,0]});root.spots=(root.spots||[]).concat(q)}
     // Trails on the ground: discs lead to the ball's lane, footprints to the runner's.
@@ -142,6 +157,7 @@ const World=(()=>{
   function tint(c){shellC=c;cap.low.children.forEach(m=>m.material.color.copy(C(c)))}
   const burst=(p,n,cols,sp,up)=>{for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.12,.17),new THREE.MeshBasicMaterial({color:C(cols[i%cols.length]),side:2}));m.position.copy(p);scene.add(m);bits.push({m,v:V((Math.random()-.5)*sp,up*(.5+Math.random()),(Math.random()-.5)*sp),r:Math.random()*9,t:3})}};
   function event(e){const p=V(...g.p);if(e.k==='encase'){scene.remove(cap.G);cap=capsule(shellC);scene.add(cap.G);fo.set(0,0,0);fv.set(0,0,0);fw.set(0,0,0);lastV.set(0,0,0);fq.setFromAxisAngle(V(0,1,0),g.face);burst(p,22,[0xffe27a,0xffffff,0xf07a84],4,5)}
+    if(e.k==='splash')burst(V(...e.at),26,[0x7cd0ee,0xffffff,0x4db7e0],5,6);
     if(e.k==='goal'){burst(p.clone().add(V(0,.8,0)),90,[0xf9659a,0xffd23f,0x5cc7e8,0xffffff,0x7ccf6b],6,9);swirl.visible=true}
     if(e.k==='broken'){burst(p,34,[0xffffff,0xf07a84,0xd9f0ff],7,5);shellT=0;pose=null;sq=-.4}
     const dust=n=>burst(p.clone().add(V(0,-.28,0)),n,[0xffffff,0xf3e6d8],3.4,1.6);
@@ -191,5 +207,8 @@ const World=(()=>{
     if(mode==='home'){const side=innerWidth>innerHeight?-.75:0;at.add(V(Math.cos(look.yaw)*side,innerWidth>innerHeight?-.1:-.05,-Math.sin(look.yaw)*side))}
     cam.position.copy(eye);cam.lookAt(at);
     const l=g.level.light;root.sun.target.position.copy(p);root.sun.position.copy(p).add(V(...l));ren.render(scene,cam)}
-  return {load,draw,event,rattle,tint,cam};
+  // A still of the scene, w x h, with the figure to the right of the middle. Copied at once: the drawing buffer does not keep.
+  function photo(w,h,look,t){const c=document.createElement('canvas');c.width=w;c.height=h;ren.setPixelRatio(1);ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=40;cam.setViewOffset(w,h,-w*.2,-h*.04,w,h);cam.updateProjectionMatrix();
+    draw(0,look,'play',t);c.getContext('2d').drawImage(canvas,0,0,w,h);cam.clearViewOffset();size();draw(0,look,'play',t);return c}
+  return {load,draw,event,rattle,tint,cam,photo};
 })();

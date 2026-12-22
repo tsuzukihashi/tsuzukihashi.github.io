@@ -1,13 +1,13 @@
 // The rolling capsule, then うんちくん on foot once it breaks, against boxes and upright cylinders at 1/120 s. No drawing in here, so node can test it.
 const Phys=(()=>{
-  const R=.4,G=22,JUMP=7,SPEED=9,SAFE=7.6,DT=1/120;
+  const R=.4,G=22,JUMP=7,SPEED=9,SAFE=8.6,DT=1/120;
   // On foot: collision radius, top running speed, and the longest fall it survives.
   const FR=.32,RUN=6,FALL=3.5;
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   const axes=r=>{ // columns of Ry(yaw)*Rx(pitch)
     const [p,y]=r||[0,0],cp=Math.cos(p),sp=Math.sin(p),cy=Math.cos(y),sy=Math.sin(y);
     return [[cy,0,-sy],[sy*sp,cp,cy*sp],[sy*cp,-sp,cy*cp]]};
-  const damage=v=>v>SAFE?1.5*Math.pow(v-SAFE,1.6):0;
+  const damage=v=>v>SAFE?.8*Math.pow(v-SAFE,1.5):0;
 
   // Nearest point of a solid to c: {n, d} with n pointing out of the solid, d the distance to its surface.
   function near(o,c,R){
@@ -142,11 +142,13 @@ const Phys=(()=>{
   function touch(g){const L=g.level,p=g.p,v=g.v;if(g.state!=='play')return;
     g.heat=0;
     for(const h of L.hazards)if(flameOn(h,g.t)&&p[1]-h.p[1]<1.1&&Math.hypot(p[0]-h.p[0],p[2]-h.p[2])<h.r){
-      if(!g.foot){g.heat=1;g.life-=30*DT;if(g.life<=0)hatch(g)}
+      if(!g.foot){g.heat=1;g.life-=15*DT;if(g.life<=0)hatch(g)}
       else if(p[1]-h.p[1]<.6&&v[1]<3){v[1]=9.5;g.act='jump3';g.actT=0;g.ground=0;g.top=p[1];g.ev.push({k:'hot'})}}
     for(const f of L.flags||[])if(Math.hypot(p[0]-f[0],p[2]-f[2])<(f[3]||1.6)&&Math.abs(p[1]-f[1])<1.5&&g.spot[0]!==f[0]){g.spot=[f[0],f[1]+R,f[2]];g.ev.push({k:'flag',at:f})}
     if(L.fallY!==undefined&&!g.foot&&(p[1]<L.fallY||p[1]<7.1&&p[0]>-9&&p[0]<-5&&p[2]<-9&&p[2]>-13)){
-      hurt(g,18,'fall');{for(let i=0;i<3;i++){p[i]=g.spot[i];v[i]=0;g.w[i]=0}p[1]+=.3;if(g.foot){g.shell=[...p];g.top=p[1]}g.ev.push({k:'back'})}}
+      hurt(g,8,'fall');{for(let i=0;i<3;i++){p[i]=g.spot[i];v[i]=0;g.w[i]=0}p[1]+=.3;if(g.foot){g.shell=[...p];g.top=p[1]}g.ev.push({k:'back'})}}
+    // Water carries anyone back to the last flag.
+    const w=L.water;if(w&&p[1]<w.y&&p[0]>w.x[0]&&p[0]<w.x[1]&&p[2]>w.z[0]&&p[2]<w.z[1]){g.ev.push({k:'splash',at:[...p]});hurt(g,5,'fall');g.shell=null;for(let i=0;i<3;i++){p[i]=g.spot[i];v[i]=0;g.w[i]=0}p[1]+=.1;g.top=p[1];g.act='run';g.pace=0;g.buffer=0;g.kicked=null;g.last='';g.ev.push({k:'back'})}
     if(g.foot)for(const m of L.machines||[]){const f=front(m);if(Math.hypot(p[0]-f[0],p[2]-f[2])<.6&&Math.abs(p[1]-f[1]-FR)<.5){encase(g);break}}
     for(const t of L.tips||[])if(!g.told[t.say]&&(t.foot===undefined||t.foot===g.foot)&&Math.hypot(p[0]-t.p[0],p[2]-t.p[2])<t.r&&Math.abs(p[1]-t.p[1])<1.5){g.told[t.say]=1;g.ev.push({k:'tip',say:t.say});break}
     const q=L.paper;if(!g.paper&&Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])<1){g.paper=true;g.ev.push({k:'paper'})}
