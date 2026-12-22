@@ -87,10 +87,16 @@ const World=(()=>{
   const footM=plain(COL.lids,{roughness:.4});let sheen,gilt=false;
   // Gold seen through the red half turns orange, so that half thins out.
   const thin=()=>cap&&cap.low.children.forEach(m=>{if(m.material.transparent)m.material.opacity=(gilt?.2:.46)*(m.material.side===THREE.BackSide?.8:1)});
-  function gold(on){if(on&&!sheen){const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d'),l=x.createLinearGradient(0,0,0,128);l.addColorStop(0,'#fffdf2');l.addColorStop(.42,'#ffe9a8');l.addColorStop(.55,'#cf942c');l.addColorStop(1,'#8a5a1c');x.fillStyle=l;x.fillRect(0,0,256,128);x.fillStyle='#fff';for(const a of [20,110,190])x.fillRect(a,14,26,34);
-      const q=new THREE.CanvasTexture(c);q.mapping=THREE.EquirectangularReflectionMapping;q.encoding=THREE.sRGBEncoding;sheen=new THREE.PMREMGenerator(ren).fromEquirectangular(q).texture}
-    const put=(m,c,g,r)=>{m.color.copy(C(on?g:c));m.metalness=on?.72:0;m.roughness=on?.24:r;m.envMap=on?sheen:null;m.envMapIntensity=1.15;m.needsUpdate=true};gilt=on;thin();
-    Object.keys(UNCHI_MODEL).forEach((k,i)=>{if(k==='body'||k==='lids')put(parts[i][1],COL[k],k==='body'?0xffce38:0xe8a51a,k==='body'?.42:.35)});put(footM,COL.lids,0xe8a51a,.4)}
+  // A dark room with bright lamps for the metal to mirror: gold reads as gold by its contrast, not by its yellow.
+  function studio(){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d'),l=x.createLinearGradient(0,0,0,256);for(const [k,v] of [[0,'#ffffff'],[.2,'#d2cab8'],[.42,'#857c6c'],[.52,'#4a4234'],[.62,'#80755f'],[.82,'#c0b59e'],[1,'#807662']])l.addColorStop(k,v);x.fillStyle=l;x.fillRect(0,0,512,256);
+    x.filter='blur(3px)';x.fillStyle='#fff';for(const [a,b,w,h] of [[30,30,46,84],[150,44,20,70],[246,24,60,78],[370,40,24,84],[440,30,40,60]])x.fillRect(a,b,w,h);x.filter='none';
+    const q=new THREE.CanvasTexture(c);q.mapping=THREE.EquirectangularReflectionMapping;q.encoding=THREE.sRGBEncoding;return new THREE.PMREMGenerator(ren).fromEquirectangular(q).texture}
+  function gold(on){if(on&&!sheen)sheen=studio();
+    const put=(m,c,g,r,q)=>{m.color.copy(C(on?g:c));m.metalness=on?1:0;m.roughness=on?q:r;m.envMap=on?sheen:null;m.envMapIntensity=2.5;m.needsUpdate=true};gilt=on;thin();
+    Object.keys(UNCHI_MODEL).forEach((k,i)=>{if(k==='body'||k==='lids')put(parts[i][1],COL[k],k==='body'?0xffcb52:0xc98a1e,k==='body'?.42:.35,k==='body'?.17:.25)});put(footM,COL.lids,0xffc244,.4,.2)}
+  // Glints that wink on and off round the golden one.
+  const glint=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.translate(32,32);x.fillStyle='#fff8d0';x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i%2?4:31;x.lineTo(Math.sin(a)*q,-Math.cos(a)*q)}x.fill();const t=new THREE.CanvasTexture(c);return [[-.3,.34,.2],[.34,.12,.3],[.12,.56,.1],[-.36,-.02,-.25],[.3,.4,-.25]].map(p=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));m.renderOrder=6;m.p=p;m.visible=false;return m})})();
+  function wink(t){const f=g.foot?hero.G:fig,s=g.foot?1.05:R/.42,k=f.scale.x/(g.foot?1:1);glint.forEach((m,i)=>{if(m.parent!==scene)scene.add(m);const a=Math.max(0,Math.sin(t*2.3+i*2.4));m.visible=gilt&&a>.55;if(!m.visible)return;const z=(a-.55)/.45*(.2+.05*(i%3))*Math.min(1.5,k);m.scale.set(z,z,1);m.material.rotation=t*.6+i;m.position.copy(f.position).add(V(m.p[0]*s*k,(m.p[1]+(g.foot?0:-.12))*s*k,m.p[2]*s*k))})}
   function figure(s=1){const G=new THREE.Group();for(const [a,b] of parts){const m=new THREE.Mesh(a,b);m.castShadow=true;G.add(m)}G.scale.setScalar(s);return G}
 
   // --- The capsule
@@ -214,6 +220,7 @@ const World=(()=>{
     reach=open<reach?open:reach+(open-reach)*Math.min(1,dt*4);eye.lerpVectors(at,eye,reach);
     if(mode==='home'){const side=innerWidth>innerHeight?-.75:0;at.add(V(Math.cos(look.yaw)*side,innerWidth>innerHeight?-.1:-.05,-Math.sin(look.yaw)*side))}
     if(aim){eye.set(...aim.eye);at.set(...aim.at)}
+    wink(t);
     cam.position.copy(eye);cam.lookAt(at);
     const l=g.level.light;root.sun.target.position.copy(p);root.sun.position.copy(p).add(V(...l));ren.render(scene,cam)}
   // A still of the scene, w x h, with the figure to the right of the middle. Copied at once: the drawing buffer does not keep.
