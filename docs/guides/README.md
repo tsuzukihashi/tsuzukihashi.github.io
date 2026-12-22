@@ -5,6 +5,8 @@
 
 **進め方（ペルソナの指摘・絵・本人への見せ方）は skill `app-guide-article` を先に読む。**
 
+本文のブロックの `type` は `p`、`list`、`table`、`app`、`shots`（自分のアプリの画面。`items` に `src` `width` `height` `alt{ja,en}`）。
+
 ## 1本足す手順
 
 1. **問いを決める。** 書く前に、その語が本当に検索されているかを確かめて `evidence` に書く
