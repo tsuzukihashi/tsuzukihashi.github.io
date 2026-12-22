@@ -19,6 +19,23 @@ description: ブログ記事（blog/posts/）に、その記事だけのイラ�
 - 主役はサイトのキャラクター。どの記事にも同じキャラが出ることでサイトの絵に見える。**参照画像を毎回添付する**
 - 他社のキャラ（うんちくんのうんち等）は描かせない。参照画像が無いと崩れるので、ハートや小物で表す
 
+## 比べ記事の絵（docs/guides/）はローカルの画像モデルで作る【2026-12-22 本人の指示】
+
+下の「2. 生成する」の ChatGPT ではなく、skill `local-image-gen` の `gen.py`（FLUX.2 klein）を使う。
+指示文は英語で、参照画像は `docs/mascot-ref.png`。
+
+```bash
+/usr/bin/python3 ~/.claude/skills/local-image-gen/gen.py .playwright-mcp/gen/<key>.png 1536 1024 77 "指示文" docs/mascot-ref.png
+```
+
+できたら「4. WebP にして置く」へ進む。指示文に入れること（2026-12-22 に5枚作って分かったこと）:
+
+- `flat solid black silhouette with no outline, two plain white upright oval eyes, round and calm, never slanted, no eyebrows, no mouth`
+  （書かないと輪郭線が付き、目が怒った形になった）
+- `no text, no letters, no numbers, no logos`
+- 窓などの数は1つと書いても増えることがある。そのときは、できた絵を参照にして
+  `Remove the ... Keep everything else exactly the same` で直す
+
 ## 手順
 
 キーは記事のファイル名（`blog/posts/<key>.html` の `<key>`。収益公開は `income-report-YYYY-MM`）。
