@@ -198,10 +198,15 @@ for t, ja, en in TIERS:
         f'<li class="app-tile{" is-extra" if n >= TIER_SHOWN else ""}"><button type="button" class="g-mini app-tile-btn" data-app="{d["id"]}">'
         f'{cap(d)}<span>{label(d)}</span></button></li>'
         for n, d in enumerate(lst))
+    caps = f'<ul class="t-tier-caps">{tiles}</ul>'
+    if t == 'N':  # N は多いので2行だけ見せて、ボタンで開く（top-apps.js）
+        caps = (f'<div class="t-tier-body">{caps}<p class="t-more t-fold" hidden><button type="button" class="g-btn" aria-expanded="false">'
+                f'<span class="t-fold-open">{bi(f"N を全部見る（{len(lst)}種）", f"Show all {len(lst)} N apps")}</span>'
+                f'<span class="t-fold-close">{bi("閉じる", "Show less")}</span></button></p></div>')
     tiers += f'''
                     <div class="t-tier" data-tier="{t}">
                         <div class="t-tier-lb"><b class="g-rare--{t}">{t}</b><small>{bi(f'{ja}<br> {len(lst)}種', f'{en}<br> · {len(lst)}')}</small></div>
-                        <ul class="t-tier-caps">{tiles}</ul>
+                        {caps}
                     </div>'''
 tiers += '\n                    '
 

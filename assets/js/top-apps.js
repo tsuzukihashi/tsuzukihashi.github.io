@@ -3,6 +3,7 @@
  *
  * データは index.html の <script id="appsData">（scripts/build_top_apps.py が書く）
  * - ラインナップはレア度の段に分かれている。スマホで検索していないときは段ごとに8本まで（CSS）
+ * - N の段だけは、どの幅でも2行で畳んでボタンで開く（検索中は当たったものを全部出す）
  * - 「まわす！」「もう1回まわす」で、81本からランダムに1本を「出た！」の札に出す
  * - 検索は日本語・英語の名前の部分一致。ひらがなとカタカナ、全角と半角、大文字と小文字は区別しない
  * - シートは、LP を撮った画像があれば上の方を見切れさせて出し、無ければストアのスクショを横に並べる
@@ -38,6 +39,47 @@
     var keys = {};
     apps.forEach(function (a) { keys[a.id] = norm(a.n) + '\n' + norm(a.ne); });
 
+    // ---------- N の段は2行だけ ----------
+    var FOLD_ROWS = 2;
+    var nCaps = grid.querySelector('.t-tier[data-tier="N"] .t-tier-caps');
+    var fold = grid.querySelector('.t-fold');
+    var foldBtn = fold && fold.querySelector('button');
+    var expanded = false;
+
+    function applyFold() {
+        if (!nCaps || !fold) return;
+        var items = Array.prototype.slice.call(nCaps.children);
+        items.forEach(function (li) { li.hidden = false; });
+        // 3行目の最初のカプセルを探す（1行に入る数は画面の幅で変わる）
+        var rows = 0, top = null, cut = -1;
+        for (var i = 0; i < items.length; i++) {
+            if (items[i].offsetTop === top) continue;
+            top = items[i].offsetTop;
+            rows++;
+            if (rows > FOLD_ROWS) { cut = i; break; }
+        }
+        fold.hidden = cut === -1;
+        if (cut === -1 || expanded) return;
+        items.slice(cut).forEach(function (li) { li.hidden = true; });
+    }
+    if (foldBtn) {
+        foldBtn.addEventListener('click', function () {
+            expanded = !expanded;
+            foldBtn.setAttribute('aria-expanded', String(expanded));
+            applyFold();
+            // 閉じたときは、長い一覧の下に取り残されないように N の段へ戻る
+            if (!expanded) nCaps.closest('.t-tier').scrollIntoView({ block: 'nearest' });
+        });
+        var lastWidth = window.innerWidth;
+        window.addEventListener('resize', function () {
+            // iPhone はスクロールでも高さだけ変わるので、幅が変わったときだけ数え直す
+            if (window.innerWidth === lastWidth) return;
+            lastWidth = window.innerWidth;
+            if (!input.value) applyFold();
+        });
+    }
+    applyFold();
+
     function search() {
         var q = norm(input.value);
         if (!q) {
@@ -47,6 +89,7 @@
             empty.hidden = true;
             all.hidden = false;
             count.textContent = '';
+            applyFold();
             return;
         }
         var hits = 0;
@@ -58,6 +101,7 @@
             if (ok) hits++;
         });
         tiers.forEach(function (t) { t.hidden = !t.querySelector('.app-tile:not([hidden])'); });
+        if (fold) fold.hidden = true;
         empty.hidden = hits !== 0;
         all.hidden = hits === 0;
         empty.querySelectorAll('.js-q').forEach(function (el) { el.textContent = input.value.trim(); });

@@ -82,6 +82,9 @@
 .t-tier-caps { display: flex; flex-wrap: wrap; gap: 14px 10px; }
 .t-tier-caps .app-tile[hidden] { display: none; }
 .t-more { text-align: center; margin-top: 18px; }
+.t-tier-body { flex: 1; min-width: 0; }
+.t-fold[hidden] { display: none; }
+.t-fold .g-btn[aria-expanded="false"] .t-fold-close, .t-fold .g-btn[aria-expanded="true"] .t-fold-open { display: none; }
 .t-lineup .g-empty { margin: 10px 0; }
 
 /* ---------------------------------------------------------------- 新しく入った */
@@ -277,6 +280,8 @@ html.sheet-open { overflow: hidden; }
   .t-tier-caps .g-mini { width: 74px; }
   .t-tier-caps .g-mini .g-cap { width: 60px; }
   .t-tiers:not(.is-searching) .app-tile.is-extra { display: none; }
+  /* N は top-apps.js が行数で畳むので、本数の上限は使わない */
+  .t-tiers .t-tier[data-tier="N"] .app-tile.is-extra:not([hidden]) { display: list-item; }
   .t-fresh { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .t-works { grid-template-columns: 1fr; gap: 18px; }
   .t-books { grid-template-columns: 1fr; }
