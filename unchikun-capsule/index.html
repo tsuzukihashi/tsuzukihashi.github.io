@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>カプセルうんちくん | TsuzuKit</title>
+<meta name="description" content="ガシャポンのカプセルに入ったうんちくんを転がして、トイレまで帰る3Dアクションゲーム。割れたら自分の足で走る。ブラウザですぐ遊べます。">
+<meta name="title-en" content="Capsule Unchi-kun | TsuzuKit">
+<meta name="description-en" content="Roll Unchi-kun home to the toilet in a capsule-toy shell. If it breaks, run for it. A free 3D platformer in your browser.">
+<link rel="canonical" href="https://tsuzukit.com/unchikun-capsule/">
+<meta property="og:title" content="カプセルうんちくん">
+<meta property="og:description" content="ガシャポンのカプセルに入ったうんちくんを転がして、トイレまで帰る3Dアクションゲーム。割れたら自分の足で走る。ブラウザですぐ遊べます。">
+<meta property="og:image" content="https://tsuzukit.com/unchikun-capsule/share/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://tsuzukit.com/unchikun-capsule/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TsuzuKit">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@tsuzuki817">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-QERPQ1EGLH');
+</script>
+<!-- Google AdSense（持ち主の確認だけ。このページに広告は出さない。docs/ads.md） -->
+<meta name="google-adsense-account" content="ca-pub-8240751277462688">
+<script src="/assets/js/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3b0f22;--pink:#f9659a;--red:#d92b3c;--milk:#fff4ee;--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#f7a8c0;color:var(--ink);font:500 16px/1.5 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+[hidden]{display:none!important}
+button{font:800 16px/1.2 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;color:var(--ink);background:var(--milk);border:0;border-radius:14px;min-height:48px;padding:10px 20px;cursor:pointer;box-shadow:0 4px 0 #3b0f2238}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #3b0f2238}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button.go{background:var(--red);color:#fff;font-size:20px;min-height:60px}
+h1,h2{font-family:"Dela Gothic One","Hiragino Kaku Gothic StdN",sans-serif;font-weight:400;margin:0;line-height:1.1}
+#home{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,5vw,48px);pointer-events:none}
+#home>*{pointer-events:auto}
+#home h1{font-size:clamp(38px,8.4vw,76px);color:#fff;text-shadow:0 3px 0 var(--red),0 6px 18px #3b0f2266}
+#home p{margin:10px 0 0;font-weight:800;font-size:18px;color:#fff;text-shadow:0 1px 6px #3b0f22cc,0 0 2px #3b0f22}
+#menu{display:grid;gap:12px;width:min(320px,100%)}
+#menu div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#menu div button{padding:8px 4px;font-size:15px}
+#hud{position:fixed;inset:0;pointer-events:none;color:#fff;font-weight:800;text-shadow:0 1px 4px #3b0f22,0 0 2px #3b0f22}
+#life{position:absolute;left:16px;top:14px;width:min(33vw,230px);white-space:nowrap}
+#bar{height:16px;border-radius:9px;background:#3b0f2299;padding:3px;margin-top:2px}#fill{height:100%;border-radius:6px;background:var(--pink);width:100%}
+#goal{position:absolute;left:50%;top:12px;transform:translateX(-50%);text-align:center;line-height:1.1}
+#goal svg{display:block;margin:0 auto 2px;filter:drop-shadow(0 2px 3px #3b0f2299)}
+#right{position:absolute;right:16px;top:12px;text-align:right;font-variant-numeric:tabular-nums;line-height:1.25}#time{font-size:24px}
+#pauseB{pointer-events:auto;margin-top:6px;min-height:44px;width:48px;padding:0}
+#say{position:absolute;left:50%;top:22%;transform:translateX(-50%);width:max-content;max-width:88vw;text-align:center;font-size:18px;opacity:0;transition:opacity .25s}
+#keys{position:absolute;left:16px;bottom:14px;font-size:14px}
+#jumpB{padding:0;white-space:nowrap;position:absolute;right:22px;bottom:28px;width:92px;height:92px;border-radius:50%;background:#f9659acc;color:#fff;pointer-events:auto;touch-action:none}
+#lowB{padding:0;white-space:nowrap;position:absolute;right:122px;bottom:22px;width:72px;height:72px;border-radius:50%;font-size:14px;background:#3b0f22aa;color:#fff;pointer-events:auto;touch-action:none}
+#stick{position:absolute;width:110px;height:110px;margin:-55px;border-radius:50%;border:3px solid #fff9;background:#3b0f2233}#stick i{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;background:#fffc}
+#end{position:fixed;left:0;right:0;bottom:0;background:var(--milk);padding:16px max(16px,5vw) 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+#end h2{font-size:clamp(24px,5vw,34px)}#end p{margin:4px 0 0}#end nav{display:flex;flex-wrap:wrap;gap:10px}
+.sheet{position:fixed;inset:0;overflow:auto;background:#3b0f22a6;display:grid;place-items:center;padding:16px}
+.sheet>div{background:var(--milk);border-radius:20px;padding:22px;width:min(560px,100%)}
+.sheet h2{font-size:28px;margin-bottom:14px}.sheet .row{display:grid;gap:10px}.sheet button{background:#ffd9e4}
+.sheet button.go{background:var(--red)}.sheet .back{margin-top:16px;width:100%}
+.stage{display:grid;grid-template-columns:1fr auto;text-align:left;gap:2px 12px;padding:12px 16px}.stage small{font-weight:500;font-size:14px}
+.stage:disabled,.skin:disabled{opacity:.55;cursor:default}
+.skins{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.skin{display:grid;justify-items:center;gap:6px;padding:12px 6px;font-size:14px}
+.skin i{width:52px;height:52px;border-radius:50%;background:linear-gradient(#ffffffd0 48%,#fff 48% 52%,var(--c) 52%)}.skin[aria-pressed=true]{outline:3px solid var(--red)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px}dt{font-weight:800}dd{margin:0}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#f7a8c0;padding:24px}
+#menu #site{display:flex;gap:20px;align-items:center}#site a,#menu #site button{color:#fff;font-weight:800;font-size:15px;padding:10px 0;min-height:44px;background:none;box-shadow:none;text-shadow:0 1px 5px #3b0f22,0 0 2px #3b0f22}#site a{line-height:24px}
+</style>
+</head>
+<body>
+<div id="load"><h1 data-t style="font-size:36px">カプセルうんちくん</h1><p id="loadT" data-t>お部屋をならべています…</p></div>
+<canvas id="c" tabindex="0" aria-label="ゲーム画面"></canvas>
+<div id="hud" hidden>
+  <div id="life"><span id="lifeL">耐久</span> <span id="lifeN"></span><div id="bar"><div id="fill"></div></div></div>
+  <div id="goal"><svg id="arrow" width="46" height="46" viewBox="-23 -23 46 46"><path d="M0-19 17 2H7v16H-7V2h-10z" fill="#ffd23f" stroke="#3b0f22" stroke-width="2.5" stroke-linejoin="round"/></svg><span id="goalN"></span></div>
+  <div id="right"><div id="time">0:00</div><div id="dist"></div><button id="pauseB" aria-label="一時停止">Ⅱ</button></div>
+  <div id="say" role="status"></div>
+  <div id="keys">移動 W A S D / 矢印　ジャンプ スペース　見回す マウス　やり直し R　一時停止 Esc</div>
+  <div id="stick" hidden><i></i></div>
+  <button id="jumpB" data-t hidden>ジャンプ</button>
+  <button id="lowB" hidden>しゃがむ</button>
+</div>
+<div id="home" hidden><header data-t><h1>カプセル<br>うんちくん</h1><p>割れても走って、トイレへ帰ろう</p></header>
+  <div id="menu"><button class="go" id="playB">あそぶ</button><div><button id="stagesB" data-t>ステージ</button><button id="skinsB" data-t>カプセル</button><button id="setB" data-t>設定</button></div><div id="site" class="nav-menu"><a href="/"><span class="i18n-ja">TsuzuKitのトップへ</span><span class="i18n-en">More from TsuzuKit</span></a></div></div></div>
+<div id="end" hidden><div><h2 id="endT"></h2><p id="endP"></p></div><nav id="endN"></nav></div>
+<div id="sheet" class="sheet" hidden><div id="sheetIn"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="i18n.js?v=b34cdfe3"></script><script src="model.js?v=9d7daa16"></script><script src="levels.js?v=aa4ce82f"></script><script src="physics.js?v=0a422968"></script>
+<script src="sound.js?v=a414754e"></script><script src="world.js?v=3734d1fe"></script><script src="game.js?v=8a818e65"></script>
+</body>
+</html>
