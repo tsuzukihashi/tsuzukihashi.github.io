@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/heat-index-meter-app.json から作る。直すのは JSON のほう -->
+    <title>暑さ指数アプリ「そとかげん」予報から出す目安を針で見る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="暑さ指数アプリを探している人へ。天気予報から暑さ指数の目安と体感温度を出し、針で見せる300円のiPhoneアプリ「そとかげん」を作った本人が紹介します。">
+    <meta name="title-en" content="Sotokagen: a WBGT App That Shows Forecast Estimates on a Dial - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Looking for a WBGT app? The developer introduces Sotokagen, a 300 yen iPhone app that shows forecast-based estimates on a dial.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/heat-index-meter-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="暑さ指数アプリ「そとかげん」予報から出す目安を針で見る">
+    <meta property="og:description" content="暑さ指数アプリを探している人へ。天気予報から暑さ指数の目安と体感温度を出し、針で見せる300円のiPhoneアプリ「そとかげん」を作った本人が紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/heat-index-meter-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/heat-index-meter-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/heat-index-meter-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "暑さ指数アプリ「そとかげん」予報から出す目安を針で見る",
+      "description": "暑さ指数アプリを探している人へ。天気予報から暑さ指数の目安と体感温度を出し、針で見せる300円のiPhoneアプリ「そとかげん」を作った本人が紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/heat-index-meter-app.webp",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/heat-index-meter-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "そとかげん",
+          "url": "https://apps.apple.com/jp/app/id6848650032",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "そとかげん",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6848650032",
+      "offers": {
+        "@type": "Offer",
+        "price": "300",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "iPhoneで暑さ指数（WBGT）を計測できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "そとかげんは測りません。Appleの天気の予報から計算した目安を出します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "無料で使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ、300円の買い切りです。追加の課金はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "環境省の暑さ指数と同じ値ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "違います。区分の5段階は同じですが、値はアプリが予報から出した目安です。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "暑さ指数アプリ「そとかげん」予報から出す目安を針で見る",
+          "item": "https://tsuzukit.com/blog/posts/heat-index-meter-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.22</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">3分で読める</span><span class="i18n-en">3 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">暑さ指数アプリ「そとかげん」予報から出す目安を針で見る</span><span class="i18n-en">Sotokagen: a WBGT App That Shows Forecast Estimates on a Dial</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/heat-index-meter-app.webp" width="1200" height="800" alt="冬の朝に針の計器を見上げるキャラクター" data-en-alt="The character looking up at a dial gauge on a winter morning" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>そとかげんは、天気予報から出した暑さ指数の目安と体感温度を針で見せるアプリです。iPhoneで測る温度計ではありません。無料ではなく300円の買い切りで、広告と登録はありません。iOS 26以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。そとかげんの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-22">2026.12.22</time> · 更新 <time datetime="2026-12-22">2026.12.22</time></p>
+                </div>
+            </div>
+            <h2>その暑さ指数、どこで測った値？</h2>
+            <p>暑さ指数アプリと聞くと、iPhoneを外にかざせば測れそうな気がしませんか。そとかげんは測りません。かざしても、腕が疲れるだけです。</p>
+            <p>出しているのは、いまいる所の天気予報と、そこから計算した目安です。予報はAppleの天気、WeatherKitのものを使っています。通信が必要です。</p>
+            <h2>暑さ指数の目安と体感温度を針で見る</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/be/2d/42/be2d42f5-1e20-efa6-3fef-a5316a01942d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">そとかげん</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6848650032" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>暑さ指数の目安と体感温度を、針で見るアプリを作りました。まん中の大きな針が体感温度で、すぐ下に暑さ指数の目安が出ます。気温、湿度、不快指数の計器もあります。下の画面は暑い日の表示例です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/heat-index-meter-app/1.webp" width="440" height="956" alt="体感温度36度と暑さ指数31の目安が出ている暑い日の画面" loading="lazy"></div>
+            <p>これからの流れは1時間ごとです。時間を押すと、針がその時間へ動きます。この先12時間でいちばん高い区分が警戒以上なら、その時間帯も画面に出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/heat-index-meter-app/2.webp" width="440" height="956" alt="14時の予報を選び、危険な時間帯を表示している画面" loading="lazy"></div>
+            <p>いまは12月なので、出番は体感温度のほうです。画面の例は朝7時でマイナス1度。布団から出るかどうかの会議が長引きそうな数字です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/heat-index-meter-app/3.webp" width="440" height="956" alt="冬の朝に体感温度マイナス1度を示す画面" loading="lazy"></div>
+            <p>場所は、いまいる所のほかに8か所まで覚えます。町や施設の名前で足せるので、河川敷のグラウンドや実家もどうぞ。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/heat-index-meter-app/5.webp" width="440" height="956" alt="よく見る場所を選んで足せる設定画面" loading="lazy"></div>
+            <p>ウィジェットはホーム画面の小と中、ロック画面の丸、横長、1行に置けます。更新の間隔は端末が決めます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/heat-index-meter-app/4.webp" width="440" height="956" alt="ウィジェットの見本の画面" loading="lazy"></div>
+            <h2>目安の出し方と読み方</h2>
+            <p>暑さ指数の目安は、予報の気温、湿度、風と、太陽の高さと雲の量から日差しの強さを見積もり、小野らが2014年に発表した式で計算しています。日なたの屋外を想定した値で、日陰や部屋の中の値ではありません。</p>
+            <p>区分は環境省の熱中症予防情報サイトと同じ5段階で、アプリの中で読み方を見られます。ただし数字は環境省の発表ではありません。熱中症警戒アラートは、環境省と気象庁の発表を確かめてくださいね。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/heat-index-meter-app/6.webp" width="440" height="956" alt="暑さ指数の区分と出し方を説明する画面" loading="lazy"></div>
+            <h2>無料ではないので、先に伝えます</h2>
+            <p>300円の買い切りです。追加の課金も、広告も、アカウント登録も、解析もありません。無料のアプリを探していた人、ごめんなさい。</p>
+            <p>温度を実際に測りたいときや、その場所の暑さ指数を知りたいときは、このアプリでは足りません。外に出る前に様子を見る目安として使ってください。部活や行事を続けるか中止するかは、この数字だけで決めず、その場所で暑さ指数計で測ってください。熱中症を防ぐことを約束するアプリでもないので、体調がつらいときは数字を待たずに休んで、必要なら医療機関に相談してください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>iPhoneで暑さ指数（WBGT）を計測できますか？</dt><dd>そとかげんは測りません。Appleの天気の予報から計算した目安を出します。</dd>
+                <dt>無料で使えますか？</dt><dd>いいえ、300円の買い切りです。追加の課金はありません。</dd>
+                <dt>環境省の暑さ指数と同じ値ですか？</dt><dd>違います。区分の5段階は同じですが、値はアプリが予報から出した目安です。</dd>
+            </dl>
+            <p>冬のうちに入れておくと、夏の自分に少し感謝されるかもしれません。評価はまだ0件で、レビュー欄の針はぴくりとも動いていません。よかったら押してやってください🙏</p>
+            <div class="guide-notes">そとかげんの機能は2026年12月22日にApp Storeの説明文と画面で、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Sotokagen shows an estimated WBGT and the feels-like temperature from the weather forecast on dials. Your iPhone measures nothing. It is not free: 300 yen once, with no ads or sign-up. iOS 26 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Sotokagen.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-22">2026-12-22</time> · Updated <time datetime="2026-12-22">2026-12-22</time></p>
+                </div>
+            </div>
+            <h2>Where was that number measured?</h2>
+            <p>A WBGT app sounds like something you hold up outside to take a reading. Sotokagen does not measure anything. Holding it up only tires your arm.</p>
+            <p>It shows the weather forecast for where you are and estimates worked out from it. The forecast comes from Apple Weather (WeatherKit), so you need a connection.</p>
+            <h2>Estimated WBGT and feels-like on dials</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/be/2d/42/be2d42f5-1e20-efa6-3fef-a5316a01942d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Sotokagen</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6848650032" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>I made an app that shows what the air outside is like with a needle. The big dial is the feels-like temperature, with the estimated WBGT right below. There are dials for temperature, humidity and the discomfort index too. The screen below is a hot-day example.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/heat-index-meter-app/1.webp" width="440" height="956" alt="A hot day: feels like 36 degrees, estimated WBGT 31" loading="lazy"></div>
+            <p>The outlook goes hour by hour. Tap an hour and the needle moves to it. If the highest level in the next 12 hours is Warning or above, the app also shows you when.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/heat-index-meter-app/2.webp" width="440" height="956" alt="The 2 pm forecast with the risky hours shown" loading="lazy"></div>
+            <p>It is December now, so the feels-like dial gets the work. The example shows minus 1 at 7 am, a number that could make the meeting about leaving your bed run long.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/heat-index-meter-app/3.webp" width="440" height="956" alt="A winter morning: feels like minus 1 degree" loading="lazy"></div>
+            <p>Besides where you are, it remembers up to 8 places. Add them by the name of a town or facility, such as a sports ground or your parents’ home.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/heat-index-meter-app/5.webp" width="440" height="956" alt="Settings screen for saved places" loading="lazy"></div>
+            <p>Widgets come in small and medium for the Home Screen, and circular, rectangular and one-line for the Lock Screen. Your device decides how often they refresh.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/heat-index-meter-app/4.webp" width="440" height="956" alt="Widget samples" loading="lazy"></div>
+            <h2>How the estimate is made and read</h2>
+            <p>The estimated WBGT puts the forecast temperature, humidity and wind, plus sunlight estimated from the sun’s height and cloud cover, into a formula by Ono et al. (2014). It assumes outdoors in the sun, so it is not a reading for shade or indoors.</p>
+            <p>The five levels are those of the Ministry of the Environment’s heat illness prevention site, and the app explains them. The numbers are not the Ministry’s announcements, though. Please check the Ministry and the Japan Meteorological Agency for heat stroke alerts.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/heat-index-meter-app/6.webp" width="440" height="956" alt="The screen explaining the levels and the method" loading="lazy"></div>
+            <h2>It is not free</h2>
+            <p>It costs 300 yen once. No extra purchases, ads, sign-up or analytics. If you came looking for a free app, sorry about that.</p>
+            <p>If you need an actual temperature, or the WBGT at that very spot, this app is not enough. Use it as a rough look before you head out. Do not decide whether to hold practice or an event from this number alone; measure on site with a WBGT meter. It does not promise to prevent heat stroke, so if you feel unwell, rest without waiting for a number and see a doctor if needed.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does my iPhone measure WBGT?</dt><dd>Not with Sotokagen. It shows an estimate calculated from the Apple Weather forecast.</dd>
+                <dt>Is it free?</dt><dd>No. It is 300 yen once, with no extra purchases.</dd>
+                <dt>Is it the Ministry’s figure?</dt><dd>No. The five levels match, but the value is the app’s own estimate from the forecast.</dd>
+            </dl>
+            <p>Add it now in winter, and the summer version of you might be a little grateful. It has zero ratings, so the needle on the review section has not moved at all. A little push would be lovely 🙏</p>
+            <div class="guide-notes">Features were checked against the App Store description and screenshots, and price and OS against the listing, on December 22, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

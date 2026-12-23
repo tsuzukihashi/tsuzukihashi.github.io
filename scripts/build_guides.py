@@ -16,6 +16,7 @@
 import glob
 import html
 import json
+import pathlib
 import os
 import re
 import sys
@@ -52,6 +53,15 @@ TLDR_MAX = {'ja': 200, 'en': 450}
 FORBIDDEN_JA = ['…', '結論から言うと', '本記事では', '以下で解説します', '参考になれば幸いです']
 
 LANGS = ('ja', 'en')
+
+
+def own_price(g):
+    """1本だけを紹介する記事は apps.json の値段を出す。"""
+    if len(g['apps']) != 1:
+        return '0'
+    apps = json.loads((pathlib.Path(__file__).resolve().parent.parent / 'assets/data/apps.json').read_text(encoding='utf-8'))['apps']
+    price = next(a['price'] for a in apps if str(a['id']) == str(g['own_app']))
+    return re.sub(r'\D', '', str(price)) or '0'  # '¥400' → '400'、'無料' → '0'
 
 
 def esc(text):
@@ -326,7 +336,7 @@ def json_ld(guide, illustration_url):
             'operatingSystem': 'iOS',
             'applicationCategory': g['app_category'],
             'url': own['store_url'],
-            'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'JPY'},
+            'offers': {'@type': 'Offer', 'price': own_price(g), 'priceCurrency': 'JPY'},
             'author': person,
         },
         {
