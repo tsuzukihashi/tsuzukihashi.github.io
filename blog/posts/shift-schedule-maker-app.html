@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/shift-schedule-maker-app.json から作る。直すのは JSON のほう -->
+    <title>シフト表作成アプリ「わりふり」休み希望から自動で組む - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="シフト表作成アプリ「わりふり」を、作った本人が紹介します。休み希望と必要な人数から月の表を自動で組みます。480円の買い切りで、スタッフはアプリ不要です。">
+    <meta name="title-en" content="Warifuri: A Shift Schedule Maker App - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="The developer introduces Warifuri, a shift schedule maker app for iPhone that builds a month from days off and staffing needs. 480 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/shift-schedule-maker-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="シフト表作成アプリ「わりふり」休み希望から自動で組む">
+    <meta property="og:description" content="シフト表作成アプリ「わりふり」を、作った本人が紹介します。休み希望と必要な人数から月の表を自動で組みます。480円の買い切りで、スタッフはアプリ不要です。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/shift-schedule-maker-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/shift-schedule-maker-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/shift-schedule-maker-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "シフト表作成アプリ「わりふり」休み希望から自動で組む",
+      "description": "シフト表作成アプリ「わりふり」を、作った本人が紹介します。休み希望と必要な人数から月の表を自動で組みます。480円の買い切りで、スタッフはアプリ不要です。",
+      "image": "https://tsuzukit.com/assets/images/posts/shift-schedule-maker-app.webp",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/shift-schedule-maker-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "わりふり",
+          "url": "https://apps.apple.com/jp/app/id6835220901",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "わりふり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220901",
+      "offers": {
+        "@type": "Offer",
+        "price": "480",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "シフト表作成アプリ「わりふり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。480円の買い切りで、広告も人数の制限もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スタッフもアプリを入れる必要がありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "必要ありません。できた表を画像やPDFで配れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "夜勤のある職場でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。「夜 → 明 → 休」の設定をオンにすると、夜勤の次は明け、その次は休みに組みます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "パソコンは必要ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "必要ありません。iPhoneかiPadで組んで、そのまま配れます。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "シフト表作成アプリ「わりふり」休み希望から自動で組む",
+          "item": "https://tsuzukit.com/blog/posts/shift-schedule-maker-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.23</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">3分で読める</span><span class="i18n-en">3 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">シフト表作成アプリ「わりふり」休み希望から自動で組む</span><span class="i18n-en">Warifuri: A Shift Schedule Maker App</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/shift-schedule-maker-app.webp" width="1200" height="800" alt="色の札を表にはめるキャラクター" data-en-alt="The character fitting a colored tile into a schedule" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>わりふりは、休み希望と必要な人数を入れると月のシフト表を自動で組み、画像やPDFで配れるアプリです。480円の買い切りで、広告もアカウントもありません。iOS 26以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。わりふりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-23">2026.12.23</time> · 更新 <time datetime="2026-12-23">2026.12.23</time></p>
+                </div>
+            </div>
+            <h2>シフト係の月末</h2>
+            <p>この日は佐藤さんが休み、夜勤の次の日は入れられない、遅番があと1人足りない。1か所直すと別の日が崩れて、気づけば表は消しゴムのあとだらけ。</p>
+            <p>しかも出来上がったあとに言われるんですよね。「その日、休み希望出してました」。あれは心臓に悪いです。</p>
+            <h2>シフト表作成アプリ「わりふり」でできること</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9d/03/b4/9d03b485-a9ef-d8d0-72c9-36ddeb1278e2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">わりふり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220901" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>そこで、お店や介護施設、病棟でシフトを組む人向けのアプリを作りました。「自動で組む」を押すと、休み希望、できる勤務と曜日、月の日数の上限を守って表を作ります。夜勤の次は明け、その次は休みの並びにします。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shift-schedule-maker-app/1.webp" width="440" height="956" alt="自動で組んだ1週間のシフト表" loading="lazy"></div>
+            <p>人が足りなくて埋まらないところには印が付いて、どの勤務が何人足りないかが出ます。どこを手直しすればいいかがすぐ分かります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shift-schedule-maker-app/2.webp" width="440" height="956" alt="足りないマスが赤く出るシフト表" loading="lazy"></div>
+            <p>スタッフごとに、できる勤務と曜日、休み希望を入れておきます。スタッフの側はアプリを入れなくて大丈夫です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shift-schedule-maker-app/3.webp" width="440" height="956" alt="スタッフの勤務と休み希望を入れる画面" loading="lazy"></div>
+            <p>早番、遅番、夜勤などの勤務は自由に作れます。日付をまたぐ勤務もそのまま入ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shift-schedule-maker-app/4.webp" width="440" height="956" alt="勤務の種類の一覧" loading="lazy"></div>
+            <p>連勤の上限をこえた日や、週40時間をこえた週などには印が付きます。あくまで目安の印で、法律の判断はしないので、職場の決まりと合わせて確かめてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shift-schedule-maker-app/5.webp" width="440" height="956" alt="連勤と週40時間の注意が出る画面" loading="lazy"></div>
+            <p>できた表は画像、A4かA3のPDF、印刷、CSVで配れます。人ごとの表も出せるので、本人の分だけ送れます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shift-schedule-maker-app/6.webp" width="440" height="956" alt="シフト表を画像やPDFで配る画面" loading="lazy"></div>
+            <p>毎日の控えは30日分残ります。開発者のサーバーはないので、名前や時給が僕に届くことはありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shift-schedule-maker-app/7.webp" width="440" height="956" alt="控えのファイルの画面" loading="lazy"></div>
+            <h2>入れる前に知っておいてほしいこと</h2>
+            <p>自動で組んだ表は、出発点として使ってください。人の相性や急な事情までは分かりません。手で入れたマスは残したまま、残りだけを組み直せます。</p>
+            <p>表に反映される祝日は日本のものだけです。時給を入れると人件費の目安が出ますが、給料の計算はしません。同じ表を2人で同時に直すこともできません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>シフト表作成アプリ「わりふり」は無料ですか？</dt><dd>無料ではありません。480円の買い切りで、広告も人数の制限もありません。</dd>
+                <dt>スタッフもアプリを入れる必要がありますか？</dt><dd>必要ありません。できた表を画像やPDFで配れます。</dd>
+                <dt>夜勤のある職場でも使えますか？</dt><dd>使えます。「夜 → 明 → 休」の設定をオンにすると、夜勤の次は明け、その次は休みに組みます。</dd>
+                <dt>パソコンは必要ですか？</dt><dd>必要ありません。iPhoneかiPadで組んで、そのまま配れます。</dd>
+            </dl>
+            <p>来月のシフト表が、お茶が冷める前に組み上がりますように。消しゴムには、しばらく休みをあげてください🍵</p>
+            <div class="guide-notes">わりふりの機能は2026年12月23日にApp Storeの説明文と画面で、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Warifuri builds a monthly shift table from days off and staffing needs, then shares it as an image or PDF. 480 yen once, no ads or account. iOS 26 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Warifuri.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-23">2026-12-23</time> · Updated <time datetime="2026-12-23">2026-12-23</time></p>
+                </div>
+            </div>
+            <h2>End of the month for the schedule maker</h2>
+            <p>One person is off that day, nobody can work the morning after a night, and the late shift is still one short. Fix one square and another breaks.</p>
+            <p>And then, after it is finished: &quot;I asked for that day off.&quot; Not good for the heart.</p>
+            <h2>What the Warifuri app does</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9d/03/b4/9d03b485-a9ef-d8d0-72c9-36ddeb1278e2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Warifuri</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220901" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>So I made an app for people who build rotas in shops, care homes and wards. One tap builds the table, respecting days off, each person&#x27;s shifts and weekdays, and monthly limits. A night shift is followed by a recovery day and then a day off.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shift-schedule-maker-app/1.webp" width="440" height="956" alt="A week of shifts built automatically" loading="lazy"></div>
+            <p>Where there are not enough people, the square is marked with the shift and how many are missing, so you know where to adjust.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shift-schedule-maker-app/2.webp" width="440" height="956" alt="Understaffed squares highlighted" loading="lazy"></div>
+            <p>For each person you set the shifts and weekdays they can work and their days off. Staff do not need the app.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shift-schedule-maker-app/3.webp" width="440" height="956" alt="Staff availability and days off" loading="lazy"></div>
+            <p>Define your own early, late and night shifts, including shifts that cross midnight.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shift-schedule-maker-app/4.webp" width="440" height="956" alt="List of shift types" loading="lazy"></div>
+            <p>Days past the consecutive-work limit and weeks over 40 hours are flagged. These are prompts, not legal judgments, so check them against your workplace rules.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shift-schedule-maker-app/5.webp" width="440" height="956" alt="Warnings for consecutive days and weekly hours" loading="lazy"></div>
+            <p>Share the table as an image, A4 or A3 PDF, printout or CSV. Per-person sheets let you send each one their own.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shift-schedule-maker-app/6.webp" width="440" height="956" alt="Sharing the schedule" loading="lazy"></div>
+            <p>Daily backups are kept for 30 days. There is no developer server, so names and wages never reach me.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shift-schedule-maker-app/7.webp" width="440" height="956" alt="Backup screen" loading="lazy"></div>
+            <h2>Before you buy</h2>
+            <p>Treat the automatic table as a starting point. It cannot know who works well together or what came up last night. Keep your manual entries and rebuild the rest.</p>
+            <p>Only Japan&#x27;s public holidays are built in. Enter hourly wages for a labor cost estimate; it is not payroll. Two people cannot edit the same table at once.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is the Warifuri shift schedule app free?</dt><dd>No. It is 480 yen once, with no ads and no limit on staff.</dd>
+                <dt>Do staff need the app?</dt><dd>No. Send them the table as an image or PDF.</dd>
+                <dt>Does it handle night shifts?</dt><dd>Yes. With the night, recovery, day-off setting on, that order is kept.</dd>
+                <dt>Do I need a computer?</dt><dd>No. Build and share it from an iPhone or iPad.</dd>
+            </dl>
+            <p>May next month&#x27;s schedule be done before your tea goes cold. Give the eraser a few days off 🍵</p>
+            <div class="guide-notes">Features were checked against the App Store description and screenshots, and price and OS against the listing, on December 23, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/vocal-range-check-app.json から作る。直すのは JSON のほう -->
+    <title>音域チェックアプリ「うたかがみ」声の高さが線になる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="音域チェックアプリ「うたかがみ」を作った本人が紹介します。歌うと声の高さが線になり、音域が分かります。曲の最低音と最高音を入れればキーの目安も出ます。250円の買い切りです。">
+    <meta name="title-en" content="Utakagami: A Vocal Range and Pitch Check App - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="The developer introduces Utakagami, an iPhone vocal range test app that draws your pitch as a line and suggests a key for a song. 250 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/vocal-range-check-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="音域チェックアプリ「うたかがみ」声の高さが線になる">
+    <meta property="og:description" content="音域チェックアプリ「うたかがみ」を作った本人が紹介します。歌うと声の高さが線になり、音域が分かります。曲の最低音と最高音を入れればキーの目安も出ます。250円の買い切りです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/vocal-range-check-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/vocal-range-check-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/vocal-range-check-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "音域チェックアプリ「うたかがみ」声の高さが線になる",
+      "description": "音域チェックアプリ「うたかがみ」を作った本人が紹介します。歌うと声の高さが線になり、音域が分かります。曲の最低音と最高音を入れればキーの目安も出ます。250円の買い切りです。",
+      "image": "https://tsuzukit.com/assets/images/posts/vocal-range-check-app.webp",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/vocal-range-check-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "うたかがみ",
+          "url": "https://apps.apple.com/jp/app/id6835220305",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "うたかがみ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "MusicApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220305",
+      "offers": {
+        "@type": "Offer",
+        "price": "250",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "音域チェックはどうやりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "低い声から高い声まで歌うだけです。0.3秒以上続いた音を数えて、音域を出します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "無料で使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。250円の買い切りで、広告も追加の支払いもありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "カラオケのキーは分かりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "音域を測って記録したあと、曲のいちばん低い音と高い音を自分で入れると、キーの目安が出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "音の高さはどんな書き方で出ますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "C4、ドレミ、カラオケでよく使うmid2C、韓国式の4つから選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "録音した声はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。アプリは通信をせず、声は端末の中だけで扱います。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "音域チェックアプリ「うたかがみ」声の高さが線になる",
+          "item": "https://tsuzukit.com/blog/posts/vocal-range-check-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.23</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">3分で読める</span><span class="i18n-en">3 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">音域チェックアプリ「うたかがみ」声の高さが線になる</span><span class="i18n-en">Utakagami: A Vocal Range and Pitch Check App</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/vocal-range-check-app.webp" width="1200" height="800" alt="マイクに向かって歌うキャラクター" data-en-alt="The character singing into a microphone" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>うたかがみは、歌った声の高さをその場で線にして、音域の測定、録音の聞き返し、発声練習、測った音域から曲のキーの目安を出せるアプリです。250円の買い切りで、広告もアカウントもありません。iOS 26以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。うたかがみの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-23">2026.12.23</time> · 更新 <time datetime="2026-12-23">2026.12.23</time></p>
+                </div>
+            </div>
+            <h2>カラオケのサビで起きること</h2>
+            <p>イントロは余裕だったのに、サビで急に声が裏返る。マイクをそっと離して、みんなの手拍子に逃げる。</p>
+            <p>音が上ずっているのか、下がっているのか、歌っている最中は分かりにくいものです。気持ちよく歌っているときほど、耳は自分に甘くなります。</p>
+            <h2>音域チェックアプリ「うたかがみ」でできること</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ae/e6/54/aee654c2-311f-e0d7-371d-108b19053787/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">うたかがみ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220305" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>そこで、声の高さを目で見るアプリを作りました。マイクに向かって歌うと、横が時間、縦が音の高さの線になります。ねらう音を鍵盤で選ぶと帯が出て、外れたら何セント高いか低いかが数字で出ます。100セントが半音1つ分です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/vocal-range-check-app/2.webp" width="440" height="956" alt="ねらう音に声が合っている画面" loading="lazy"></div>
+            <p>音域は、低い声から高い声まで歌うだけで出ます。0.3秒以上続いた音だけを数えるので、くしゃみが最高音として記録されることは、たぶんありません。結果は日付ごとに残ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/vocal-range-check-app/7.webp" width="440" height="956" alt="測った音域が出る画面" loading="lazy"></div>
+            <p>歌いたい曲のいちばん低い音と高い音を入れると、音域に入るキーの目安が出ます。曲のデータは入っていないので、音の高さは楽譜などで調べて自分で入れてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/vocal-range-check-app/6.webp" width="440" height="956" alt="曲の音域からおすすめのキーを出す画面" loading="lazy"></div>
+            <p>録った声は、線と一緒に聞き返せます。0.5倍や0.75倍でゆっくり聞けます。0.5秒以上のばした音は一覧になるので、気になる1音だけをくり返して聞けます。自分の録音は照れますが、そこがいちばん効きます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/vocal-range-check-app/5.webp" width="440" height="956" alt="のばした音を1音ずつ聞き返す一覧" loading="lazy"></div>
+            <p>発声練習は、5音の上り下りなど4つの型があります。歌い終えると1音ずつのずれが並んで、前回より合った音が増えたかも分かります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/vocal-range-check-app/3.webp" width="440" height="956" alt="発声練習の結果が1音ずつ出る画面" loading="lazy"></div>
+            <p>記録がたまると、どの音が高め、低めになりやすいかが見えてきます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/vocal-range-check-app/4.webp" width="440" height="956" alt="音の名前ごとのずれと日ごとの変化" loading="lazy"></div>
+            <h2>入れる前に知っておいてほしいこと</h2>
+            <p>うたかがみは、声の高さを測る道具です。声の出し方を教える先生の代わりにはなりません。高い声を出そうとして喉が痛くなったら、その日は休んでくださいね。</p>
+            <p>周りの音が大きい場所では、正しく測れないことがあります。静かな部屋で試してください。声は端末の中だけで扱います。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>音域チェックはどうやりますか？</dt><dd>低い声から高い声まで歌うだけです。0.3秒以上続いた音を数えて、音域を出します。</dd>
+                <dt>無料で使えますか？</dt><dd>無料ではありません。250円の買い切りで、広告も追加の支払いもありません。</dd>
+                <dt>カラオケのキーは分かりますか？</dt><dd>音域を測って記録したあと、曲のいちばん低い音と高い音を自分で入れると、キーの目安が出ます。</dd>
+                <dt>音の高さはどんな書き方で出ますか？</dt><dd>C4、ドレミ、カラオケでよく使うmid2C、韓国式の4つから選べます。</dd>
+                <dt>録音した声はどこかに送られますか？</dt><dd>送りません。アプリは通信をせず、声は端末の中だけで扱います。</dd>
+            </dl>
+            <p>次のカラオケでは、サビの前にひと呼吸おける余裕が持てますように。裏返っても、それは伸びしろです🎤</p>
+            <div class="guide-notes">うたかがみの機能は2026年12月23日にApp Storeの説明文と画面で、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Utakagami draws your pitch in real time, measures your range, replays recordings, runs warm-ups and suggests a key from your saved range. 250 yen once, no ads or account. iOS 26 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Utakagami.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-23">2026-12-23</time> · Updated <time datetime="2026-12-23">2026-12-23</time></p>
+                </div>
+            </div>
+            <h2>What happens at the chorus</h2>
+            <p>The intro was easy, then your voice cracks at the chorus and you let the clapping take over.</p>
+            <p>It is hard to tell whether you are sharp or flat while singing. The better it feels, the kinder your ears are to you.</p>
+            <h2>What the Utakagami app does</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ae/e6/54/aee654c2-311f-e0d7-371d-108b19053787/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Utakagami</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220305" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>So I made an app that shows your pitch. Sing and it draws a line, time across and pitch up. Pick a target note and a band appears, with the number of cents you are off. 100 cents is one semitone.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/vocal-range-check-app/2.webp" width="440" height="956" alt="Pitch line matching the target note" loading="lazy"></div>
+            <p>For your range, just sing from your lowest to your highest. Only notes held 0.3 seconds or longer count, so a sneeze probably will not become your top note. Results are saved by date.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/vocal-range-check-app/7.webp" width="440" height="956" alt="Measured vocal range" loading="lazy"></div>
+            <p>Enter a song&#x27;s lowest and highest notes and it suggests a key that fits your range. No song data is included, so look the notes up yourself.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/vocal-range-check-app/6.webp" width="440" height="956" alt="Suggested key for a song" loading="lazy"></div>
+            <p>Replay a recording with its line, at 0.5x or 0.75x. Notes held half a second or longer are listed, so you can loop just the one that bothers you. Hearing yourself is awkward, and it helps the most.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/vocal-range-check-app/5.webp" width="440" height="956" alt="List of sustained notes" loading="lazy"></div>
+            <p>There are four warm-up patterns, such as five notes up and down. Afterwards you see how far each note was off and whether more of them landed than last time.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/vocal-range-check-app/3.webp" width="440" height="956" alt="Warm-up results note by note" loading="lazy"></div>
+            <p>As records build up, you can see which notes you tend to sing sharp or flat.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/vocal-range-check-app/4.webp" width="440" height="956" alt="Pitch tendency by note" loading="lazy"></div>
+            <h2>Before you buy</h2>
+            <p>Utakagami measures pitch. It is not a voice teacher. If reaching for high notes hurts your throat, stop for the day.</p>
+            <p>Loud surroundings can throw off the reading, so try it in a quiet room. Your voice stays on your device.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How do I test my vocal range?</dt><dd>Sing from your lowest to your highest note. Notes held 0.3 seconds or longer count toward your range.</dd>
+                <dt>Is it free?</dt><dd>No. It is 250 yen once, with no ads or extra payments.</dd>
+                <dt>Can it find my karaoke key?</dt><dd>After saving your range, enter a song&#x27;s lowest and highest notes yourself and it suggests a key.</dd>
+                <dt>Which note names does it use?</dt><dd>You can choose C4, solfege, the Japanese karaoke style (mid2C) or the Korean style.</dd>
+                <dt>Is my voice uploaded?</dt><dd>No. The app does not connect to the internet; your voice stays on the device.</dd>
+            </dl>
+            <p>May you have time for one calm breath before the next chorus. And if your voice cracks, that is just room to grow 🎤</p>
+            <div class="guide-notes">Features were checked against the App Store description and screenshots, and price and OS against the listing, on December 23, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
