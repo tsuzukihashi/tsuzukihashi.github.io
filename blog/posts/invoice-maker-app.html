@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/invoice-maker-app.json から作る。直すのは JSON のほう -->
+    <title>請求書作成アプリ「かきつけ」見積書の明細をそのまま請求書に - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="見積書、納品書、請求書、領収書を同じ明細から作れるiPhoneの請求書作成アプリ「かきつけ」を、作った本人が紹介します。登録番号と税率ごとの消費税額を出せて、400円の買い切りです。">
+    <meta name="title-en" content="Kakitsuke: A Japanese Invoice Maker App for iPhone - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="The developer introduces Kakitsuke, an iPhone app that makes Japanese estimates, delivery notes, invoices and receipts from one set of items, with tax per rate. 400 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/invoice-maker-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="請求書作成アプリ「かきつけ」見積書の明細をそのまま請求書に">
+    <meta property="og:description" content="見積書、納品書、請求書、領収書を同じ明細から作れるiPhoneの請求書作成アプリ「かきつけ」を、作った本人が紹介します。登録番号と税率ごとの消費税額を出せて、400円の買い切りです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/invoice-maker-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/invoice-maker-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/invoice-maker-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "請求書作成アプリ「かきつけ」見積書の明細をそのまま請求書に",
+      "description": "見積書、納品書、請求書、領収書を同じ明細から作れるiPhoneの請求書作成アプリ「かきつけ」を、作った本人が紹介します。登録番号と税率ごとの消費税額を出せて、400円の買い切りです。",
+      "image": "https://tsuzukit.com/assets/images/posts/invoice-maker-app.webp",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/invoice-maker-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "かきつけ",
+          "url": "https://apps.apple.com/jp/app/id6835219829",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "かきつけ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://apps.apple.com/jp/app/id6835219829",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "無料で使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。400円の買い切りで全部の機能が使えます。アプリ内課金もサブスクも広告もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "インボイス制度に対応していますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "登録番号、税率ごとの合計と消費税額を書面に出せます。取引年月日の専用欄はないので、発行日とちがうときは品名か備考に書いてください。返還インボイスと簡易インボイスの専用書式はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スマホだけでPDFを送れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送れます。書類をA4のPDFにして、そのまま送るか印刷できます。メールに添える文も書類の内容から作れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "登録やログインは必要ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "どちらもいりません。書類は端末と、あなたのiCloudの中だけに保存します。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "請求書作成アプリ「かきつけ」見積書の明細をそのまま請求書に",
+          "item": "https://tsuzukit.com/blog/posts/invoice-maker-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.23</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">請求書作成アプリ「かきつけ」見積書の明細をそのまま請求書に</span><span class="i18n-en">Kakitsuke: A Japanese Invoice Maker App for iPhone</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/invoice-maker-app.webp" width="1200" height="800" alt="書類を封筒に入れようとするキャラクター" data-en-alt="The character putting a document into an envelope" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>かきつけは、見積書、納品書、請求書、領収書を同じ明細から作り、A4のPDFにして送れるiPhoneとiPadのアプリです。無料ではなく400円の買い切りで、広告もアカウント登録もありません。iOS 26以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。かきつけの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-23">2026.12.23</time> · 更新 <time datetime="2026-12-23">2026.12.23</time></p>
+                </div>
+            </div>
+            <h2>同じ明細を、また打っていませんか</h2>
+            <p>見積書を送って、仕事をして、納めて、いざ請求。そこで見積書を横に置いて、同じ品名と金額をもう一度打つ。地味ですが、月末の夜にこれが来るとこたえますよね。</p>
+            <p>しかも打ち直した金額が1円でもずれると、急に名探偵の時間が始まります。犯人はだいたい自分です。</p>
+            <h2>請求書作成アプリ「かきつけ」でできること</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/7a/ad/d37aad35-61b3-73d8-26c2-49f28a9b2fc4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">かきつけ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835219829" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>個人事業主やフリーランス、一人親方、小さなお店に向けて作りました。開くと今月の請求額と未入金、期限切れの件数が並び、その下に書類の一覧が出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/invoice-maker-app/1.webp" width="440" height="956" alt="今月の請求と未入金と書類の一覧が出るホーム画面" loading="lazy"></div>
+            <p>明細は、品目から足すか、1行ずつ書きます。デザインやその他のような見出しと小計の行も入れられます。下にはお支払い金額がずっと出ているので、足しながら確かめられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/invoice-maker-app/4.webp" width="440" height="956" alt="見出しと小計の入った請求書の明細の編集画面" loading="lazy"></div>
+            <p>見積書ができたら、ボタン1つで納品書、請求書、領収書に進めます。明細も取引先も件名も写り、番号と日付は新しくなります。元の見積書はそのまま残ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/invoice-maker-app/5.webp" width="440" height="956" alt="見積書から次の書類を作る画面" loading="lazy"></div>
+            <p>同じ取引先に月に何度も納品するなら、まとめ請求書が使えます。取引先と月を選ぶと、その月の納品書が1行ずつ並んだ請求書になります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/invoice-maker-app/8.webp" width="440" height="956" alt="取引先と月を選んで納品書をまとめる画面" loading="lazy"></div>
+            <h2>インボイスに必要なことと、かきつけの書面</h2>
+            <p>インボイスと呼ばれる適格請求書を出せるのは、登録を受けた事業者だけです。国税庁の説明では、次の内容が必要です。</p>
+            <ul class="guide-list"><li>発行する人の氏名か名称と、登録番号</li><li>取引年月日</li><li>取引の内容。軽減税率の品目はそれが分かるように</li><li>税率ごとに分けた合計額と、その税率</li><li>税率ごとの消費税額</li><li>受け取る人の氏名か名称</li></ul>
+            <p>かきつけでは、自社の情報に登録番号を入れると書面の発行者の欄に出ます。10%と軽減8%は合計も消費税も分かれ、軽減の品目には※が付きます。端数の処理は書類1枚につき税率ごとに1回で、切り捨て、四捨五入、切り上げから選べます。取引先の名前を入れれば宛名になります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/invoice-maker-app/2.webp" width="440" height="956" alt="登録番号と税率ごとの合計と消費税額が入った請求書の下見" loading="lazy"></div>
+            <p>気をつけてほしいのは日付です。書面に出るのは発行日で、取引した日を入れる専用の欄はありません。納めた日と発行日がちがうときは、品名か備考に取引日を書いてください。まとめ請求書の行には、元の納品書の日付と番号が出ます。</p>
+            <p>まとめ請求書は品目の名前までは並ばないので、納品書の件名に中身が分かる言葉を入れて、納品書も相手に渡してください。8%の品が1つでも入った納品書の行には、10%の品が混ざっていても※が付きます。どの品が8%かは納品書で確かめてもらいます。消費税はまとめ請求書の合計から計算し直すので、納品書の消費税を足した額と数円ずれることがあります。</p>
+            <p>登録番号は、入れた形がTと13桁かを見るだけです。本当に登録されている番号かは、国税庁の公表サイトで確かめてください。そもそもインボイスを発行できるのは、登録を受けた事業者だけです。登録していない方は番号を空のままにすると、書面に出ません。</p>
+            <h2>源泉徴収と入金の確認</h2>
+            <p>源泉徴収されるお仕事なら、書類ごとのスイッチを入れてください。税抜の合計のうち100万円までは10.21%、超えた部分は20.42%で源泉徴収額を計算し、お支払い金額を出します。100万円の区切りは書類ごとの計算なので、複数の請求をまとめて払ってもらう場合は確かめてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/invoice-maker-app/6.webp" width="440" height="956" alt="外税と内税の切りかえと源泉徴収のスイッチがある画面" loading="lazy"></div>
+            <p>ただし、その仕事が源泉徴収の対象かどうかはアプリでは判断しません。かかるのは書類の税抜の合計全部で、行ごとに対象を分けることもできません。迷ったら取引先か税理士さんに聞いてくださいね。</p>
+            <p>請求して終わりにしないために、集計の画面があります。年間の請求額と入金済み、未入金、消費税、源泉を月ごとと取引先ごとに見られて、CSVで書き出せます。入金があったら、一覧の書類を右へスワイプすると、今日を入金日として記録できます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/invoice-maker-app/3.webp" width="440" height="956" alt="年間の請求額と未入金を月ごとに見る集計画面" loading="lazy"></div>
+            <p>書類は端末に保存して、iCloudで同じApple アカウントのiPhoneとiPadに同期します。毎日の自動の控えも30日ぶんあります。消した書類は30日ゴミ箱に残るので、勢いで消しても少し猶予があります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/invoice-maker-app/7.webp" width="440" height="956" alt="iCloudの同期と毎日の控えを確認する画面" loading="lazy"></div>
+            <h2>入れる前に知っておいてほしいこと</h2>
+            <p>かきつけは書類を作るアプリで、会計ソフトではありません。帳簿づけや確定申告の書類作りはできません。返品や値引きをあとから知らせる返還インボイス専用の書類も、宛名などを省ける簡易インボイス専用の書式もありません。</p>
+            <p>発行したインボイスは、控えを原則7年保存する義務があります。メールなどで送ったPDFは、印刷した紙だけでなくデータのまま残してください。ゴミ箱や30日ぶんの控えは長期の保管のためのものではないので、送ったPDFは別の場所にも置いてください。詳しい決まりは、国税庁の案内や税理士さんに確認してほしいです。</p>
+            <p>書面の言葉は日本語か英語で、金額は円です。税の計算は国税庁の説明に沿って作っていますが、個別の税の判断まではできません。制度は変わるので、最新の内容は公式の案内で確かめてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>無料で使えますか？</dt><dd>無料ではありません。400円の買い切りで全部の機能が使えます。アプリ内課金もサブスクも広告もありません。</dd>
+                <dt>インボイス制度に対応していますか？</dt><dd>登録番号、税率ごとの合計と消費税額を書面に出せます。取引年月日の専用欄はないので、発行日とちがうときは品名か備考に書いてください。返還インボイスと簡易インボイスの専用書式はありません。</dd>
+                <dt>スマホだけでPDFを送れますか？</dt><dd>送れます。書類をA4のPDFにして、そのまま送るか印刷できます。メールに添える文も書類の内容から作れます。</dd>
+                <dt>登録やログインは必要ですか？</dt><dd>どちらもいりません。書類は端末と、あなたのiCloudの中だけに保存します。</dd>
+            </dl>
+            <p>今月の請求書が、夕飯の前に片づきますように。かきつけの評価はまだ0件で、ここだけは白紙の請求書みたいです。使ってみてひとこと書いてもらえると嬉しいです🙏</p>
+            <div class="guide-notes">かきつけの機能は2026年12月23日にApp Storeの説明文と画面と作者の手元のコードで、料金と対応OSは同じ日の掲載情報で確かめました。制度の内容は国税庁のタックスアンサーNo.6625、6498、6371、2795とインボイスQ&amp;Aを参照しています。税務の助言ではありません。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Kakitsuke makes estimates, delivery notes, invoices and receipts from one set of items and sends them as A4 PDFs. Not free: 400 yen once, no ads or account. iPhone and iPad, iOS 26 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kakitsuke.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-23">2026-12-23</time> · Updated <time datetime="2026-12-23">2026-12-23</time></p>
+                </div>
+            </div>
+            <h2>Typing the same items again?</h2>
+            <p>You send the estimate, do the work, deliver it. Then you sit with the estimate beside you and type the same names and prices again. At month&#x27;s end, that stings.</p>
+            <p>And if the new total is off by one yen, you suddenly become a detective. The culprit is usually you.</p>
+            <h2>What the Kakitsuke invoice maker app does</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/7a/ad/d37aad35-61b3-73d8-26c2-49f28a9b2fc4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kakitsuke</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835219829" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>I made it for freelancers, sole traders and small shops in Japan. The home screen shows this month&#x27;s billing, what is unpaid and what is overdue, with your documents below.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/invoice-maker-app/1.webp" width="440" height="956" alt="Home screen with this month&#x27;s totals and the document list" loading="lazy"></div>
+            <p>Add lines from your saved items or one by one, with headings and subtotals. The amount due stays at the bottom, so you can check it as you go.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/invoice-maker-app/4.webp" width="440" height="956" alt="Editing invoice lines with headings and subtotals" loading="lazy"></div>
+            <p>Once the estimate is done, one button turns it into a delivery note, invoice or receipt. Items, client and subject carry over, the number and date are new, and the original stays.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/invoice-maker-app/5.webp" width="440" height="956" alt="Screen for making the next document from an estimate" loading="lazy"></div>
+            <p>If you deliver to one client several times a month, pick the client and month to get a single invoice with one line per delivery note.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/invoice-maker-app/8.webp" width="440" height="956" alt="Combining a month of delivery notes into one invoice" loading="lazy"></div>
+            <h2>Qualified invoice items and what the page shows</h2>
+            <p>Only registered businesses can issue a qualified invoice. According to Japan&#x27;s National Tax Agency, it needs the following.</p>
+            <ul class="guide-list"><li>The issuer&#x27;s name and registration number</li><li>The date of the transaction</li><li>What was sold, marking reduced-rate items</li><li>Totals split by tax rate, with each rate</li><li>The consumption tax for each rate</li><li>The recipient&#x27;s name</li></ul>
+            <p>Enter your registration number and it prints under your details. 10% and reduced 8% get separate totals and tax, and reduced items are marked. Tax is rounded once per rate per document, down, half up or up. The client&#x27;s name goes in as the recipient.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/invoice-maker-app/2.webp" width="440" height="956" alt="Invoice preview with registration number and totals per tax rate" loading="lazy"></div>
+            <p>Watch the date. The page prints the issue date, and there is no separate field for the transaction date. If they differ, write it in the item name or notes. Combined invoices show each delivery note&#x27;s date and number on its line.</p>
+            <p>A combined invoice does not list item names, so give each delivery note a clear subject and send the notes too. A line is marked * if its note has any 8% item, even when 10% items are mixed in; the notes show which is which. Tax is recalculated on the combined totals, so it can differ by a few yen from the sum on the notes.</p>
+            <p>The app only checks that the number is T plus 13 digits. Confirm it on the National Tax Agency&#x27;s public site. Only registered businesses can issue qualified invoices; leave the field empty if you are not registered.</p>
+            <h2>Withholding tax and payments</h2>
+            <p>If your client withholds tax, switch it on for that document. It applies 10.21% to the pre-tax total up to 1,000,000 yen and 20.42% to the part above that, then shows the amount due. The threshold is applied per document, so check the figure if several invoices are paid together.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/invoice-maker-app/6.webp" width="440" height="956" alt="Tax settings with the withholding switch" loading="lazy"></div>
+            <p>The app does not decide whether your work is subject to withholding. It applies to the whole document, not line by line. Ask your client or a tax accountant if unsure.</p>
+            <p>The report screen shows yearly billing, paid, unpaid, tax and withholding by month and by client, with CSV export. Swipe a document right to record today as the payment date.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/invoice-maker-app/3.webp" width="440" height="956" alt="Report screen with yearly billing and unpaid amounts" loading="lazy"></div>
+            <p>Documents are saved on your device and synced through iCloud to your other iPhone or iPad. There are 30 days of daily backups, and deleted documents stay in the trash for 30 days.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/invoice-maker-app/7.webp" width="440" height="956" alt="Data screen with iCloud sync and daily backups" loading="lazy"></div>
+            <h2>Before you buy</h2>
+            <p>It makes documents; it is not accounting software and does not do bookkeeping or tax returns. It has no dedicated credit note for returns or later discounts, and no simplified invoice layout.</p>
+            <p>Keep copies of the invoices you issue, generally for seven years. If you sent a PDF electronically, keep the file itself, not just a printout. The trash and 30-day backups are not long-term storage, so store sent PDFs elsewhere, and check the details with official guidance or a tax accountant.</p>
+            <p>Documents are in Japanese or English, in yen. Calculations follow National Tax Agency guidance, but the app cannot judge your case. Rules change, so check the official guidance.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is it free?</dt><dd>No. 400 yen once unlocks everything, with no in-app purchases, subscription or ads.</dd>
+                <dt>Does it support qualified invoices?</dt><dd>It prints your registration number and totals and tax per rate. There is no transaction date field, so add it to the item name or notes if it differs from the issue date. It has no dedicated credit note or simplified invoice layout.</dd>
+                <dt>Can I send PDFs from my phone?</dt><dd>Yes. Make an A4 PDF, then send or print it. The app can also draft the message to go with it.</dd>
+                <dt>Do I need to create an account or sign in?</dt><dd>No. Documents stay on your device and in your own iCloud.</dd>
+            </dl>
+            <p>May this month&#x27;s invoices be done before dinner. Kakitsuke has no ratings yet, so that part is a blank invoice. A short review would make me happy 🙏</p>
+            <div class="guide-notes">Features were checked on December 23, 2026 against the App Store description, screenshots and the developer&#x27;s code, and price and OS against the listing. Rules refer to National Tax Agency Tax Answer No. 6625, 6498, 6371 and 2795 and its invoice Q&amp;A. This is not tax advice.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

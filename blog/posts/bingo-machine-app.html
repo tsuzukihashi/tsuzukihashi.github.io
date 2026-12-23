@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/bingo-machine-app.json から作る。直すのは JSON のほう -->
+    <title>ビンゴアプリ「ガラガラビンゴ」幹事がスマホで回す - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="忘年会の幹事向けビンゴアプリ「ガラガラビンゴ」を作った本人が紹介します。番号の抽選と読み上げ、テレビ表示、カード印刷、当たりの確認まで。400円の買い切りで、iPhoneとiPad向けです。">
+    <meta name="title-en" content="Garagara Bingo: A Bingo App for the Person Running the Party - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="The developer introduces Garagara Bingo: ball draws with voice calls, a TV board, printable cards and card checking. 400 yen once, for iPhone and iPad.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/bingo-machine-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ビンゴアプリ「ガラガラビンゴ」幹事がスマホで回す">
+    <meta property="og:description" content="忘年会の幹事向けビンゴアプリ「ガラガラビンゴ」を作った本人が紹介します。番号の抽選と読み上げ、テレビ表示、カード印刷、当たりの確認まで。400円の買い切りで、iPhoneとiPad向けです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/bingo-machine-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/bingo-machine-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/bingo-machine-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ビンゴアプリ「ガラガラビンゴ」幹事がスマホで回す",
+      "description": "忘年会の幹事向けビンゴアプリ「ガラガラビンゴ」を作った本人が紹介します。番号の抽選と読み上げ、テレビ表示、カード印刷、当たりの確認まで。400円の買い切りで、iPhoneとiPad向けです。",
+      "image": "https://tsuzukit.com/assets/images/posts/bingo-machine-app.webp",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/bingo-machine-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ガラガラビンゴ",
+          "url": "https://apps.apple.com/jp/app/id6835219794",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ガラガラビンゴ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EntertainmentApplication",
+      "url": "https://apps.apple.com/jp/app/id6835219794",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "無料で使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。400円の買い切りで、すべての機能が使えます。アプリ内課金、サブスクリプション、広告はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "番号の読み上げはありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "あります。日本語、英語、スペイン語、ポルトガル語（ブラジル）、イタリア語から選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "パソコンで使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Windowsのパソコンでは使えません。iPhoneとiPadのアプリです。大きく見せたいときは、テレビやプロジェクターにつないでください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットが弱い会場でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。アプリは通信をせず、アカウント登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "本物のビンゴマシーンと一緒に使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。出た番号を入力するか、盤を押して記録できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ビンゴカードは作れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "作れます。PDFで最大500枚、A4に75玉は4枚、90玉は6枚です。AirPrintで印刷するか、共有してコンビニで刷れます。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ビンゴアプリ「ガラガラビンゴ」幹事がスマホで回す",
+          "item": "https://tsuzukit.com/blog/posts/bingo-machine-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.23</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">3分で読める</span><span class="i18n-en">3 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ビンゴアプリ「ガラガラビンゴ」幹事がスマホで回す</span><span class="i18n-en">Garagara Bingo: A Bingo App for the Person Running the Party</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/bingo-machine-app.webp" width="1200" height="800" alt="金色のビンゴのかごを回すキャラクター" data-en-alt="The character turning a golden bingo cage" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ガラガラビンゴは、番号の抽選と読み上げ、テレビ表示、カード印刷、当たりの確認、景品の記録ができる幹事向けのビンゴアプリです。無料ではなく400円の買い切りで、iOS 26以降のiPhoneとiPadで使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ガラガラビンゴの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-23">2026.12.23</time> · 更新 <time datetime="2026-12-23">2026.12.23</time></p>
+                </div>
+            </div>
+            <h2>幹事は、始まる前からリーチです</h2>
+            <p>忘年会でビンゴをやることになって、気づいたら自分が幹事。まだ1玉も出ていないのに、幹事の胸の中だけはもうリーチですよね。</p>
+            <p>番号を出して、大きな声で読んで、どれが出たかを覚えて、当たった人のカードを確かめて、景品を渡す。ひとりでやると、手も口も足りません。</p>
+            <h2>ビンゴアプリ「ガラガラビンゴ」でできること</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b4/74/3e/b4743e49-a667-8843-2ca4-eb69b37b9c6b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ガラガラビンゴ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835219794" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>そんな幹事の道具として、ガラガラビンゴを作りました。始める前に、玉の種類、どう並んだら当たりにするか、カードの枚数、景品、テレビに映すテーマを大会ごとに決めておけます。テーマは宴会、結婚式、クリスマス、お正月など7つです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bingo-machine-app/7.webp" width="440" height="956" alt="大会の設定と準備の画面" loading="lazy"></div>
+            <p>本番は、大きな回すボタンを押すと金のかごが回り、止めるボタンで玉が出て番号を読み上げます。日本語は「Bの5番」と「5番」の読み方を選べて、速さも変えられます。聞きまちがいが起きそうな2桁の番号は、1桁ずつ読み直せます。15なら「いち、ご」となるので、宴会のざわざわにも少し強くなります。</p>
+            <p>自動で回すこともできて、間隔は5段から選べます。押しまちがえても最後の1玉は取り消せます。途中で電話が来たりアプリを閉じたりしても、出た番号は残っています。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bingo-machine-app/1.webp" width="440" height="956" alt="かごを回して番号を出す画面" loading="lazy"></div>
+            <p>出た番号は、番号が並んだ盤でまとめて確認できます。「さっき何番って言った？」と聞かれても、盤を見せれば大丈夫です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bingo-machine-app/3.webp" width="440" height="956" alt="出た番号が色で分かる盤の画面" loading="lazy"></div>
+            <p>AirPlayかHDMIでテレビやプロジェクターにつなぐと、操作ボタンの映らない専用の画面が出ます。出た玉、番号の盤、リーチの人数、残りの景品が大きく映ります。テレビが無い会場では、手元の端末の全画面表示を見せる形になります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bingo-machine-app/2.webp" width="440" height="956" alt="テレビ向けに玉と盤を大きく表示した画面" loading="lazy"></div>
+            <p>カードはアプリでPDFにできます。75玉ならA4に4枚、90玉なら6枚で、最大500枚。AirPrintで印刷するか、共有してコンビニで刷れます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bingo-machine-app/5.webp" width="440" height="956" alt="ビンゴカードのPDFを作った画面" loading="lazy"></div>
+            <p>「ビンゴ！」の声が上がったら、カード番号を入れてください。出た番号に印が付いて、そろっているか、何玉目でそろったかが分かります。まだのときは、あといくつかを出します。早とちりの人にも、数字でやさしく伝えられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bingo-machine-app/4.webp" width="440" height="956" alt="カード番号でビンゴを確かめる画面" loading="lazy"></div>
+            <p>当たりを確かめるとファンファーレと紙吹雪が出ます。景品は名前と写真で並べておけて、誰が何玉目で当たったかが残ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bingo-machine-app/6.webp" width="440" height="956" alt="ビンゴの当選者と景品が出る画面" loading="lazy"></div>
+            <h2>入れる前に知っておいてほしいこと</h2>
+            <p>このアプリは幹事が使う道具で、参加する人には印刷した紙のカードを配ります。刷る時間は、当日の朝より前に取っておくと安心です。当たりの確認は、カードを刷った大会で行ってください。新しく大会を作るとカードの組の番号が変わるので、カードに印刷された番号と合っているか先に確かめると安心です。</p>
+            <p>テレビに映したい場合は、AirPlayに対応した機器か、端末に合うHDMI変換アダプタとケーブルが要ります。広い会場では端末の音だけだと後ろまで届かないかもしれないので、スピーカーも考えて、当日の前に映像と音を確かめてくださいね。</p>
+            <p>使えるのはiOS 26以降のiPhoneとiPadです。Windowsのパソコンでは使えません。アプリでお金や景品のやり取りはできず、景品は記録するだけです。賭けごとには使わないでください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>無料で使えますか？</dt><dd>無料ではありません。400円の買い切りで、すべての機能が使えます。アプリ内課金、サブスクリプション、広告はありません。</dd>
+                <dt>番号の読み上げはありますか？</dt><dd>あります。日本語、英語、スペイン語、ポルトガル語（ブラジル）、イタリア語から選べます。</dd>
+                <dt>パソコンで使えますか？</dt><dd>Windowsのパソコンでは使えません。iPhoneとiPadのアプリです。大きく見せたいときは、テレビやプロジェクターにつないでください。</dd>
+                <dt>ネットが弱い会場でも使えますか？</dt><dd>使えます。アプリは通信をせず、アカウント登録も要りません。</dd>
+                <dt>本物のビンゴマシーンと一緒に使えますか？</dt><dd>使えます。出た番号を入力するか、盤を押して記録できます。</dd>
+                <dt>ビンゴカードは作れますか？</dt><dd>作れます。PDFで最大500枚、A4に75玉は4枚、90玉は6枚です。AirPrintで印刷するか、共有してコンビニで刷れます。</dd>
+            </dl>
+            <p>当日は、読み上げをアプリに任せて、幹事も乾杯のグラスを持てますように。いいビンゴ大会になるといいですね🎉</p>
+            <div class="guide-notes">ガラガラビンゴの機能は2026年12月23日にApp Storeの説明文と掲載画像で、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Garagara Bingo draws and calls numbers, shows a board on a TV, prints cards, checks winners and tracks prizes. Not free: 400 yen once. iPhone and iPad, iOS 26 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Garagara Bingo.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-23">2026-12-23</time> · Updated <time datetime="2026-12-23">2026-12-23</time></p>
+                </div>
+            </div>
+            <h2>The host is one number from panic</h2>
+            <p>Someone said bingo at the year-end party, and now it is your job. Not one ball is out, yet you are already on the edge of your seat.</p>
+            <p>Draw, call it out loud, remember what came up, check the winner&#x27;s card, hand over the prize. That is a lot for one mouth and two hands.</p>
+            <h2>What the Garagara Bingo app does</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b4/74/3e/b4743e49-a667-8843-2ca4-eb69b37b9c6b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Garagara Bingo</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835219794" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>I made Garagara Bingo for that person. Before you start, you set the balls, winning pattern, number of cards, prizes and TV theme for each game. There are seven themes, including banquet, wedding, Christmas and New Year.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bingo-machine-app/7.webp" width="440" height="956" alt="Game settings and preparation screen" loading="lazy"></div>
+            <p>Press spin and the golden cage turns. Press stop and a ball drops and the number is read aloud. Voices include Japanese, English, Spanish, Portuguese (Brazil) and Italian. A two-digit number can be repeated digit by digit, so 15 is read as one, five.</p>
+            <p>It can also draw automatically at one of five intervals, and you can undo the last ball. If a call comes in or the app closes, the drawn numbers are still there.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bingo-machine-app/1.webp" width="440" height="956" alt="Screen with the spinning cage and drawn ball" loading="lazy"></div>
+            <p>The board shows every number drawn so far. When someone asks what you just said, show them the board.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bingo-machine-app/3.webp" width="440" height="956" alt="Board with drawn numbers highlighted" loading="lazy"></div>
+            <p>Connect a TV or projector with AirPlay or HDMI and it shows a separate screen without your controls: the ball, the board, how many are one away and the prizes left. With no TV, you can show the full-screen view on your device.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bingo-machine-app/2.webp" width="440" height="956" alt="Large ball and board view for a TV" loading="lazy"></div>
+            <p>The app makes cards as a PDF, four per A4 page for 75-ball and six for 90-ball, up to 500 cards. Print with AirPrint or share the file to a print shop.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bingo-machine-app/5.webp" width="440" height="956" alt="A PDF of bingo cards ready to print" loading="lazy"></div>
+            <p>When someone shouts bingo, type in the card number. The app marks the drawn numbers and tells you whether it is complete and on which ball. If not, it says how many are left, a gentle answer for the overexcited.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bingo-machine-app/4.webp" width="440" height="956" alt="Checking a bingo by card number" loading="lazy"></div>
+            <p>A confirmed bingo brings a fanfare and confetti. You can list prizes with names and photos, and the app keeps who won and on which ball.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bingo-machine-app/6.webp" width="440" height="956" alt="Winner and prize shown after a bingo" loading="lazy"></div>
+            <h2>Before you buy</h2>
+            <p>This is a tool for the host. Players get printed paper cards, so leave time to print them before the day of the party. Check winners in the same game you printed the cards from: a new game gets a new card set number, so make sure it matches the one printed on the cards.</p>
+            <p>For a TV you need an AirPlay device, or an HDMI adapter that fits your device plus a cable. In a large room the built-in speaker may not reach the back, so consider a speaker and test picture and sound beforehand.</p>
+            <p>It runs on iPhone and iPad with iOS 26 or later, not on a Windows PC. No money or prizes change hands in the app, which only records prizes, so please do not use it for gambling.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is it free?</dt><dd>No. It is 400 yen once for every feature, with no in-app purchases, subscription or ads.</dd>
+                <dt>Does it read the numbers aloud?</dt><dd>Yes, in Japanese, English, Spanish, Portuguese (Brazil) or Italian.</dd>
+                <dt>Can I use it on a PC?</dt><dd>Not on a Windows PC. It is an iPhone and iPad app. For a big display, connect a TV or projector.</dd>
+                <dt>Does it work with poor reception?</dt><dd>Yes. The app does not connect to the internet and needs no account.</dd>
+                <dt>Can I use it with a real bingo machine?</dt><dd>Yes. Type in the drawn number or tap it on the board.</dd>
+                <dt>Can it make bingo cards?</dt><dd>Yes, up to 500 cards as a PDF, four per A4 page for 75-ball and six for 90-ball. Print with AirPrint or share the file to a print shop.</dd>
+            </dl>
+            <p>May the app do the calling so you can hold your own glass for the toast. Have a great bingo night 🎉</p>
+            <div class="guide-notes">Features were checked against the App Store description and images, and price and OS against the listing, on December 23, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
