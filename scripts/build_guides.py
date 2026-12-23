@@ -147,6 +147,8 @@ def validate(guide, path, draft):
     for s_i, section in enumerate(guide['sections']):
         for b_i, block in enumerate(section['blocks']):
             where = f'{name}: sections[{s_i}].blocks[{b_i}]'
+            if 'ja' in block or 'en' in block:
+                errors.append(f'{where}: 文は text の中に書く（ブロックの直下の ja / en はページに出ない）')
             kind = block.get('type')
             if kind == 'app':
                 if block.get('id') not in app_ids:
