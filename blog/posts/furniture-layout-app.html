@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/furniture-layout-app.json から作る。直すのは JSON のほう -->
+    <title>家具配置アプリ「おきどころ」買う前に寸法で確かめる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="家具配置アプリ「おきどころ」を、作った本人が紹介します。間取り図に家具を寸法どおりに置いて、すき間やドアとの当たりを確かめます。400円の買い切りです。">
+    <meta name="title-en" content="Okidokoro: A Furniture Layout App - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="The developer introduces Okidokoro, a furniture layout app that places furniture to scale on your floor plan and shows gaps and door clashes. A one-time purchase of 400 yen.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/furniture-layout-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="家具配置アプリ「おきどころ」買う前に寸法で確かめる">
+    <meta property="og:description" content="家具配置アプリ「おきどころ」を、作った本人が紹介します。間取り図に家具を寸法どおりに置いて、すき間やドアとの当たりを確かめます。400円の買い切りです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/furniture-layout-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/furniture-layout-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/furniture-layout-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "家具配置アプリ「おきどころ」買う前に寸法で確かめる",
+      "description": "家具配置アプリ「おきどころ」を、作った本人が紹介します。間取り図に家具を寸法どおりに置いて、すき間やドアとの当たりを確かめます。400円の買い切りです。",
+      "image": "https://tsuzukit.com/assets/images/posts/furniture-layout-app.webp",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/furniture-layout-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "おきどころ",
+          "url": "https://apps.apple.com/jp/app/id6835220028",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "おきどころ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220028",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "家具配置アプリ「おきどころ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。400円の買い切りで、部屋や家具の数に制限はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "間取り図がなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。部屋の横と縦の長さを入れると、四角い部屋ができます。L字の部屋は、そのあと図面の上で部屋の隅を順に押して作ります。ドアや窓は、形を決めてから足してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3DやARで見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "見られません。上から見た図面で、寸法を確かめるアプリです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ニトリやIKEAの家具は入っていますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "お店の商品は入っていません。商品ページにある幅、奥行き、高さを入れて作ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "おきどころはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい、Google Playにあります。この記事の画面と対応OSの説明は、iPhone版のものです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "家具配置アプリ「おきどころ」買う前に寸法で確かめる",
+          "item": "https://tsuzukit.com/blog/posts/furniture-layout-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.23</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">家具配置アプリ「おきどころ」買う前に寸法で確かめる</span><span class="i18n-en">Okidokoro: A Furniture Layout App</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/furniture-layout-app.webp" width="1200" height="800" alt="ソファの幅をメジャーで測るキャラクター" data-en-alt="The character measuring a sofa" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>おきどころは、間取り図に家具を寸法どおりに置いて、入るか、通れるかを確かめるアプリです。真上から見た図面だけで、立体の表示はありません。400円の買い切りで、広告も登録もなし。iPhone版はiOS 26以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。おきどころの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-23">2026.12.23</time> · 更新 <time datetime="2026-12-23">2026.12.23</time></p>
+                </div>
+            </div>
+            <h2>家具屋さんでは、小さく見える</h2>
+            <p>お店ではちょうどよく見えたソファが、家に届くと部屋の主になる。広い売り場で見ると、だいたいの家具はかわいく見えるんですよね。</p>
+            <p>ベッドは入ったのにドアが開かない、なんてことになると、部屋に入るたびに横歩きです。カニの暮らしが始まってしまいます。</p>
+            <h2>家具配置アプリ「おきどころ」でできること</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/be/d3/74/bed37435-c8a6-829a-14f8-0399e4127348/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">おきどころ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220028" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.roomlayout" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>おきどころでは、買う前に図面の上で置いてみます。壁やほかの家具とのすき間が数字で出て、重なりは赤、通り道が60cmより狭いところは黄色になります。画面の数字はmmなので、430なら43cmです。cmに切りかえることもできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furniture-layout-app/1.webp" width="440" height="956" alt="家具と壁のすき間が数字で出る図面" loading="lazy"></div>
+            <p>図面は、間取り図の写真やPDFから作れます。部屋の端から端に2つの丸を合わせて、本当の長さを入れると、図面の大きさがそろいます。長さが書いていなければ、そこだけメジャーで測ってください。そのあと壁を指でなぞり、ドアを足すと、すき間や当たりを調べられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furniture-layout-app/3.webp" width="440" height="956" alt="間取り図の写真で縮尺を合わせる画面" loading="lazy"></div>
+            <p>ベッドやソファ、テーブルは、よくある寸法から選べます。まずはそれで並べてみて、きわどい家具だけメジャーで測り直せば大丈夫です。買いたいものが決まっていたら、お店の寸法に直してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furniture-layout-app/6.webp" width="440" height="956" alt="よくある家具の寸法の一覧" loading="lazy"></div>
+            <p>ドアの開くところに家具がかかると、その場で知らせます。カニの暮らしは、ここで防げます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furniture-layout-app/4.webp" width="440" height="956" alt="椅子がドアの開く範囲にかかった画面" loading="lazy"></div>
+            <p>柱や、天井の出っぱりの梁、ななめの天井も入れられます。床には置けるのに、本棚の頭が天井に当たる。そんなところも赤くなります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furniture-layout-app/2.webp" width="440" height="956" alt="ななめの天井に本棚が当たる画面" loading="lazy"></div>
+            <p>家具は矢印で1cmずつ動かせて、長押しなら1mmずつ。幅や奥行き、位置を数字で入れることもできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furniture-layout-app/5.webp" width="440" height="956" alt="家具の寸法と位置を数字で直す画面" loading="lazy"></div>
+            <p>模様替えで迷ったら、案をいくつでも作って、2つを並べて比べられます。ベッドを何度も引きずって腰を痛める前に、指で動かしてみてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furniture-layout-app/7.webp" width="440" height="956" alt="2つの置き方を並べて比べる画面" loading="lazy"></div>
+            <p>玄関や廊下、階段の幅と高さを入れると、その家具がまっすぐ通るかも調べられます。曲がり角までは見ないので、角のある家ではメジャーの出番です。部屋には入るのに玄関を通らない、がいちばん切ないですからね。</p>
+            <p>図面は、1つ動かすごとに保存されます。アプリを開いた日には写しも1つ、端末の中に作って、30個まで残します。前の日の置き方に戻したくなっても大丈夫です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furniture-layout-app/8.webp" width="440" height="956" alt="保存と控えの画面" loading="lazy"></div>
+            <h2>立体では見られません。最後はメジャーで</h2>
+            <p>部屋を立体で眺めたり、カメラに家具を重ねて映したりする機能はありません。上から見た図面で、寸法を確かめるためのアプリです。</p>
+            <p>内見の時に測っておきたいのは、部屋の横と縦、ドアの幅、玄関と廊下の幅と高さです。大きな家具を買う前には、もう一度測ってみてください。壁の下の細い板やコンセントの出っぱりで、数ミリ足りなくなることもあります。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>家具配置アプリ「おきどころ」は無料ですか？</dt><dd>無料ではありません。400円の買い切りで、部屋や家具の数に制限はありません。</dd>
+                <dt>間取り図がなくても使えますか？</dt><dd>使えます。部屋の横と縦の長さを入れると、四角い部屋ができます。L字の部屋は、そのあと図面の上で部屋の隅を順に押して作ります。ドアや窓は、形を決めてから足してください。</dd>
+                <dt>3DやARで見られますか？</dt><dd>見られません。上から見た図面で、寸法を確かめるアプリです。</dd>
+                <dt>ニトリやIKEAの家具は入っていますか？</dt><dd>お店の商品は入っていません。商品ページにある幅、奥行き、高さを入れて作ってください。</dd>
+                <dt>おきどころはAndroidでも使えますか？</dt><dd>はい、Google Playにあります。この記事の画面と対応OSの説明は、iPhone版のものです。</dd>
+            </dl>
+            <p>次に届くソファが、部屋の主ではなく、いい同居人になりますように🛋️</p>
+            <div class="guide-notes">おきどころの機能は2026年12月23日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Okidokoro places furniture to scale on your floor plan so you can check that it fits and that you can still get past it. It is a top-down plan with no 3D or AR view. A one-time purchase of 400 yen, no ads or account. The iPhone version needs iOS 26 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Okidokoro.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-23">2026-12-23</time> · Updated <time datetime="2026-12-23">2026-12-23</time></p>
+                </div>
+            </div>
+            <h2>It looked smaller in the shop</h2>
+            <p>In the shop, the sofa looks just right. At home, it becomes the landlord. In a big showroom, nearly everything looks cute.</p>
+            <p>And if the bed fits but the door no longer opens, you enter sideways every day. Welcome to life as a crab.</p>
+            <h2>What the Okidokoro app does</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/be/d3/74/bed37435-c8a6-829a-14f8-0399e4127348/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Okidokoro</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220028" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.roomlayout" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>With Okidokoro, you try it on the plan before you pay. Gaps to walls and other pieces appear as numbers. Overlaps turn red, and paths narrower than 60 cm turn yellow. Numbers are in millimeters, so 430 means 43 cm, and you can switch units.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furniture-layout-app/1.webp" width="440" height="956" alt="Floor plan showing gaps in numbers" loading="lazy"></div>
+            <p>Start from a photo or PDF of your floor plan. Put two circles on the ends of a wall and enter its real length to set the scale. If no length is printed, measure just that one. Then trace the walls and add the doors, and it can check gaps and clashes.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furniture-layout-app/3.webp" width="440" height="956" alt="Setting the scale on a floor plan photo" loading="lazy"></div>
+            <p>Pick beds, sofas and tables from common sizes. Start with those, then measure the pieces that look like a tight fit. If you know what you want to buy, change it to the shop&#x27;s dimensions.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furniture-layout-app/6.webp" width="440" height="956" alt="List of common furniture sizes" loading="lazy"></div>
+            <p>If furniture blocks a door&#x27;s swing, it tells you right away. Crab life, avoided.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furniture-layout-app/4.webp" width="440" height="956" alt="A chair blocking the door swing" loading="lazy"></div>
+            <p>Add pillars, beams and sloped ceilings too. A bookcase that fits on the floor but bumps the ceiling also turns red.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furniture-layout-app/2.webp" width="440" height="956" alt="A bookcase hitting a sloped ceiling" loading="lazy"></div>
+            <p>Move furniture 1 cm at a time with the arrows, or 1 mm with a long press. You can also type in the size and position.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furniture-layout-app/5.webp" width="440" height="956" alt="Editing size and position by number" loading="lazy"></div>
+            <p>Torn between ideas? Make as many layouts as you like and compare two side by side. Drag the bed with a finger before you drag it with your back.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furniture-layout-app/7.webp" width="440" height="956" alt="Comparing two layouts" loading="lazy"></div>
+            <p>Enter the width and height of your entrance, hallway and stairs to check whether each piece fits straight through. It does not check corners, so measure those yourself. Fitting the room but not the front door is the saddest ending.</p>
+            <p>The plan saves with every move. On days you open the app, it also makes one backup on the device and keeps the latest 30, so you can go back to an earlier layout.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furniture-layout-app/8.webp" width="440" height="956" alt="Saving and backups" loading="lazy"></div>
+            <h2>No 3D view, and measure once more</h2>
+            <p>There is no 3D view and no camera overlay. It is a top-down plan for checking measurements.</p>
+            <p>When you view a place, measure the room&#x27;s width and depth, the doors, and the width and height of the entrance and hallway. Measure again before buying something big. Baseboards and anything plugged into an outlet can cost you a few millimeters.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is the Okidokoro furniture app free?</dt><dd>No. It is a one-time purchase of 400 yen, with no limit on rooms or furniture.</dd>
+                <dt>Can I use it without a floor plan?</dt><dd>Yes. Enter the width and depth for a rectangular room. For an L-shaped room, then tap the corners in order on the plan. Add doors and windows after the shape is set.</dd>
+                <dt>Does it have a 3D or AR view?</dt><dd>No. It is a top-down plan for checking measurements.</dd>
+                <dt>Does it include IKEA or Nitori furniture?</dt><dd>No. Enter the width, depth and height from the product page.</dd>
+                <dt>Is there an Android version of Okidokoro?</dt><dd>Yes, it is on Google Play. The screens and OS version described here are for iPhone.</dd>
+            </dl>
+            <p>May your next sofa be a good roommate and not the landlord 🛋️</p>
+            <div class="guide-notes">Features were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 23, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

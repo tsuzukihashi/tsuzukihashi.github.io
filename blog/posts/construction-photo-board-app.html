@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/construction-photo-board-app.json から作る。直すのは JSON のほう -->
+    <title>工事黒板アプリ「こくばんどり」撮った写真が台帳になる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="黒板入りの現場写真を1人で撮り、台帳のPDFまで作れる工事黒板アプリ「こくばんどり」を作者が紹介します。250円の買い切りで、圏外でも使えます。公共工事の電子小黒板には対応していません。">
+    <meta name="title-en" content="Kokubandori: Construction Photo Board App - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Kokubandori puts a Japanese-style site board in your construction photos and turns them into a PDF photo report. Works offline, 250 yen. Not for public works that require an official e-board.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/construction-photo-board-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="工事黒板アプリ「こくばんどり」撮った写真が台帳になる">
+    <meta property="og:description" content="黒板入りの現場写真を1人で撮り、台帳のPDFまで作れる工事黒板アプリ「こくばんどり」を作者が紹介します。250円の買い切りで、圏外でも使えます。公共工事の電子小黒板には対応していません。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/construction-photo-board-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/construction-photo-board-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/construction-photo-board-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "工事黒板アプリ「こくばんどり」撮った写真が台帳になる",
+      "description": "黒板入りの現場写真を1人で撮り、台帳のPDFまで作れる工事黒板アプリ「こくばんどり」を作者が紹介します。250円の買い切りで、圏外でも使えます。公共工事の電子小黒板には対応していません。",
+      "image": "https://tsuzukit.com/assets/images/posts/construction-photo-board-app.webp",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/construction-photo-board-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "こくばんどり",
+          "url": "https://apps.apple.com/jp/app/id6835220345",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "こくばんどり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220345",
+      "offers": {
+        "@type": "Offer",
+        "price": "250",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "工事黒板アプリ「こくばんどり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。250円の買い切りで、写真の枚数や台帳の数で料金は増えません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "公共工事で使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "電子小黒板を求められる工事では使えません。改ざんを見つける機能がないためです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "あとから黒板を入れられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入れられます。スマホに入っている写真を選ぶと、黒板が付きます。日時は写真の情報から取ります。情報がない写真は取りこんだ日時になり、あとから直せません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "こくばんどりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい、Google Playにあります。この記事の画面と対応OSの説明は、iPhone版のものです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "工事黒板アプリ「こくばんどり」撮った写真が台帳になる",
+          "item": "https://tsuzukit.com/blog/posts/construction-photo-board-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.23</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">工事黒板アプリ「こくばんどり」撮った写真が台帳になる</span><span class="i18n-en">Kokubandori: Construction Photo Board App</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/construction-photo-board-app.webp" width="1200" height="800" alt="ヘルメットをかぶってカメラを持つキャラクター" data-en-alt="The character in a hard hat with a camera" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>こくばんどりは、工事黒板の入った現場写真を撮り、台帳のPDFにするアプリです。250円の買い切りで、圏外でも使えます。公共工事の電子小黒板には対応していません。iPhone版はiOS 26以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。こくばんどりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-23">2026.12.23</time> · 更新 <time datetime="2026-12-23">2026.12.23</time></p>
+                </div>
+            </div>
+            <h2>黒板を持つ人が、いない</h2>
+            <p>現場の写真を撮りたい。でも1人だから、黒板を持つ人がいません。立てかけて、離れて、構えたところで風が吹いて、ぱたん。</p>
+            <p>チョークで書いた字は、雨でにじんで、No.3だかNo.8だか分からない。帰って台帳に貼る時に、写真とにらめっこです。笑うと負けですが、だいたい笑えません。</p>
+            <h2>工事黒板アプリ「こくばんどり」でできること</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8b/d3/c0/8bd3c0cb-5b6e-b525-da26-5aca124897fd/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">こくばんどり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220345" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.siteboardcamera" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>こくばんどりの黒板は、スマホの画面の中に立っています。指で隅へ動かせて、大きさも変えられます。風では倒れません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/construction-photo-board-app/1.webp" width="440" height="956" alt="カメラの画面に黒板が出た様子" loading="lazy"></div>
+            <p>黒板には、基礎や内装といった工事の種類を書く工種と、撮る場所を書く測点の欄があります。リフォームなら、測点は「1階 居間」のような部屋の名前で大丈夫です。前に使った言葉は選ぶだけ。番号なら「次の測点」を押すと、No.3がNo.4に進みます。もう撮ってある写真にも、あとから黒板を入れられます。</p>
+            <p>撮る時に着手前、施工中、完了を選んでおくと、撮り忘れ表に測点ごとに並びます。空いたマスを押せば、そのまま撮れます。片付けてから「着手前がない」と気づく、あの冷や汗を減らせます。1枚も撮っていない場所は表に出ないので、そこだけは覚えておいてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/construction-photo-board-app/2.webp" width="440" height="956" alt="測点ごとの撮り忘れが分かる表" loading="lazy"></div>
+            <p>完了の写真を撮る時は、着手前の写真を薄く重ねられます。同じ場所、同じ向きにそろえやすくなります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/construction-photo-board-app/4.webp" width="440" height="956" alt="前の写真を薄く重ねて撮る画面" loading="lazy"></div>
+            <p>撮った写真を選ぶと、台帳のPDFになります。A4の縦に3枚ずつ、工種や測点、備考が横に並びます。できたPDFは、そのままお客さんにも送れます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/construction-photo-board-app/5.webp" width="440" height="956" alt="写真が3枚ずつ並ぶ台帳のPDF" loading="lazy"></div>
+            <p>着手前、施工中、完了を3列に並べる形も選べます。施工中の写真はなくても作れます。リフォームのお客さんに、変わったところを見せる時に使ってみてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/construction-photo-board-app/3.webp" width="440" height="956" alt="着手前、施工中、完了の3列の台帳" loading="lazy"></div>
+            <p>ファイル名には撮った日時と工種と測点が入ります。パソコンに移しても撮った順に並ぶので、IMG_4872を1枚ずつ開く夜とはお別れです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/construction-photo-board-app/6.webp" width="440" height="956" alt="工種と測点の名前が付いた写真の一覧" loading="lazy"></div>
+            <p>打ち間違いに気づいた時は、写真をまとめて選んで直せます。黒板の文字も、撮り直さずに直ります。もう書き出した写真やPDFは、直したあとに書き出し直してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/construction-photo-board-app/7.webp" width="440" height="956" alt="工種と測点をまとめて直す画面" loading="lazy"></div>
+            <h2>公共工事の電子小黒板には使えません</h2>
+            <p>写真が書きかえられていないことを確かめる仕組みがないので、公共工事で電子小黒板を求められる時は使えません。民間の工事やリフォーム、点検、社内の記録に使ってください。元請けさんに出す写真なら、撮り始める前に、このアプリの黒板でよいか聞いておいてくださいね。</p>
+            <p>写真はアプリの中に置かれます。アプリに自動の控えはなく、撮っただけではiPhoneの写真アプリにも入りません。アプリを消す前や機種を変える前、それに現場が終わるたびに、写真とPDFを書き出しておいてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>工事黒板アプリ「こくばんどり」は無料ですか？</dt><dd>無料ではありません。250円の買い切りで、写真の枚数や台帳の数で料金は増えません。</dd>
+                <dt>公共工事で使えますか？</dt><dd>電子小黒板を求められる工事では使えません。改ざんを見つける機能がないためです。</dd>
+                <dt>あとから黒板を入れられますか？</dt><dd>入れられます。スマホに入っている写真を選ぶと、黒板が付きます。日時は写真の情報から取ります。情報がない写真は取りこんだ日時になり、あとから直せません。</dd>
+                <dt>こくばんどりはAndroidでも使えますか？</dt><dd>はい、Google Playにあります。この記事の画面と対応OSの説明は、iPhone版のものです。</dd>
+            </dl>
+            <p>明日は風が強いみたいですが、黒板はもう、ぱたんと言いません。ヘルメットだけ、しっかり押さえていきましょう👷</p>
+            <div class="guide-notes">こくばんどりの機能は2026年12月23日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Kokubandori takes site photos with a board and makes a PDF photo report. A one-time purchase of 250 yen, works offline. It does not meet the e-board rules for Japanese public works. The iPhone version needs iOS 26 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kokubandori.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-23">2026-12-23</time> · Updated <time datetime="2026-12-23">2026-12-23</time></p>
+                </div>
+            </div>
+            <h2>Nobody to hold the board</h2>
+            <p>You need a site photo, but you are alone and nobody can hold the board. You prop it up, step back, aim, and a gust knocks it flat.</p>
+            <p>Rain smears the chalk until No. 3 might be No. 8. Back home, making the report, you end up in a staring contest with a photo.</p>
+            <h2>What the Kokubandori app does</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8b/d3/c0/8bd3c0cb-5b6e-b525-da26-5aca124897fd/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kokubandori</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220345" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.siteboardcamera" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Kokubandori&#x27;s board stands inside your phone screen. Drag it to a corner and resize it. Wind cannot knock it over.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/construction-photo-board-app/1.webp" width="440" height="956" alt="A board shown in the camera view" loading="lazy"></div>
+            <p>The board has a line for the type of work, such as foundation or interior, and one for the location. For a renovation, a room name like &quot;1F living room&quot; works fine. Words you have used before are there to pick, and numbered stations step from No. 3 to No. 4 with one tap. You can also add a board to photos you have already taken.</p>
+            <p>Mark each shot as before, during or after, and the missing-shots table lines them up by location. Tap an empty square to take that shot. Fewer cold sweats over a missing &quot;before&quot; once the job is done. A location with no photos at all does not appear, so keep track of those yourself.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/construction-photo-board-app/2.webp" width="440" height="956" alt="Table of missing shots per location" loading="lazy"></div>
+            <p>When shooting the &quot;after&quot;, overlay the &quot;before&quot; photo faintly to line up the same spot and angle.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/construction-photo-board-app/4.webp" width="440" height="956" alt="Shooting with the earlier photo overlaid" loading="lazy"></div>
+            <p>Choose photos and they become a PDF photo report: three per A4 page, with the work type, location and notes alongside. Send it straight to your client.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/construction-photo-board-app/5.webp" width="440" height="956" alt="PDF report with three photos per page" loading="lazy"></div>
+            <p>There is also a three-column layout for before, during and after, and it works without the &quot;during&quot; photos. Try it for showing a renovation client what changed.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/construction-photo-board-app/3.webp" width="440" height="956" alt="Report with before, during and after columns" loading="lazy"></div>
+            <p>File names carry the date, time, work type and location, so photos stay in order on a computer. Goodbye to nights spent opening IMG_4872 and friends.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/construction-photo-board-app/6.webp" width="440" height="956" alt="Photos named by work type and location" loading="lazy"></div>
+            <p>Spot a typo? Select several photos and fix them together. The board text updates without a reshoot. Export again any photos or PDFs you had already saved.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/construction-photo-board-app/7.webp" width="440" height="956" alt="Fixing several photos at once" loading="lazy"></div>
+            <h2>Not for official e-boards on public works</h2>
+            <p>It has no way to prove a photo is unaltered, so it cannot be used where public works require an official electronic board. Use it for private jobs, renovation, inspections and internal records. If the photos go to a main contractor, ask before you start shooting whether this board is acceptable.</p>
+            <p>Photos are kept inside the app, which has no automatic backup of its own. They are not added to the Photos app until you save them there. Export photos and PDFs before deleting the app or changing phones, and whenever a job ends.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is the Kokubandori app free?</dt><dd>No. It is a one-time purchase of 250 yen, with no extra charge for more photos or reports.</dd>
+                <dt>Can I use it for public works?</dt><dd>Not where an official electronic board is required, because it has no tamper detection.</dd>
+                <dt>Can I add a board to an existing photo?</dt><dd>Yes. Pick a photo from your phone. The date comes from the photo&#x27;s own data. If there is none, the time you added it is used, and it cannot be changed later.</dd>
+                <dt>Is there an Android version of Kokubandori?</dt><dd>Yes, it is on Google Play. The screens and OS version described here are for iPhone.</dd>
+            </dl>
+            <p>It looks windy tomorrow, but the board is not falling over again. Just hold on to your hard hat 👷</p>
+            <div class="guide-notes">Features were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 23, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
