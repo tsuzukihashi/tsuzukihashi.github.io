@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/text-to-speech-app.json から作る。直すのは JSON のほう -->
+    <title>文章読み上げアプリ「よみごえ」原稿を音声ファイルに - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="文章読み上げアプリ「よみごえ」は、貼りつけた文章やPDFを端末の声で読み上げ、m4aの音声と字幕に保存します。読みまちがいも直せます。写真の文字とWebページは直接読めません。400円の買い切り、広告なしです。">
+    <meta name="title-en" content="Yomigoe: A Text to Speech App That Saves Audio Files - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Yomigoe is a text to speech app. It reads pasted text and PDFs with your device&#x27;s voices and saves m4a audio with subtitles. It can&#x27;t read photos or web pages. 400 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/text-to-speech-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="文章読み上げアプリ「よみごえ」原稿を音声ファイルに">
+    <meta property="og:description" content="文章読み上げアプリ「よみごえ」は、貼りつけた文章やPDFを端末の声で読み上げ、m4aの音声と字幕に保存します。読みまちがいも直せます。写真の文字とWebページは直接読めません。400円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/text-to-speech-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/text-to-speech-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/text-to-speech-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "文章読み上げアプリ「よみごえ」原稿を音声ファイルに",
+      "description": "文章読み上げアプリ「よみごえ」は、貼りつけた文章やPDFを端末の声で読み上げ、m4aの音声と字幕に保存します。読みまちがいも直せます。写真の文字とWebページは直接読めません。400円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/text-to-speech-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/text-to-speech-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "よみごえ",
+          "url": "https://apps.apple.com/jp/app/id6835220471",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "よみごえ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "ProductivityApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220471",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "読み上げアプリ「よみごえ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリは400円の買い切りです。広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "英語の文章も読み上げられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "読めます。本文の言葉に合わせて、端末に入っている声を選びます。中国語や韓国語、ドイツ語、スペイン語なども使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "長い文章でも途中で止まりませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリを開いたままなら、文ごとに声にして最後までつなぎます。ほかのアプリに移ると止まり、戻るとまた進みます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "文章はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。声は端末の中で作り、アプリは通信をしません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "間をあけて読ませることはできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。［間を入れる］で0.5、1、2、3秒から選ぶと、カーソルの所に間が入ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "よみごえはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Android 10以降で、Google Playから400円の買い切りです。iPhone版とは別の購入で、原稿は同期されません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "文章読み上げアプリ「よみごえ」原稿を音声ファイルに",
+          "item": "https://tsuzukit.com/blog/posts/text-to-speech-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">文章読み上げアプリ「よみごえ」原稿を音声ファイルに</span><span class="i18n-en">Yomigoe: A Text to Speech App That Saves Audio Files</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/text-to-speech-app.webp" width="1200" height="800" alt="マイクの前で原稿を持つキャラクター" data-en-alt="The character holding a script at a microphone" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>よみごえは、自分の文章を端末の声で読み上げるアプリです。聞きながら直し、m4aの音声とSRTの字幕にできます。文章は外に送りません。写真の文字やWebページを直接読むことはできません。400円の買い切り、広告なし。iOS 26.0以降のほか、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。よみごえの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>目で読むと、まちがいが見えない</h2>
+            <p>朝礼で話す原稿を書いて、3回読み直す。完璧です。ところが翌朝、みんなの前で声に出すと、「お客様がが」と書いてある。3回も見たのに、目はいったい何を見ていたのでしょう。</p>
+            <p>自分の文章は、頭が先回りして読んでしまいます。だから、だれかに読んでもらうのがいちばんです。夜中の1時に付き合ってくれる人がいなければ、端末の声に頼みましょう。よみごえは、文章を読み上げて、そのまま音声ファイルにするアプリです。</p>
+            <h2>聞いて直して、音声と字幕のファイルにする</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ab/60/e0/ab60e0e6-9822-6258-0534-3df3964d77ff/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">よみごえ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220471" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.texttoaudio" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>文章は、その場で書くか、コピーした文から作ります。PDFやテキスト、字幕のファイルも取りこめます。PDFによくある、行の途中で切れた改行は、取りこむ時につながります。コピーした文も、ボタン1つでつなげます。</p>
+            <p>［声で聞く］を押すと、頭から読んでくれます。およその長さも出るので、3分の持ち時間に5分の原稿を持っていかずにすみます。気になる所で止めると、カーソルがその文に残るので、すぐ直せます。直したら、その文からまた聞く。これをくり返して仕上げます。</p>
+            <p>読み上げの声は、ときどき漢字を読みまちがえます。「一行目」を「いっこうめ」と読まれると、急に団体旅行の話になります。そんな時は、語を長押しして［読みを直す］。正しい読みを入れれば、本文はそのままで、声だけが直ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/text-to-speech-app/1.webp" width="440" height="956" alt="「一行」の読みを「いちぎょう」に直す画面" loading="lazy"></div>
+            <p>直した読みは辞書に残り、ほかの原稿にも効きます。会社の名前や人の名前を1回教えておけば、次からはまちがえません。「一行」のように文によって読みが変わる語は、その原稿だけに効かせておくと安心です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/text-to-speech-app/5.webp" width="440" height="956" alt="全部の原稿に効く語と、1つの原稿だけの語が並ぶ辞書" loading="lazy"></div>
+            <p>声の種類、速さ、高さ、文のあとの間も選べます。「名前：」で始まる行は、端末にその言葉の声がいくつかあれば、人ごとに別の声で読みます。台本の読み合わせの相手にもなります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/text-to-speech-app/2.webp" width="440" height="956" alt="声、速さ、高さ、文と段落の間を選ぶ画面" loading="lazy"></div>
+            <p>仕上がったら［ファイルにする］。m4aの音声と、声に合わせて切りかわる字幕ができて、ほかのアプリへ渡せます。通勤中に聞いて覚えたり、動画の編集に使ったりできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/text-to-speech-app/4.webp" width="440" height="956" alt="作った音声ファイルが原稿ごとに並んだ画面" loading="lazy"></div>
+            <h2>写真の文字は読めません。声は端末に入っているものです</h2>
+            <p>写真に写った文字や、画像だけのPDFは読めません。Webページを開いて読ませることもできないので、文をコピーして持ってきてください。取りこめるファイルは10MBまでです。</p>
+            <p>声は、端末に入っているものを使います。人が話すような抑揚を、いつも期待できるわけではありません。端末の設定で、ほかの声を足すこともできます。公開する動画や仕事に使う時は、声の利用条件を先に確かめておくと安心です。</p>
+            <p>ファイルを作っているあいだは、画面を開いたままにしてください。ほかのアプリに移ると、戻るまで止まります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/text-to-speech-app/3.webp" width="440" height="956" alt="6文のうち4文目までを声にしている画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>読み上げアプリ「よみごえ」は無料ですか？</dt><dd>アプリは400円の買い切りです。広告も月額料金もありません。</dd>
+                <dt>英語の文章も読み上げられますか？</dt><dd>読めます。本文の言葉に合わせて、端末に入っている声を選びます。中国語や韓国語、ドイツ語、スペイン語なども使えます。</dd>
+                <dt>長い文章でも途中で止まりませんか？</dt><dd>アプリを開いたままなら、文ごとに声にして最後までつなぎます。ほかのアプリに移ると止まり、戻るとまた進みます。</dd>
+                <dt>文章はどこかに送られますか？</dt><dd>送りません。声は端末の中で作り、アプリは通信をしません。</dd>
+                <dt>間をあけて読ませることはできますか？</dt><dd>できます。［間を入れる］で0.5、1、2、3秒から選ぶと、カーソルの所に間が入ります。</dd>
+                <dt>よみごえはAndroidでも使えますか？</dt><dd>使えます。Android 10以降で、Google Playから400円の買い切りです。iPhone版とは別の購入で、原稿は同期されません。</dd>
+            </dl>
+            <p>明日話すことがある人は、寝る前に1回だけ聞いてみてください。「がが」は、今夜のうちに見つけましょう🎙️</p>
+            <div class="guide-notes">よみごえの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Yomigoe reads your own text aloud with the voices on your device. Listen, fix what sounds wrong, then save it as m4a audio with SRT subtitles. Your text isn&#x27;t sent anywhere. It can&#x27;t read text in photos or web pages directly. 400 yen once, no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Yomigoe.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>Your eyes skip your own mistakes</h2>
+            <p>You wrote a speech for the morning meeting and proofread it three times. The next day, out loud, in front of everyone, you find &quot;the the customer&quot;. What were your eyes doing all that time?</p>
+            <p>When you read your own writing, your brain fills in what it expects. It helps to have someone else read it to you. If nobody is awake at 1 am, your phone will do it. Yomigoe reads your text aloud and turns it into an audio file.</p>
+            <h2>Listen, fix, then save audio and subtitles</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ab/60/e0/ab60e0e6-9822-6258-0534-3df3964d77ff/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Yomigoe</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220471" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.texttoaudio" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Type your text, or start from something you copied. You can also import PDF, text and subtitle files. Lines that a PDF breaks mid-sentence are joined on import. For pasted text, one tap does it.</p>
+            <p>Tap Listen and it reads from the start. You also see roughly how long it runs, before your three-minute talk turns out to be five. Stop when something sounds off and the cursor stays in that sentence, ready for you to fix. Then listen again from there. A few rounds of this and it&#x27;s done.</p>
+            <p>Device voices sometimes get a word wrong. They may mangle a name or a brand. Long-press the word, tap Fix Reading, and type how it should sound. Your text stays the same and only the voice changes.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/text-to-speech-app/1.webp" width="440" height="956" alt="Fixing how one word is read" loading="lazy"></div>
+            <p>The reading goes into a dictionary that works across your scripts. Teach it a company or a person&#x27;s name once and it remembers. If a word is read differently depending on the sentence, limit it to one script.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/text-to-speech-app/5.webp" width="440" height="956" alt="The dictionary, with words for all scripts and for one" loading="lazy"></div>
+            <p>You can choose the voice, speed, pitch and the pause after each sentence. Lines that start with &quot;Name:&quot; get a separate voice for each person, if your device has enough voices in that language. It can read the other parts while you learn your lines.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/text-to-speech-app/2.webp" width="440" height="956" alt="Choosing the voice, speed, pitch and pauses" loading="lazy"></div>
+            <p>When it&#x27;s ready, tap Make Audio File. You get m4a audio plus subtitles timed to the voice, and you can share both. Listen on your commute to learn it by heart, or bring it into your video editor.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/text-to-speech-app/4.webp" width="440" height="956" alt="Finished audio files listed by script" loading="lazy"></div>
+            <h2>No photos, and only the voices you have</h2>
+            <p>It can&#x27;t read text inside photos or PDFs made only of images. It can&#x27;t open web pages either, so copy the text over. Files can be up to 10 MB.</p>
+            <p>It uses the voices on your device, so don&#x27;t expect a professional narrator every time. You can add more voices in the device settings. If you plan to publish the audio or use it for work, check the terms for the voice first.</p>
+            <p>Keep the app open while it makes a file. If you switch to another app, it pauses until you come back.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/text-to-speech-app/3.webp" width="440" height="956" alt="Making a file, 4 of 6 sentences done" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Yomigoe free?</dt><dd>No. It&#x27;s a one-time purchase of 400 yen, with no ads and no subscription.</dd>
+                <dt>Which languages can it read?</dt><dd>It picks a voice on your device that matches the text. English, Japanese, Chinese, Korean, German, Spanish and others work.</dd>
+                <dt>Can it handle long text?</dt><dd>Yes, as long as you keep the app open. It voices one sentence at a time and joins them. If you switch apps it pauses, then carries on when you return.</dd>
+                <dt>Is my text sent anywhere?</dt><dd>No. The voice is made on your device and the app doesn&#x27;t use the network.</dd>
+                <dt>Can I add a pause?</dt><dd>Yes. Use Insert a pause and choose 0.5, 1, 2 or 3 seconds. It goes in at the cursor.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, on Google Play for Android 10 or later. It&#x27;s a separate purchase, also 400 yen once, and scripts don&#x27;t sync with the iPhone version.</dd>
+            </dl>
+            <p>Got something to say tomorrow? Have it read to you once before bed. Better to meet &quot;the the&quot; tonight 🎙️</p>
+            <div class="guide-notes">Features of Yomigoe were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
