@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/times-tables-practice-app.json から作る。直すのは JSON のほう -->
+    <title>九九の練習アプリ「くくみん」遅い段がひと目で分かる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="九九の練習アプリ「くくみん」を、作った本人が紹介します。60秒で何問答えられるかをはかり、どの段が遅いかを色で見せます。穴あきや割り算もできます。九九の読み上げはありません。500円の買い切り、広告なしです。">
+    <meta name="title-en" content="Kukumin: A 60-Second Times Tables App - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="The developer introduces Kukumin, a times tables app. Answer as many as you can in 60 seconds and see which tables are slow, up to 12 x 12. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/times-tables-practice-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="九九の練習アプリ「くくみん」遅い段がひと目で分かる">
+    <meta property="og:description" content="九九の練習アプリ「くくみん」を、作った本人が紹介します。60秒で何問答えられるかをはかり、どの段が遅いかを色で見せます。穴あきや割り算もできます。九九の読み上げはありません。500円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/times-tables-practice-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/times-tables-practice-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/times-tables-practice-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "九九の練習アプリ「くくみん」遅い段がひと目で分かる",
+      "description": "九九の練習アプリ「くくみん」を、作った本人が紹介します。60秒で何問答えられるかをはかり、どの段が遅いかを色で見せます。穴あきや割り算もできます。九九の読み上げはありません。500円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/times-tables-practice-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/times-tables-practice-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "くくみん",
+          "url": "https://apps.apple.com/jp/app/id6846397590",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "くくみん",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://apps.apple.com/jp/app/id6846397590",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "九九の練習アプリ「くくみん」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。500円の買い切りで、広告も追加の課金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1つの段だけ練習できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。7の段だけ、7と8の段だけ、のように選べます。段位がつくのは、全部の段を選んだ時だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "何年生から使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "九九は小学2年生で習うので、ひととおり言えるようになったころからがちょうどよいです。上の学年の復習や、大人の頭の体操にも使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットにつながっていなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。記録も端末の中だけに残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "きょうだいで1台を使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。名前を4人まで登録できて、記録は別々に残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "くくみんはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "九九の練習アプリ「くくみん」遅い段がひと目で分かる",
+          "item": "https://tsuzukit.com/blog/posts/times-tables-practice-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">九九の練習アプリ「くくみん」遅い段がひと目で分かる</span><span class="i18n-en">Kukumin: A 60-Second Times Tables App</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/times-tables-practice-app.webp" width="1200" height="800" alt="大きなストップウォッチを持ち上げるキャラクター" data-en-alt="The character holding up a huge stopwatch" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>くくみんは、60秒で九九を何問答えられるかをはかるアプリです。どの段が速くて、どの段が遅いかが色と秒数で分かります。穴あきの問題、割り算、12×12までの問題もあります。九九の読み上げや覚え方の説明はありません。500円の買い切り、広告なし。iOS 26.1以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。くくみんの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>7の段で、声が小さくなる</h2>
+            <p>お風呂から九九が聞こえてきます。2の段は元気です。5の段は、ほとんど歌です。それが7の段に入ったあたりで、急に声が小さくなります。「しちろく」のあとに、長いシャワーの音。</p>
+            <p>全部言えるようになっても、すぐに出てくる段と、少し考える段があります。横で聞いていると、どちらも「言えた」になってしまうんですよね。どこで止まっているのかは、なかなか見えません。</p>
+            <h2>60秒はかると、遅い段が見えてくる</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/25/be/8f/25be8fc3-dbd7-9e9f-063d-2628a39cb307/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">くくみん</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6846397590" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>くくみんは、1回60秒です。3、2、1のあとに問題が出るので、数字を打って答えます。宿題の前でも、夕ごはんができるまでの間でも、1分なら始められます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/times-tables-practice-app/1.webp" width="440" height="956" alt="くくみんのホーム画面。段ごとの速さが色で並ぶ" loading="lazy"></div>
+            <p>決定のボタンはありません。答えの数字を打ち終わると、すぐに丸かばつかが付いて、次の問題が出ます。分からない時はパスができます。パスはまちがいの数に入りますが、答えがすぐ画面に出ます。まちがえた問題は、終わったあとにも8問まで見返せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/times-tables-practice-app/2.webp" width="440" height="956" alt="5×2の問題と数字のボタンが出た画面" loading="lazy"></div>
+            <p>60秒が終わると、正解した数が大きく出ます。全部の段でやった時は、段位もつきます。初段は5問、八段は40問、いちばん上の名人は45問です。まちがいが多いと1つ下がるので、あわてて連打しても名人にはなれません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/times-tables-practice-app/3.webp" width="440" height="956" alt="43問正解で八段になった結果の画面" loading="lazy"></div>
+            <p>いちばん見てほしいのは、記録の画面です。横の1列が1つの段で、1の段から9の段まで縦に並びます。緑は速い、黄色はふつう、赤は遅い。四角の1つずつが九九の1問なので、7の段の中でも、どこで止まるのかまで分かります。右の数字は、答えるまでの平均の秒数です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/times-tables-practice-app/4.webp" width="440" height="956" alt="段ごとの速さの表と、日ごとの最高の正解数のグラフ" loading="lazy"></div>
+            <p>赤い段が見つかったら、その段だけを選んで60秒やってみてください。前より速くなった段には、緑の上向きの矢印がつきます。遅くなった段は、赤い下向きです。「もっと練習しなさい」と言うより、緑の矢印を1つ増やそうと言うほうが、たぶん家の中が平和です。</p>
+            <p>慣れてきたら、7×？=56のような穴あきや、56÷7のような割り算もできます。12×12までの問題もあります。</p>
+            <p>記録は4人まで分けられます。きょうだいで使っても混ざりません。枠が余ったら、大人の名前も入れて、お正月にいっしょにやってみてください。大人は6×8のあたりで、だいたい静かになります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/times-tables-practice-app/5.webp" width="440" height="956" alt="最初に名前と範囲を決める画面" loading="lazy"></div>
+            <h2>はじめて覚える時は、先に声で</h2>
+            <p>くくみんは、「しちろく、しじゅうに」のような唱え方を教えるアプリではありません。読み上げもないので、はじめて覚える時は、教科書や九九の表といっしょに声に出してください。ひととおり言えるようになってからが、くくみんの出番です。</p>
+            <p>答えの最後の数字を打つと、その場で採点します。押しまちがえても、その問題には戻れません。計測の途中でほかのアプリに移ると、その回は記録に入りません。くやしいですが、もう1回やっても60秒です。</p>
+            <p>音は鳴りません。iPhoneなら、答えた時に短く震えるだけです。電車の中でも、まわりを気にせず使えます。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>九九の練習アプリ「くくみん」は無料ですか？</dt><dd>無料ではありません。500円の買い切りで、広告も追加の課金もありません。</dd>
+                <dt>1つの段だけ練習できますか？</dt><dd>できます。7の段だけ、7と8の段だけ、のように選べます。段位がつくのは、全部の段を選んだ時だけです。</dd>
+                <dt>何年生から使えますか？</dt><dd>九九は小学2年生で習うので、ひととおり言えるようになったころからがちょうどよいです。上の学年の復習や、大人の頭の体操にも使えます。</dd>
+                <dt>ネットにつながっていなくても使えますか？</dt><dd>使えます。記録も端末の中だけに残ります。</dd>
+                <dt>きょうだいで1台を使えますか？</dt><dd>使えます。名前を4人まで登録できて、記録は別々に残ります。</dd>
+                <dt>くくみんはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>お風呂の7の段が元気になったら、たぶん緑の矢印も増えています。のぼせる前に、上がってもらってください🛁</p>
+            <div class="guide-notes">くくみんの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Kukumin counts how many multiplication facts you can answer in 60 seconds, then shows which tables are quick and which are slow. It also has missing-number and division questions, up to 12 x 12. It does not teach the tables from scratch. A one-time purchase of 500 yen, no ads. Needs iOS 26.1 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kukumin.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>Everything is fine until the sevens</h2>
+            <p>Someone is reciting times tables in the bath. The twos are loud. The fives are practically a song. Then the sevens begin, and the voice gets quiet. &quot;Seven sixes are...&quot; followed by a very long shower.</p>
+            <p>Even when a child knows them all, some come instantly and some take a moment. Listening from the next room, both count as &quot;got it&quot;, and it is hard to tell where the slow ones are.</p>
+            <h2>Sixty seconds, and the slow ones show up</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/25/be/8f/25be8fc3-dbd7-9e9f-063d-2628a39cb307/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kukumin</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6846397590" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>One round of Kukumin takes 60 seconds. After 3, 2, 1, the questions start and you type the answers. Before homework, or while dinner is in the oven, there is always a minute.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/times-tables-practice-app/1.webp" width="440" height="956" alt="The home screen, with each table&#x27;s speed in color" loading="lazy"></div>
+            <p>There is no Enter key. Type the last digit and it is checked at once, then the next question appears. If you are stuck, tap Pass. It counts as a miss, but the answer appears right away, and up to eight misses are listed at the end.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/times-tables-practice-app/2.webp" width="440" height="956" alt="A question and the number keys" loading="lazy"></div>
+            <p>When time is up, your score fills the screen. Play with every table selected and you also get a rank. Level 1 takes 5 correct answers, Level 8 takes 40, and Master takes 45. Too many misses drops you one rank, so mashing the keys will not make you a Master.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/times-tables-practice-app/3.webp" width="440" height="956" alt="A result of 43 correct, Level 8" loading="lazy"></div>
+            <p>The screen I most want you to see is the records. Each row is one table, and each square is one fact. Green is quick, yellow is steady, red is slow. So you can see not only that the sevens are slow, but which of the sevens. The number on the right is the average time in seconds.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/times-tables-practice-app/4.webp" width="440" height="956" alt="The speed chart and the daily best scores" loading="lazy"></div>
+            <p>Found a red row? Select just that table and play a round. A table that got faster gets a green arrow pointing up, and a slower one gets a red arrow pointing down. &quot;Let&#x27;s earn one more green arrow&quot; makes for a more peaceful home than &quot;Practice more.&quot;</p>
+            <p>When it gets easy, try missing numbers like 7 × ? = 56, or division like 56 ÷ 7. You can also go up to 12 × 12.</p>
+            <p>Up to four people can keep separate records, so siblings do not get mixed up. If there is a spot left, add a parent. Grown-ups tend to go quiet around 6 × 8.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/times-tables-practice-app/5.webp" width="440" height="956" alt="Choosing a name and the range at the start" loading="lazy"></div>
+            <h2>Learn them out loud first</h2>
+            <p>Kukumin does not teach the tables from the beginning, and it does not read them aloud. Learn them first with a book or a chart, out loud. Kukumin comes in after that, when it is time to get quick.</p>
+            <p>The answer is checked the moment you type the last digit, so a slip of the finger cannot be taken back. If you leave the app during a round, that round is not recorded. Annoying, but another try is only 60 seconds.</p>
+            <p>There is no sound, only a short vibration on iPhone, so it is fine on a train.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Kukumin free?</dt><dd>No. It is a one-time purchase of 500 yen, with no ads and nothing more to buy.</dd>
+                <dt>Can I practice just one table?</dt><dd>Yes. Pick one table or several. Ranks are given only when every table is selected.</dd>
+                <dt>What age is it for?</dt><dd>It suits children who have learned the tables and want to get faster. Adults can use it as a quick warm-up too.</dd>
+                <dt>Does it work offline?</dt><dd>Yes. Records stay on the device.</dd>
+                <dt>Can siblings share one device?</dt><dd>Yes. Add up to four names, each with its own records.</dd>
+                <dt>Is there an Android version of Kukumin?</dt><dd>It is only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>When the sevens in the bath get loud again, there is probably a new green arrow too. Just get your kid out of the tub before those fingers turn to prunes 🛁</p>
+            <div class="guide-notes">Features of Kukumin were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

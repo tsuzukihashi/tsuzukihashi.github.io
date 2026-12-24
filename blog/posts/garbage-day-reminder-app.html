@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/garbage-day-reminder-app.json から作る。直すのは JSON のほう -->
+    <title>ゴミ出しアプリ「出し日」今日が何のごみの日かすぐ分かる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ゴミ出しアプリ「出し日」を、作った本人が紹介します。次に出すごみがホーム画面やロック画面に出ます。第2・第4水曜や隔週にも対応し、通知もできます。収集日は自分で入れます。150円の買い切り、広告なしです。">
+    <meta name="title-en" content="Dashibi: A Garbage Day Reminder App With Widgets - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="The developer introduces Dashibi, a garbage day reminder app. Enter your pickup days and see what goes out next on your Home or Lock Screen, with reminders. 150 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/garbage-day-reminder-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ゴミ出しアプリ「出し日」今日が何のごみの日かすぐ分かる">
+    <meta property="og:description" content="ゴミ出しアプリ「出し日」を、作った本人が紹介します。次に出すごみがホーム画面やロック画面に出ます。第2・第4水曜や隔週にも対応し、通知もできます。収集日は自分で入れます。150円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/garbage-day-reminder-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/garbage-day-reminder-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/garbage-day-reminder-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ゴミ出しアプリ「出し日」今日が何のごみの日かすぐ分かる",
+      "description": "ゴミ出しアプリ「出し日」を、作った本人が紹介します。次に出すごみがホーム画面やロック画面に出ます。第2・第4水曜や隔週にも対応し、通知もできます。収集日は自分で入れます。150円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/garbage-day-reminder-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/garbage-day-reminder-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "出し日",
+          "url": "https://apps.apple.com/jp/app/id6845305396",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "出し日",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6845305396",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ゴミ出しアプリ「出し日」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。150円の買い切りで、広告も追加の課金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "住所を入れると収集日が出ますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "出ません。お住まいの町の収集カレンダーを見ながら、自分で曜日を入れてください。日本の分別に合わせたひな形があります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ごみの種類はいくつまで入れられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "数の決まりはありません。名前、絵、色も自分で決められます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "通知が来ないことはありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "通知は50回分ずつ先に用意していて、アプリを開くと足されます。何か月も開かないと止まることがあるので、たまに開いてください。iPhoneの設定で通知を切っている時も届きません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Siriで聞けますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "聞けます。「出し日で明日のごみを教えて」と話しかけてください。ショートカットからも使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "出し日はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ゴミ出しアプリ「出し日」今日が何のごみの日かすぐ分かる",
+          "item": "https://tsuzukit.com/blog/posts/garbage-day-reminder-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ゴミ出しアプリ「出し日」今日が何のごみの日かすぐ分かる</span><span class="i18n-en">Dashibi: A Garbage Day Reminder App With Widgets</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/garbage-day-reminder-app.webp" width="1200" height="800" alt="朝の道でごみ袋を持つキャラクターと、塀の上のネコ" data-en-alt="The character carrying a garbage bag in the morning, with a cat on a wall" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>出し日は、次に出すごみをホーム画面やロック画面に出すアプリです。毎週、隔週、第2・第4水曜のような決め方ができて、前の夜か当日の朝に通知もします。市区町村の収集日は入っていないので、最初に自分で入れてください。150円の買い切り、広告なし。iOS 26以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。出し日の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>「今日、何の日？」と聞かれる朝</h2>
+            <p>朝、家族に「今日、何の日だっけ」と聞かれて、一瞬、身がまえます。結婚記念日か、誰かの誕生日か。答えは、プラスチックの日でした。</p>
+            <p>燃えるごみは覚えています。毎週2回も来るからです。困るのは「第2・第4水曜」のほう。今日は水曜。でも、何回目の水曜でしょう。冷蔵庫に貼った収集カレンダーまで歩いて、指で数えることになります。片手にはもう、ごみ袋があります。</p>
+            <h2>次に出すごみが、ホーム画面に出る</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/12/e0/1f/12e01ff2-8a9d-2370-cd22-9c891f33cd92/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">出し日</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845305396" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>出し日に収集日を入れておくと、次に何を出すかがいつも見えるようになります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/garbage-day-reminder-app/1.webp" width="440" height="956" alt="出し日の予定の画面。明日のごみと月のカレンダー" loading="lazy"></div>
+            <p>ホーム画面に置くウィジェットは、小、中、大の3つです。午前中は今日の分を、昼を過ぎると次の収集日を見せます。夜に見れば、もう明日の話になっています。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/garbage-day-reminder-app/2.webp" width="440" height="956" alt="ホーム画面に置いた小・中・大のウィジェット" loading="lazy"></div>
+            <p>ロック画面にも置けます。スマホを取り出すだけで分かるので、玄関でごみ袋を持ったままでも見られます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/garbage-day-reminder-app/3.webp" width="440" height="956" alt="ロック画面に出た明日のごみ" loading="lazy"></div>
+            <p>収集日は、ごみの種類ごとに決めます。毎週火曜と金曜、隔週、第2・第4水曜、最後の金曜。だいたいの決め方はこれで入ります。日本の分別に合わせたひな形があるので、曜日だけ直せば早く終わります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/garbage-day-reminder-app/4.webp" width="440" height="956" alt="ごみの種類ごとに収集日が並んだ画面" loading="lazy"></div>
+            <p>曜日を選ぶと、これからの日付がその場で並びます。冷蔵庫のカレンダーと見くらべて、合っていれば設定は終わりです。指で水曜を数えるのも、これで最後です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/garbage-day-reminder-app/5.webp" width="440" height="956" alt="種類の編集画面。下にこれからの日付が並ぶ" loading="lazy"></div>
+            <p>出し終えたら、ウィジェットの丸を押すとチェックが付きます。「もう出した？」と聞かれても、これで自信を持って答えられます。チェックが付くのはその端末だけで、家族のスマホには出ません。丸を押せるのは中と大のウィジェットです。小さいウィジェットは見るだけになります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/garbage-day-reminder-app/6.webp" width="440" height="956" alt="ウィジェットの見本が並んだ画面" loading="lazy"></div>
+            <p>見るだけでは不安な人は、通知も使えます。前の日の夜か当日の朝のどちらかを選ぶと、収集のある日ごとに1回、決めた時刻に届きます。先にチェックを付けても、通知は届きます。何か月もアプリを開かないと止まることがあるので、たまに顔を見せてください。</p>
+            <h2>お住まいの町のルールは入っていません</h2>
+            <p>出し日には、市区町村ごとの収集日は入っていません。住所を入れると自動で出る、というものではないので、最初に収集カレンダーを見ながら自分で入れてください。祝日に収集があるかどうかも、アプリには分かりません。</p>
+            <p>年末年始の休みは、設定にスイッチがあります。最初はオフで、オンにすると12月29日から1月3日までが収集なしになります。この日付は変えられません。町の休みが違う時は、スイッチはオフのままにして、予定の画面で休みの日だけを1日ずつ収集なしにしてください。オンにすると、29日や30日に収集がある町でも、その日の予定が出なくなってしまいます。</p>
+            <p>収集なしは、その日の全部の種類が対象です。古紙だけ休み、という日は作れません。休んだ分を別の日へ移すこともできないんです。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ゴミ出しアプリ「出し日」は無料ですか？</dt><dd>無料ではありません。150円の買い切りで、広告も追加の課金もありません。</dd>
+                <dt>住所を入れると収集日が出ますか？</dt><dd>出ません。お住まいの町の収集カレンダーを見ながら、自分で曜日を入れてください。日本の分別に合わせたひな形があります。</dd>
+                <dt>ごみの種類はいくつまで入れられますか？</dt><dd>数の決まりはありません。名前、絵、色も自分で決められます。</dd>
+                <dt>通知が来ないことはありますか？</dt><dd>通知は50回分ずつ先に用意していて、アプリを開くと足されます。何か月も開かないと止まることがあるので、たまに開いてください。iPhoneの設定で通知を切っている時も届きません。</dd>
+                <dt>Siriで聞けますか？</dt><dd>聞けます。「出し日で明日のごみを教えて」と話しかけてください。ショートカットからも使えます。</dd>
+                <dt>出し日はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>これで「今日、何の日？」には、すぐ答えられます。本当に記念日だった時のことは、出し日にもどうにもできません🗑️</p>
+            <div class="guide-notes">出し日の機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Dashibi shows the next trash to put out on your Home and Lock Screen. It handles weekly, every-other-week and 2nd-and-4th-Wednesday pickups, and can remind you the evening before or that morning. You enter your own pickup days. A one-time purchase of 150 yen, no ads. Needs iOS 26 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Dashibi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>&quot;What day is it today?&quot;</h2>
+            <p>&quot;What day is it today?&quot; someone asks at breakfast, and you freeze. An anniversary? A birthday? No. It is plastics day.</p>
+            <p>Regular trash is easy, it comes around all the time. The trouble is the one on the 2nd and 4th Wednesday. Today is a Wednesday, but which one? So you walk to the calendar on the fridge and count with one finger, bag already in the other hand.</p>
+            <h2>What goes out next, on your Home Screen</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/12/e0/1f/12e01ff2-8a9d-2370-cd22-9c891f33cd92/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Dashibi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845305396" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Enter your pickup days once, and Dashibi keeps the next one in view.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/garbage-day-reminder-app/1.webp" width="440" height="956" alt="The schedule, with tomorrow&#x27;s trash and a calendar" loading="lazy"></div>
+            <p>There are small, medium and large Home Screen widgets. In the morning they show today&#x27;s pickup, and from noon they move on to the next one. By evening you are already looking at tomorrow.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/garbage-day-reminder-app/2.webp" width="440" height="956" alt="Small, medium and large widgets on the Home Screen" loading="lazy"></div>
+            <p>It fits on the Lock Screen too, so a glance is enough, even at the front door with a bag in your hand.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/garbage-day-reminder-app/3.webp" width="440" height="956" alt="Tomorrow&#x27;s trash on the Lock Screen" loading="lazy"></div>
+            <p>You set the days for each type of trash: every Tuesday and Friday, every other week, the 2nd and 4th Wednesday, or the last Friday of the month. There is a template with weekly trash and every-other-week recycling, so you may only need to fix the days.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/garbage-day-reminder-app/4.webp" width="440" height="956" alt="The list of trash types and their days" loading="lazy"></div>
+            <p>As you choose, the coming dates appear below. Compare them with the calendar on the fridge, and if they match you are done. That is the last time you count Wednesdays on your fingers.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/garbage-day-reminder-app/5.webp" width="440" height="956" alt="Editing a type, with the coming dates below" loading="lazy"></div>
+            <p>Once it is out, tap the circle on the widget to check it off. Next time someone asks &quot;Did you take it out?&quot;, you can answer with confidence. The check stays on your device and does not show up on anyone else&#x27;s phone. The circles are on the medium and large widgets. The small one is for looking only.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/garbage-day-reminder-app/6.webp" width="440" height="956" alt="Widget samples inside the app" loading="lazy"></div>
+            <p>If a widget is not enough, turn on reminders. You get one for each pickup day, either the evening before or that morning, at the time you set. It comes even if you have already checked the trash off. Open the app now and then, because reminders can run out after a few months without a visit.</p>
+            <h2>It does not know your town</h2>
+            <p>Dashibi has no list of local pickup schedules. There is no typing in an address and being done, so please enter your days from your local calendar. It does not know which holidays change your pickup either.</p>
+            <p>There is a switch for the Japanese year-end break, December 29 to January 3. It is off at first, and the dates cannot be changed. If your town still collects on any of those days, leave the switch off. Any day your truck skips can be marked as no collection on the schedule.</p>
+            <p>No collection covers every type that day, so you cannot cancel just the paper. You also cannot move a pickup to another day.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Dashibi free?</dt><dd>No. It is a one-time purchase of 150 yen, with no ads and nothing more to buy.</dd>
+                <dt>Does it find my pickup days from my address?</dt><dd>No. You enter the days yourself, starting from a template if you like.</dd>
+                <dt>How many types of trash can I add?</dt><dd>There is no set limit. You choose the name, icon and color of each.</dd>
+                <dt>Can reminders stop coming?</dt><dd>The app prepares up to 50 reminders ahead and adds more when you open it. If you do not open it for months they can run out, so look in now and then. They also will not arrive if notifications are off in Settings.</dd>
+                <dt>Can I ask Siri?</dt><dd>Yes. Try &quot;What is out tomorrow in Dashibi?&quot; It also works in Shortcuts.</dd>
+                <dt>Is there an Android version of Dashibi?</dt><dd>It is only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Now you can answer &quot;What day is it today?&quot; right away. If it really was your anniversary, Dashibi cannot help you 🗑️</p>
+            <div class="guide-notes">Features of Dashibi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
