@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/visual-schedule-app.json から作る。直すのは JSON のほう -->
+    <title>絵カードアプリ「いまつぎ」朝のしたくを順番に見せる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="絵カードで朝のしたくや寝る前の順番を見せるアプリ「いまつぎ」。カードは36枚入りで、家の靴やコップの写真でも作れます。印刷もできます。残り時間は減っていく円で、音は鳴りません。1,300円の買い切り、広告なしです。">
+    <meta name="title-en" content="Imatsugi: A Visual Schedule App for Now, Next and After - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Imatsugi shows a child what is now, what is next and what comes after, with 36 picture cards plus your own photos. Time left is a silent, shrinking circle. Boards can be printed. 1,300 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/visual-schedule-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="絵カードアプリ「いまつぎ」朝のしたくを順番に見せる">
+    <meta property="og:description" content="絵カードで朝のしたくや寝る前の順番を見せるアプリ「いまつぎ」。カードは36枚入りで、家の靴やコップの写真でも作れます。印刷もできます。残り時間は減っていく円で、音は鳴りません。1,300円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/visual-schedule-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/visual-schedule-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/visual-schedule-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "絵カードアプリ「いまつぎ」朝のしたくを順番に見せる",
+      "description": "絵カードで朝のしたくや寝る前の順番を見せるアプリ「いまつぎ」。カードは36枚入りで、家の靴やコップの写真でも作れます。印刷もできます。残り時間は減っていく円で、音は鳴りません。1,300円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/visual-schedule-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/visual-schedule-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "いまつぎ",
+          "url": "https://apps.apple.com/jp/app/id6846434137",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "いまつぎ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://apps.apple.com/jp/app/id6846434137",
+      "offers": {
+        "@type": "Offer",
+        "price": "1300",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "絵カードアプリ「いまつぎ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。1,300円の買い切りで、広告も月額料金もありません。カードも板も、追加の料金なしで使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "何歳から使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "年齢の決まりはありません。幼児から小学生くらいの子が見ることを考えて作りました。字が読めなくても、絵と減っていく円で伝わるようにしています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "子どもの写真はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。写真と板は端末の中だけに残ります。そのぶん、家のiPadとスマホで板を共有することもできません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "病院の待ち時間にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。音が鳴らず、通信もいりません。びょういんのひな形には、まつのカードが10分で入っています。待ち時間は読めないので、時間なしに変えておくのもおすすめです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "絵カードは印刷できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。3つの枠がある紙と、切り抜くカードがA4のPDFになります。自分の写真で作ったカードも印刷できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "いまつぎはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "絵カードアプリ「いまつぎ」朝のしたくを順番に見せる",
+          "item": "https://tsuzukit.com/blog/posts/visual-schedule-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">絵カードアプリ「いまつぎ」朝のしたくを順番に見せる</span><span class="i18n-en">Imatsugi: A Visual Schedule App for Now, Next and After</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/visual-schedule-app.webp" width="1200" height="800" alt="赤い靴の絵が描かれた大きなカードを持つキャラクター" data-en-alt="The character holding up a big card with a picture of red shoes" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>いまつぎは、することの順番を絵カードで見せるアプリです。組み込みのカードが36枚あり、自分の写真でも作れます。子どもが押すとめくれて、次が出ます。残り時間は減っていく円で見せ、音は鳴りません。印刷もできます。気持ちを伝えるためのカードではなく、読み上げもありません。1,300円の買い切り、広告なし。iOS 26.1以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。いまつぎの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>「くつ、はいて」を、絵カードで見せる</h2>
+            <p>朝の玄関です。「くつ、はいて」と言いました。返事はあります。30秒後、子どもは床に寝そべって、くつではなく靴箱の下をのぞいています。何かいるみたいです。</p>
+            <p>「くつ、はいて」の7回目は、言うほうもつらいですよね。声は出したそばから消えてしまいます。そこで、言ったことが消えずに残るように、絵で置いておくアプリを作りました。</p>
+            <h2>絵カードを並べるのは大人、めくるのは子ども</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8d/21/fc/8d21fc99-a8e1-1595-2b4b-066364d8db6a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">いまつぎ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6846434137" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>いまつぎでは、順番に並べたカードのまとまりを「板」と呼びます。朝のしたく、夜のしたく、おでかけ、びょういん、帰ってからの5つは、ひな形があります。まずはひな形を選んで、うちではやらないことを消すのが早いです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/visual-schedule-app/2.webp" width="440" height="956" alt="朝のしたくと夜のしたくとおでかけの板が並んだ画面" loading="lazy"></div>
+            <p>カードは最初から36枚入っています。ただ、絵の靴を見ても、自分の靴のことだと結びつきにくい子もいます。そういう時は、うちの玄関にあるあの靴を写真に撮って、そのままカードにしてください。使えるのは写真アプリに入っている写真で、まんなかが四角く切り取られます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/visual-schedule-app/4.webp" width="440" height="956" alt="自分の写真のカードと、組み込みの絵カードが並ぶ画面" loading="lazy"></div>
+            <p>手順は12枚まで。1枚ごとに、1分から60分までの時間を付けられます。付けなくてもかまいません。最後に「おわったら」のカードも1枚置けます。あそぶ、おやつ、テレビなど、楽しみにしていることを選んでください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/visual-schedule-app/1.webp" width="440" height="956" alt="着替え5分、朝ごはん15分と並んだ板の編集画面" loading="lazy"></div>
+            <p>組めたら「みせる」を押して、画面を子どもに渡します。大きな「いま」の下に、「つぎ」と「おわったら」が小さく並びます。残り時間は、減っていく円で見えます。時間が来てもアラームは鳴りません。カードのふちが光り、iPhoneなら軽く振動します。勝手に次へ進むこともありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/visual-schedule-app/0.webp" width="440" height="956" alt="いまのカードに着替え、下につぎの朝ごはんとおわったらのあそぶが出た画面" loading="lazy"></div>
+            <p>終わったら、子どもが自分でカードを押します。くるっとめくれて、次のカードが出ます。おわったらのカードを置いた板なら、最後にそれが大きく出て「よくできました！」。靴箱の下は、帰ってきてから2人でゆっくり調べましょう。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/visual-schedule-app/3.webp" width="440" height="956" alt="最後にあそぶのカードと、よくできましたの文字が出た画面" loading="lazy"></div>
+            <p>スマホを渡したくない時は、印刷もできます。いま・つぎ・おわったらの3つの枠がある紙と、切り抜いて使うカードがPDFになります。冷蔵庫にマグネットで留めて、終わったらカードを次のものに替えていく使い方です。</p>
+            <h2>できないことと、先に知っておいてほしいこと</h2>
+            <p>いまつぎは、予定を見せるための道具です。診断や治療のためのものではなく、これで支度が早くなるとも約束できません。合う見せ方は、その子によってちがいます。園や学校、通っている先生のやり方があるなら、それに合わせてカードを選んでください。</p>
+            <p>子どもが「ちょうだい」や「いや」を伝えるためのカードは入っていません。カードの言葉を声で読み上げる機能もないので、横で一緒に読んであげてください。</p>
+            <p>戻る、やめるのボタンは、左上の錠を長押しすると出ます。ただし、アプリそのものを閉じるのは防げません。ほかのアプリへ旅立ってしまう子には、iPhoneの設定にある「アクセスガイド」が使えます。</p>
+            <p>途中で予定が変わったら、いったんやめて板を直します。その時は1枚目からの見せ直しになります。終わったカードをぱたぱたとめくって、追いついてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>絵カードアプリ「いまつぎ」は無料ですか？</dt><dd>無料ではありません。1,300円の買い切りで、広告も月額料金もありません。カードも板も、追加の料金なしで使えます。</dd>
+                <dt>何歳から使えますか？</dt><dd>年齢の決まりはありません。幼児から小学生くらいの子が見ることを考えて作りました。字が読めなくても、絵と減っていく円で伝わるようにしています。</dd>
+                <dt>子どもの写真はどこかに送られますか？</dt><dd>送りません。写真と板は端末の中だけに残ります。そのぶん、家のiPadとスマホで板を共有することもできません。</dd>
+                <dt>病院の待ち時間にも使えますか？</dt><dd>使えます。音が鳴らず、通信もいりません。びょういんのひな形には、まつのカードが10分で入っています。待ち時間は読めないので、時間なしに変えておくのもおすすめです。</dd>
+                <dt>絵カードは印刷できますか？</dt><dd>できます。3つの枠がある紙と、切り抜くカードがA4のPDFになります。自分の写真で作ったカードも印刷できます。</dd>
+                <dt>いまつぎはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは朝のしたくのひな形から、3枚だけ残して試してみてください。1枚目が「くつ」でも、もちろん大丈夫です👟</p>
+            <div class="guide-notes">いまつぎの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Imatsugi shows the order of things to do with picture cards. It has 36 built-in cards, and you can make more from your own photos. Your child taps a card and the next one appears. Time left is a silent, shrinking circle. Cards can be printed. It isn&#x27;t a communication board and doesn&#x27;t read cards aloud. 1,300 yen once, no ads. Needs iOS 26.1 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Imatsugi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>Shoes on, take seven</h2>
+            <p>It is morning, by the front door. You said &quot;shoes on&quot;. You even got an answer. Thirty seconds later your child is lying on the floor, looking under the shoe cabinet. Apparently something lives there.</p>
+            <p>Saying it the seventh time is no fun for you either. Spoken words vanish as soon as they are out. So I made an app that leaves them there, as a picture.</p>
+            <h2>You line up the cards, your child flips them</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8d/21/fc/8d21fc99-a8e1-1595-2b4b-066364d8db6a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Imatsugi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6846434137" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>A set of cards in order is called a board. There are five templates: morning, evening, going out, clinic visit and after school. The quickest start is to pick one and delete whatever your family does not do.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/visual-schedule-app/2.webp" width="440" height="956" alt="Boards for the morning, the evening and going out" loading="lazy"></div>
+            <p>There are 36 cards built in. Still, some children do not connect a drawing of shoes with their own shoes. In that case, take a photo of the actual pair by your door and turn it into a card. The app uses photos from your library and crops the middle into a square.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/visual-schedule-app/4.webp" width="440" height="956" alt="Cards made from photos, next to the built-in ones" loading="lazy"></div>
+            <p>A board holds up to 12 steps. Each can have a time from 1 to 60 minutes, or none. At the end you can add one card for &quot;When done&quot;: play, a snack, TV, or whatever they are looking forward to.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/visual-schedule-app/1.webp" width="440" height="956" alt="Editing a board: get dressed 5 min, breakfast 15 min" loading="lazy"></div>
+            <p>Then press Show and hand over the screen. Now is big, with Next and When done small below it. Time left is a circle that shrinks. When it runs out there is no alarm. The edge of the card glows, and an iPhone gives a small buzz. It never moves on by itself.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/visual-schedule-app/0.webp" width="440" height="956" alt="Get dressed as Now, with breakfast next and play when done" loading="lazy"></div>
+            <p>When a step is done, your child taps the card. It flips over and the next one arrives. If you added a card for when it&#x27;s all done, it fills the screen at the end with &quot;Great job!&quot; You can look under the shoe cabinet together when you get home.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/visual-schedule-app/3.webp" width="440" height="956" alt="The last card, play, with the words Great job" loading="lazy"></div>
+            <p>If you would rather not hand over a phone, print it. You get a PDF with a sheet of three boxes, Now, Next and When done, plus the cards to cut out. Put it on the fridge with magnets and swap the cards as you go.</p>
+            <h2>What it does not do</h2>
+            <p>Imatsugi is a tool for showing a plan. It does not diagnose or treat anything, and I cannot promise faster mornings. What works differs from child to child. If a teacher or therapist already uses a certain way, pick your cards to match it.</p>
+            <p>There are no cards for a child to say things like &quot;please&quot; or &quot;no&quot;, and the app doesn&#x27;t read cards aloud, so read them together.</p>
+            <p>Going back or stopping needs a long press on the lock in the corner. It cannot stop a child from leaving the app, though. For small explorers, turn on Guided Access in the iPhone settings.</p>
+            <p>If the plan changes halfway, stop, edit the board and show it again. It starts from the first card, so flip through the finished ones to catch up.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Imatsugi free?</dt><dd>No. It is a one-time purchase of 1,300 yen, with no ads and no subscription. All cards and boards are included.</dd>
+                <dt>What age is it for?</dt><dd>There is no set age. I made it with preschool and elementary school children in mind. The pictures and the shrinking circle work without reading.</dd>
+                <dt>Are my photos sent anywhere?</dt><dd>No. Photos and boards stay on the device. That also means boards are not shared between your iPad and your phone.</dd>
+                <dt>Can I use it in a waiting room?</dt><dd>Yes. It is silent and works offline. The clinic template has a Wait card set to 10 minutes. Since clinics run on their own clock, you may want to set it to no time.</dd>
+                <dt>Can I print the cards?</dt><dd>Yes. You get a PDF with the three boxes and the cards to cut out, including the ones made from your own photos.</dd>
+                <dt>Is there an Android version?</dt><dd>It is only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with the morning template and keep just three cards. It&#x27;s fine if the first one is shoes 👟</p>
+            <div class="guide-notes">Features of Imatsugi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
