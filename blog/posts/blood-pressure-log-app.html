@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/blood-pressure-log-app.json から作る。直すのは JSON のほう -->
+    <title>血圧の記録アプリ「はかりどき」診察で見せる表も作れる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="血圧の記録アプリ「はかりどき」を、作った本人が紹介します。朝と晩の血圧を書きとめると、平均の表ができて、診察にPDFで持っていけます。250円の買い切りです。">
+    <meta name="title-en" content="Hakaridoki: A Blood Pressure Log to Show Your Doctor - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="The developer introduces Hakaridoki, a blood pressure log that turns morning and evening readings into a table and PDF for your doctor. A one-time purchase of 250 yen.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/blood-pressure-log-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="血圧の記録アプリ「はかりどき」診察で見せる表も作れる">
+    <meta property="og:description" content="血圧の記録アプリ「はかりどき」を、作った本人が紹介します。朝と晩の血圧を書きとめると、平均の表ができて、診察にPDFで持っていけます。250円の買い切りです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/blood-pressure-log-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/blood-pressure-log-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/blood-pressure-log-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "血圧の記録アプリ「はかりどき」診察で見せる表も作れる",
+      "description": "血圧の記録アプリ「はかりどき」を、作った本人が紹介します。朝と晩の血圧を書きとめると、平均の表ができて、診察にPDFで持っていけます。250円の買い切りです。",
+      "image": "https://tsuzukit.com/assets/images/posts/blood-pressure-log-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/blood-pressure-log-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "はかりどき",
+          "url": "https://apps.apple.com/jp/app/id6835220093",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "はかりどき",
+      "operatingSystem": "iOS",
+      "applicationCategory": "HealthApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220093",
+      "offers": {
+        "@type": "Offer",
+        "price": "250",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "血圧の記録アプリ「はかりどき」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。250円の買い切りで、月々の料金や広告はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "血圧計から自動で入りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "血圧計と直接はつながりません。血圧計のアプリがiPhoneのヘルスケアに記録していれば、設定から読みこめます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録した血圧を、あとから直せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "直せます。書き忘れた分を、日時を選んで足すこともできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "はかりどきはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい、Google Playにあります。この記事の画面と対応OSの説明は、iPhone版のものです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "血圧の記録アプリ「はかりどき」診察で見せる表も作れる",
+          "item": "https://tsuzukit.com/blog/posts/blood-pressure-log-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">血圧の記録アプリ「はかりどき」診察で見せる表も作れる</span><span class="i18n-en">Hakaridoki: A Blood Pressure Log to Show Your Doctor</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/blood-pressure-log-app.webp" width="1200" height="800" alt="朝の食卓で血圧計の横に立つキャラクター" data-en-alt="The character beside a blood pressure monitor at breakfast" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>はかりどきは、家で測った血圧を朝と晩に分けて記録し、平均の表をPDFにするアプリです。iPhoneのヘルスケアに入っている血圧も読みこめます。250円の買い切りで、広告も登録もありません。iPhone版はiOS 26以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。はかりどきの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>測った数字が、家じゅうに散らばる</h2>
+            <p>診察室で「おうちの血圧はどうですか」と聞かれて、「えーと、だいたい、いつもどおりです」。ちゃんと測ってはいるんですよね。数字が冷蔵庫のメモと、カレンダーのすみと、血圧計の中に、分かれて暮らしているだけで。</p>
+            <p>手帳にまとめていても、朝の平均と晩の平均を出すのは自分です。診察の前の晩に電卓をたたくのは、夏休みの最後の日みたいで、ちょっとつらい。</p>
+            <h2>血圧の記録アプリ「はかりどき」でできること</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/10/cf/f3/10cff3ac-8b1c-4140-a5df-36fbdaed3705/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">はかりどき</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220093" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.bloodpressure" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>朝か晩に開くと、その回の入力がいちばん上に出ています。上と下の血圧、脈を入れて、記録するだけ。朝は4時から12時、晩は18時から翌朝の4時まで。0時を過ぎて測っても、前の日の晩に入ります。夜ふかしのことは、だれにも言いません。昼に測った分も残せますが、朝と晩の平均には入りません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/blood-pressure-log-app/1.webp" width="440" height="956" alt="朝の血圧を入れる画面" loading="lazy"></div>
+            <p>手で打つのが面倒な人は、ヘルスケアも見てみてください。血圧計のアプリがiPhoneのヘルスケアに記録しているなら、設定から血圧と体重を読みこめるので、打ち直さずにすみます。</p>
+            <p>1回に2度測る人は、2つとも入れると平均が出ます。ホームには今日の朝と晩、この7日の動きが並びます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/blood-pressure-log-app/2.webp" width="440" height="956" alt="今日の血圧と7日の平均の画面" loading="lazy"></div>
+            <p>診察の日には、診察の表を開いてください。前の診察の日を入れておくと、その次の日から今日までの、朝と晩の平均が並びます。入れていない時は、直近の28日です。7日だけにもできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/blood-pressure-log-app/3.webp" width="440" height="956" alt="朝と晩の平均が並ぶ診察の表" loading="lazy"></div>
+            <p>表はPDFにして、印刷したり送ったりできます。「先生に聞きたいこと」も書いておけて、同じPDFに入ります。診察室のいすに座ったとたんに忘れる質問も、紙が覚えていてくれます。</p>
+            <p>グラフは7日、28日、90日で切りかえられます。オレンジの実線が朝、紺の点線が晩です。横にまっすぐのびる細い線は、自分で入れた目安の数字。主治医に言われた数字があれば入れて、なければ空のままにしておけば線は出ません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/blood-pressure-log-app/4.webp" width="440" height="956" alt="血圧と脈と体重のグラフ" loading="lazy"></div>
+            <p>打ちまちがえた数字は、あとから1回ずつ直せます。消した記録もゴミ箱に30日残ります。測り忘れではなく書き忘れだった分は、日時を選んで足せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/blood-pressure-log-app/5.webp" width="440" height="956" alt="1日分の記録を直す画面" loading="lazy"></div>
+            <p>体重、体温、体脂肪率は、使うものだけ出せます。体温を測らない人が、体温の欄とにらめっこしなくてすみます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/blood-pressure-log-app/6.webp" width="440" height="956" alt="記録する項目と目安の設定" loading="lazy"></div>
+            <p>朝と晩に、測る時間のお知らせも出せます。その回をもう記録していれば、鳴りません。「わかってます、いま測りました」と言い返さなくていいんです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/blood-pressure-log-app/7.webp" width="440" height="956" alt="お知らせとデータの設定" loading="lazy"></div>
+            <h2>血圧の判定はしません。控えは自分で</h2>
+            <p>はかりどきは手帳なので、血圧は測れません。数値を見て「高い」「正常」と言うこともありません。気になる数字があったら、診察の日を待たずに、お医者さんに相談してくださいね。</p>
+            <p>記録はそのスマホの中だけにあって、iCloudにも入りません。スマホがこわれたり、なくしたりすると戻せないので、ときどき設定の「CSVで書き出す」で、控えのファイルを別の場所に取っておいてください。機種変更の時も、そのファイルを新しいスマホで読みこめます。移るのは測った記録とメモだけなので、診察の日や設定は入れ直してくださいね。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>血圧の記録アプリ「はかりどき」は無料ですか？</dt><dd>無料ではありません。250円の買い切りで、月々の料金や広告はありません。</dd>
+                <dt>血圧計から自動で入りますか？</dt><dd>血圧計と直接はつながりません。血圧計のアプリがiPhoneのヘルスケアに記録していれば、設定から読みこめます。</dd>
+                <dt>記録した血圧を、あとから直せますか？</dt><dd>直せます。書き忘れた分を、日時を選んで足すこともできます。</dd>
+                <dt>はかりどきはAndroidでも使えますか？</dt><dd>はい、Google Playにあります。この記事の画面と対応OSの説明は、iPhone版のものです。</dd>
+            </dl>
+            <p>冷蔵庫のメモは、そろそろ買い物リストに返してあげてもよさそうです😇</p>
+            <div class="guide-notes">はかりどきの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Hakaridoki logs home blood pressure by morning and evening and turns the averages into a PDF. It can also read blood pressure from Apple&#x27;s Health app. A one-time purchase of 250 yen, no ads or sign-up. The iPhone version needs iOS 26 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hakaridoki.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>Your readings are all over the house</h2>
+            <p>The doctor asks how your blood pressure is at home, and you say, &quot;Um, about the usual.&quot; You did measure. It is just that the numbers live apart: some on the fridge, some on the calendar, some still inside the monitor.</p>
+            <p>Even with a tidy notebook, the averages are up to you. Doing sums the night before an appointment feels a lot like the last day of summer vacation.</p>
+            <h2>What the Hakaridoki app does</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/10/cf/f3/10cff3ac-8b1c-4140-a5df-36fbdaed3705/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hakaridoki</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220093" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.bloodpressure" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Open it in the morning or evening and that session&#x27;s entry is right at the top. Type the upper and lower numbers and your pulse, and save. Morning runs from 4:00 to 12:00, evening from 18:00 to 4:00. A reading after midnight still counts as the evening before. It will not tell anyone you stayed up. Midday readings are saved too, but do not count toward those averages.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/blood-pressure-log-app/1.webp" width="440" height="956" alt="Entering a morning reading" loading="lazy"></div>
+            <p>Tired of typing? If your monitor&#x27;s app saves to Apple&#x27;s Health app, you can import blood pressure and weight from the settings.</p>
+            <p>If you measure twice, enter both and it works out the average. The home screen shows today&#x27;s morning and evening, and the last seven days.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/blood-pressure-log-app/2.webp" width="440" height="956" alt="Today&#x27;s readings and the seven-day averages" loading="lazy"></div>
+            <p>On the day of your appointment, open the visit table. Enter the date of your last visit and it shows your morning and evening averages since then. Without a date, it covers the last 28 days. You can also choose just seven.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/blood-pressure-log-app/3.webp" width="440" height="956" alt="Visit table of morning and evening averages" loading="lazy"></div>
+            <p>Save the table as a PDF to print or send. You can also write down what you want to ask, and it goes in the same PDF. The paper remembers the questions you forget the moment you sit down.</p>
+            <p>Switch the graph between 7, 28 and 90 days. Solid orange is morning and dashed navy is evening. The thin straight line is a guide number you enter yourself, such as one from your doctor. Leave it empty and no line appears.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/blood-pressure-log-app/4.webp" width="440" height="956" alt="Graphs of blood pressure, pulse and weight" loading="lazy"></div>
+            <p>Fix a typo later, one reading at a time. Deleted records stay in the trash for 30 days. If you measured but forgot to write it down, add it with the date and time.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/blood-pressure-log-app/5.webp" width="440" height="956" alt="Editing one day&#x27;s readings" loading="lazy"></div>
+            <p>Show weight, temperature and body fat only if you use them. No staring contest with a temperature box you never fill in.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/blood-pressure-log-app/6.webp" width="440" height="956" alt="Choosing items and guide numbers" loading="lazy"></div>
+            <p>It can remind you in the morning and evening, and stays quiet if you have already logged that session. No need to tell it, &quot;I know, I just did.&quot;</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/blood-pressure-log-app/7.webp" width="440" height="956" alt="Reminder and data settings" loading="lazy"></div>
+            <h2>It won&#x27;t judge your numbers, and backups are up to you</h2>
+            <p>This is a notebook, so it cannot measure blood pressure, and it never says &quot;high&quot; or &quot;normal&quot;. If a number worries you, please talk to your doctor without waiting for the next appointment.</p>
+            <p>Records stay only on your phone, not in iCloud, so they are gone if it breaks or is lost. Now and then, use Export CSV in the settings to keep a backup file somewhere else. The same file moves your readings and notes to a new phone. Visit dates and settings need to be entered again.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Hakaridoki free?</dt><dd>No. It is a one-time purchase of 250 yen, with no monthly fee or ads.</dd>
+                <dt>Does it take readings straight from my monitor?</dt><dd>It does not connect to monitors directly. If your monitor&#x27;s app saves to Apple&#x27;s Health app, you can import from there in the settings.</dd>
+                <dt>Can I correct a reading later?</dt><dd>Yes. You can also add one you forgot, with its date and time.</dd>
+                <dt>Is there an Android version of Hakaridoki?</dt><dd>Yes, it is on Google Play. The screens and OS version described here are for iPhone.</dd>
+            </dl>
+            <p>The fridge door can go back to being a shopping list 😇</p>
+            <div class="guide-notes">Features of Hakaridoki were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

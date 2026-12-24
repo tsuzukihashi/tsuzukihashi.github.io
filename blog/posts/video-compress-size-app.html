@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/video-compress-size-app.json から作る。直すのは JSON のほう -->
+    <title>動画圧縮アプリ「おさまる」iPhoneで上限のMBに収める - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="iPhoneの動画圧縮アプリ「おさまる」を、作った本人が紹介します。10MBや25MBなど送り先の上限を選ぶと、動画をその大きさに作り直します。動画は外に送りません。150円の買い切りです。">
+    <meta name="title-en" content="Osamaru: An iPhone Video Compressor That Fits the Limit - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="The developer introduces Osamaru, an iPhone video compressor. Pick a size limit, such as 10 or 25 MB, and it remakes the video to fit without uploading it. A one-time purchase of 150 yen.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/video-compress-size-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="動画圧縮アプリ「おさまる」iPhoneで上限のMBに収める">
+    <meta property="og:description" content="iPhoneの動画圧縮アプリ「おさまる」を、作った本人が紹介します。10MBや25MBなど送り先の上限を選ぶと、動画をその大きさに作り直します。動画は外に送りません。150円の買い切りです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/video-compress-size-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/video-compress-size-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/video-compress-size-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "動画圧縮アプリ「おさまる」iPhoneで上限のMBに収める",
+      "description": "iPhoneの動画圧縮アプリ「おさまる」を、作った本人が紹介します。10MBや25MBなど送り先の上限を選ぶと、動画をその大きさに作り直します。動画は外に送りません。150円の買い切りです。",
+      "image": "https://tsuzukit.com/assets/images/posts/video-compress-size-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/video-compress-size-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "おさまる",
+          "url": "https://apps.apple.com/jp/app/id6845821272",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "おさまる",
+      "operatingSystem": "iOS",
+      "applicationCategory": "MultimediaApplication",
+      "url": "https://apps.apple.com/jp/app/id6845821272",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "動画圧縮アプリ「おさまる」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。150円の買い切りで、広告も回数の制限もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "動画はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。圧縮は全部iPhoneの中でします。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "小さくした動画はパソコンでも見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。小さくした動画は、パソコンでも開けるMP4になります。もともと上限に収まっている動画は、元の形式のまま渡します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "音は残りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "残ります。音がいらない時は、消して作ることもできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "おさまるはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "動画圧縮アプリ「おさまる」iPhoneで上限のMBに収める",
+          "item": "https://tsuzukit.com/blog/posts/video-compress-size-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">動画圧縮アプリ「おさまる」iPhoneで上限のMBに収める</span><span class="i18n-en">Osamaru: An iPhone Video Compressor That Fits the Limit</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/video-compress-size-app.webp" width="1200" height="800" alt="開いた箱と再生ボタンの横に立つキャラクター" data-en-alt="The character beside an open box and a play button" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>おさまるは、送り先の上限のMBを選ぶと、動画をその大きさに作り直すアプリです。150円の買い切りで、広告も登録もありません。動画はiPhoneの中で処理します。iOS 26.1以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。おさまるの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>運動会の動画が、送れない</h2>
+            <p>運動会のいい動画が撮れたので、おじいちゃんに送ろう。そう思ったら「ファイルが大きすぎます」。上限は25MBだそうです。そんなことを言われても、こちらは25MBを体で覚えていません。</p>
+            <p>画質を「中」にしてみる。まだ大きい。「低」にしてみる。今度は送れたけれど、主役の顔が四角いつぶつぶになっている。小さくしたいだけで、モザイクをかけたいわけではないんですよね。</p>
+            <h2>動画圧縮アプリ「おさまる」でできること</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bb/e5/dd/bbe5dd56-86ed-ca74-7639-09805852eaed/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">おさまる</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845821272" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>おさまるで選ぶのは、画質ではなくて上限の数字です。上限は送り先のメールやアプリで違うので、画面に出た数字を見て、10、25、50、100MBから押してください。ほかの数字も、2MBから2,000MBまで打てます。解像度などの細かい計算は、アプリがやります。</p>
+            <p>始める前に、仕上がりの大きさと画質の目安が出ます。下の画面では、37.8MBの動画が約9.5MBになる見込みで、画質は「きれい」。待ったあとで「あれ？」となりにくいです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/video-compress-size-app/1.webp" width="440" height="956" alt="上限を10MBに選んだ画面" loading="lazy"></div>
+            <p>できあがったら、前と後を1枚の絵の上で見比べられます。まん中の線を左右になぞると、境目が動きます。よければ、そのまま共有するか、写真に保存してください。元の動画には手をつけません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/video-compress-size-app/2.webp" width="440" height="956" alt="前と後の画質を見比べる画面" loading="lazy"></div>
+            <p>何本かまとめて送りたい時は、10本まで選べます。25MBを選ぶと、全部の合計が25MBに収まるように分けてくれるので、1通のメールにまとめて付けられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/video-compress-size-app/3.webp" width="440" height="956" alt="何本かを合計25MBに収める画面" loading="lazy"></div>
+            <p>動画が長いほど、同じ上限に入れた時に粗くなります。25MBで「きれい」と出るのは、1秒30コマの動画で1分半くらいまでがめやすです。運動会なら、うちの子が走るところだけ切り出しましょう。よその子のかけっこ5組分は、泣く泣くお別れです。</p>
+            <p>長すぎて入らない時は、ボタン1つで収まる長さに切れます。残るのは、始まりから数えて収まるところまで。見せたい場面が入っているか、切ったあとに見てください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/video-compress-size-app/4.webp" width="440" height="956" alt="使うところを切り出す画面" loading="lazy"></div>
+            <p>動画はiPhoneの中で作り直します。家族の顔が映った動画を、知らないサイトに預けなくてすみます。見本の動画も入っているので、最初はそれで試せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/video-compress-size-app/5.webp" width="440" height="956" alt="動画を選ぶ最初の画面" loading="lazy"></div>
+            <h2>小さくすると、減るもの</h2>
+            <p>容量を減らすので、画質は元より下がります。目安に「粗い」と出たら、切り出して短くするほうがきれいに見えます。</p>
+            <p>iPhoneで撮った動画は、空や照明がとくに明るく映るHDRという形のことがあります。小さくする時に、どの端末でも同じ色に見えるふつうの明るさに直すので、まぶしい空は少しおとなしくなります。元の動画は、消さずにとっておいてくださいね。</p>
+            <p>選んだ上限ぎりぎりで断られる時は、数字を少し下げてみてください。25MBなら20MBくらいです。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>動画圧縮アプリ「おさまる」は無料ですか？</dt><dd>無料ではありません。150円の買い切りで、広告も回数の制限もありません。</dd>
+                <dt>動画はどこかに送られますか？</dt><dd>送りません。圧縮は全部iPhoneの中でします。</dd>
+                <dt>小さくした動画はパソコンでも見られますか？</dt><dd>はい。小さくした動画は、パソコンでも開けるMP4になります。もともと上限に収まっている動画は、元の形式のまま渡します。</dd>
+                <dt>音は残りますか？</dt><dd>残ります。音がいらない時は、消して作ることもできます。</dd>
+                <dt>おさまるはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次に画面に出るのは、「送信しました」のほうがいいですよね。おじいちゃんの返事が、動画より長くなりますように📦</p>
+            <div class="guide-notes">おさまるの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Osamaru remakes a video to fit the size limit you choose. A one-time purchase of 150 yen, no ads or sign-up, and videos are processed on your iPhone. Needs iOS 26.1 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Osamaru.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>The sports-day video that would not send</h2>
+            <p>You got a great sports-day video, you try to send it to Grandpa, and the screen says the file is too large. The limit is 25 MB. Fine, but nobody has a feel for what 25 MB looks like.</p>
+            <p>So you try medium quality. Still too big. You try low. It goes through, but the star of the video is now made of little squares. You wanted a smaller file, not a mosaic.</p>
+            <h2>What the Osamaru app does</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bb/e5/dd/bbe5dd56-86ed-ca74-7639-09805852eaed/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Osamaru</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845821272" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>In Osamaru you choose the limit, not the quality. Limits differ between services, so check the number on the screen, then tap 10, 25, 50 or 100 MB, or type anything from 2 to 2,000 MB. The app does the math for resolution and the rest.</p>
+            <p>Before you start, it shows the expected size and quality. In the screen below, a 37.8 MB video should come out at about 9.5 MB, rated &quot;clear&quot;. Fewer surprises after the wait.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/video-compress-size-app/1.webp" width="440" height="956" alt="Choosing a 10 MB limit" loading="lazy"></div>
+            <p>When it is done, compare before and after on one picture by sliding the line. Happy with it? Share it or save it to Photos. Your original stays as it was.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/video-compress-size-app/2.webp" width="440" height="956" alt="Comparing before and after" loading="lazy"></div>
+            <p>Sending several? Choose up to ten, and they share the limit, so the total fits in 25 MB and they can all go in one email.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/video-compress-size-app/3.webp" width="440" height="956" alt="Fitting several videos into 25 MB total" loading="lazy"></div>
+            <p>The longer the video, the rougher it gets for the same limit. At 25 MB, expect &quot;clear&quot; up to about a minute and a half at 30 frames a second. For sports day, trim it to your child&#x27;s race and say a fond farewell to the five races before it.</p>
+            <p>If it is too long to fit at all, one button cuts it to a length that does. It keeps the part from the start, so check that your moment is still in there.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/video-compress-size-app/4.webp" width="440" height="956" alt="Trimming to the part you need" loading="lazy"></div>
+            <p>Everything happens on your iPhone, so family faces never get uploaded to a website you do not know. There is also a sample clip to try first.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/video-compress-size-app/5.webp" width="440" height="956" alt="The first screen for choosing a video" loading="lazy"></div>
+            <h2>What you give up</h2>
+            <p>A smaller file means less detail. If the estimate says &quot;rough&quot;, trimming will look better.</p>
+            <p>Videos shot on an iPhone may be in HDR, which makes skies and lights look extra bright. When compressed, they become standard brightness so they look the same everywhere, and a dazzling sky calms down a little. Keep your original.</p>
+            <p>If the result is still refused, try a slightly smaller number, such as 20 MB instead of 25.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Osamaru free?</dt><dd>No. It is a one-time purchase of 150 yen, with no ads or limit on how often you use it.</dd>
+                <dt>Are my videos uploaded anywhere?</dt><dd>No. All the compression happens on your iPhone.</dd>
+                <dt>Will the result play on a computer?</dt><dd>Yes. Videos it compresses become MP4 files that open on computers too. Videos already under the limit are passed along in their original format.</dd>
+                <dt>Is the sound kept?</dt><dd>Yes. You can also remove it if you do not need it.</dd>
+                <dt>Is there an Android version of Osamaru?</dt><dd>Not at the moment. It is for iPhone and iPad.</dd>
+            </dl>
+            <p>&quot;Sent&quot; is a much nicer thing to see. May Grandpa&#x27;s reply be longer than the video 📦</p>
+            <div class="guide-notes">Features of Osamaru were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
