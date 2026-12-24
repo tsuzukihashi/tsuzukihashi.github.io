@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/contact-lens-reminder-app.json から作る。直すのは JSON のほう -->
+    <title>コンタクトの交換日アプリ「ブリンクマーク」左右別に数える - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="コンタクトの交換日アプリ「ブリンクマーク」は、右と左の交換日を別々に数えて、着けている時間もはかります。開けた日をさかのぼって入れることはできません。500円の買い切り、広告なしです。">
+    <meta name="title-en" content="Blinkmark: A Contact Lens Reminder App That Tracks Each Eye - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Blinkmark is a contact lens reminder app that counts down each eye separately and times your wear. You cannot enter a past opening date, so counting starts when you tap. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/contact-lens-reminder-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="コンタクトの交換日アプリ「ブリンクマーク」左右別に数える">
+    <meta property="og:description" content="コンタクトの交換日アプリ「ブリンクマーク」は、右と左の交換日を別々に数えて、着けている時間もはかります。開けた日をさかのぼって入れることはできません。500円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/contact-lens-reminder-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/contact-lens-reminder-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/contact-lens-reminder-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "コンタクトの交換日アプリ「ブリンクマーク」左右別に数える",
+      "description": "コンタクトの交換日アプリ「ブリンクマーク」は、右と左の交換日を別々に数えて、着けている時間もはかります。開けた日をさかのぼって入れることはできません。500円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/contact-lens-reminder-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/contact-lens-reminder-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ブリンクマーク",
+          "url": "https://apps.apple.com/jp/app/id6849520278",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ブリンクマーク",
+      "operatingSystem": "iOS",
+      "applicationCategory": "HealthApplication",
+      "url": "https://apps.apple.com/jp/app/id6849520278",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "コンタクトの交換日アプリ「ブリンクマーク」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。500円の買い切りで、広告も追加の課金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "カラコンでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。レンズの箱に書いてある交換までの日数を選んでください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "毎日押さないと交換日は分かりませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "交換日だけなら、新しいレンズを開けた時に押すだけで数えます。毎日押すのは、着けている時間をはかりたい人とワンデーの人です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "まちがえて押した時は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入れてから1分たつ前に外すを押すと、記録に残りません。残った記録も、履歴から消せます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "着けなかった日も数えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "数えます。2週間用なら、14回ではなく、開けた日から14日で交換と数えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録はどこに残りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "端末の中だけです。アプリを消すと記録も消えます。アカウントはいりません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ブリンクマークはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "コンタクトの交換日アプリ「ブリンクマーク」左右別に数える",
+          "item": "https://tsuzukit.com/blog/posts/contact-lens-reminder-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">コンタクトの交換日アプリ「ブリンクマーク」左右別に数える</span><span class="i18n-en">Blinkmark: A Contact Lens Reminder App That Tracks Each Eye</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/contact-lens-reminder-app.webp" width="1200" height="800" alt="大きなコンタクトのケースの横に立つキャラクター" data-en-alt="The character standing by a giant contact lens case" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ブリンクマークは、コンタクトの交換日を右と左で別々に数えて、通知でも知らせるアプリです。着けている時間も分かり、ワンデーは箱の残りを数えます。開けた日を過去の日付では入れられず、左右でちがう種類のレンズにも使えません。500円の買い切り、広告なし。iOS 26以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ブリンクマークの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>このレンズ、いつ開けた？</h2>
+            <p>朝の洗面所で、2週間用のレンズを指にのせて考えます。これを開けたの、いつだっけ。先週の月曜だった気がする。いや、あの日は雨だったから、ちがう日かもしれない。雨は、レンズと関係ありません。</p>
+            <p>右だけ落として、右だけ新しくした日もあります。そこから先は、右と左で交換日がちがいます。頭の中のカレンダーが2枚になって、どちらもうっすらしています。</p>
+            <h2>入れたら1回、外したら1回</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1c/04/12/1c041283-5a06-4d8a-fa9e-0dc7a40e6315/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ブリンクマーク</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849520278" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>ブリンクマークで毎日することは、レンズを入れたら1回、外したら1回押すことだけです。押すとタイマーが動き出して、何時間着けているかが出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/contact-lens-reminder-app/1.webp" width="440" height="956" alt="着けている時間と、左右の交換日が出た画面" loading="lazy"></div>
+            <p>交換日は、右と左で別々に数えます。右だけ新しいレンズを開けたら、右の輪を押してください。右だけが最初に戻ります。頭の中の2枚のカレンダーは、ここで捨てていってください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/contact-lens-reminder-app/2.webp" width="440" height="956" alt="右は5日、左は2日で交換と出た画面" loading="lazy"></div>
+            <p>着ける時間の上限は、眼科で言われた時間に合わせてください。8時間から16時間まで、2時間きざみで選べます。上限に着くと、輪もボタンもオレンジ色になります。通知をオンにしておけば、知らせも届きます。ソファに座って「あとで外そう」と思った、あの時間に助けが来ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/contact-lens-reminder-app/4.webp" width="440" height="956" alt="上限を超えてオレンジ色になった画面" loading="lazy"></div>
+            <p>交換までの長さは、2週間、1か月のほか、2日から120日まで好きな日数にできます。ワンデーの人には、箱の残りが出ます。その日に初めて入れた時に、1組ずつ減っていきます。旅行の朝に箱をのぞいて、2組しかないと気づく回数が減るはずです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/contact-lens-reminder-app/5.webp" width="440" height="956" alt="ワンデーの箱の残りが23組と出た画面" loading="lazy"></div>
+            <p>履歴には、この14日の棒グラフが出ます。上限を超えた日はオレンジです。外した時に押し忘れても、あとから時刻を直せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/contact-lens-reminder-app/3.webp" width="440" height="956" alt="1日ごとの着けた時間が棒グラフになった履歴" loading="lazy"></div>
+            <p>レンズケースと保存液のボトルも、3か月ずつ数えます。ケースの交換日を覚えている人には、まだ会ったことがありません。</p>
+            <h2>数え始めは、押したその日から</h2>
+            <p>開けた日を、過去の日付で入れることはできません。最初の設定では、右も左もその日に開けたことになります。いま使っているレンズは、実際より長く残っているように見えてしまいます。開けた日が分かる人は、次のレンズまでその日付で数えてください。思い出せない人は、新しいレンズに替える日から始めるのがおすすめです。ワンデーの箱も満タンから始まり、いまの残りは入れられません。</p>
+            <p>入れる時と外す時の両方を押し忘れた日は、あとから足せません。右と左でちがう種類のレンズにも対応していません。レンズの種類を変えると、左右とも数え直しになります。交換日の通知は朝の8時に届きます。時刻は変えられません。</p>
+            <p>ブリンクマークは、日数と時間を覚えておくためのアプリです。着けてよい時間や交換の時期は、眼科の先生の指示に従ってください。目が痛い時や赤い時は、あと何日と出ていても、レンズを外して眼科へ行ってください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>コンタクトの交換日アプリ「ブリンクマーク」は無料ですか？</dt><dd>無料ではありません。500円の買い切りで、広告も追加の課金もありません。</dd>
+                <dt>カラコンでも使えますか？</dt><dd>使えます。レンズの箱に書いてある交換までの日数を選んでください。</dd>
+                <dt>毎日押さないと交換日は分かりませんか？</dt><dd>交換日だけなら、新しいレンズを開けた時に押すだけで数えます。毎日押すのは、着けている時間をはかりたい人とワンデーの人です。</dd>
+                <dt>まちがえて押した時は？</dt><dd>入れてから1分たつ前に外すを押すと、記録に残りません。残った記録も、履歴から消せます。</dd>
+                <dt>着けなかった日も数えますか？</dt><dd>数えます。2週間用なら、14回ではなく、開けた日から14日で交換と数えます。</dd>
+                <dt>記録はどこに残りますか？</dt><dd>端末の中だけです。アプリを消すと記録も消えます。アカウントはいりません。</dd>
+                <dt>ブリンクマークはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>明日の朝は、天気を思い出す前に画面を見てください。レンズを入れる前だと、ちょっとぼやけていますけどね👀</p>
+            <div class="guide-notes">ブリンクマークの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Blinkmark counts down to replacement day for each contact lens, right and left separately, and can send a reminder. It also times your wear and counts the pairs left in a box of dailies. You cannot enter a past opening date or use a different lens type in each eye. A one-time purchase of 500 yen, no ads. Needs iOS 26 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Blinkmark.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>When did I open these?</h2>
+            <p>Morning, bathroom, a two-week lens on your fingertip. When did you open this one? Last Monday, maybe. No, it rained on Monday, so it must have been another day. The rain has nothing to do with your lenses.</p>
+            <p>Then there was the day you dropped the right one and opened a new right one. Ever since, your eyes have been on different schedules. There are now two calendars in your head, and both are blurry.</p>
+            <h2>One tap in, one tap out</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1c/04/12/1c041283-5a06-4d8a-fa9e-0dc7a40e6315/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Blinkmark</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849520278" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>All Blinkmark asks of you each day is one tap when your lenses go in and one when they come out. A timer runs in between, so you always know how long they have been in.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/contact-lens-reminder-app/1.webp" width="440" height="956" alt="Wear time and the days left for each eye" loading="lazy"></div>
+            <p>Each eye has its own countdown. Opened a new right lens? Tap the right ring, and only that one starts over. You can throw out both calendars in your head.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/contact-lens-reminder-app/2.webp" width="440" height="956" alt="Five days left for the right, two for the left" loading="lazy"></div>
+            <p>Set the wear limit to what your eye doctor told you. The choices run from 8 to 16 hours in steps of two. When you reach it, the ring and the button turn orange, and you get a notification if you have them on. Help arrives right when you are on the sofa thinking &quot;I&#x27;ll take them out later.&quot;</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/contact-lens-reminder-app/4.webp" width="440" height="956" alt="The screen turns orange past the limit" loading="lazy"></div>
+            <p>You can choose two weeks, a month, or any length from 2 to 120 days. With daily lenses, it shows the pairs left in the box and takes one off the first time you put lenses in each day. Fewer mornings of opening the box before a trip and finding two pairs.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/contact-lens-reminder-app/5.webp" width="440" height="956" alt="Daily lenses, with 23 pairs left in the box" loading="lazy"></div>
+            <p>The history shows a bar for each of the last 14 days, orange if you went over. If you forgot to tap when you took them out, you can fix the time later.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/contact-lens-reminder-app/3.webp" width="440" height="956" alt="Hours worn each day as bars" loading="lazy"></div>
+            <p>It also counts three months each for the lens case and the solution bottle. I have yet to meet anyone who remembers when they got their lens case.</p>
+            <h2>Day one is the day you tap</h2>
+            <p>You cannot enter a past opening date. When you first set it up, both lenses count as opened that day, so the pair you are wearing now will look newer than it is. If you know when you opened it, go by that date until the next one. If you cannot remember, start on the day you open a fresh pair. A box of dailies also starts full, and you cannot enter how many are left.</p>
+            <p>If you forget both taps, you cannot add that day later. It does not support a different type of lens in each eye, and changing the type restarts both. Replacement reminders come at 8 in the morning, and that time cannot be changed.</p>
+            <p>Blinkmark only keeps track of days and hours. Follow your eye doctor&#x27;s instructions on wear time and replacement. If your eyes hurt or turn red, take the lenses out and see a doctor, no matter how many days are left on the screen.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Blinkmark free?</dt><dd>No. It is a one-time purchase of 500 yen, with no ads and nothing more to buy.</dd>
+                <dt>Does it work with colored lenses?</dt><dd>Yes. Choose the replacement period written on the box.</dd>
+                <dt>Do I have to tap every day?</dt><dd>Not for replacement days. Just tap when you open a new lens. The daily taps are for timing your wear and for counting daily lenses.</dd>
+                <dt>What if I tap by mistake?</dt><dd>If you tap again within a minute of putting them in, nothing is recorded. You can also delete any record from the history.</dd>
+                <dt>Do days I don&#x27;t wear them count?</dt><dd>Yes. A two-week lens is counted as 14 days from opening, not 14 wears.</dd>
+                <dt>Where is my data kept?</dt><dd>Only on your device, so deleting the app deletes your records. There is no account.</dd>
+                <dt>Is there an Android version of Blinkmark?</dt><dd>It is only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Tomorrow morning, there is no need to remember the weather. Just look at the screen. It may be a little blurry until your lenses are in 👀</p>
+            <div class="guide-notes">Features of Blinkmark were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

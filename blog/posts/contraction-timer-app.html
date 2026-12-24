@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/contraction-timer-app.json から作る。直すのは JSON のほう -->
+    <title>陣痛アプリ「イブキ」間隔を計って、呼吸も案内する - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="陣痛アプリ「イブキ」を、作った本人が紹介します。始まりと終わりにボタンを押すと、間隔と長さが表に残ります。病院へ行く時期の判断はしません。800円の買い切り、広告なしです。">
+    <meta name="title-en" content="Ibuki: A Contraction Timer That Guides Your Breathing - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Ibuki is a contraction timer that also guides your breathing. Press once when a contraction starts and once when it ends. It does not diagnose or tell you when to go to the hospital. 800 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/contraction-timer-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="陣痛アプリ「イブキ」間隔を計って、呼吸も案内する">
+    <meta property="og:description" content="陣痛アプリ「イブキ」を、作った本人が紹介します。始まりと終わりにボタンを押すと、間隔と長さが表に残ります。病院へ行く時期の判断はしません。800円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/contraction-timer-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/contraction-timer-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/contraction-timer-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "陣痛アプリ「イブキ」間隔を計って、呼吸も案内する",
+      "description": "陣痛アプリ「イブキ」を、作った本人が紹介します。始まりと終わりにボタンを押すと、間隔と長さが表に残ります。病院へ行く時期の判断はしません。800円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/contraction-timer-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/contraction-timer-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "イブキ",
+          "url": "https://apps.apple.com/jp/app/id6846434804",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "イブキ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "HealthApplication",
+      "url": "https://apps.apple.com/jp/app/id6846434804",
+      "offers": {
+        "@type": "Offer",
+        "price": "800",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "陣痛アプリ「イブキ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。800円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "その日が来る前に練習できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。記録の残らない練習があるので、となりの人もいっしょに一度押してみてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "前駆陣痛かどうか分かりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分かりません。記録を見せながら、先生や助産師さんに相談してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "波の途中でアプリを閉じてしまったら？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "始まりの時刻は残っています。開き直して、終わった時にボタンを押してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "病院で電波が悪くても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。記録とメモは端末の中だけに残るので、アプリを消すと記録も消えます。電話をかける時だけは電波がいります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "イブキはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "陣痛アプリ「イブキ」間隔を計って、呼吸も案内する",
+          "item": "https://tsuzukit.com/blog/posts/contraction-timer-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">陣痛アプリ「イブキ」間隔を計って、呼吸も案内する</span><span class="i18n-en">Ibuki: A Contraction Timer That Guides Your Breathing</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/contraction-timer-app.webp" width="1200" height="800" alt="月の見える窓辺でクッションを抱えて座るキャラクターと、荷物の入ったバッグ" data-en-alt="The character sitting by a moonlit window, hugging a cushion next to a packed bag" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>イブキは、陣痛の始まりと終わりにボタンを押して、間隔と長さを残すアプリです。陣痛のあいだは、円の動きと軽い振動で呼吸を案内します。押し忘れた分は足せません。診断はせず、病院へ行く時期も判断しません。800円の買い切り、広告なし。iOS 26.1以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。イブキの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>さっきのは、何時だった？</h2>
+            <p>夜中に、おなかがぎゅっと張りました。少しして、また来ました。たぶん、これです。でも、さっきのは何時だったか。ふたりで時計を見ていたのに、ふたりとも覚えていません。となりの人は時間を計ろうとして、なぜか電卓を開いています。</p>
+            <p>病院に電話をすると「何分おきですか」と聞かれることがあります。大事な質問です。でも、夜中の引き算は、だれだって苦手です。</p>
+            <h2>始まったら1回、終わったら1回</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d6/c8/15/d6c815db-cff7-220f-fe33-87669a3eb77a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">イブキ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6846434804" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>イブキでは、陣痛の1回1回を「波」と呼びます。波が始まったら大きなボタンを1回、終わったらもう1回。長さと間隔は、イブキが計算して残します。間隔は、波の始まりから次の波の始まりまでの時間です。押すのは、本人でもとなりの人でもかまいません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/contraction-timer-app/1.webp" width="440" height="956" alt="前の波からの時間と、直近1時間の平均が出た画面" loading="lazy"></div>
+            <p>ボタンはいつも画面の下の、同じ場所にあります。波を待つあいだは、前の波が始まってからの時間が大きな数字で出ます。直近1時間の回数と、平均の間隔、平均の長さも見られるので、引き算はもうおしまいです。</p>
+            <p>波のあいだは、画面の円が大きくなったり小さくなったりします。大きくなる時に吸って、小さくなる時に吐く。iPhoneなら手の中でも軽く震えるので、画面を見ていられない時も合わせられます。音は出ません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/contraction-timer-app/2.webp" width="440" height="956" alt="円の大きさに合わせて息をする画面" loading="lazy"></div>
+            <p>リズムは3つです。4秒吸って6秒吐く、4秒吸って8秒吐く、4秒ずつ。産院で習った呼吸がある人は、そちらを優先してください。合わせられなくても大丈夫です。苦しい時やくらくらする時は、円のことは忘れて、楽な息に戻してください。</p>
+            <p>計った波は、1つの表になります。始まった時刻、長さ、間隔が並ぶので、「何分おきですか」にはこの画面で答えられます。PDFか文字にして、となりの人のスマホへ送ることもできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/contraction-timer-app/3.webp" width="440" height="956" alt="波の始まり・長さ・間隔が並んだ表" loading="lazy"></div>
+            <p>先生や助産師さんに言われたことは、メモに残しておけます。病院の電話番号も入れておくと、波が来ていない時の画面からかけられます。夜中に診察券を探して、家じゅうの引き出しを開けなくてすみます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/contraction-timer-app/4.webp" width="440" height="956" alt="先生に言われたことと電話番号を入れる画面" loading="lazy"></div>
+            <p>iPhoneをダークモードにしておくと、画面も暗い色になります。部屋の明かりを消したまま使えます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/contraction-timer-app/5.webp" width="440" height="956" alt="ダークモードの画面" loading="lazy"></div>
+            <h2>病院へ行く時は、イブキには決められません</h2>
+            <p>イブキは診断をしません。「もう出発してください」とも言いません。行く時期は、先生や助産師さんに言われたとおりにしてください。破水したかもしれない時、出血が多い時、赤ちゃんの動きが少ないと感じる時、痛みがずっと引かない時は、間隔に関係なく、すぐ病院に電話してください。はっきりしなくても、心配なら電話していいんです。</p>
+            <p>間隔や長さの目安を言われた人は、その数字を記録の隣に並べられます。スイッチを入れた時に最初から入っている数字は、おすすめではありません。言われた数字に直してから使ってください。</p>
+            <p>押し忘れた波を、あとから足すことはできません。時刻も直せません。押しまちがえた記録は消せますが、元には戻せません。波が1つ抜けると、次の間隔は2回分の長さで出ます。病院に伝える時は「1回押し忘れました」と、ひとこと足してください。家族のスマホに同じ記録をずっと映しておくこともできません。知らせたい時は、表を送ってください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>陣痛アプリ「イブキ」は無料ですか？</dt><dd>無料ではありません。800円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>その日が来る前に練習できますか？</dt><dd>できます。記録の残らない練習があるので、となりの人もいっしょに一度押してみてください。</dd>
+                <dt>前駆陣痛かどうか分かりますか？</dt><dd>分かりません。記録を見せながら、先生や助産師さんに相談してください。</dd>
+                <dt>波の途中でアプリを閉じてしまったら？</dt><dd>始まりの時刻は残っています。開き直して、終わった時にボタンを押してください。</dd>
+                <dt>病院で電波が悪くても使えますか？</dt><dd>使えます。記録とメモは端末の中だけに残るので、アプリを消すと記録も消えます。電話をかける時だけは電波がいります。</dd>
+                <dt>イブキはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>その夜が来たら、引き算はイブキに、荷物はとなりの人にまかせてください。電卓は、閉じて大丈夫です🌙</p>
+            <div class="guide-notes">イブキの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Ibuki records your contractions with one big button and works out the length and the gap. During each one, a circle and gentle vibration guide your breathing. It does not diagnose or tell you when to go to the hospital. A one-time purchase of 800 yen, no ads. Needs iOS 26.1 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Ibuki.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>When was the last one?</h2>
+            <p>In the middle of the night, your belly tightens. A while later, it happens again. This is probably it. But when was the last one? You both looked at the clock, and neither of you remembers. The person next to you grabs a phone to time it and, for some reason, opens the calculator.</p>
+            <p>Call the hospital and they may ask how many minutes apart they are. It is a fair question, but nobody is good at subtraction in the middle of the night.</p>
+            <h2>Once when it starts, once when it ends</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d6/c8/15/d6c815db-cff7-220f-fe33-87669a3eb77a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Ibuki</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6846434804" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Ibuki calls each contraction a wave. Press the big button once when it starts and once when it ends. Ibuki works out the length and the gap, counted from the start of one wave to the start of the next. You can press it yourself or leave it to someone beside you.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/contraction-timer-app/1.webp" width="440" height="956" alt="Time since the last wave and the averages for the past hour" loading="lazy"></div>
+            <p>The button never moves from the bottom of the screen. Between waves, a large number shows the time since the last one began, along with the count, average gap and average length for the past hour. No more subtraction.</p>
+            <p>During a wave, a circle on the screen grows and shrinks. Breathe in as it grows, out as it shrinks. An iPhone also taps gently in your hand, for when you do not feel like looking at a screen. It makes no sound.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/contraction-timer-app/2.webp" width="440" height="956" alt="Breathing along with the circle" loading="lazy"></div>
+            <p>There are three rhythms: 4 seconds in and 6 out, 4 in and 8 out, or 4 and 4. If you learned a way to breathe at your birth class, use that one. It is fine if you cannot keep up. If it feels hard or you get dizzy, forget the circle and breathe however is comfortable.</p>
+            <p>Every wave goes into one table with its start time, length and gap, so you can answer &quot;How far apart?&quot; by looking at the screen. You can also send it as a PDF or as text.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/contraction-timer-app/3.webp" width="440" height="956" alt="The table of start times, lengths and gaps" loading="lazy"></div>
+            <p>You can note what your doctor or midwife told you, and save the hospital&#x27;s number to call it from the main screen between waves. No opening every drawer in the house at 3 a.m. looking for a card.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/contraction-timer-app/4.webp" width="440" height="956" alt="Notes from your doctor and phone numbers" loading="lazy"></div>
+            <p>With your iPhone in Dark Mode, the screen turns dark too, so you can leave the lights off.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/contraction-timer-app/5.webp" width="440" height="956" alt="The screen in Dark Mode" loading="lazy"></div>
+            <h2>Ibuki cannot tell you when to go</h2>
+            <p>Ibuki does not diagnose, and it will never say &quot;Time to leave.&quot; Follow what your doctor or midwife told you. If your water may have broken, you are bleeding, your baby is moving less, or the pain does not let up, call right away, whatever the gap says. You can also call just because you are worried.</p>
+            <p>If you were given numbers to watch for, you can show them next to your log. The numbers already there when you turn this on are not advice. Please change them to the ones you were given.</p>
+            <p>You cannot add a wave you forgot or change a time. You can delete an entry you tapped by mistake, but it cannot be brought back. A missing wave makes the next gap look longer than it was, so tell the hospital if you missed one. The log also does not stay in sync with another phone. When you want to share it, send the table.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Ibuki free?</dt><dd>No. It is a one-time purchase of 800 yen, with no ads and no subscription.</dd>
+                <dt>Can I practice before the day?</dt><dd>Yes. There is a practice mode that saves nothing. Let the person beside you try it too.</dd>
+                <dt>Can it tell false labor from real labor?</dt><dd>No. Please show your log to your doctor or midwife and ask them.</dd>
+                <dt>What if I close the app during a wave?</dt><dd>The start time is saved. Open the app again and press the button when the wave ends.</dd>
+                <dt>Does it work without a signal?</dt><dd>Yes. Your log and notes stay only on the device, so deleting the app deletes them too. Phone calls still need a signal.</dd>
+                <dt>Is there an Android version of Ibuki?</dt><dd>It is only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>When that night comes, leave the subtraction to Ibuki and the bags to the person next to you. The calculator can be closed now 🌙</p>
+            <div class="guide-notes">Features of Ibuki were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

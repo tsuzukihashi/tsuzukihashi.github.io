@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/beep-test-app.json から作る。直すのは JSON のほう -->
+    <title>シャトルランのアプリ「おりかえし」音も全員の記録も1台で - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="シャトルランのアプリ「おりかえし」は、音を鳴らしながら、抜けた子の名前を押すだけで全員の回数と得点を表にします。20m用で、ドレミの音階は鳴りません。500円の買い切り、広告なしです。">
+    <meta name="title-en" content="Orikaeshi: A Beep Test App for a Whole Class - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Orikaeshi is a 20 m beep test app for a whole class. It plays the beeps, you tap a name when a runner drops out, and everyone&#x27;s results end up in one table. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/beep-test-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="シャトルランのアプリ「おりかえし」音も全員の記録も1台で">
+    <meta property="og:description" content="シャトルランのアプリ「おりかえし」は、音を鳴らしながら、抜けた子の名前を押すだけで全員の回数と得点を表にします。20m用で、ドレミの音階は鳴りません。500円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/beep-test-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/beep-test-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/beep-test-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "シャトルランのアプリ「おりかえし」音も全員の記録も1台で",
+      "description": "シャトルランのアプリ「おりかえし」は、音を鳴らしながら、抜けた子の名前を押すだけで全員の回数と得点を表にします。20m用で、ドレミの音階は鳴りません。500円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/beep-test-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/beep-test-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "おりかえし",
+          "url": "https://apps.apple.com/jp/app/id6846434378",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "おりかえし",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6846434378",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "シャトルランのアプリ「おりかえし」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1人の練習でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。名簿に自分だけ入れてください。やめる時は自分の名前を長押しして、「自分でやめた」を選びます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "回数をあとから直せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "直せます。結果の表で名前を押すと、回数と男女を変えられます。得点も計算し直します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "得点は何歳から何歳まで出ますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "6〜11歳、12〜19歳、20〜64歳の3つの区分です。最初は12〜19歳になっているので、小学校では測る前に変えてください。測り終えた記録の区分は変えられません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "生徒の名前はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。名簿も記録も端末の中だけに残ります。ネットにつながっていなくても使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "おりかえしはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "シャトルランのアプリ「おりかえし」音も全員の記録も1台で",
+          "item": "https://tsuzukit.com/blog/posts/beep-test-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">シャトルランのアプリ「おりかえし」音も全員の記録も1台で</span><span class="i18n-en">Orikaeshi: A Beep Test App for a Whole Class</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/beep-test-app.webp" width="1200" height="800" alt="体育館の白い線に向かって走るキャラクター" data-en-alt="The character running toward a white line on a gym floor" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>おりかえしは、20mシャトルランの音を鳴らしながら、クラス全員の回数を記録するアプリです。得点と推定の最大酸素摂取量も表に出ます。鳴るのは短い電子音で、CDの音源とは聞きくらべていません。15mには対応していません。500円の買い切り、広告なし。iOS 26.1以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。おりかえしの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>走っていないのに、息があがる</h2>
+            <p>体育館に音が鳴って、全員がいっせいに走り出します。記録する側もいそがしいです。「いま何回？」「62」「抜けたの誰？」「3人」「だから誰？」。1歩も走っていないのに、先生の息があがっています。</p>
+            <p>やっと終わると、次は得点表です。1人ずつ、男女の列をたしかめて、回数を指でたどります。24人ぶん。後半戦のほうが長いんです。</p>
+            <h2>抜けた子の名前を押すだけ</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d0/1a/13/d01a137e-99e5-d146-cf99-ce20d68ea3d9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">おりかえし</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6846434378" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>おりかえしは、音を鳴らすのと数えるのを1台で引き受けます。走っている子の名前が大きなボタンで並ぶので、2回続けて音に間に合わなかった子の名前を、2回目の音のあと、次の音が鳴る前に押してください。間に合った回までさかのぼって記録します。押すのが遅れた時は、終わってから結果の表で回数を直せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/beep-test-app/1.webp" width="440" height="956" alt="走っている子の名前がボタンで並んだ測定中の画面" loading="lazy"></div>
+            <p>自分からやめた子は、名前を長押しして「自分でやめた」を選びます。押しまちがえた時は、下に移った名前を長押しすれば取り消せます。最後の1人を押すと、そこで測定は終わります。画面にはレベルと回数、次の音までの長さがいつも出ているので、「いま何回？」にもすぐ答えられます。</p>
+            <p>名簿は、表計算ソフトから貼り付けられます。1行に1人です。となりの列に「男子」「女子」と入れておくと、いっしょに読みこみます。得点表が男女で分かれているので、ここは入れておいてください。同じ名前の子は1人しか入らないので、番号をつけて分けてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/beep-test-app/3.webp" width="440" height="956" alt="貼り付けた名簿が並ぶクラスの画面" loading="lazy"></div>
+            <p>測る前に、休みの子はオフにします。「音を確かめる」を押して、いちばん遠い子にも聞こえるかをみてください。スタートを押すと、5秒数えてから始まります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/beep-test-app/4.webp" width="440" height="956" alt="休みの子をオフにする準備の画面" loading="lazy"></div>
+            <p>全員が抜けると、結果が表になります。回数、1から10の得点、推定の最大酸素摂取量。クラスの平均や、得点ごとの人数も出ます。得点はスポーツ庁の新体力テストの表のとおりです。指でたどって1行ずれる心配も、もうありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/beep-test-app/2.webp" width="440" height="956" alt="クラスの平均と全員の得点が出た結果の画面" loading="lazy"></div>
+            <p>記録はクラスごとに残ります。CSVで書き出せば、表計算ソフトでも開けます。クラスを消すと、その記録も全部消えるので、先に書き出しておくと安心です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/beep-test-app/5.webp" width="440" height="956" alt="クラスごとに記録が残る最初の画面" loading="lazy"></div>
+            <h2>ドレミの音階は鳴りません</h2>
+            <p>鳴るのは短い電子音です。折り返しで1回、レベルが上がる時は高い音が2回。学校でよく聞くドレミの音階は、最後の247回目まで待っても鳴りません。</p>
+            <p>音の間隔は、20mシャトルランの速さから計算しています。レベル1が時速8.5kmで、1レベルごとに0.5kmずつ速くなります。CDの音源と聞きくらべて確かめたものではありません。提出する記録に使う前に、体育の担当の先生に、この音で測っていいかを聞いてください。15mのコースには対応していません。</p>
+            <p>一時停止して続きから、はできません。けがをした子や具合の悪い子が出た時は、「測定を終える」を押してください。音が止まり、そこまでの回数は残ります。記録が残るのは測定が終わった時なので、途中でアプリを閉じたり、ほかのアプリに移ったりしないでください。電話が来ないように、おやすみモードもお願いします。広い体育館では、スピーカーにつなぐと安心です。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>シャトルランのアプリ「おりかえし」は無料ですか？</dt><dd>無料ではありません。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>1人の練習でも使えますか？</dt><dd>使えます。名簿に自分だけ入れてください。やめる時は自分の名前を長押しして、「自分でやめた」を選びます。</dd>
+                <dt>回数をあとから直せますか？</dt><dd>直せます。結果の表で名前を押すと、回数と男女を変えられます。得点も計算し直します。</dd>
+                <dt>得点は何歳から何歳まで出ますか？</dt><dd>6〜11歳、12〜19歳、20〜64歳の3つの区分です。最初は12〜19歳になっているので、小学校では測る前に変えてください。測り終えた記録の区分は変えられません。</dd>
+                <dt>生徒の名前はどこかに送られますか？</dt><dd>送りません。名簿も記録も端末の中だけに残ります。ネットにつながっていなくても使えます。</dd>
+                <dt>おりかえしはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次の測定では、先生の息はあがりません。余ったぶんは、最後の1人への応援に使ってください🏃</p>
+            <div class="guide-notes">おりかえしの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Orikaeshi plays the beeps for a 20 m shuttle run and records a whole class on one device. It shows shuttles, levels, Japanese fitness test scores and an estimated VO2max. The timing has not been checked against an official recording, and there is no 15 m version. A one-time purchase of 500 yen, no ads. Needs iOS 26.1 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Orikaeshi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>Out of breath without running</h2>
+            <p>The beep sounds and the whole class takes off. The person with the clipboard is just as busy. &quot;What number are we on?&quot; &quot;62.&quot; &quot;Who just dropped out?&quot; &quot;Three people.&quot; &quot;Yes, but who?&quot; The teacher has not run a step and is already out of breath.</p>
+            <p>When it finally ends, out comes the score table. One student at a time, find the right column, run a finger down to the number. Twenty-four times. The second half is the long one.</p>
+            <h2>Just tap the name</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d0/1a/13/d01a137e-99e5-d146-cf99-ce20d68ea3d9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Orikaeshi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6846434378" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Orikaeshi plays the beeps and does the counting on one device. Every runner is a big button. When someone misses two beeps in a row, tap the name after the second one and before the next. The app goes back and records the last shuttle they made. If you were late, you can fix the count in the results.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/beep-test-app/1.webp" width="440" height="956" alt="Names of the runners as buttons during the test" loading="lazy"></div>
+            <p>If a runner stops on their own, press and hold the name and choose Stopped on their own. Tapped the wrong one? Press and hold it in the list below to undo. Tapping the last runner ends the test. The level, the count and the time to the next beep are always on screen, so you can answer &quot;What number are we on?&quot; right away.</p>
+            <p>Paste your class list from a spreadsheet, one student per line. Put male or female in the next column and it comes in too. The score table is split by sex, so that part is needed for scores. Two students with the same name count as one, so add a number to tell them apart.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/beep-test-app/3.webp" width="440" height="956" alt="A class with its list of students" loading="lazy"></div>
+            <p>Before you start, switch off anyone who is absent. Tap Check the sound and see whether the farthest runner can hear it. After you press Start, there is a five-second countdown.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/beep-test-app/4.webp" width="440" height="956" alt="Switching off absent students before the test" loading="lazy"></div>
+            <p>When the last runner is out, the results become a table: shuttles, a score from 1 to 10, and an estimated VO2max, plus class averages and how many students got each score. Scores follow the Japan Sports Agency&#x27;s fitness test table. Your finger can no longer slip to the wrong row.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/beep-test-app/2.webp" width="440" height="956" alt="Class averages and everyone&#x27;s scores" loading="lazy"></div>
+            <p>Records are kept for each class, and you can export them as CSV for a spreadsheet. Deleting a class deletes its records too, so export them first.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/beep-test-app/5.webp" width="440" height="956" alt="The home screen with each class" loading="lazy"></div>
+            <h2>Beeps only, no do-re-mi</h2>
+            <p>In Japan this test is famous for a tune that climbs the scale. Orikaeshi plays plain beeps instead: one for each turn, two high ones when the level goes up. You can run all the way to shuttle 247, the last one, and the tune will never come.</p>
+            <p>The timing is calculated from the speeds of the 20 m test, starting at 8.5 km/h and going up 0.5 km/h per level. I have not checked it side by side with an official recording, so before using it for results you have to submit, ask whoever runs PE at your school. There is no 15 m version.</p>
+            <p>You cannot pause and resume. If someone is hurt or unwell, press End measurement. The beeps stop and the counts so far are kept. A test is saved only when it ends, so do not close the app or switch to another one partway, and turn on Do Not Disturb so nobody calls. In a big gym, connect a speaker.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Orikaeshi free?</dt><dd>No. It is a one-time purchase of 500 yen, with no ads and no subscription.</dd>
+                <dt>Can I use it on my own?</dt><dd>Yes. Add only yourself to the list. When you stop, press and hold your name and choose Stopped on their own.</dd>
+                <dt>Can I fix a count later?</dt><dd>Yes. Tap a name in the results to change the count or sex, and the score is worked out again.</dd>
+                <dt>Which ages does the score cover?</dt><dd>There are three groups: 6 to 11, 12 to 19, and 20 to 64. A new class starts at 12 to 19, so check it before the test. You cannot change it on a finished record.</dd>
+                <dt>Are student names sent anywhere?</dt><dd>No. Names and records stay on the device, and it works offline.</dd>
+                <dt>Is there an Android version of Orikaeshi?</dt><dd>It is only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Next time, the teacher will still have breath to spare. Please spend it cheering for the last one running 🏃</p>
+            <div class="guide-notes">Features of Orikaeshi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
