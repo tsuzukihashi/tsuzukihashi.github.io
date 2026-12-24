@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/furigana-camera-app.json から作る。直すのは JSON のほう -->
+    <title>ふりがなカメラアプリ「ルビかけ」かざすと漢字の読みが出る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="看板やメニュー、写真の漢字にふりがなを重ねるiPhoneアプリ「ルビかけ」を、作った本人が紹介します。かざすだけで読み方が出て、読み上げもできます。意味や訳は出ません。150円の買い切り、広告なしです。">
+    <meta name="title-en" content="Rubikake: Point Your Camera, See How Kanji Are Read - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="The developer introduces Rubikake, a furigana camera app for iPhone. Point it at a sign, menu or photo and readings appear above the kanji. It does not translate. A one-time purchase of 150 yen, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/furigana-camera-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ふりがなカメラアプリ「ルビかけ」かざすと漢字の読みが出る">
+    <meta property="og:description" content="看板やメニュー、写真の漢字にふりがなを重ねるiPhoneアプリ「ルビかけ」を、作った本人が紹介します。かざすだけで読み方が出て、読み上げもできます。意味や訳は出ません。150円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/furigana-camera-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/furigana-camera-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/furigana-camera-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ふりがなカメラアプリ「ルビかけ」かざすと漢字の読みが出る",
+      "description": "看板やメニュー、写真の漢字にふりがなを重ねるiPhoneアプリ「ルビかけ」を、作った本人が紹介します。かざすだけで読み方が出て、読み上げもできます。意味や訳は出ません。150円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/furigana-camera-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/furigana-camera-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ルビかけ",
+          "url": "https://apps.apple.com/jp/app/id6845290315",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ルビかけ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6845290315",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ふりがなカメラアプリ「ルビかけ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。150円の買い切りで、広告も月々の料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "漢字の意味も分かりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分かるのは読み方だけです。意味や外国語の訳は出ません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "通信がなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。文字の読み取りも読み方を調べるのも、iPhoneの中でします。映像をどこかに送ることはありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "宿題のプリントを、ふりがな付きで印刷できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "印刷の機能はありません。ふりがなの付いた写真を共有して、写真のアプリなどから印刷してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ルビかけはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ふりがなカメラアプリ「ルビかけ」かざすと漢字の読みが出る",
+          "item": "https://tsuzukit.com/blog/posts/furigana-camera-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ふりがなカメラアプリ「ルビかけ」かざすと漢字の読みが出る</span><span class="i18n-en">Rubikake: Point Your Camera, See How Kanji Are Read</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/furigana-camera-app.webp" width="1200" height="800" alt="ちょうちんと看板の横に立つキャラクター" data-en-alt="The character beside lanterns and a wooden sign" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ルビかけは、iPhoneのカメラをかざすと、漢字の上にふりがなを重ねるアプリです。写真の文字も読めます。出るのは読みだけで、意味や訳は出ません。読みはまちがえることもあります。150円の買い切りで、広告はありません。iOS 26以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ルビかけの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>読めないから、検索もできない</h2>
+            <p>お店の壁に、読めない漢字のおすすめが貼ってあります。調べようにも、読めない字は打てません。店員さんを呼んで、指をさして「これをひとつ」。何が来るかは、来てからのお楽しみです。</p>
+            <p>漢字を習っている途中の子どもや、日本語を勉強している人には、これが1日に何回もあります。1文字ずつ手書きで引いていたら、料理が冷めてしまいますよね。</p>
+            <h2>かざすと、漢字の上に読みが出る</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/78/0b/f6/780bf631-2b91-149c-6f77-87671b7f2ac4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ルビかけ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845290315" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>カメラを文字に向けると、漢字の上にふりがなが重なります。シャッターを押さなくても出てきて、カメラを動かすとふりがなもついてきます。漢字の部分だけに付くので、画面がひらがなで埋まりません。もう撮ってある写真でも同じように読めます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furigana-camera-app/1.webp" width="440" height="956" alt="メニューの漢字にふりがなが重なった画面" loading="lazy"></div>
+            <p>ふりがなは、カタカナやローマ字にも切りかえられます。ローマ字の時は、ひらがなの言葉にも読みが付くので、日本語を習いはじめた人にも使えます。東京はtoukyouのように、かなに近いつづりで出ます。ふりがなの大きさは3つから選べます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furigana-camera-app/2.webp" width="440" height="956" alt="駅の看板をローマ字で読む画面" loading="lazy"></div>
+            <p>行を押すと、その行を言葉ごとの読みつきで見られます。日本語で読み上げたり、読みをコピーしたりもできます。打てなかった言葉も、読みを貼れば検索できます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furigana-camera-app/3.webp" width="440" height="956" alt="行を選んで読みを見る画面" loading="lazy"></div>
+            <p>手がゆれて読みにくい時は、画面を止めてください。指で広げると大きくなります。ふりがなの付いた写真として、家族や友だちに送ることもできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furigana-camera-app/4.webp" width="440" height="956" alt="止めた画面を拡大・共有するところ" loading="lazy"></div>
+            <p>買ってすぐに看板が見つからなくても、最初の画面から見本の看板を試せます。カメラを許可すると見本のボタンは出なくなるので、おふとんの中で試すなら、その前にどうぞ。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furigana-camera-app/5.webp" width="440" height="956" alt="カメラ・写真・見本を選ぶ最初の画面" loading="lazy"></div>
+            <h2>読みは、まちがえることがあります</h2>
+            <p>ルビかけの読みは、iPhoneに入っている日本語の辞書から求めています。人の名前や地名はもちろん、ふだん見かける言葉でも、実際と違う読みになることがあります。</p>
+            <p>実は、上の画面にもまちがいがいくつかあります。正しくは、「定休日」が「ていきゅうび」、「和菓子」が「わがし」、「改札口」が「かいさつぐち」、「五本」が「ごほん」です。言葉の切れ目をまちがえると、こうなります。大事な名前や住所は、人に聞いて確かめてください。</p>
+            <p>出てくるのは読み方だけで、意味や外国語の訳は出ません。くずした筆文字や、小さすぎる字、暗い所の字は、うまく読み取れないことがあります。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ふりがなカメラアプリ「ルビかけ」は無料ですか？</dt><dd>無料ではありません。150円の買い切りで、広告も月々の料金もありません。</dd>
+                <dt>漢字の意味も分かりますか？</dt><dd>分かるのは読み方だけです。意味や外国語の訳は出ません。</dd>
+                <dt>通信がなくても使えますか？</dt><dd>使えます。文字の読み取りも読み方を調べるのも、iPhoneの中でします。映像をどこかに送ることはありません。</dd>
+                <dt>宿題のプリントを、ふりがな付きで印刷できますか？</dt><dd>印刷の機能はありません。ふりがなの付いた写真を共有して、写真のアプリなどから印刷してください。</dd>
+                <dt>ルビかけはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>読めたら、名前を呼んで注文できます。何が来るか分からない楽しみは、少し減ってしまいますけどね🏮</p>
+            <div class="guide-notes">ルビかけの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Rubikake shows readings above kanji when you point your iPhone camera at them, in kana or roman letters. Photos work too. It shows readings only, not meanings, and they can be wrong. A one-time purchase of 150 yen, no ads. Needs iOS 26 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Rubikake.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>You cannot search what you cannot read</h2>
+            <p>There is a daily special on the wall, in kanji you cannot read. You cannot look it up, because you cannot type it. So you point and say, &quot;One of those, please.&quot; What it is, you will find out when it arrives.</p>
+            <p>For children still learning kanji, and for anyone studying Japanese, this happens many times a day. Look up each character by hand and your food goes cold.</p>
+            <h2>Point it, and the readings appear</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/78/0b/f6/780bf631-2b91-149c-6f77-87671b7f2ac4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Rubikake</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845290315" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Point the camera at the text and readings appear above the kanji. No shutter needed, and they follow as you move. In kana mode only the kanji get readings, so the screen stays clear. Photos you already have work the same way.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furigana-camera-app/1.webp" width="440" height="956" alt="Readings above the kanji on a menu" loading="lazy"></div>
+            <p>Switch the readings to katakana or roman letters, and words written in kana get readings too, which helps if you are just starting Japanese. Long vowels are spelled out, so 東京 appears as toukyou. The readings come in three sizes.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furigana-camera-app/2.webp" width="440" height="956" alt="Reading a station sign in roman letters" loading="lazy"></div>
+            <p>Tap a line to see it word by word with readings. You can have it read aloud in Japanese, or copy the reading and paste it into a search.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furigana-camera-app/3.webp" width="440" height="956" alt="Viewing the readings for one line" loading="lazy"></div>
+            <p>If your hand is shaky, freeze the screen and pinch to zoom. You can also send it to someone as a photo with the readings on it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furigana-camera-app/4.webp" width="440" height="956" alt="A frozen screen ready to zoom or share" loading="lazy"></div>
+            <p>No sign nearby? The first screen has sample signs, so you can try it from bed. The sample button goes away once you allow the camera, so try it before that.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furigana-camera-app/5.webp" width="440" height="956" alt="Choosing the camera, a photo or a sample" loading="lazy"></div>
+            <h2>Readings can be wrong</h2>
+            <p>Readings come from the Japanese dictionary built into the iPhone. Names and places can come out wrong, and so can everyday words.</p>
+            <p>In fact, there are several mistakes in the screens above. 定休日 should be teikyūbi, 和菓子 wagashi, 改札口 kaisatsuguchi and 五本 gohon. This happens when the app cuts a word in the wrong place. For important names and addresses, please ask someone.</p>
+            <p>It shows how words are read, not what they mean, and does not translate. Flowing brush lettering, tiny print and dim places can be hard for it to read.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Rubikake free?</dt><dd>No. It is a one-time purchase of 150 yen, with no ads or monthly fees.</dd>
+                <dt>Does it show what the words mean?</dt><dd>No, only how they are read. There is no translation.</dd>
+                <dt>Does it work offline?</dt><dd>Yes. Both reading the text and finding the pronunciation happen on your iPhone. Nothing is sent anywhere.</dd>
+                <dt>Can I print homework with furigana?</dt><dd>There is no print button. Share the photo with readings and print it from another app.</dd>
+                <dt>Is there an Android version of Rubikake?</dt><dd>Not at the moment. It is for iPhone and iPad.</dd>
+            </dl>
+            <p>Once you can read it, you can order it by name. You do lose a little of the mystery 🏮</p>
+            <div class="guide-notes">Features of Rubikake were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
