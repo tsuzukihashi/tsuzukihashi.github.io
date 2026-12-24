@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/color-blind-simulator-app.json から作る。直すのは JSON のほう -->
+    <title>色覚シミュレーションアプリ「イロワケ」カメラと写真で確認 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="色覚シミュレーションアプリ「イロワケ」は、カメラの景色や写真が、色覚のタイプによってどう見えるかの目安を映します。資料や配色の確認に。色覚の検査はできません。150円の買い切り、広告なしです。">
+    <meta name="title-en" content="Irowake: A Color Blind Simulator App for Camera and Photos - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Irowake is a color blind simulator app. See roughly how a camera view or photo looks with different color vision, and check your color choices. It can&#x27;t test your vision. 150 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/color-blind-simulator-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="色覚シミュレーションアプリ「イロワケ」カメラと写真で確認">
+    <meta property="og:description" content="色覚シミュレーションアプリ「イロワケ」は、カメラの景色や写真が、色覚のタイプによってどう見えるかの目安を映します。資料や配色の確認に。色覚の検査はできません。150円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/color-blind-simulator-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/color-blind-simulator-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/color-blind-simulator-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "色覚シミュレーションアプリ「イロワケ」カメラと写真で確認",
+      "description": "色覚シミュレーションアプリ「イロワケ」は、カメラの景色や写真が、色覚のタイプによってどう見えるかの目安を映します。資料や配色の確認に。色覚の検査はできません。150円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/color-blind-simulator-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/color-blind-simulator-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "イロワケ",
+          "url": "https://apps.apple.com/jp/app/id6845307942",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "イロワケ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "DesignApplication",
+      "url": "https://apps.apple.com/jp/app/id6845307942",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "色覚シミュレーションアプリ「イロワケ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリは150円の買い切りです。広告も追加の課金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "P型、D型、T型とは何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "色覚のタイプの呼び名です。P型は赤、D型は緑、T型は青を感じる働きにちがいがあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "パソコンで作った資料も確かめられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "画面をカメラで映すか、画像にしてiPhoneの写真に入れると見られます。色を正確に見たい時は、画像のほうがおすすめです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "見え方を変えた写真は人に送れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送れます。くらべる画面の共有ボタンから、選んでいる見え方の画像を送れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "カメラの映像はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。端末の中で色を変えて映すだけで、録画もしません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "イロワケはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "色覚シミュレーションアプリ「イロワケ」カメラと写真で確認",
+          "item": "https://tsuzukit.com/blog/posts/color-blind-simulator-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">色覚シミュレーションアプリ「イロワケ」カメラと写真で確認</span><span class="i18n-en">Irowake: A Color Blind Simulator App for Camera and Photos</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/color-blind-simulator-app.webp" width="1200" height="800" alt="虫めがねを持つキャラクター" data-en-alt="The character holding a magnifying glass" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>イロワケは、色覚のちがいによる見え方を、カメラや写真で比べるアプリです。P型、D型、T型、モノクロの4つを映し、配色の中で似て見える2色も探します。見え方は計算による近似で、色覚の検査や診断はできません。150円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。イロワケの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>赤と緑で分けたグラフ、全員に見えていますか</h2>
+            <p>会議の資料ができました。売上は赤い線、目標は緑の線。凡例もきれいに並べて、われながら見やすい。ところが会議で「どっちが売上ですか？」と聞かれます。色は、ちゃんと分けたのに。</p>
+            <p>色の見え方は、人によってちがいます。日本では、赤と緑の区別がつきにくい人が、男性のおよそ20人に1人いるとされています。聞いてくれた人のほかに、聞かなかった人もいるかもしれません。イロワケは、その見え方の目安を、作った側が自分の目で確かめるためのアプリです。</p>
+            <h2>カメラと写真で、4つの見え方を比べる</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7f/48/de/7f48defd-b53d-a6f5-977f-6bcf75b24b9d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">イロワケ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845307942" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>カメラを向けると、画面が左右に分かれます。左が元の色、右が見え方を変えた色。分かれ目を指で動かすと、同じトマトが赤から茶色っぽい色へ変わっていきます。赤いから目立つと思っていたトマトが、葉の緑にまぎれることもあります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/color-blind-simulator-app/0.webp" width="440" height="956" alt="カメラに映した野菜が、左右で元の色と変えた色に分かれた画面" loading="lazy"></div>
+            <p>見え方は4つです。P型とD型は、どちらも赤と緑が似て見えやすく、P型は赤が暗くも見えます。T型は、青と緑、黄色とピンクなどが似て見えやすい型です。もう1つは、色みのないモノクロ。強さも変えられるので、少しだけ似て見える場合も確かめられます。</p>
+            <p>もう作ってある資料は、スクリーンショットか書き出した画像を「くらべる」で開いてください。路線図のように色で見分ける物は、差がよく分かります。4つの見え方を1画面に並べることもできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/color-blind-simulator-app/1.webp" width="440" height="956" alt="路線図を、元の色とD型の見え方で比べた画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/color-blind-simulator-app/2.webp" width="440" height="956" alt="野菜の写真を、元の色と4つの見え方で並べた画面" loading="lazy"></div>
+            <p>これから色を決めるなら「配色」の画面です。8色まで入れると、2色ずつの組み合わせを全部調べて、似て見えやすい順に並べます。文字と背景のコントラスト比も数字で出ます。夜中にはおしゃれに見えた、薄い灰色の上の白い文字にも、朝になる前に気づけます。</p>
+            <h2>見え方は目安で、色覚の検査はできません</h2>
+            <p>映しているのは、研究で発表されたモデルを使った近似です。同じ型でも見え方は人によってちがい、画面によっても色は変わります。「この人にはこう見えている」と決めつけず、気づくきっかけに使ってください。</p>
+            <p>自分や家族の色覚が気になる時も、このアプリでは分かりません。眼科で相談してください。目の前の物の色を名前で教える機能もありません。</p>
+            <p>似て見える色が見つかったら、直し方は色だけではありません。線を点線にする、グラフに直接名前を書く、印の形を変える。それだけで、色が分かれて見えなくても読める資料になります。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>色覚シミュレーションアプリ「イロワケ」は無料ですか？</dt><dd>アプリは150円の買い切りです。広告も追加の課金もありません。</dd>
+                <dt>P型、D型、T型とは何ですか？</dt><dd>色覚のタイプの呼び名です。P型は赤、D型は緑、T型は青を感じる働きにちがいがあります。</dd>
+                <dt>パソコンで作った資料も確かめられますか？</dt><dd>画面をカメラで映すか、画像にしてiPhoneの写真に入れると見られます。色を正確に見たい時は、画像のほうがおすすめです。</dd>
+                <dt>見え方を変えた写真は人に送れますか？</dt><dd>送れます。くらべる画面の共有ボタンから、選んでいる見え方の画像を送れます。</dd>
+                <dt>カメラの映像はどこかに送られますか？</dt><dd>送りません。端末の中で色を変えて映すだけで、録画もしません。</dd>
+                <dt>イロワケはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>最近作ったグラフを1枚入れてみてください。似て見える線があったら、元の資料に戻って点線に。だれも「どっちが売上ですか？」と聞かなくてすむグラフになります📊</p>
+            <div class="guide-notes">イロワケの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Irowake lets you compare how things look with different types of color vision, through the camera or in a photo. It shows protan, deutan, tritan and mono views, and finds colors in your palette that look alike. The views are approximations, and it can&#x27;t test or diagnose color vision. 150 yen once, no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Irowake.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Can everyone read your red and green chart?</h2>
+            <p>Your slides are ready. Sales in red, targets in green, with a tidy legend. Then someone in the meeting asks, &quot;Which one is sales?&quot; But you gave them different colors.</p>
+            <p>People don&#x27;t all see color the same way. In Japan, about 1 in 20 men are said to have trouble telling red from green. For each person who asks, there may be another who didn&#x27;t. Irowake lets the person who made the chart get a rough idea of that view.</p>
+            <h2>Compare four views by camera or photo</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7f/48/de/7f48defd-b53d-a6f5-977f-6bcf75b24b9d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Irowake</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845307942" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Point the camera and the screen splits in two: the original on the left, the simulated view on the right. Drag the line and the same tomato shifts from red to a brownish color. The tomato you thought would stand out can blend in with the leaves.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/color-blind-simulator-app/0.webp" width="440" height="956" alt="Vegetables through the camera, original and simulated side by side" loading="lazy"></div>
+            <p>There are four views: protan and deutan, where reds and greens look alike, with reds also darker in protan; tritan, where blue and green, or yellow and pink, are easy to mix up; and mono, with no hue at all. A strength slider covers milder types too.</p>
+            <p>For slides you&#x27;ve already made, open a screenshot or an exported image in Compare. Anything that relies on color, like a transit map, shows the difference clearly. You can also see all four views on one screen.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/color-blind-simulator-app/1.webp" width="440" height="956" alt="A transit map, original and deutan view" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/color-blind-simulator-app/2.webp" width="440" height="956" alt="A photo of vegetables in the original and four views" loading="lazy"></div>
+            <p>If you&#x27;re still choosing colors, use the Colors screen. Add up to eight and it checks every pair, with the ones most likely to be confused at the top. It also shows the contrast ratio between text and background, so you can catch that white-on-pale-gray text that looked so stylish at midnight.</p>
+            <h2>It&#x27;s an approximation, not a vision test</h2>
+            <p>The views are approximations based on a published research model. People with the same type see differently from one another, and screens vary too. Use it to notice possible problems, not to decide what a particular person sees.</p>
+            <p>If you&#x27;re wondering about your own color vision or a family member&#x27;s, this app can&#x27;t tell you. An eye doctor can. It also doesn&#x27;t name the color of what you&#x27;re looking at.</p>
+            <p>When you find colors that look alike, changing them isn&#x27;t the only fix. Make one line dashed, write the label right on the chart, or use different marker shapes. Then it can be read without relying on color.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Irowake free?</dt><dd>No. It&#x27;s a one-time purchase of 150 yen in Japan, and your App Store shows the local price. No ads or extra purchases.</dd>
+                <dt>What do protan, deutan and tritan mean?</dt><dd>They&#x27;re names for types of color vision. They involve differences in sensing red, green and blue light, in that order.</dd>
+                <dt>Can I check slides made on a computer?</dt><dd>Point the camera at the screen, or save the slide as an image and open it on your iPhone. An image keeps the colors more accurate.</dd>
+                <dt>Can I share the simulated photo?</dt><dd>Yes. The share button on the Compare screen sends the view you&#x27;ve selected as an image.</dd>
+                <dt>Is the camera feed sent anywhere?</dt><dd>No. Colors are changed on your device, and nothing is recorded.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Try it with the last chart you made. If two lines look alike, go back to your slides and make one dashed, and nobody will have to ask 📊</p>
+            <div class="guide-notes">Features of Irowake were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

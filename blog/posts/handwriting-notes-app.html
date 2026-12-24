@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/handwriting-notes-app.json から作る。直すのは JSON のほう -->
+    <title>手書きノートアプリ「かみちょう」iPadで6種類の紙に書く - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="手書きノートアプリ「かみちょう」は、方眼や原稿用紙など6種類の紙を選び、Apple Pencilや指で書きます。iPadは横向きで見開きに。PDFの読み込み、文字の検索、iCloud同期はありません。400円の買い切り、広告なしです。">
+    <meta name="title-en" content="Kamicho: A Handwriting Notes App with Six Kinds of Paper - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Kamicho is a handwriting notes app with six papers, from grid to music staff. Write with Apple Pencil or a finger, two pages side by side on iPad. It has no PDF import, text search or iCloud sync. 400 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/handwriting-notes-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="手書きノートアプリ「かみちょう」iPadで6種類の紙に書く">
+    <meta property="og:description" content="手書きノートアプリ「かみちょう」は、方眼や原稿用紙など6種類の紙を選び、Apple Pencilや指で書きます。iPadは横向きで見開きに。PDFの読み込み、文字の検索、iCloud同期はありません。400円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/handwriting-notes-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/handwriting-notes-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/handwriting-notes-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "手書きノートアプリ「かみちょう」iPadで6種類の紙に書く",
+      "description": "手書きノートアプリ「かみちょう」は、方眼や原稿用紙など6種類の紙を選び、Apple Pencilや指で書きます。iPadは横向きで見開きに。PDFの読み込み、文字の検索、iCloud同期はありません。400円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/handwriting-notes-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/handwriting-notes-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "かみちょう",
+          "url": "https://apps.apple.com/jp/app/id6846610825",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "かみちょう",
+      "operatingSystem": "iOS",
+      "applicationCategory": "ProductivityApplication",
+      "url": "https://apps.apple.com/jp/app/id6846610825",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "手書きノートアプリ「かみちょう」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリは400円の買い切りです。ノートを何冊作っても追加の課金はなく、広告もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apple Pencilがなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。iPadでもiPhoneでも、指で書けます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ペンは何が使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ペン、鉛筆、マーカー、消しゴム、投げなわ、定規などです。色と太さも変えられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "途中にページを足せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "足せます。＋を押すと、いまのページのすぐ後ろに入ります。見開きの時は、右のページの後ろです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "機種変更したら、ノートは移せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリだけで移す機能はありません。前の端末のバックアップから、新しい端末へ復元してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "かみちょうはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "手書きノートアプリ「かみちょう」iPadで6種類の紙に書く",
+          "item": "https://tsuzukit.com/blog/posts/handwriting-notes-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">手書きノートアプリ「かみちょう」iPadで6種類の紙に書く</span><span class="i18n-en">Kamicho: A Handwriting Notes App with Six Kinds of Paper</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/handwriting-notes-app.webp" width="1200" height="800" alt="ノートと鉛筆を持つキャラクター" data-en-alt="The character with a notebook and a pencil" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>かみちょうは、紙と表紙を選んで書く、iPadとiPhoneの手書きノートです。横罫、方眼、原稿用紙、五線譜など6種類の紙があり、PDFで書き出せます。手書きの文字をテキストにする機能、PDFの読み込み、検索、iCloud同期はありません。400円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。かみちょうの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>ノートを開いたのに、まだ1文字も書いていない</h2>
+            <p>会議が始まる。ノートのアプリを開く。フォルダを選んで、ひな形を選んで、ペンの種類を選んで、太さを調整して、ふと顔を上げると、みんなが自分を見ています。「で、どう思う？」</p>
+            <p>紙のノートなら、開いて書くだけでした。かみちょうは、あの速さが好きな人のためのノートです。紙と表紙を選ぶのは、ノートを作る最初の1回だけ。次からは本棚の表紙を押すと、前に書いていたページが開きます。</p>
+            <h2>紙と表紙を選んだら、あとは書くだけ</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/43/2f/f9/432ff9fd-9ddb-ec97-ab15-3d47e25f4593/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">かみちょう</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6846610825" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>［新しいノート］で選ぶのは、紙と表紙です。紙は、無地、7mmの横罫、5mmの方眼、ドット、400字の原稿用紙、五線譜の6種類。クリームやクラフトといった紙の色も4つあります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/handwriting-notes-app/3.webp" width="440" height="956" alt="横罫の紙と、紺色の布の表紙を選んでいる画面" loading="lazy"></div>
+            <p>表紙は布や革など3つの素材と12色から選べて、本棚に並びます。何冊作ってもかまいません。文房具屋さんで、使いきっていないノートが家にあるのに新しい1冊をレジへ運んでしまう人も、ここなら置き場所の心配はいりません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/handwriting-notes-app/1.webp" width="440" height="956" alt="7冊のノートの表紙が並んだ本棚" loading="lazy"></div>
+            <p>iPadではApple Pencilでも指でも書けます。書いている時に手が触れて線が入るなら、「Apple Pencilだけで書く」をオンにしてください。指は、ページをめくる係に変わります。iPhoneでは指で書きます。どちらも、2本指で4倍まで拡大できます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/handwriting-notes-app/2.webp" width="440" height="956" alt="方眼の紙に、放物線のグラフを書いた画面" loading="lazy"></div>
+            <p>iPadを横に置くと、紙のノートのように2ページが並びます。書く時とめくる時には、紙の小さな音がします。静かな図書館では、消音にするか、設定で切ってください。</p>
+            <p>原稿用紙に日記を書くと、なぜか少し文豪の気分になります。1マス目を空けて「今日は」と書いたところで満足してしまうのも、文豪っぽくていいと思います。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/handwriting-notes-app/4.webp" width="440" height="956" alt="原稿用紙のマスに日記を書いた画面" loading="lazy"></div>
+            <h2>検索も同期もない、紙に近いノートです</h2>
+            <p>書いた字を検索したり、テキストに変えたりすることはできません。PDFを読み込んで書きこむこともできないので、配られた資料に線を引く使い方には向いていません。</p>
+            <p>ノートは端末の中だけにあり、iPadで書いた物がiPhoneに出てくることもありません。消したノートは元に戻せません。大事なノートは、表紙を長押しして［PDFに書き出す］を選んでおくと、罫線ごとA5の大きさで残せます。ただし見返すための物で、読み込んで続きを書くことはできません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>手書きノートアプリ「かみちょう」は無料ですか？</dt><dd>アプリは400円の買い切りです。ノートを何冊作っても追加の課金はなく、広告もありません。</dd>
+                <dt>Apple Pencilがなくても使えますか？</dt><dd>使えます。iPadでもiPhoneでも、指で書けます。</dd>
+                <dt>ペンは何が使えますか？</dt><dd>ペン、鉛筆、マーカー、消しゴム、投げなわ、定規などです。色と太さも変えられます。</dd>
+                <dt>途中にページを足せますか？</dt><dd>足せます。＋を押すと、いまのページのすぐ後ろに入ります。見開きの時は、右のページの後ろです。</dd>
+                <dt>機種変更したら、ノートは移せますか？</dt><dd>アプリだけで移す機能はありません。前の端末のバックアップから、新しい端末へ復元してください。</dd>
+                <dt>かみちょうはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>何を書くか決まっていなくても、紙を選んでいるうちに書きたくなります。たぶん今回も、1ページ目の字だけはきれいです✍️</p>
+            <div class="guide-notes">かみちょうの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Kamicho is a handwriting notebook for iPad and iPhone. Pick a paper and a cover, and write. There are six papers, including ruled, grid and music staff, and you can export to PDF. It doesn&#x27;t convert handwriting to text, import PDFs, search or sync with iCloud. 400 yen once, no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kamicho.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>You opened a notebook and wrote nothing</h2>
+            <p>The meeting starts. You open your notes app, pick a folder, pick a template, choose a pen, adjust the thickness, and look up. Everyone is looking at you. &quot;So, what do you think?&quot;</p>
+            <p>With a paper notebook, you just opened it and wrote. Kamicho is for people who like it that way. You choose the paper and cover once, when you make the notebook. After that, tap the cover and you&#x27;re back on the page you left.</p>
+            <h2>Pick a paper and a cover, then write</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/43/2f/f9/432ff9fd-9ddb-ec97-ab15-3d47e25f4593/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kamicho</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6846610825" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>For a new notebook, you choose the paper and the cover. There are six papers: plain, 7 mm ruled, 5 mm grid, dots, Japanese manuscript paper and music staff. Each comes in four colors, such as cream and kraft.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/handwriting-notes-app/3.webp" width="440" height="956" alt="Choosing ruled paper and a navy cloth cover" loading="lazy"></div>
+            <p>Covers come in cloth, leather or kraft and twelve colors, and they line up on a shelf. Make as many as you like. If you&#x27;re the sort of person who buys a new notebook with five unfinished ones at home, you&#x27;ll be fine here.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/handwriting-notes-app/1.webp" width="440" height="956" alt="A shelf with seven notebook covers" loading="lazy"></div>
+            <p>On iPad you can write with Apple Pencil or a finger. If your hand leaves marks, turn on Draw with Apple Pencil only, and your finger will turn pages instead. On iPhone you write with a finger. On both, you can pinch to zoom up to four times.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/handwriting-notes-app/2.webp" width="440" height="956" alt="A parabola drawn on grid paper" loading="lazy"></div>
+            <p>Turn your iPad to landscape and two pages open side by side, like a real notebook. Writing and turning pages both make a soft paper sound. In a quiet library, use silent mode or switch the sounds off in the settings.</p>
+            <p>Japanese manuscript paper has one square per character. Write your diary on it and you start to feel like a novelist. Stopping after the first line is very novelist of you, too.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/handwriting-notes-app/4.webp" width="440" height="956" alt="A diary written in the squares of manuscript paper" loading="lazy"></div>
+            <h2>Like paper, it has no search and no sync</h2>
+            <p>You can&#x27;t search your handwriting or convert it to text. You can&#x27;t import a PDF and write on it either, so it isn&#x27;t the app for marking up handouts.</p>
+            <p>Notebooks stay on the device, so what you write on iPad won&#x27;t appear on your iPhone. A deleted notebook can&#x27;t be brought back. For the ones that matter, touch and hold the cover and choose Export as PDF. You get A5 pages with the lines included. It&#x27;s for reading back, though. You can&#x27;t load it into Kamicho and keep writing.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Kamicho free?</dt><dd>No. It&#x27;s a one-time purchase of 400 yen in Japan, and your App Store shows the local price. Extra notebooks cost nothing and there are no ads.</dd>
+                <dt>Do I need an Apple Pencil?</dt><dd>No. You can write with a finger on both iPad and iPhone.</dd>
+                <dt>What pens are there?</dt><dd>Pen, pencil, marker, eraser, lasso, ruler and more. You can change color and thickness.</dd>
+                <dt>Can I add a page in the middle?</dt><dd>Yes. Tap + and it goes right after the page you&#x27;re on. With two pages open, it goes after the right-hand one.</dd>
+                <dt>Can I move my notebooks to a new device?</dt><dd>There&#x27;s no transfer feature in the app. Restore the new device from a backup of the old one.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPad and iPhone for now.</dd>
+            </dl>
+            <p>Even with nothing in mind, choosing the paper makes you want to write. And yes, page one will have the best handwriting again ✍️</p>
+            <div class="guide-notes">Features of Kamicho were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
