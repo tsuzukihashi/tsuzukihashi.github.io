@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/photo-mosaic-app.json から作る。直すのは JSON のほう -->
+    <title>写真のモザイクアプリ「うつりこみ」顔や住所を自動で見つける - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="写真のモザイクアプリ「うつりこみ」を、作った本人が紹介します。写真の顔、電話番号、住所、車のナンバー、QRコードを自動で見つけて隠します。写真は外に送りません。動画には使えません。150円の買い切り、広告なしです。">
+    <meta name="title-en" content="Utsurikomi: Blur Faces in Photos on Your iPhone - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="The developer introduces Utsurikomi, an app that blurs faces in photos. It also finds phone numbers, license plates and QR codes and hides them. Photos never leave your iPhone. No video. 150 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/photo-mosaic-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="写真のモザイクアプリ「うつりこみ」顔や住所を自動で見つける">
+    <meta property="og:description" content="写真のモザイクアプリ「うつりこみ」を、作った本人が紹介します。写真の顔、電話番号、住所、車のナンバー、QRコードを自動で見つけて隠します。写真は外に送りません。動画には使えません。150円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/photo-mosaic-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/photo-mosaic-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/photo-mosaic-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "写真のモザイクアプリ「うつりこみ」顔や住所を自動で見つける",
+      "description": "写真のモザイクアプリ「うつりこみ」を、作った本人が紹介します。写真の顔、電話番号、住所、車のナンバー、QRコードを自動で見つけて隠します。写真は外に送りません。動画には使えません。150円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/photo-mosaic-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/photo-mosaic-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "うつりこみ",
+          "url": "https://apps.apple.com/jp/app/id6845326926",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "うつりこみ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6845326926",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "写真のモザイクアプリ「うつりこみ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。150円の買い切りで、広告もアプリの中の課金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "モザイクアプリに写真を入れても危なくないですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "うつりこみは、写真を外に送りません。探すのも隠すのも、iPhoneの中だけでしています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "かけたモザイクは、あとで外されませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "保存した写真は、隠した所を作り直した1枚の画像なので、下に元の絵は残っていません。ただ、弱いモザイクやぼかしは元の字を想像できることがあります。大事な文字には黒帯を使ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "動画にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えません。写真だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "買ってすぐに試せる写真はありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "見本の写真が3枚入っています。友だちとの写真、荷物、名刺で試せます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "うつりこみはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "写真のモザイクアプリ「うつりこみ」顔や住所を自動で見つける",
+          "item": "https://tsuzukit.com/blog/posts/photo-mosaic-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">写真のモザイクアプリ「うつりこみ」顔や住所を自動で見つける</span><span class="i18n-en">Utsurikomi: Blur Faces in Photos on Your iPhone</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/photo-mosaic-app.webp" width="1200" height="800" alt="顔にモザイクがかかったネコの写真の横に立つキャラクター" data-en-alt="The character beside a photo of a cat with its face in mosaic" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>うつりこみは、写真に写りこんだ顔、電話番号、住所、車のナンバー、QRコードを自動で見つけて、モザイク、ぼかし、黒帯で隠すアプリです。人の名前は自動では隠れず、見のがしもあるので、最後は目で確かめてください。動画には使えません。150円の買い切り、広告なし。iOS 26以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。うつりこみの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>投稿したあとに気づく</h2>
+            <p>いい写真が撮れました。友だちと2人、いい笑顔です。投稿して、いいねが3つ付いたころに気づきます。後ろの車のナンバーが、くっきり写っている。</p>
+            <p>届いた荷物の写真には住所。机の写真には、すみに名刺。自分が見ているのは主役だけなので、モザイクをかける前に、まず写っていることに気づけません。</p>
+            <h2>顔や文字を探して、モザイクをかける</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d6/4e/1c/d64e1ceb-abea-eaa7-6a69-0500e6128dae/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">うつりこみ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845326926" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>写真を選ぶと、アプリが顔と文字とコードを探します。写真をどこかに送って調べることはなく、全部iPhoneの中で終わります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/photo-mosaic-app/6.webp" width="440" height="956" alt="写真を選ぶ最初の画面" loading="lazy"></div>
+            <p>顔、電話番号、メールアドレス、住所、郵便番号、車のナンバー、QRコードなどは、見つけた時点でモザイクがかかります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/photo-mosaic-app/1.webp" width="440" height="956" alt="手前の2人の顔と車のナンバーが隠れた画面" loading="lazy"></div>
+            <p>隠れた所は、押すたびに出したり隠したりできます。友だちの顔は隠して、自分の顔は出したままにもできます。顔だけ、個人情報だけ、とまとめて切りかえることもできます。</p>
+            <p>隠し方は、モザイク、ぼかし、黒帯の3つです。モザイクとぼかしは強さも変えられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/photo-mosaic-app/3.webp" width="440" height="956" alt="名刺のメールアドレスと電話番号をぼかした画面" loading="lazy"></div>
+            <p>住所や電話番号のような文字には、元の形がまったく残らない黒帯がおすすめです。最初はモザイクになっているので、保存の前に黒帯へ切りかえてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/photo-mosaic-app/2.webp" width="440" height="956" alt="荷物の住所と電話番号を黒帯で隠した画面" loading="lazy"></div>
+            <p>見つからなかった所は、「足す」にして指でなぞれば隠せます。制服の校章や表札など、アプリには大事だと分からない物も、これで隠してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/photo-mosaic-app/4.webp" width="440" height="956" alt="指でなぞって隠す所を足す画面" loading="lazy"></div>
+            <p>何が見つかったかは一覧でも見られます。背景の人の顔も探しますが、小さい顔は見のがすことがあります。この見本の写真でも、後ろを歩く人のうち隠れたのは1人だけでした。残りは「足す」で隠してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/photo-mosaic-app/5.webp" width="440" height="956" alt="見つかった物の一覧の画面" loading="lazy"></div>
+            <p>保存すると、隠した写真が新しい1枚として増えます。元の写真はそのまま残ります。新しい写真には、撮った場所や日時の情報も入りません。</p>
+            <h2>全部を見つけられるわけではありません</h2>
+            <p>遠くの小さな顔、横を向いた顔、小さな字などは、見のがすことがあります。人の名前も、ふつうの文字として扱うので、はじめの設定では隠れません。上の荷物の画面でも「山田 花子 様」は出たままです。隠したい時は、名前の所を押してください。</p>
+            <p>住所は、都道府県から書いてあるものか、「○丁目」「○番地」と書いてあるものを見分けます。「渋谷区神宮前1-2-3」のような書き方は見のがすので、自分で足してください。</p>
+            <p>投稿する前に、もう一度だけ写真のすみまで見てください。</p>
+            <p>使えるのは写真だけで、動画にモザイクはかけられません。写真も1枚ずつです。とても大きな写真は、長いほうの辺が4,096ピクセルになるまで縮めて保存します。スマホで見る分には十分ですが、大きく印刷する写真には向きません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>写真のモザイクアプリ「うつりこみ」は無料ですか？</dt><dd>無料ではありません。150円の買い切りで、広告もアプリの中の課金もありません。</dd>
+                <dt>モザイクアプリに写真を入れても危なくないですか？</dt><dd>うつりこみは、写真を外に送りません。探すのも隠すのも、iPhoneの中だけでしています。</dd>
+                <dt>かけたモザイクは、あとで外されませんか？</dt><dd>保存した写真は、隠した所を作り直した1枚の画像なので、下に元の絵は残っていません。ただ、弱いモザイクやぼかしは元の字を想像できることがあります。大事な文字には黒帯を使ってください。</dd>
+                <dt>動画にも使えますか？</dt><dd>使えません。写真だけです。</dd>
+                <dt>買ってすぐに試せる写真はありますか？</dt><dd>見本の写真が3枚入っています。友だちとの写真、荷物、名刺で試せます。</dd>
+                <dt>うつりこみはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>いいねが3つ付く前に、1回だけ通してみてください。後ろの車の持ち主も、きっと助かります📷</p>
+            <div class="guide-notes">うつりこみの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Utsurikomi finds faces, phone numbers, license plates, QR codes and Japanese addresses in a photo and hides them with mosaic, blur or a black bar. Names are not covered automatically, and it can miss things, so check before you share. Photos only, no video. A one-time purchase of 150 yen, no ads. Needs iOS 26 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Utsurikomi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>You notice right after posting</h2>
+            <p>It is a great photo, the two of you laughing. You post it, three likes come in, and then you see it. The license plate of the car behind you, perfectly sharp.</p>
+            <p>A photo of a parcel shows your address. A photo of your desk has a business card in the corner. You are looking at the main subject, so you never notice there is something to blur.</p>
+            <h2>It finds faces and text, then covers them</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d6/4e/1c/d64e1ceb-abea-eaa7-6a69-0500e6128dae/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Utsurikomi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845326926" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Choose a photo and the app looks for faces, text and codes. Nothing is uploaded to be checked. It all happens on your iPhone.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/photo-mosaic-app/6.webp" width="440" height="956" alt="The first screen, where you choose a photo" loading="lazy"></div>
+            <p>Faces, phone numbers, email addresses, license plates, QR codes and Japanese addresses and postal codes are covered as soon as they are found.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/photo-mosaic-app/1.webp" width="440" height="956" alt="The two front faces and a license plate covered" loading="lazy"></div>
+            <p>Tap a spot to cover or uncover it. Hide a friend&#x27;s face and leave your own showing, or switch all faces or all personal details at once.</p>
+            <p>There are three ways to hide: mosaic, blur and a black bar. You can adjust the strength of the first two.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/photo-mosaic-app/3.webp" width="440" height="956" alt="An email address and phone number blurred on a business card" loading="lazy"></div>
+            <p>For text like addresses and phone numbers I suggest the black bar, since nothing of the original shape is left. It starts with mosaic, so switch before saving.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/photo-mosaic-app/2.webp" width="440" height="956" alt="An address and phone number covered with black bars" loading="lazy"></div>
+            <p>If something was missed, switch to Add area and drag over it. Use this for things the app cannot know are important, like a school badge or a nameplate.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/photo-mosaic-app/4.webp" width="440" height="956" alt="Dragging to add an area" loading="lazy"></div>
+            <p>Everything found is also shown in a list. It looks for faces in the background too, but it can miss small ones. In this sample photo, only one of the people walking behind was covered. Cover the rest with Add area.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/photo-mosaic-app/5.webp" width="440" height="956" alt="The list of everything found" loading="lazy"></div>
+            <p>Saving adds the covered photo as a new one and leaves the original alone. The new photo carries no information about where or when it was taken.</p>
+            <h2>It will not find everything</h2>
+            <p>It can miss small faces in the distance, faces turned sideways and small print. Names are treated as ordinary text, so by default they are not covered. In the parcel screen above, the name is still showing. Tap it to cover it.</p>
+            <p>Addresses and postal codes are recognized only in Japanese format, and not every style of writing them. Cover an English address yourself.</p>
+            <p>Before you post, please look into every corner once more.</p>
+            <p>It works on photos only, not video, and one photo at a time. Very large photos are saved with the long side reduced to 4,096 pixels. That is plenty for a phone screen, but not ideal for big prints.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Utsurikomi free?</dt><dd>No. It is a one-time purchase of 150 yen, with no ads or in-app purchases.</dd>
+                <dt>Is it safe to put my photos in?</dt><dd>Utsurikomi does not send your photos anywhere. Finding and hiding both happen on your iPhone.</dd>
+                <dt>Can someone remove the mosaic later?</dt><dd>The saved photo is a single new image, with no original hidden underneath. A weak mosaic or blur can still let people guess text, though, so use the black bar for anything important.</dd>
+                <dt>Does it work on video?</dt><dd>No. Photos only.</dd>
+                <dt>Is there a photo to try it with?</dt><dd>Yes, three samples are included: friends, a parcel and a business card.</dd>
+                <dt>Is there an Android version of Utsurikomi?</dt><dd>It is only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Run it through once, before those three likes arrive. The owner of the car behind you will be grateful too 📷</p>
+            <div class="guide-notes">Features of Utsurikomi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
