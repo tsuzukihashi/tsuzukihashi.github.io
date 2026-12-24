@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/sunlight-window-app.json から作る。直すのは JSON のほう -->
+    <title>日当たりシミュレーションアプリ「ひあたり」窓に日が入る時刻 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="日当たりをシミュレーションするアプリ「ひあたり」。場所と窓の向きから、日が入る時刻と床の日だまりを季節ごとに出します。天気は計算に入りません。150円の買い切り、広告なしです。">
+    <meta name="title-en" content="Hiatari: See When Sunlight Reaches Your Window - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Hiatari is a window sunlight app. Set your place and window direction to see when the sun comes in and where it lands, in any season. Weather isn&#x27;t included. 150 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/sunlight-window-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="日当たりシミュレーションアプリ「ひあたり」窓に日が入る時刻">
+    <meta property="og:description" content="日当たりをシミュレーションするアプリ「ひあたり」。場所と窓の向きから、日が入る時刻と床の日だまりを季節ごとに出します。天気は計算に入りません。150円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/sunlight-window-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/sunlight-window-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/sunlight-window-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "日当たりシミュレーションアプリ「ひあたり」窓に日が入る時刻",
+      "description": "日当たりをシミュレーションするアプリ「ひあたり」。場所と窓の向きから、日が入る時刻と床の日だまりを季節ごとに出します。天気は計算に入りません。150円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/sunlight-window-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/sunlight-window-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ひあたり",
+          "url": "https://apps.apple.com/jp/app/id6845290225",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ひあたり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6845290225",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "日当たりアプリ「ひあたり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。150円の買い切りで、広告も登録もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "まだ住んでいない部屋でも調べられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "調べられます。場所と、間取り図の窓の向きが分かれば計算できます。正面の建物はまだ入っていない結果なので、内見の時に角度を見て入れ直してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "東向きや西向き、北向きの窓も分かりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分かります。向きは度の単位で合わせられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "今日の日当たりをすぐ見る方法はありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ホーム画面とロック画面に置けるウィジェットがあります。今日の日照時間と、日が入る時刻や離れる時刻が出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "通信なしでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "計算は端末の中でします。通信がいるのは、地名を検索する時だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ひあたりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "日当たりシミュレーションアプリ「ひあたり」窓に日が入る時刻",
+          "item": "https://tsuzukit.com/blog/posts/sunlight-window-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">日当たりシミュレーションアプリ「ひあたり」窓に日が入る時刻</span><span class="i18n-en">Hiatari: See When Sunlight Reaches Your Window</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/sunlight-window-app.webp" width="1200" height="800" alt="窓の日だまりにすわるキャラクター" data-en-alt="The character sitting in a patch of sunlight by a window" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ひあたりは、窓の日当たりを太陽の位置から計算するアプリです。場所、窓の向き、正面の建物を見上げる角度を入れると、日が入る時刻と、床のどこまで届くかが季節ごとに分かります。天気や木、ベランダの屋根は計算に入りません。150円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ひあたりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>内見で見た日だまりが、冬にもあるとは限らない</h2>
+            <p>晴れた日の昼に見た、明るい部屋。床に日だまりがあって、休みの日はここで昼寝をしよう、と決めました。契約して、冬が来て、気づきます。昼寝の場所が、ありません。</p>
+            <p>太陽の高さは、季節で大きく変わります。冬は低いので、向かいの建物に隠れやすくなります。ひあたりは、窓にいつ日が入り、床のどこまで届くかを、住む前から季節ごとに見られるアプリです。</p>
+            <h2>窓の向きを入れると、日が入る時刻が季節ごとに出る</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5f/39/25/5f392531-984f-f15e-8d98-5f05ed9d6784/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ひあたり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845290225" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>用意するのは、場所と窓の向きの2つです。場所は、現在地でも、都市名や住所の検索でも選べます。向きは、方角の円を回して合わせるか、iPhoneを窓辺に水平に置いて、コンパスで測ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sunlight-window-app/4.webp" width="440" height="956" alt="方角の円で窓の向きを南に合わせた画面" loading="lazy"></div>
+            <p>正面に建物があれば、窓からてっぺんを見上げる角度を入れます。窓より上に出ている高さが、建物までの距離と同じくらいなら45度です。窓や部屋の大きさも変えられます。</p>
+            <p>あとは時刻のつまみを動かすだけです。窓から見た空を太陽が通り、部屋を真上から見た図では、床の日だまりがゆっくり動きます。冬、春、夏、秋は、押すだけで切りかわります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sunlight-window-app/1.webp" width="440" height="956" alt="夏の13時の太陽の位置と、床の日だまりが出た画面" loading="lazy"></div>
+            <p>正面に高い建物がなければ、南向きの窓は、夏より冬のほうが光は奥まで届きます。画面の例では、夏の13時は窓ぎわの0.3m、冬の午前は3.7m。冬の太陽は低い所から、部屋の中をのぞきこんできます。だから向かいに建物があると、まるごと隠れてしまうこともあるんです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sunlight-window-app/2.webp" width="440" height="956" alt="光が届く奥行き3.7mと、1年の日あたりの表が出た画面" loading="lazy"></div>
+            <p>1年の表では、どの月の何時に日が当たるかが、色の濃さで分かります。洗濯物を干す時間を決める時に眺めてみてください。</p>
+            <p>気になる部屋がいくつかあるなら、窓を足して並べられます。冬の日照時間を見比べると、家賃の差に納得できたり、できなかったりします。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sunlight-window-app/3.webp" width="440" height="956" alt="リビングと寝室とキッチンの日照時間を並べた画面" loading="lazy"></div>
+            <h2>天気と、ベランダの屋根は入っていません</h2>
+            <p>計算のもとは、太陽の位置だけです。くもりの日や、木の葉の影、上の階のベランダの張り出しは入りません。屋根の深いベランダでは、とくに夏、実際の日当たりは画面より短くなります。</p>
+            <p>周りの建物も、自動では出てきません。入れるのは正面の建物の角度1つなので、右側だけ高いビルがある、という形は表せません。</p>
+            <p>コンパスは、鉄筋の建物や家電のそばで狂うことがあります。間取り図に方位があれば、そちらとも見くらべてください。家を決める時は、目安の1つとして使い、できれば時間を変えてもう一度見に行くのが確かです。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>日当たりアプリ「ひあたり」は無料ですか？</dt><dd>無料ではありません。150円の買い切りで、広告も登録もありません。</dd>
+                <dt>まだ住んでいない部屋でも調べられますか？</dt><dd>調べられます。場所と、間取り図の窓の向きが分かれば計算できます。正面の建物はまだ入っていない結果なので、内見の時に角度を見て入れ直してください。</dd>
+                <dt>東向きや西向き、北向きの窓も分かりますか？</dt><dd>分かります。向きは度の単位で合わせられます。</dd>
+                <dt>今日の日当たりをすぐ見る方法はありますか？</dt><dd>ホーム画面とロック画面に置けるウィジェットがあります。今日の日照時間と、日が入る時刻や離れる時刻が出ます。</dd>
+                <dt>通信なしでも使えますか？</dt><dd>計算は端末の中でします。通信がいるのは、地名を検索する時だけです。</dd>
+                <dt>ひあたりはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずはいまの部屋で、冬至の日を見てみませんか。日が長く入る窓が分かったら、その前がこの冬の昼寝の席です☀️</p>
+            <div class="guide-notes">ひあたりの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Hiatari calculates sunlight for a window from the position of the sun. Enter the place, the direction and the angle up to the building in front to see when the sun comes in and how far it reaches, season by season. Weather, trees and balcony roofs aren&#x27;t included. 150 yen once, no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hiatari.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>The sunny spot you saw may be gone in winter</h2>
+            <p>You saw the room at noon on a sunny day. There was a patch of sun on the floor, and you decided that was where you&#x27;d nap on weekends. You signed, winter came, and your napping spot was gone.</p>
+            <p>The height of the sun changes a lot with the seasons. In winter it stays low and hides behind buildings more easily. Hiatari shows when the sun reaches a window and how far it comes in, for any season, even before you move.</p>
+            <h2>Set the direction and see the hours for each season</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5f/39/25/5f392531-984f-f15e-8d98-5f05ed9d6784/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hiatari</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845290225" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>You need two things: the place and the direction of the window. For the place, use your location or search for a city or address. For the direction, turn the circle, or lay your iPhone flat on the sill and measure with the compass.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sunlight-window-app/4.webp" width="440" height="956" alt="Setting the window to face south on the circle" loading="lazy"></div>
+            <p>If there&#x27;s a building in front, enter the angle from your window up to its top. When it rises above your window by about as much as it is far away, that&#x27;s 45 degrees. You can also change the size of the window and the room.</p>
+            <p>Now drag the time slider. The sun crosses the sky outside the window, and the patch of light slides across a plan of your floor. Winter, spring, summer and autumn are one tap away.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sunlight-window-app/1.webp" width="440" height="956" alt="The sun and the patch of light at 1 pm in summer" loading="lazy"></div>
+            <p>With a south-facing window and nothing tall in front, light reaches deeper in winter than in summer. In this example it&#x27;s 0.3 m at 1 pm in summer and 3.7 m on a winter morning. The low winter sun leans right into the room, which is also why a building across the street can hide it completely.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sunlight-window-app/2.webp" width="440" height="956" alt="Light reaching 3.7 m, with a chart for the whole year" loading="lazy"></div>
+            <p>The yearly chart shows which months and hours get sun by how dark each square is. It helps you decide when to hang the laundry.</p>
+            <p>Looking at more than one room? Add each window and see them side by side. Comparing the winter hours may explain the difference in rent. Or it may not.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sunlight-window-app/3.webp" width="440" height="956" alt="Sunlight hours for three windows side by side" loading="lazy"></div>
+            <h2>Weather and balcony roofs aren&#x27;t included</h2>
+            <p>The math uses only the position of the sun. Clouds, trees and the balcony above yours aren&#x27;t counted. Under a deep balcony roof, you&#x27;ll get less sun than the screen says, especially in summer.</p>
+            <p>Surrounding buildings don&#x27;t appear by themselves. You enter one angle for what&#x27;s in front, so it can&#x27;t show a tower that blocks only the right side.</p>
+            <p>A compass can be thrown off by steel and appliances, so check the floor plan too if it shows north. When you&#x27;re choosing a home, use this as one guide, and visit again at a different time of day if you can.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Hiatari free?</dt><dd>No. It&#x27;s a one-time purchase of 150 yen, with no ads and no account.</dd>
+                <dt>Can I check a room before I move in?</dt><dd>Yes, with the place and the window direction from the floor plan. That result doesn&#x27;t include the building in front, so add its angle when you visit.</dd>
+                <dt>Does it work for east, west or north windows?</dt><dd>Yes. You can set the direction by the degree.</dd>
+                <dt>Can I see today&#x27;s sunlight at a glance?</dt><dd>Yes. Widgets for the Home Screen and Lock Screen show today&#x27;s hours and when the sun arrives and leaves.</dd>
+                <dt>Does it work offline?</dt><dd>The calculation runs on your device. You need the internet only to search for a place.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with the room you&#x27;re in and look at the winter solstice. The window with the most sun gets the best napping spot ☀️</p>
+            <div class="guide-notes">Features of Hiatari were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

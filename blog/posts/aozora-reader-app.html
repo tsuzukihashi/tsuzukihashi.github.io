@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/aozora-reader-app.json から作る。直すのは JSON のほう -->
+    <title>青空文庫アプリ「よみかけ」縦書きとルビで名作を読む - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="青空文庫アプリ「よみかけ」は、名作を縦書きとルビで読めるリーダーです。579作品は通信なしで読め、読めない言葉は長押しで調べられます。読み上げつき。300円の買い切り、広告なしです。">
+    <meta name="title-en" content="Yomikake: A Japanese Book Reader App with Furigana - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Yomikake is a reader app for Japanese classics from Aozora Bunko, in the original Japanese with vertical layout. 579 works are built in, with read aloud and long-press lookup. No translations. 300 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/aozora-reader-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="青空文庫アプリ「よみかけ」縦書きとルビで名作を読む">
+    <meta property="og:description" content="青空文庫アプリ「よみかけ」は、名作を縦書きとルビで読めるリーダーです。579作品は通信なしで読め、読めない言葉は長押しで調べられます。読み上げつき。300円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/aozora-reader-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/aozora-reader-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/aozora-reader-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "青空文庫アプリ「よみかけ」縦書きとルビで名作を読む",
+      "description": "青空文庫アプリ「よみかけ」は、名作を縦書きとルビで読めるリーダーです。579作品は通信なしで読め、読めない言葉は長押しで調べられます。読み上げつき。300円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/aozora-reader-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/aozora-reader-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "よみかけ",
+          "url": "https://apps.apple.com/jp/app/id6835219852",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "よみかけ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "BookApplication",
+      "url": "https://apps.apple.com/jp/app/id6835219852",
+      "offers": {
+        "@type": "Offer",
+        "price": "300",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "青空文庫アプリ「よみかけ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリは300円の買い切りです。作品を読むのに追加のお金はかからず、広告もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "通信なしでも読めますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はじめから入っている579作品は読めます。ほかの作品も、一度取ってくれば次からは通信なしで開けます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "作品はどうやって探しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "題か作家の名前で探します。ひらがなやローマ字でも見つかり、小説や童話などの分類でも絞れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "横書きでも読めますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "読めます。表示の設定で切りかえられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "iPhoneとiPadで続きを読めますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "読めます。読みかけの位置としおりはiCloudでそろいます。ことば帳は、その端末の中だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "よみかけはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Android 8.0以降で、Google Playから300円の買い切りです。iPhone版とは別の購入で、読みかけの位置はそろいません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "青空文庫アプリ「よみかけ」縦書きとルビで名作を読む",
+          "item": "https://tsuzukit.com/blog/posts/aozora-reader-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">青空文庫アプリ「よみかけ」縦書きとルビで名作を読む</span><span class="i18n-en">Yomikake: A Japanese Book Reader App with Furigana</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/aozora-reader-app.webp" width="1200" height="800" alt="本を読むキャラクターと猫" data-en-alt="The character reading a book beside a cat" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>よみかけは、青空文庫の作品を縦書きで読むアプリです。よく読まれている579作品は通信なしで読め、ほかの約17,000作品は最初だけ通信して取ってきます。長押しで辞書、端末の声で読み上げもできます。青空文庫の公式アプリではありません。300円の買い切り、広告なし。iOS 26.0以降のほか、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。よみかけの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>『吾輩は猫である』の、続きを知らない</h2>
+            <p>吾輩は猫である。名前はまだ無い。ここまでは、聞いたことのある人が多いはずです。では、その猫はそのあとどうなるのか。聞かれると、急に窓の外を見たくなりますよね。</p>
+            <p>名作は、読もうと思うほど遠くなります。漢字がむずかしい。文庫本はかばんで折れる。前にどこまで読んだか忘れる。よみかけは、著作権の切れた作品を集めた青空文庫の本を、紙と同じ縦書きで読むアプリです。</p>
+            <h2>続きからすぐ読める。読めない言葉は長押し</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b9/1f/de/b91fde95-dd31-20ac-88a8-121f542d5216/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">よみかけ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835219852" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.classicreader" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>よく読まれている579作品は、はじめから入っています。『こころ』も『走れメロス』も『銀河鉄道の夜』も、地下鉄の中で開けます。どれにするか迷ったら、数分で読める短い作品の棚からどうぞ。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/aozora-reader-app/7.webp" width="440" height="956" alt="よく読まれている作品と短い作品が並ぶ棚" loading="lazy"></div>
+            <p>元の本文にルビがある字には、右に小さく付きます。左を押すと次のページ。字の大きさ、明朝かゴシック、行間、紙の色も変えられるので、寝る前は暗い紙に、老眼が気になる日は大きな字にできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/aozora-reader-app/9.webp" width="440" height="956" alt="字の大きさや書体、地の色を選ぶ画面" loading="lazy"></div>
+            <p>むずかしい言葉は、長く押してみてください。本文にルビがあれば読みが出て、そのままiOSの辞書で意味も調べられます。その言葉が出てくる文もいっしょに出るので、何の話だったか見失いません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/aozora-reader-app/1.webp" width="440" height="956" alt="「跳ね」を長押しして、辞書や読み上げを選ぶ画面" loading="lazy"></div>
+            <p>調べた言葉は「ことば帳」に残せます。思い出せるたびに、次の復習まで1日、3日、7日と間がのびていきます。「無暗」をむやみと読めるようになると、だれかに言いたくなります。言う場面は、なかなか来ません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/aozora-reader-app/2.webp" width="440" height="956" alt="「無暗」の読みと、出てきた文を復習する画面" loading="lazy"></div>
+            <p>目が疲れたら、端末の声で読み上げてもらえます。画面を消しても続くので、洗い物をしながら漱石、もできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/aozora-reader-app/6.webp" width="440" height="956" alt="読んでいる行に色が付く、読み上げの画面" loading="lazy"></div>
+            <p>次に開くと、読みかけの本がいちばん上に出ます。「続きを読む」を押せば、閉じたページです。『吾輩は猫である』は「あと約10時間33分」と出たりしますが、猫は逃げません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/aozora-reader-app/5.webp" width="440" height="956" alt="読みかけの本と「続きを読む」が出たホーム画面" loading="lazy"></div>
+            <h2>新しい本はなく、古い言葉はそのままです</h2>
+            <p>読めるのは、著作権の切れた作品です。いまの作家の本や、漫画はありません。入っていない作品は、はじめの1回だけ通信して取ってきます。</p>
+            <p>昔の文章には、旧かなづかいや、いまは使わない表現もそのまま出てきます。現代語に直したり、あらすじを出したりはしません。ルビは元の本文にある所だけなので、全部の漢字に付くわけでもありません。</p>
+            <p>読み上げは端末の声なので、ルビのない漢字を読みまちがえることがあります。朗読というより、読むのを手伝ってくれる相棒くらいに思ってください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>青空文庫アプリ「よみかけ」は無料ですか？</dt><dd>アプリは300円の買い切りです。作品を読むのに追加のお金はかからず、広告もありません。</dd>
+                <dt>通信なしでも読めますか？</dt><dd>はじめから入っている579作品は読めます。ほかの作品も、一度取ってくれば次からは通信なしで開けます。</dd>
+                <dt>作品はどうやって探しますか？</dt><dd>題か作家の名前で探します。ひらがなやローマ字でも見つかり、小説や童話などの分類でも絞れます。</dd>
+                <dt>横書きでも読めますか？</dt><dd>読めます。表示の設定で切りかえられます。</dd>
+                <dt>iPhoneとiPadで続きを読めますか？</dt><dd>読めます。読みかけの位置としおりはiCloudでそろいます。ことば帳は、その端末の中だけです。</dd>
+                <dt>よみかけはAndroidでも使えますか？</dt><dd>使えます。Android 8.0以降で、Google Playから300円の買い切りです。iPhone版とは別の購入で、読みかけの位置はそろいません。</dd>
+            </dl>
+            <p>今夜は、その次の文まで読んでみてください。猫は、自分がどこで生れたのか、とんと見当がつかないそうです🐈</p>
+            <div class="guide-notes">よみかけの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Yomikake shows works from Aozora Bunko in vertical Japanese layout with furigana. The text is in Japanese only. 579 popular works are built in, and about 17,000 more can be downloaded. Long-press for a dictionary, or have it read aloud. It isn&#x27;t an official Aozora Bunko app. 300 yen once, no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Yomikake.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>Everyone knows how it starts. And then?</h2>
+            <p>&quot;I am a cat. I don&#x27;t have a name yet.&quot; Most people in Japan have heard that opening. Ask what happens to the cat after that, and people suddenly look out of the window.</p>
+            <p>The more you mean to read a classic, the further away it gets. The kanji are hard, and you forget where you stopped. Yomikake shows public-domain books from Aozora Bunko, a free Japanese digital library, in vertical layout like a printed page.</p>
+            <h2>Pick up where you left off, long-press hard words</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b9/1f/de/b91fde95-dd31-20ac-88a8-121f542d5216/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Yomikake</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835219852" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.classicreader" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>579 popular works are built in, so Kokoro, Run, Melos! and Night on the Galactic Railroad open even on the subway. Not sure where to start? There&#x27;s a shelf of short works you can finish in minutes.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/aozora-reader-app/7.webp" width="440" height="956" alt="Shelves of popular works and short works" loading="lazy"></div>
+            <p>Where the original has furigana, they sit to the right of the characters. Tap the left side for the next page. You can change the text size, typeface, line spacing and paper color, so use dark paper at bedtime and bigger text when your eyes are tired.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/aozora-reader-app/9.webp" width="440" height="956" alt="Choosing text size, typeface and paper color" loading="lazy"></div>
+            <p>Long-press a word you don&#x27;t know. You see its reading if the text has furigana, and you can look it up in the iOS dictionary. The whole sentence is shown too, so you don&#x27;t lose the thread.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/aozora-reader-app/1.webp" width="440" height="956" alt="Options after long-pressing a word" loading="lazy"></div>
+            <p>Save words to the Word List and they come up for review with the sentence they came from. Each time you remember one, the gap grows: 1 day, 3, 7 and longer. Once you can read 無暗 as muyami, you&#x27;ll want to tell someone. The chance rarely comes up.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/aozora-reader-app/2.webp" width="440" height="956" alt="Reviewing a word with the sentence it came from" loading="lazy"></div>
+            <p>When your eyes are tired, have it read aloud with the device voice. It keeps going with the screen off, so you can listen to Soseki while you do the dishes.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/aozora-reader-app/6.webp" width="440" height="956" alt="Read aloud, with the current line highlighted" loading="lazy"></div>
+            <p>Next time, your current book is at the top. Tap Continue Reading and you&#x27;re back on the same page. I Am a Cat may say &quot;About 10 h 33 min left&quot;, but the cat isn&#x27;t going anywhere.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/aozora-reader-app/5.webp" width="440" height="956" alt="Home screen with the current book and Continue Reading" loading="lazy"></div>
+            <h2>No new books, and old words stay old</h2>
+            <p>Only works whose copyright has expired are here, so there are no recent books and no manga. The books are in Japanese, with no English translations. Works that aren&#x27;t built in need the internet once, for the download.</p>
+            <p>Old spellings and expressions appear as they were written. The app doesn&#x27;t modernize or summarize them. Furigana appear only where the original text has them, not on every kanji.</p>
+            <p>Read aloud uses the device voice, which can misread kanji without furigana. Think of it as a reading companion, not a performance.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Yomikake free?</dt><dd>The app is a one-time purchase of 300 yen. There&#x27;s no extra charge for any work, and no ads.</dd>
+                <dt>Can I read offline?</dt><dd>Yes, the 579 built-in works open offline. Other works do too, once you&#x27;ve downloaded them.</dd>
+                <dt>How do I find a book?</dt><dd>Search by title or author, in kana or romaji too. You can also filter by category, such as fiction or children&#x27;s.</dd>
+                <dt>Can I read horizontally?</dt><dd>Yes. Switch the direction in the display settings.</dd>
+                <dt>Can I continue between iPhone and iPad?</dt><dd>Yes. Your place and bookmarks sync through iCloud. The Word List stays on each device.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, on Google Play for Android 8.0 or later. It&#x27;s a separate purchase, also 300 yen once, and your place doesn&#x27;t sync with the iPhone version.</dd>
+            </dl>
+            <p>Tonight, read just one sentence further. The cat has no idea where it was born 🐈</p>
+            <div class="guide-notes">Features of Yomikake were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

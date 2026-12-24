@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/taxi-fare-app.json から作る。直すのは JSON のほう -->
+    <title>タクシー料金メーターアプリ「はしりちん」GPSで目安を計算 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="タクシー料金メーターアプリ「はしりちん」は、料金の決まりを自分で入れ、GPSで走った分の目安を出します。各地の料金は入っておらず、乗る前の検索や請求には使えません。600円の買い切り、広告なしです。">
+    <meta name="title-en" content="Hashirichin: A GPS Fare Meter App for Your Own Drives - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Hashirichin is a fare meter app. Enter your own fare rules and it counts an estimate from GPS as you drive. It is not a certified meter and can&#x27;t be used to charge. 600 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/taxi-fare-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="タクシー料金メーターアプリ「はしりちん」GPSで目安を計算">
+    <meta property="og:description" content="タクシー料金メーターアプリ「はしりちん」は、料金の決まりを自分で入れ、GPSで走った分の目安を出します。各地の料金は入っておらず、乗る前の検索や請求には使えません。600円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/taxi-fare-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/taxi-fare-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/taxi-fare-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "タクシー料金メーターアプリ「はしりちん」GPSで目安を計算",
+      "description": "タクシー料金メーターアプリ「はしりちん」は、料金の決まりを自分で入れ、GPSで走った分の目安を出します。各地の料金は入っておらず、乗る前の検索や請求には使えません。600円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/taxi-fare-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/taxi-fare-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "はしりちん",
+          "url": "https://apps.apple.com/jp/app/id6848712655",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "はしりちん",
+      "operatingSystem": "iOS",
+      "applicationCategory": "TravelApplication",
+      "url": "https://apps.apple.com/jp/app/id6848712655",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "タクシー料金アプリ「はしりちん」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。600円の買い切りで、広告も追加の課金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "料金の決まりは、いくつ保存できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "12個までです。地域や、昼用と夜用で分けておけます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ほかのアプリを開いても数え続けますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "続けます。画面の上に、位置を使っている印が出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "位置の記録はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。位置を使うのは「実車」のあいだだけで、記録は端末の中に残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "円以外の金額にできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。表示は円だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "はしりちんはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "タクシー料金メーターアプリ「はしりちん」GPSで目安を計算",
+          "item": "https://tsuzukit.com/blog/posts/taxi-fare-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">タクシー料金メーターアプリ「はしりちん」GPSで目安を計算</span><span class="i18n-en">Hashirichin: A GPS Fare Meter App for Your Own Drives</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/taxi-fare-app.webp" width="1200" height="800" alt="黄色いタクシーの横に立つキャラクター" data-en-alt="The character standing beside a yellow taxi" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>はしりちんは、GPSで距離と時間を測り、料金の目安をメーターのように出すアプリです。料金の決まりは自分で入れます。各地のタクシー料金は入っていません。乗る前の検索もできません。検定を受けたメーターではないので、請求には使えません。600円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。はしりちんの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>信号で止まっていても、料金が上がる理由</h2>
+            <p>タクシーに乗ると、つい料金のメーターを見てしまいます。信号で止まっているのに、かちっと上がる。心の中で、信号に「早く」とお願いしたことがある人は多いはずです。</p>
+            <p>あれは、決まった速さより遅い時や止まっている時に、時間でも料金を足す決まりがあるからです。はしりちんは、そのしくみを自分のiPhoneで動かせるアプリです。いつもの通勤の道や、家族を駅まで送った道を走ると、いくらになるのかが見えてきます。</p>
+            <h2>料金の決まりを入れて、走った分の目安を出す</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2e/75/47/2e7547c1-a124-c1f0-068a-40e86931fccc/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">はしりちん</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6848712655" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>はじめに、料金の決まりを入れます。初乗りの距離と金額、何メートルごとにいくら足すか、遅い時は何秒で足すか。最初から入っている2つは見本の数字なので、タクシー会社などが出している料金表を見て直してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/taxi-fare-app/2.webp" width="440" height="956" alt="見本の料金の決まりが2つ並んだ画面" loading="lazy"></div>
+            <p>走りだす前に「実車」を押します。お客さんを乗せている、という意味の言葉です。数字の下には、距離と時間、それから「次の加算まで128m」のような残りが出ます。助手席の人が見ていると、上がる瞬間が先に分かります。ちょっとしたカウントダウンです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/taxi-fare-app/3.webp" width="440" height="956" alt="深夜割増が付き、次の加算までの距離が出たメーター" loading="lazy"></div>
+            <p>深夜の割増も、時間帯と割合で入れておけます。付くかどうかは「実車」を押した時刻で決まり、途中からは手で切りかえます。着いたら車を止めて「支払」。初乗り、加算、割増の内わけが出て、高速代は手で足せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/taxi-fare-app/1.webp" width="440" height="956" alt="初乗りと加算と高速代の内わけが出た画面" loading="lazy"></div>
+            <p>記録すると、日ごとと今月の合計にたまります。自分で自分を送りつづけた1か月ぶんの金額は、なかなかの見ごたえです。CSVで書き出すこともできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/taxi-fare-app/4.webp" width="440" height="956" alt="日ごとの記録と今月の合計が出た画面" loading="lazy"></div>
+            <p>車に乗らなくても、ためし走りで動かせます。速さを決めると、部屋の中で料金が上がっていきます。位置は使わず、記録にも残りません。子どもとのタクシーごっこにも、ちょうどいいです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/taxi-fare-app/5.webp" width="440" height="956" alt="ためし走りで「実車」を押す練習の画面" loading="lazy"></div>
+            <h2>請求には使えません。乗る前の検索もありません</h2>
+            <p>このアプリは、検定を受けた料金メーターではありません。人を乗せてお金をもらうための計算や、領収書の代わりには使わないでください。本物のタクシーで動かしても、車のメーターと同じ金額にはならないことがあります。払うのは、もちろん車のメーターのほうです。</p>
+            <p>行き先を入れて、いくらかかるかを先に調べることもできません。「実車」を押して走ってみるまで、いくらになるかは分かりません。各地の実際の料金も入っていないので、最初に料金表を写す手間があります。</p>
+            <p>GPSを使うので、トンネルや高い建物のあいだでは距離がずれます。電池も使うため、長い道では充電しながらがおすすめです。運転中は画面を見たりさわったりせず、押すのは止まってからにしてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>タクシー料金アプリ「はしりちん」は無料ですか？</dt><dd>無料ではありません。600円の買い切りで、広告も追加の課金もありません。</dd>
+                <dt>料金の決まりは、いくつ保存できますか？</dt><dd>12個までです。地域や、昼用と夜用で分けておけます。</dd>
+                <dt>ほかのアプリを開いても数え続けますか？</dt><dd>続けます。画面の上に、位置を使っている印が出ます。</dd>
+                <dt>位置の記録はどこかに送られますか？</dt><dd>送りません。位置を使うのは「実車」のあいだだけで、記録は端末の中に残ります。</dd>
+                <dt>円以外の金額にできますか？</dt><dd>できません。表示は円だけです。</dd>
+                <dt>はしりちんはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>ちなみに、自分の車の運転手さんには、ありがとうの一言で足ります🚕</p>
+            <div class="guide-notes">はしりちんの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Hashirichin measures distance and time by GPS and shows an estimated fare like a meter, in yen only. You enter the fare rules yourself. It has no real taxi tariffs and can&#x27;t look up a fare before you ride. It isn&#x27;t certified, so don&#x27;t use it to charge anyone. 600 yen once, no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hashirichin.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>Why the fare goes up at a red light</h2>
+            <p>In a taxi, it&#x27;s hard not to watch the meter. You&#x27;re stopped at a light, and it still goes up. Many of us have silently begged a traffic light to hurry.</p>
+            <p>It happens because many fare rules also count time while the car is slow or stopped. Hashirichin runs that same idea on your iPhone, so you can see what your commute, or the drive to drop your family at the station, would come to.</p>
+            <h2>Enter the fare rules, then drive for an estimate</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2e/75/47/2e7547c1-a124-c1f0-068a-40e86931fccc/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hashirichin</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6848712655" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>First, enter the fare rules: the base distance and fare, how much to add per step, and how many seconds count as a step when you&#x27;re slow. The two built-in rules are made-up samples, so change them to match a fare table published by a taxi company.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/taxi-fare-app/2.webp" width="440" height="956" alt="The two sample fare rules" loading="lazy"></div>
+            <p>Tap Start before you set off and it begins to count. Under the fare you see the distance, the time and how far it is to the next step, such as 128 m. Whoever is in the passenger seat can do the countdown.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/taxi-fare-app/3.webp" width="440" height="956" alt="The meter with the night rate and distance to the next step" loading="lazy"></div>
+            <p>You can add a night rate with its hours and percentage. It depends on when you tapped Start, and you can switch it by hand during the trip. When you arrive and park, tap Pay. You get a breakdown of the base fare, steps and night rate, and you can add tolls by hand.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/taxi-fare-app/1.webp" width="440" height="956" alt="A breakdown with base fare, steps and tolls" loading="lazy"></div>
+            <p>Saved trips add up by day, with a total for this month. Seeing what you would owe yourself for a month of driving is quite something. You can export it all as CSV.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/taxi-fare-app/4.webp" width="440" height="956" alt="Trips by day with this month&#x27;s total" loading="lazy"></div>
+            <p>You can also try it without a car. Set a speed in Practice run and the fare climbs while you sit in your living room. It uses no location and saves nothing. It&#x27;s good for playing taxi with kids, too.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/taxi-fare-app/5.webp" width="440" height="956" alt="Practice run, asking you to tap Start" loading="lazy"></div>
+            <h2>Not for charging, and no fare lookup</h2>
+            <p>This isn&#x27;t a certified fare meter. Don&#x27;t use it to charge passengers or as a receipt. If you run it in a real taxi, the amount may not match the one on the dashboard. The dashboard wins, of course.</p>
+            <p>You can&#x27;t enter a destination and check the fare in advance, because the fare only builds up as you make the trip. It has no real tariffs either, so you&#x27;ll need to copy in a fare table first.</p>
+            <p>It relies on GPS, so the distance drifts in tunnels and between tall buildings. It also uses battery, so charge on long drives. Never look at or touch the screen while driving. Stop first, then tap.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Hashirichin free?</dt><dd>No. It&#x27;s a one-time purchase of 600 yen, with no ads and no extra purchases.</dd>
+                <dt>How many fare rules can I save?</dt><dd>Up to 12, so you can keep one for each area or time of day.</dd>
+                <dt>Does it keep counting in the background?</dt><dd>Yes. The location indicator stays at the top of the screen.</dd>
+                <dt>Is my location sent anywhere?</dt><dd>No. Location is used only during a trip, and records stay on your device.</dd>
+                <dt>Can I use other currencies?</dt><dd>No. Fares are shown in yen only.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>As for the driver of the family car, a thank-you usually covers it 🚕</p>
+            <div class="guide-notes">Features of Hashirichin were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

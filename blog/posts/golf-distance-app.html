@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/golf-distance-app.json から作る。直すのは JSON のほう -->
+    <title>ゴルフ飛距離の記録アプリ「Yardbag」番手ごとの平均が出る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ゴルフ飛距離アプリ「Yardbag」は、打った距離を手で記録すると、クラブごとの平均といつもの幅を出します。ピンまでの距離に合う番手も分かります。計測機能はなし。500円の買い切り、広告なしです。">
+    <meta name="title-en" content="Yardbag: A Golf Club Distance App for Your Usual Carry - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Yardbag is a golf club distance app. Log your shots by hand and see the average and usual range for each club, plus which one fits the pin. It doesn&#x27;t measure shots. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/golf-distance-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ゴルフ飛距離の記録アプリ「Yardbag」番手ごとの平均が出る">
+    <meta property="og:description" content="ゴルフ飛距離アプリ「Yardbag」は、打った距離を手で記録すると、クラブごとの平均といつもの幅を出します。ピンまでの距離に合う番手も分かります。計測機能はなし。500円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/golf-distance-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/golf-distance-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/golf-distance-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ゴルフ飛距離の記録アプリ「Yardbag」番手ごとの平均が出る",
+      "description": "ゴルフ飛距離アプリ「Yardbag」は、打った距離を手で記録すると、クラブごとの平均といつもの幅を出します。ピンまでの距離に合う番手も分かります。計測機能はなし。500円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/golf-distance-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/golf-distance-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Yardbag",
+          "url": "https://apps.apple.com/jp/app/id6849571611",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Yardbag",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6849571611",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ゴルフ飛距離アプリ「Yardbag」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ヤードとメートルは切りかえられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "切りかえられます。それまでの記録も、選んだ単位で出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "キャリーと総距離、どちらを入れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "キャリーです。球が落ちた所までの距離で、転がった分は入れません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "打ちそこないも記録したほうがいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "当たりがよくない球も入れておくと、いつもの距離に近づきます。頭をたたいて転がっただけの球は、外してかまいません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録はほかの端末とそろいますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "そろいません。端末の中だけに残り、登録もいりません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "YardbagはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ゴルフ飛距離の記録アプリ「Yardbag」番手ごとの平均が出る",
+          "item": "https://tsuzukit.com/blog/posts/golf-distance-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ゴルフ飛距離の記録アプリ「Yardbag」番手ごとの平均が出る</span><span class="i18n-en">Yardbag: A Golf Club Distance App for Your Usual Carry</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/golf-distance-app.webp" width="1200" height="800" alt="ゴルフバッグの横に立つキャラクター" data-en-alt="The character beside a golf bag" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Yardbagは、クラブごとの飛距離を記録するゴルフアプリです。3球で平均と幅が出て、5球からは、いちばん飛んだ球と飛ばなかった球が幅から外れます。距離は自分で入れます。GPSやカメラで測る機能はありません。500円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Yardbagの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>残り150ヤード。何番を持ちますか？</h2>
+            <p>いま思い浮かべたクラブについて、もう1つ聞かせてください。その150ヤードは、いつもの距離ですか。それとも、追い風の日に1回だけ出た、あの当たりの距離でしょうか。</p>
+            <p>人は、いちばん飛んだ日の数字をよく覚えています。それを信じて振ると、グリーンの手前の池に入ります。池は、今日も忙しそうです。Yardbagは、打った距離をクラブごとにためて、いつもの距離を見せるアプリです。</p>
+            <h2>3球打つと平均が出て、番手が選べる</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/05/8f/06/058f06d8-3846-53d2-8680-2d786e646197/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Yardbag</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849571611" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>はじめに、バッグに入っているクラブを選びます。パターを除いた13本か、7本のセットから始めて、あとで足したり外したりできます。打ったらクラブを選び、距離を合わせて「記録する」。慣れれば、次の球を置く前に終わります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/golf-distance-app/2.webp" width="440" height="956" alt="7番アイアンの距離を147ヤードに合わせて記録する画面" loading="lazy"></div>
+            <p>入れるのは、球が落ちた所までのキャリーです。練習場なら、落ちた所の看板から読めます。転がった先まで足したくなりますが、そこはぐっとこらえてください。</p>
+            <p>同じクラブで3球たまると、平均と幅の帯が出ます。5球からは、いちばん飛んだ球と飛ばなかった球が幅から外れます。10球ほどたまると、だいたい8割の球が収まる幅になります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/golf-distance-app/3.webp" width="440" height="956" alt="7番アイアンの平均147ヤードと、球ごとの点が出た画面" loading="lazy"></div>
+            <p>クラブが何本かそろうと、「飛距離のはしご」になります。ピンまでの距離を合わせると、合うクラブが出てきます。画面の例では、150ヤードに平均147ヤードの7番アイアンが出ています。手前に池がある時は、幅の短いほうの数字も見てください。7番で110ヤードの人でも、使い方は同じです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/golf-distance-app/0.webp" width="440" height="956" alt="150ヤードに7番アイアンが合うと出た画面" loading="lazy"></div>
+            <p>ぴったりのクラブがない距離もあります。95ヤードなら、ピッチングは13ヤード飛びすぎ、その1つ下のギャップウェッジは9ヤード足りない、というように出ます。はしごの段が抜けている所も見つかるので、クラブを買い足す時の、家族への説明にも使えます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/golf-distance-app/1.webp" width="440" height="956" alt="95ヤードが2本のウェッジのあいだだと出た画面" loading="lazy"></div>
+            <p>まちがえた記録は、消して入れ直せます。最近の10球、20球、全部のどれで計算するかも選べるので、フォームを変えた時は、新しい球だけで見てください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/golf-distance-app/4.webp" width="440" height="956" alt="日付ごとにショットの距離が並んだ画面" loading="lazy"></div>
+            <h2>距離は、練習場の表示などを見て入れます</h2>
+            <p>球が何ヤード飛んだかを、アプリが測ることはできません。カメラで弾道を撮る機能も、GPSでピンまでを測る機能もないので、練習場の表示や距離計の数字を入れてください。Apple Watchのアプリもありません。</p>
+            <p>風、上り下り、ラフ、気温は計算に入りません。練習場の球は、コースの球より飛ばないこともあります。出てくる番手は、平らで風のない日の目安です。風の強い日は、自分で足し引きしてください。</p>
+            <p>スコアを付ける機能はありません。右や左への曲がりも残せないので、ここでは距離だけ、と割り切って使うアプリです。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ゴルフ飛距離アプリ「Yardbag」は無料ですか？</dt><dd>無料ではありません。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ヤードとメートルは切りかえられますか？</dt><dd>切りかえられます。それまでの記録も、選んだ単位で出ます。</dd>
+                <dt>キャリーと総距離、どちらを入れますか？</dt><dd>キャリーです。球が落ちた所までの距離で、転がった分は入れません。</dd>
+                <dt>打ちそこないも記録したほうがいいですか？</dt><dd>当たりがよくない球も入れておくと、いつもの距離に近づきます。頭をたたいて転がっただけの球は、外してかまいません。</dd>
+                <dt>記録はほかの端末とそろいますか？</dt><dd>そろいません。端末の中だけに残り、登録もいりません。</dd>
+                <dt>YardbagはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次の練習場では、7番だけ5球。数字が思ったより小さくても、それはコースで助けてくれる数字です⛳️</p>
+            <div class="guide-notes">Yardbagの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Yardbag logs how far you hit each golf club. Three shots give you an average and a range, and from five the range leaves out your longest and shortest. You type in the distance; it doesn&#x27;t measure by GPS or camera. 500 yen once, no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Yardbag.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>150 yards to go. Which club?</h2>
+            <p>Think of the club you just picked. Is 150 its usual distance, or is it the one you hit that day with the wind behind you?</p>
+            <p>We remember our longest shots very well. Trust that number and the ball ends up in the pond in front of the green, which stays very busy. Yardbag collects your distances club by club and shows you the usual one.</p>
+            <h2>Three shots for an average, then pick a club</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/05/8f/06/058f06d8-3846-53d2-8680-2d786e646197/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Yardbag</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849571611" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>First, choose the clubs in your bag. Start with a set of 13 or 7, putter not included, and change it later. After a shot, pick the club, set the distance and tap Log shot. Once you&#x27;re used to it, you&#x27;ll be done before you place the next ball.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/golf-distance-app/2.webp" width="440" height="956" alt="Logging a 7 iron at 147 yards" loading="lazy"></div>
+            <p>Enter the carry, which is the distance to where the ball lands. At the range, read it from the signs. It&#x27;s tempting to add the roll. Resist.</p>
+            <p>After three shots with a club, you see its average and a bar for the range. From five shots, the bar leaves out your longest and shortest. With ten or so, it covers about 80% of your shots.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/golf-distance-app/3.webp" width="440" height="956" alt="A 7 iron averaging 147 yards, with a dot for each shot" loading="lazy"></div>
+            <p>With a few clubs logged, they line up as a Distance ladder. Set the distance to the pin and the best fit appears. In this example, 150 yards brings up a 7 iron averaging 147. If there&#x27;s water in front, check the short end of the range too. It works the same if your 7 iron goes 110.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/golf-distance-app/0.webp" width="440" height="956" alt="7 iron as the best fit for 150 yards" loading="lazy"></div>
+            <p>Sometimes nothing fits. At 95 yards, it might say your gap wedge is 9 short and your pitching wedge 13 long. It also points out gaps in the ladder, which is handy when you need to explain a new club to your family.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/golf-distance-app/1.webp" width="440" height="956" alt="95 yards falling between two wedges" loading="lazy"></div>
+            <p>You can delete a wrong entry and log it again. You can also choose whether to count the last 10, the last 20 or all of them. If you&#x27;ve changed your swing, look at the recent ones.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/golf-distance-app/4.webp" width="440" height="956" alt="Shots listed by date" loading="lazy"></div>
+            <h2>You read the distance and type it in</h2>
+            <p>The app can&#x27;t measure how far a ball went. There&#x27;s no shot tracking by camera and no GPS distance to the pin, so use the signs at the range or a rangefinder. There&#x27;s no Apple Watch app either.</p>
+            <p>Wind, slopes, rough and temperature aren&#x27;t included, and range balls may fly shorter than the ones you play. Treat the suggestion as a guide for flat ground and calm air, and adjust it on windy days.</p>
+            <p>It doesn&#x27;t keep score, and it doesn&#x27;t record whether you went left or right. This one is about distance only.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Yardbag free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen, with no ads and no subscription.</dd>
+                <dt>Can I switch between yards and meters?</dt><dd>Yes. Your earlier shots are shown in the unit you choose.</dd>
+                <dt>Should I enter carry or total distance?</dt><dd>Carry. That&#x27;s the distance to where the ball lands, without the roll.</dd>
+                <dt>Should I log bad shots?</dt><dd>Yes, include the poor ones to get closer to your usual distance. A topped ball that just rolled can be left out.</dd>
+                <dt>Does it sync between devices?</dt><dd>No. Everything stays on one device, and there&#x27;s no account.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Next time at the range, log five shots with your 7 iron. The number may be smaller than you hoped, but it&#x27;s the one that will help you on the course ⛳️</p>
+            <div class="guide-notes">Features of Yardbag were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
