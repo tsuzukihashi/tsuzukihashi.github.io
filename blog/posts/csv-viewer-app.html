@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/csv-viewer-app.json から作る。直すのは JSON のほう -->
+    <title>CSVアプリ「カラム」iPhoneで文字化けを直して表で読む - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="CSVアプリ「カラム」は、iPhoneやiPadでCSVを開いて、表のまま読んで直せます。文字化けしたら、読める見え方を選ぶだけ。並べ替え、絞り込み、列の合計もできます。150円の買い切り、広告なしです。">
+    <meta name="title-en" content="Karamu: A CSV Viewer App That Fixes Garbled Text - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Karamu opens CSV files on iPhone and iPad as a real table. Garbled text? Pick the version you can read. Sort, filter, total a column, fix a row and save. 150 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/csv-viewer-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="CSVアプリ「カラム」iPhoneで文字化けを直して表で読む">
+    <meta property="og:description" content="CSVアプリ「カラム」は、iPhoneやiPadでCSVを開いて、表のまま読んで直せます。文字化けしたら、読める見え方を選ぶだけ。並べ替え、絞り込み、列の合計もできます。150円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/csv-viewer-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/csv-viewer-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/csv-viewer-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "CSVアプリ「カラム」iPhoneで文字化けを直して表で読む",
+      "description": "CSVアプリ「カラム」は、iPhoneやiPadでCSVを開いて、表のまま読んで直せます。文字化けしたら、読める見え方を選ぶだけ。並べ替え、絞り込み、列の合計もできます。150円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/csv-viewer-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/csv-viewer-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "カラム",
+          "url": "https://apps.apple.com/jp/app/id6845327169",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "カラム",
+      "operatingSystem": "iOS",
+      "applicationCategory": "ProductivityApplication",
+      "url": "https://apps.apple.com/jp/app/id6845327169",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "CSVアプリ「カラム」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。150円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "iPhoneでCSVを開くには、どうすればいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ファイルアプリに保存してから、カラムの「ファイルを開く」で選びます。メールの添付も、いったんファイルアプリに保存すれば開けます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "どの文字コードを読めますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "UTF-8、UTF-16、Shift_JIS、EUC-JPのほか、韓国語のEUC-KR、中国語のGB18030とBig5を読めます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電話番号など、先頭の0は消えませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "消えません。カラムは欄の中身を文字のまま扱うので、開いても保存しても残ります。ただ、保存したCSVをExcelで開くと、Excelの側で消えることがあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ファイルはどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。端末の中だけで開いて保存します。通信なしで使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "カラムはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CSVアプリ「カラム」iPhoneで文字化けを直して表で読む",
+          "item": "https://tsuzukit.com/blog/posts/csv-viewer-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">CSVアプリ「カラム」iPhoneで文字化けを直して表で読む</span><span class="i18n-en">Karamu: A CSV Viewer App That Fixes Garbled Text</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/csv-viewer-app.webp" width="1200" height="800" alt="大きな表の紙を虫めがねでのぞくキャラクター" data-en-alt="The character looking at a large table on paper through a magnifying glass" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>カラムは、CSVやTSVのファイルをiPhoneで開いて、表として読み、直して保存できるアプリです。文字コードは自動で見分け、外れた時は見え方を比べて選べます。並べ替え、絞り込み、列の合計もできます。Excelのブックは開けません。150円の買い切り、広告なし。iOS 26.1以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。カラムの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>CSVを開いたら、知らない漢字だらけだった</h2>
+            <p>出先で「データ送りました、確認お願いします」と連絡が来ます。添付はCSV。iPhoneで開くと、画面いっぱいに見たことのない漢字が並んでいます。確認はしました。何ひとつ読めないことを、確認しました。</p>
+            <p>送った人も、ファイルも悪くありません。文字の保存のしかたが何種類もあって、開く側が別の種類だと思いこんでいるだけです。カラムは、その思いこみを直して、表として見せるアプリです。</p>
+            <h2>文字化けを直して、並べ替え、合計、保存まで</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a6/69/eb/a669eb27-ad65-e1eb-b528-61a9eba93b55/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">カラム</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845327169" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>ファイルアプリに保存したCSVを「ファイルを開く」で選ぶと、文字の保存のしかた、つまり文字コードを自動で見分けます。もし外れていたら、右下の、Shift_JISのような名前を押してください。先頭の数行がそれぞれの文字コードでどう読めるか、並べて見せます。あとは、日本語に見えるものを押すだけです。文字コードの名前を覚える必要はありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/csv-viewer-app/0.webp" width="440" height="956" alt="文字コードごとの見え方が並び、Shift_JISが選ばれている画面" loading="lazy"></div>
+            <p>あとは普通の表です。縦にも横にも動かせて、見出しと行番号はずっと見えています。30列目まで来て「この数字、何の列だっけ」と左上へ戻る旅は、もうおしまいです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/csv-viewer-app/1.webp" width="440" height="956" alt="見出しと行番号が残ったまま読める売上の表" loading="lazy"></div>
+            <p>列の名前を押すと、昇順や降順に並べ替えたり、条件で絞り込んだりできます。金額にカンマや円記号が付いていても、数として並びます。飲み物だけ、1,000より大きいものだけ、空欄だけ、といった見方ができます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/csv-viewer-app/2.webp" width="440" height="956" alt="分類が飲み物の行だけに絞り込んだ画面" loading="lazy"></div>
+            <p>同じ画面に、数の列なら合計、平均、最小、最大が、文字の列ならよく出る値が出ます。電車の中で「合計だけ先に教えて」と言われても、電卓に48行打ち込まずに済みます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/csv-viewer-app/3.webp" width="440" height="956" alt="単価の列の合計や平均が出ている画面" loading="lazy"></div>
+            <p>まちがいを見つけたら、欄を押すとその行がまるごと開きます。横に長い表でも、1行ぶんが縦に並ぶので直しやすいです。行や列を足したり消したりもできて、保存する前なら元に戻せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/csv-viewer-app/4.webp" width="440" height="956" alt="1行ぶんの日付や商品を縦に並べて直す画面" loading="lazy"></div>
+            <p>上の「保存」を押すと、元のファイルにそのまま上書きします。コピーを作る時や文字コードを変える時は、右上のメニューから「保存の設定」を開きます。WindowsのExcelで開く相手に送るなら、UTF-8 (BOM)を選んでください。今度は相手が知らない漢字をながめる番、となるのを防げます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/csv-viewer-app/5.webp" width="440" height="956" alt="文字コードと区切りを選んで保存する画面" loading="lazy"></div>
+            <h2>Excelのブックは開けません</h2>
+            <p>開けるのは、CSVやTSVのような文字だけのファイルです。xlsxという名前で終わるExcelのブックは、送り元にCSVで保存し直してもらってください。数式、グラフ、セルの色もありません。CSVは、もともと数式や色を持てない形なので、ここはファイルのほうの都合です。</p>
+            <p>保存する前に文字がもう「?」に変わってしまったファイルは、どの文字コードを選んでも戻せません。送り元に、もう一度書き出してもらってください。</p>
+            <p>並べ替えと絞り込みは、見え方だけの機能です。保存しても、行は元の順番のまま全部残ります。大事なファイルは「コピーを保存」にしておくと安心です。右下の名前から文字コードを選び直すと、保存していない直しは消えるので、先に文字を読めるようにしてから直し始めてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>CSVアプリ「カラム」は無料ですか？</dt><dd>無料ではありません。150円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>iPhoneでCSVを開くには、どうすればいいですか？</dt><dd>ファイルアプリに保存してから、カラムの「ファイルを開く」で選びます。メールの添付も、いったんファイルアプリに保存すれば開けます。</dd>
+                <dt>どの文字コードを読めますか？</dt><dd>UTF-8、UTF-16、Shift_JIS、EUC-JPのほか、韓国語のEUC-KR、中国語のGB18030とBig5を読めます。</dd>
+                <dt>電話番号など、先頭の0は消えませんか？</dt><dd>消えません。カラムは欄の中身を文字のまま扱うので、開いても保存しても残ります。ただ、保存したCSVをExcelで開くと、Excelの側で消えることがあります。</dd>
+                <dt>ファイルはどこかに送られますか？</dt><dd>送りません。端末の中だけで開いて保存します。通信なしで使えます。</dd>
+                <dt>カラムはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは「サンプルを試す」で、売上の表を並べ替えてみてください。カフェの売上なので、見ているとコーヒーが飲みたくなります☕</p>
+            <div class="guide-notes">カラムの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Karamu opens CSV and TSV files on your iPhone, shows them as a table and lets you fix and save them. It works out the text encoding for you, and if it guesses wrong you pick the version that reads right. Sort, filter and total columns too. It does not open Excel workbooks. 150 yen once, no ads. Needs iOS 26.1 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Karamu.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>You open the CSV, and it is all strange symbols</h2>
+            <p>You are out, and a message comes in: &quot;Sent the data, please check.&quot; It is a CSV file. You open it on your iPhone and get a screen full of odd symbols. You have checked it. You can confirm it is unreadable.</p>
+            <p>Nobody did anything wrong. There are several ways to store text in a file, and the app opening it simply assumed the wrong one. Karamu sorts that out and shows you a table.</p>
+            <h2>Fix the text, then sort, total, edit and save</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a6/69/eb/a669eb27-ad65-e1eb-b528-61a9eba93b55/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Karamu</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845327169" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Choose a CSV saved in the Files app, and the app works out how the text was stored, which is called the encoding. If it guessed wrong, tap the name at the bottom right, such as Shift_JIS. You will see the first few lines read in each encoding, side by side. Tap the one that makes sense. No need to know what any of the names mean.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/csv-viewer-app/0.webp" width="440" height="956" alt="A list of encodings with Shift_JIS chosen" loading="lazy"></div>
+            <p>From there it is just a table. Scroll any way you like, and the headers and row numbers stay put. No more trips back to the top to find out what column 30 was.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/csv-viewer-app/1.webp" width="440" height="956" alt="A sales table with fixed headers and row numbers" loading="lazy"></div>
+            <p>Tap a column name to sort or filter by it. Amounts sort as numbers even with commas and currency signs in them. Show only drinks, only rows above 1,000, or only the blanks.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/csv-viewer-app/2.webp" width="440" height="956" alt="The table filtered to drinks only" loading="lazy"></div>
+            <p>The same panel shows the sum, average, lowest and highest for number columns, and the most common values for text columns. When someone asks for just the total while you are on a train, you will not be typing 48 rows into a calculator.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/csv-viewer-app/3.webp" width="440" height="956" alt="The sum and average of the unit price column" loading="lazy"></div>
+            <p>Spotted a mistake? Tap a cell and the whole row opens as a list, which is much easier than editing in a wide table. You can add and delete rows and columns, and undo your edits before you save.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/csv-viewer-app/4.webp" width="440" height="956" alt="Editing one row as a list of fields" loading="lazy"></div>
+            <p>Save at the top overwrites the original right away. To make a copy or change the encoding, open Save Options from the menu. If the file is going to someone who uses Excel on Windows, choose UTF-8 (BOM), so they don&#x27;t get the same mess back.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/csv-viewer-app/5.webp" width="440" height="956" alt="Choosing the encoding and separator when saving" loading="lazy"></div>
+            <h2>It does not open Excel workbooks</h2>
+            <p>It opens plain text tables such as CSV and TSV. For a file ending in .xlsx, ask the sender to save it as CSV first. There are no formulas, charts or cell colors. CSV cannot hold those in the first place.</p>
+            <p>If the text was already saved as question marks before it reached you, no encoding will bring it back. Ask the sender to export it again.</p>
+            <p>Sorting and filtering only change the view. The saved file keeps every row in its original order. For important files, save a copy so the original stays safe. Switching the encoding with the name at the bottom right discards unsaved edits, so get the text readable before you start fixing.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Karamu free?</dt><dd>No. It is a one-time purchase of 150 yen, with no ads and no subscription.</dd>
+                <dt>How do I open a CSV file on my iPhone?</dt><dd>Save it to the Files app, then choose it from Karamu&#x27;s home screen. An email attachment works the same way once you save it to Files.</dd>
+                <dt>Which encodings can it read?</dt><dd>UTF-8, UTF-16, Shift_JIS, EUC-JP, EUC-KR, GB18030 and Big5.</dd>
+                <dt>Will it remove the zeros at the start of numbers?</dt><dd>No. Karamu keeps every cell as text, so leading zeros stay when you open and save. Excel may still drop them when it opens the file.</dd>
+                <dt>Is my file uploaded anywhere?</dt><dd>No. It is opened and saved on your device, and the app works offline.</dd>
+                <dt>Is there an Android version?</dt><dd>It is only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Try the built-in sample first and sort the sales table. It is from a café, so you may end up wanting a coffee ☕</p>
+            <div class="guide-notes">Features of Karamu were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

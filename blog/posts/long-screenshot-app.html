@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/long-screenshot-app.json から作る。直すのは JSON のほう -->
+    <title>長いスクショのアプリ「つぎめなし」撮った数枚を1枚につなぐ - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="長いスクショを作るアプリ「つぎめなし」。少しずつ重ねて撮った数枚を選ぶと、重なりを見つけて1枚につなぎます。自動スクロールの撮影はありません。縮めずに保存でき、文字が読めます。300円の買い切り、広告なしです。">
+    <meta name="title-en" content="Tsugime: A Long Screenshot App That Joins Your Shots - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Tsugime joins overlapping screenshots into one long image. You scroll and take them, it finds the overlaps. Saved at full size, so the text stays readable. 300 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/long-screenshot-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="長いスクショのアプリ「つぎめなし」撮った数枚を1枚につなぐ">
+    <meta property="og:description" content="長いスクショを作るアプリ「つぎめなし」。少しずつ重ねて撮った数枚を選ぶと、重なりを見つけて1枚につなぎます。自動スクロールの撮影はありません。縮めずに保存でき、文字が読めます。300円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/long-screenshot-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/long-screenshot-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/long-screenshot-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "長いスクショのアプリ「つぎめなし」撮った数枚を1枚につなぐ",
+      "description": "長いスクショを作るアプリ「つぎめなし」。少しずつ重ねて撮った数枚を選ぶと、重なりを見つけて1枚につなぎます。自動スクロールの撮影はありません。縮めずに保存でき、文字が読めます。300円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/long-screenshot-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/long-screenshot-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "つぎめなし",
+          "url": "https://apps.apple.com/jp/app/id6835219885",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "つぎめなし",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6835219885",
+      "offers": {
+        "@type": "Offer",
+        "price": "300",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "長いスクショのアプリ「つぎめなし」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。300円の買い切りで、広告も追加の課金もありません。できた画像に、アプリの名前が入ることもありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "何枚までつなげられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1回に選べるのは30枚までです。長い画像ほど、組み立てと保存に時間がかかります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "元のスクショは消えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "消えません。写真アプリの中にそのまま残るので、いらなければ自分で消してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "LINEのトークもつなげますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "スクショが撮れる画面なら、つなげられます。背景に模様があると重なりを見つけにくいので、多めに重ねて撮ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "画像はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。アプリは通信をしないので、電波のない所でも使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "つぎめなしはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで、同じ300円の買い切りです。iPhone版で買っても、Android版は別に買う形になります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "長いスクショのアプリ「つぎめなし」撮った数枚を1枚につなぐ",
+          "item": "https://tsuzukit.com/blog/posts/long-screenshot-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">長いスクショのアプリ「つぎめなし」撮った数枚を1枚につなぐ</span><span class="i18n-en">Tsugime: A Long Screenshot App That Joins Your Shots</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/long-screenshot-app.webp" width="1200" height="800" alt="絵のつながった長い巻物を広げるキャラクター" data-en-alt="The character holding a long scroll of joined pictures" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>つぎめなしは、スクロールしながら撮ったスクショをつないで、1枚の長い画像にするアプリです。重なりは自動で見つけ、上下に毎回写るバーは1回だけ残します。縮めずに保存できます。画面を自動でスクロールして撮る機能はありません。300円の買い切り、広告なし。iOS 26.0以降のほか、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。つぎめなしの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>スクショ7枚で送ったら、3枚目から読まれた</h2>
+            <p>お店の予約の案内が長くて、スクショを7枚撮って家族に送りました。返ってきたのは「で、何時から？」です。時間は1枚目に書いてあります。向こうの画面では、3枚目がいちばん大きく出ていました。</p>
+            <p>長いものは、長いまま1枚で送れたら早いですよね。Safariのページなら、iPhoneの「フルページ」で保存できることもあります。つぎめなしが役に立つのは、チャットやお店のアプリのように、それが使えない画面です。撮ったスクショをつないで、巻物みたいな1枚にします。</p>
+            <h2>少しずつ重ねて撮って、選ぶだけ</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/26/db/eb/26dbeb4a-91c4-5c47-aefb-912282c93fc0/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">つぎめなし</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835219885" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.longscreenshot" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>撮る時のコツは1つだけ。前の画面の下のほうが、次の画面の上に少し残るようにスクロールします。全部撮れたら、「スクショを選ぶ」で上から順に選んでください。同じ所を見つけて、自動でつなぎます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/long-screenshot-app/0.webp" width="440" height="956" alt="つながった旅のメモと、並びの一覧が出ている画面" loading="lazy"></div>
+            <p>スクショには、時刻や上のバー、下のボタンが毎回写ります。そのままつなぐと、記事の途中に何度も「9:41」が出てきます。つぎめなしは、上のバーは最初だけ、下のバーは最後だけ残します。</p>
+            <p>選ぶ順番をまちがえた時は、「順番を自動で直す」を押してください。重なりを見て並べ直します。下から撮ってしまった日も、これで助かります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/long-screenshot-app/1.webp" width="440" height="956" alt="つなぎ目に線が出て、重なりを1ずつ直せる画面" loading="lazy"></div>
+            <p>つなぎ目には印が付きます。ずれて見えたら、拡大して1ピクセルずつ直せます。ぴったり合わせるのが楽しくなって、送る用事を忘れないように気をつけてください。</p>
+            <p>保存は原寸です。小さく縮めないので、拡大しても文字が読めます。とても長い画像は、開けないアプリがあるので、何枚かに分けて保存します。分ける高さは設定で選べて、初めは16,384ピクセルです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/long-screenshot-app/2.webp" width="440" height="956" alt="できた長い画像を、原寸で保存する画面" loading="lazy"></div>
+            <p>作ったものはアプリの中に残ります。あとから1枚足したり、つなぎ目を直したりできます。スクショを足すと手で直したつなぎ目は元に戻るので、足すほうを先にどうぞ。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/long-screenshot-app/3.webp" width="440" height="956" alt="つないだ画像の一覧。旅のメモや買い物の一覧が並ぶ" loading="lazy"></div>
+            <h2>スクロールしながら撮るのは、あなたの係です</h2>
+            <p>アプリが勝手にスクロールして撮ることはできません。iPhoneでは、ほかのアプリの画面を動かせない決まりだからです。1枚ずつ、いつものように撮ってください。</p>
+            <p>重なりがないと、そのまま下に足すだけになります。動く広告や動画が写っている所、同じ模様が続く所では、重なりを見つけにくいです。撮る時に、少し多めに重ねておくと安心です。</p>
+            <p>横に並べることはできません。文字を書きこんだり、ぼかしを入れたりする機能も、iPhone版にはありません。人の名前が写ったチャットは、できた1枚を写真アプリに保存してから、マークアップで隠して送ると安心です。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>長いスクショのアプリ「つぎめなし」は無料ですか？</dt><dd>無料ではありません。300円の買い切りで、広告も追加の課金もありません。できた画像に、アプリの名前が入ることもありません。</dd>
+                <dt>何枚までつなげられますか？</dt><dd>1回に選べるのは30枚までです。長い画像ほど、組み立てと保存に時間がかかります。</dd>
+                <dt>元のスクショは消えますか？</dt><dd>消えません。写真アプリの中にそのまま残るので、いらなければ自分で消してください。</dd>
+                <dt>LINEのトークもつなげますか？</dt><dd>スクショが撮れる画面なら、つなげられます。背景に模様があると重なりを見つけにくいので、多めに重ねて撮ってください。</dd>
+                <dt>画像はどこかに送られますか？</dt><dd>送りません。アプリは通信をしないので、電波のない所でも使えます。</dd>
+                <dt>つぎめなしはAndroidでも使えますか？</dt><dd>使えます。Google Playで、同じ300円の買い切りです。iPhone版で買っても、Android版は別に買う形になります。</dd>
+            </dl>
+            <p>長いレシピを1枚にしておくと、台所で助かります。粉だらけの指で、7枚の中から材料のページを探さなくてよくなります🍳</p>
+            <div class="guide-notes">つぎめなしの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Tsugime joins the screenshots you took while scrolling into one long image. It finds the overlaps by itself, keeps the bars at the top and bottom just once, and saves at full size. It does not scroll and capture for you. 300 yen once, no ads. Needs iOS 26.0 or later, and there is an Android version too.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tsugime.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>Seven screenshots, read from the third</h2>
+            <p>The booking details were long, so you took seven screenshots and sent them to your family. The reply: &quot;So what time are we booked for?&quot; It says so in the first one. On their phone, the third one happened to be on top.</p>
+            <p>Long things are easier to read as one long thing. For a page in Safari, the iPhone&#x27;s own Full Page option may be all you need. Tsugime is for chats, shop apps and other screens that don&#x27;t offer it. It joins your screenshots into a single image, like a scroll.</p>
+            <h2>Overlap a little, then choose</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/26/db/eb/26dbeb4a-91c4-5c47-aefb-912282c93fc0/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tsugime</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835219885" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.longscreenshot" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>There is one trick to taking them: scroll so that the bottom of one screen is still visible at the top of the next. Then tap Choose Screenshots and pick them from the top down. The app finds the matching parts and joins them.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/long-screenshot-app/0.webp" width="440" height="956" alt="A joined travel note with the list of screenshots" loading="lazy"></div>
+            <p>Every screenshot has the clock, a bar at the top and buttons at the bottom. Join them as they are and the time shows up again and again in the middle of the article. Tsugime keeps the top bar only at the start and the bottom bar only at the end.</p>
+            <p>Chose them in the wrong order? Tap the button to fix the order automatically, and it rearranges them by looking at the overlaps. That also saves you when you captured from the bottom up.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/long-screenshot-app/1.webp" width="440" height="956" alt="The seam marked with a line, adjustable one pixel at a time" loading="lazy"></div>
+            <p>Each seam is marked. If one looks off, zoom in and nudge it a pixel at a time. This can become oddly absorbing, so remember you had something to send.</p>
+            <p>It saves at full size, so the text stays readable when you zoom in. Extremely long images are split into parts, since some apps cannot open them. You choose the height in Settings, and it starts at 16,384 pixels.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/long-screenshot-app/2.webp" width="440" height="956" alt="Saving the finished long image at full size" loading="lazy"></div>
+            <p>Your finished images stay in the app, so you can come back to add a screenshot or fix a seam. Add first, because adding one resets the seams you fixed by hand.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/long-screenshot-app/3.webp" width="440" height="956" alt="A list of joined images, such as a note and a shopping list" loading="lazy"></div>
+            <h2>You still do the scrolling</h2>
+            <p>The app cannot scroll and capture another app for you, because iPhone does not let apps do that. Take the screenshots one by one, as usual.</p>
+            <p>If there is no overlap, the next one is simply placed underneath. Moving ads, videos and repeating patterns make the overlap harder to find, so leave a bit more than you think you need.</p>
+            <p>It joins downward only, not side by side. The iPhone version has no drawing or blurring, so if a chat shows someone&#x27;s name, save the finished image and cover it with Markup in the Photos app before you send it.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Tsugime free?</dt><dd>No. It is a one-time purchase of 300 yen, with no ads or extra purchases. Your images carry no watermark.</dd>
+                <dt>How many screenshots can I join?</dt><dd>You can choose up to 30 at a time. The longer the image, the longer it takes to put together and save.</dd>
+                <dt>Does it delete the originals?</dt><dd>No. They stay in your photo library until you delete them.</dd>
+                <dt>Does it work with chat messages?</dt><dd>Yes, anything you can take a screenshot of. Patterned chat backgrounds make overlaps harder to find, so overlap a little more.</dd>
+                <dt>Are my images sent anywhere?</dt><dd>No. The app does not use the internet at all, so it works offline.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it is on Google Play, also 300 yen once. It is a separate purchase from the iPhone version.</dd>
+            </dl>
+            <p>Try it with a long recipe. In the kitchen, one image beats hunting through seven with floury fingers 🍳</p>
+            <div class="guide-notes">Features of Tsugime were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
