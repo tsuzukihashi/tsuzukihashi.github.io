@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/knitting-counter-app.json から作る。直すのは JSON のほう -->
+    <title>編み物カウンターアプリ「Rowpath」段数と次の指示が出る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="編み物カウンターアプリ「Rowpath」は、1段編むたびに押すと、いまの段数と、次に編む段の指示を出します。くり返しの回数も数えます。編み図の文は自分で入れます。500円の買い切り、広告なしです。">
+    <meta name="title-en" content="Rowpath: A Knitting Counter App That Shows Your Next Row - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Rowpath is a knitting counter app. Tap after each row to see your row number, the repeat you are on and what to knit next. You type the pattern in once. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/knitting-counter-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="編み物カウンターアプリ「Rowpath」段数と次の指示が出る">
+    <meta property="og:description" content="編み物カウンターアプリ「Rowpath」は、1段編むたびに押すと、いまの段数と、次に編む段の指示を出します。くり返しの回数も数えます。編み図の文は自分で入れます。500円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/knitting-counter-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/knitting-counter-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/knitting-counter-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "編み物カウンターアプリ「Rowpath」段数と次の指示が出る",
+      "description": "編み物カウンターアプリ「Rowpath」は、1段編むたびに押すと、いまの段数と、次に編む段の指示を出します。くり返しの回数も数えます。編み図の文は自分で入れます。500円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/knitting-counter-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/knitting-counter-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Rowpath",
+          "url": "https://apps.apple.com/jp/app/id6849548983",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Rowpath",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6849548983",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "編み物カウンターアプリ「Rowpath」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "かぎ針編みやあみぐるみにも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "段数を数えるのに使えます。段の中の目数は数えないので、増やし目や減らし目は、各段の指示に書いておいてください。画面の絵は棒針のままです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "いくつも同時に編んでいても大丈夫ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "大丈夫です。作品ごとに段数を覚えます。毛糸の色を8色から選べるので、見分けやすいです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "くり返しは何回まで設定できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1つの区画につき99回までです。それより長い時は、区画を足してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電波のない所でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。通信も登録もいりません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "RowpathはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "編み物カウンターアプリ「Rowpath」段数と次の指示が出る",
+          "item": "https://tsuzukit.com/blog/posts/knitting-counter-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">編み物カウンターアプリ「Rowpath」段数と次の指示が出る</span><span class="i18n-en">Rowpath: A Knitting Counter App That Shows Your Next Row</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/knitting-counter-app.webp" width="1200" height="800" alt="赤いマフラーを編んでいるキャラクター" data-en-alt="The character knitting a red scarf" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Rowpathは、編み物の段数を数えるアプリです。編み図を1段1行で書いておくと、1回押すたびに、いまの段、くり返しの回数、次の指示が出ます。書かずに段数だけ数えることもできます。PDFの編み図は読みこめません。500円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Rowpathの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>段数を忘れる時は、だいたい話しかけられた時</h2>
+            <p>編んでいると、頭の中はとても静かです。38、39、40。そこへ「ねえ、はさみ知らない？」と声がかかります。はさみは見つかりました。段数は、いなくなりました。</p>
+            <p>編み地を引っぱって数え直すと、41にも42にも見えます。Rowpathは、手を動かしているあいだの段数を、かわりに覚えておくアプリです。</p>
+            <h2>編み終えたら1回押す。次の段が出る</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/82/da/d4/82dad466-121f-36d6-ba42-a265683a6b7c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Rowpath</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849548983" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>編み図を入れておけば、あとは1段編むたびに「1段編めた」を押すだけです。段数だけ数えるなら、編み図もいりません。ボタンは大きくて、いつも同じ場所にあります。画面をじっと見なくても、親指が覚えてくれます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/knitting-counter-app/1.webp" width="440" height="956" alt="48段目と、いまの段と次の段の指示が出ている画面" loading="lazy"></div>
+            <p>大きな数字が、いま編む段です。その下に、何回目のくり返しか、この段は表目か裏目か、次は何を編むかが並びます。上の編み地の絵も、押すたびに1段ずつ伸びます。本物のマフラーより、画面の編み地のほうが順調な日もあります。</p>
+            <p>編み図は、はじめに自分の言葉で書きます。1行に1段です。「表目」「裏目」と2行書いて30回くり返す、と決めれば60段ぶんになります。ゴム編み、身ごろ、縁のように、区画を分けることもできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/knitting-counter-app/3.webp" width="440" height="956" alt="毛糸の色と、編み図の1段目を入れる画面" loading="lazy"></div>
+            <p>書くのが面倒な時は、ガーター編み、メリヤス編み、2目ゴム編み、かのこ編みの見本から始められます。段数だけ数えたい時は「自由なカウンター」にしてください。終わりを決めずに、ずっと数えます。</p>
+            <p>区画を編み終えると、画面で知らせます。ゴム編みを気持ちよく編みすぎて、首だけ長いセーターになるのを防げます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/knitting-counter-app/2.webp" width="440" height="956" alt="ゴム編みの区画が終わったことを知らせる画面" loading="lazy"></div>
+            <p>押しすぎた時は、左の矢印で1段ずつ戻せます。ほどいた時や、途中まで編んだ作品を入れる時は、「段数を決める」に編み終えた段数を入れます。42段まで編んだなら42で、画面には次の43段目が出ます。数えているあいだは、画面が消えないようにできます。</p>
+            <p>記録のタブには、日ごとの段数と、これまでに編んだ段数がたまります。「今日は6段だけ」と思っても、14日分のグラフで見ると、ちゃんと進んでいます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/knitting-counter-app/4.webp" width="440" height="956" alt="今日の段数と、14日分の棒グラフが出た画面" loading="lazy"></div>
+            <h2>PDFの編み図と、Apple Watchには対応していません</h2>
+            <p>PDFや写真の編み図を読みこむことはできません。記号の図を見ながら編む人は、紙や本を横に置いて、段数だけこちらで数える形になります。</p>
+            <p>段の中の目数は数えません。Apple Watchのアプリもないので、押すのはiPhoneかiPadです。声で進めることもできません。</p>
+            <p>そして、押し忘れには気づけません。編んだら押す、を最初の10段だけ意識すると、あとは手が勝手に動くようになります。作品は端末の中だけに残るので、iPhoneとiPadで続きから、という使い方もできません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>編み物カウンターアプリ「Rowpath」は無料ですか？</dt><dd>無料ではありません。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>かぎ針編みやあみぐるみにも使えますか？</dt><dd>段数を数えるのに使えます。段の中の目数は数えないので、増やし目や減らし目は、各段の指示に書いておいてください。画面の絵は棒針のままです。</dd>
+                <dt>いくつも同時に編んでいても大丈夫ですか？</dt><dd>大丈夫です。作品ごとに段数を覚えます。毛糸の色を8色から選べるので、見分けやすいです。</dd>
+                <dt>くり返しは何回まで設定できますか？</dt><dd>1つの区画につき99回までです。それより長い時は、区画を足してください。</dd>
+                <dt>電波のない所でも使えますか？</dt><dd>使えます。通信も登録もいりません。</dd>
+                <dt>RowpathはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次に「はさみ知らない？」と聞かれても、もう大丈夫です。1段編んで、1回押して、ゆっくり探しに行けます🧶</p>
+            <div class="guide-notes">Rowpathの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Rowpath counts your knitting rows. Write your pattern with one row per line, and each tap shows the row, the repeat and the next instruction. You can also just count. It doesn&#x27;t import PDF patterns. 500 yen once, no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Rowpath.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>You lost count when someone said hello</h2>
+            <p>Knitting is quiet inside your head. Thirty-eight, thirty-nine, forty. &quot;Have you seen the scissors?&quot; You find the scissors. The number is gone.</p>
+            <p>So you stretch out the fabric and count again, and it could be 41 or 42. Rowpath remembers the number for you while your hands are busy.</p>
+            <h2>Tap once per row and see the next one</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/82/da/d4/82dad466-121f-36d6-ba42-a265683a6b7c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Rowpath</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849548983" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Once your pattern is in, you just knit a row and tap Row done. If you only want to count, you don&#x27;t even need the pattern. The button is big and never moves, so after a while your thumb finds it without looking.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/knitting-counter-app/1.webp" width="440" height="956" alt="Row 48 with the current and next instructions" loading="lazy"></div>
+            <p>The big number is the row you are knitting now. Below it are the repeat, what this row is, and what comes next. The fabric drawing at the top grows a row with every tap. Some days it&#x27;s doing better than the real scarf.</p>
+            <p>You write the pattern yourself first, in your own words, one row per line. Two lines, knit and purl, repeated 30 times, make 60 rows. You can split it into sections such as ribbing, body and edge.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/knitting-counter-app/3.webp" width="440" height="956" alt="Choosing a yarn color and entering the first row" loading="lazy"></div>
+            <p>If that sounds like work, start from garter stitch, stockinette, 2×2 rib or seed stitch. If you only want a number, choose Free counter. It simply keeps counting.</p>
+            <p>When a section is done, the app tells you on screen, so you don&#x27;t happily knit ribbing until the sweater is all neck.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/knitting-counter-app/2.webp" width="440" height="956" alt="A notice that the ribbing section is done" loading="lazy"></div>
+            <p>Tapped too many times? The arrow on the left takes you back a row. If you ripped some out, or the project is already half done, use Set the row and enter the rows you&#x27;ve finished. Enter 42 and the screen shows row 43, the one you knit next. The screen can stay on while you knit.</p>
+            <p>The Activity tab adds up your rows by day. Six rows may not feel like much, but on the 14-day chart it still counts.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/knitting-counter-app/4.webp" width="440" height="956" alt="Rows today and a 14-day bar chart" loading="lazy"></div>
+            <h2>No PDF patterns and no Apple Watch</h2>
+            <p>It can&#x27;t import a pattern from a PDF or photo. If you knit from a chart, keep the chart beside you and let the app do the counting.</p>
+            <p>It doesn&#x27;t count stitches within a row. There&#x27;s no Apple Watch app and no voice control, so you tap on your iPhone or iPad.</p>
+            <p>It also can&#x27;t tell when you forget to tap. Think about it for the first ten rows and it soon becomes a habit. Projects stay on one device, so you can&#x27;t start on your iPhone and continue on your iPad.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Rowpath free?</dt><dd>No. It is a one-time purchase of 500 yen, with no ads and no subscription.</dd>
+                <dt>Does it work for crochet and amigurumi?</dt><dd>Yes, for counting rows or rounds. It doesn&#x27;t count stitches, so write your increases and decreases into each row. The drawing on screen always shows knitting needles.</dd>
+                <dt>Can I track several projects?</dt><dd>Yes. Each project keeps its own count, and you can give each one of eight yarn colors.</dd>
+                <dt>How many repeats can I set?</dt><dd>Up to 99 per section. For more than that, add another section.</dd>
+                <dt>Does it work offline?</dt><dd>Yes. It doesn&#x27;t need the internet or an account.</dd>
+                <dt>Is there an Android version?</dt><dd>It is only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>So next time someone asks about the scissors, finish the row, tap once, and go and look. Your place will still be there 🧶</p>
+            <div class="guide-notes">Features of Rowpath were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

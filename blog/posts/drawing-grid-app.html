@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/drawing-grid-app.json から作る。直すのは JSON のほう -->
+    <title>模写アプリ「ますうつし」写真と紙に同じグリッドを引く - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="模写アプリ「ますうつし」は、写真にグリッドを引き、紙に引くマス目の大きさをmmで出します。マス目のPDFを印刷したり、画面に紙を重ねてなぞったりもできます。400円の買い切り、広告なしです。">
+    <meta name="title-en" content="Drawing Grid: Put a Matching Grid on Your Photo and Paper - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Drawing Grid is a drawing grid app that puts a grid on your photo and tells you the matching cell size for your paper in mm. Print the grid, or trace on the screen. 400 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/drawing-grid-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="模写アプリ「ますうつし」写真と紙に同じグリッドを引く">
+    <meta property="og:description" content="模写アプリ「ますうつし」は、写真にグリッドを引き、紙に引くマス目の大きさをmmで出します。マス目のPDFを印刷したり、画面に紙を重ねてなぞったりもできます。400円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/drawing-grid-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/drawing-grid-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/drawing-grid-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "模写アプリ「ますうつし」写真と紙に同じグリッドを引く",
+      "description": "模写アプリ「ますうつし」は、写真にグリッドを引き、紙に引くマス目の大きさをmmで出します。マス目のPDFを印刷したり、画面に紙を重ねてなぞったりもできます。400円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/drawing-grid-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/drawing-grid-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ますうつし",
+          "url": "https://apps.apple.com/jp/app/id6835219952",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ますうつし",
+      "operatingSystem": "iOS",
+      "applicationCategory": "DesignApplication",
+      "url": "https://apps.apple.com/jp/app/id6835219952",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "模写アプリ「ますうつし」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。400円の買い切りで、広告も追加の課金も、回数の制限もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "グリッドの数や色は変えられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "変えられます。マスの数、線の色と太さ、対角線の有無のほか、マスを正方形にするか、縦と横の数を別々に決めるかも選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "大きな紙でも、実寸でなぞれますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "なぞれます。画面より大きい下絵は、いくつかの部分に分けて出します。端が重なるので、紙をずらしながら続けます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "カメラごしに写すこともできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。端末を台に置いて、カメラに写る紙に下絵を半透明で重ねます。端末を支える台は、自分で用意してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "写真はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。iPhoneとiPadでは自分のiCloudで下絵をそろえますが、設定で切れます。Android版は通信をしません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ますうつしはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Android 8.0以降で、Google Playから400円の買い切りです。iPhone版とは別の購入になります。iPhoneやiPadとのあいだで、下絵をそろえることはできません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "模写アプリ「ますうつし」写真と紙に同じグリッドを引く",
+          "item": "https://tsuzukit.com/blog/posts/drawing-grid-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">模写アプリ「ますうつし」写真と紙に同じグリッドを引く</span><span class="i18n-en">Drawing Grid: Put a Matching Grid on Your Photo and Paper</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/drawing-grid-app.webp" width="1200" height="800" alt="マス目の紙にチューリップを描くキャラクター" data-en-alt="The character drawing a tulip on gridded paper" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ますうつしは、写真を見ながら紙に描き写すためのアプリです。写真と紙に同じ数のマス目を引き、1マスずつ写します。紙のマス目はPDFで印刷できます。画面に紙を重ねるトレース台もあります。アプリの中で絵を描く機能はありません。400円の買い切り、広告なし。iOS 26.0以降のほか、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ますうつしの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>右目は完ぺき。左目の入る場所がない</h2>
+            <p>写真を見ながら、似顔絵を描きます。まず右目。まつ毛まで、うまく描けました。鼻も悪くない。左目を描こうとして、気づきます。もう紙がありません。</p>
+            <p>部分は合っているのに、場所と大きさがずれていく。模写でよくあるつまずきです。そこで役に立つのが、写真と紙に同じマス目を引いて、1マスずつ写すこと。ますうつしは、そのマス目を紙の大きさに合わせて用意するアプリです。</p>
+            <h2>写真を選ぶと、紙に引くグリッドの大きさが出る</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/24/48/c7/2448c7b1-7d09-644a-426f-a366838a72f4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ますうつし</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835219952" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.drawinggrid" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>写真と紙を選ぶと、A3なら「この紙なら1マス44.5mm」のように出ます。A4やB5のほか、画用紙やキャンバスにも合わせられます。割り算をして、定規を持って、もう一度割り算をする時間がなくなります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/drawing-grid-app/1.webp" width="440" height="956" alt="A3の紙なら1マス44.5mmと出ている設定の画面" loading="lazy"></div>
+            <p>プリンターに入る紙なら、マス目をPDFで印刷して、その上に描けます。大きい紙やキャンバスには、出た大きさのとおりに鉛筆で線を引いてください。印刷は、大きさ100%でお願いします。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/drawing-grid-app/6.webp" width="440" height="956" alt="紙のマス目のPDFを書き出す画面" loading="lazy"></div>
+            <p>描く時は、マスを1つ押して大きくします。C-6のマスに見えるのは、レモンの切り口の一部。放射状の筋と、丸いふちです。レモンを描こうとせず、見えた線だけを写すのがこつです。描けたら「描き終えた」を押すと、次のマスへ進みます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/drawing-grid-app/5.webp" width="440" height="956" alt="レモンの一部を大きくしたC-6のマスの画面" loading="lazy"></div>
+            <p>どこまで描いたかは「3 / 48マス」のように残るので、続きは別の日でも大丈夫です。影の形がつかみにくい写真は、明るさを3段階から5段階に分けて見られます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/drawing-grid-app/3.webp" width="440" height="956" alt="花瓶の花を4段階の明るさに分けた画面" loading="lazy"></div>
+            <p>なぞって写したい日は、トレース台です。画面をいっぱいに明るくして、薄い紙を重ねます。「画面を固定」を押せば、手が当たっても下絵は動きません。力を入れすぎると画面に跡が付くので、そこはやさしくお願いします。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/drawing-grid-app/4.webp" width="440" height="956" alt="チューリップの下絵を明るく出したトレース台の画面" loading="lazy"></div>
+            <p>描いた紙を撮って、下絵と見比べることもできます。濃すぎるマスは朱、薄すぎるマスは青で出ます。</p>
+            <h2>絵を描くのは、紙の上です</h2>
+            <p>アプリの中で描くことはできません。Apple Pencilで仕上げたい人には向いていない道具です。線を自動で引いて、完成した絵にしてくれる機能もありません。</p>
+            <p>トレース台で写せるのは、画面の光が透ける薄い紙だけです。厚い画用紙やキャンバスには、マス目のほうを使ってください。画用紙とキャンバスは作る会社で数ミリちがうので、測った大きさを「自分の紙」に入れると確かです。</p>
+            <p>人が描いた絵や、ほかの人が撮った写真を写す時は、練習として手元で楽しむのが安心です。公開したり売ったりする前には、作者の許可が要るかを確かめてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>模写アプリ「ますうつし」は無料ですか？</dt><dd>無料ではありません。400円の買い切りで、広告も追加の課金も、回数の制限もありません。</dd>
+                <dt>グリッドの数や色は変えられますか？</dt><dd>変えられます。マスの数、線の色と太さ、対角線の有無のほか、マスを正方形にするか、縦と横の数を別々に決めるかも選べます。</dd>
+                <dt>大きな紙でも、実寸でなぞれますか？</dt><dd>なぞれます。画面より大きい下絵は、いくつかの部分に分けて出します。端が重なるので、紙をずらしながら続けます。</dd>
+                <dt>カメラごしに写すこともできますか？</dt><dd>できます。端末を台に置いて、カメラに写る紙に下絵を半透明で重ねます。端末を支える台は、自分で用意してください。</dd>
+                <dt>写真はどこかに送られますか？</dt><dd>送りません。iPhoneとiPadでは自分のiCloudで下絵をそろえますが、設定で切れます。Android版は通信をしません。</dd>
+                <dt>ますうつしはAndroidでも使えますか？</dt><dd>使えます。Android 8.0以降で、Google Playから400円の買い切りです。iPhone版とは別の購入になります。iPhoneやiPadとのあいだで、下絵をそろえることはできません。</dd>
+            </dl>
+            <p>写真がなくても、入っている見本の静物で試せます。右目と左目は、そのあとゆっくり✏️</p>
+            <div class="guide-notes">ますうつしの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Drawing Grid (shown as Masuutsushi inside the app) helps you copy a photo onto paper. It puts the same grid on both, so you draw one cell at a time. Print the paper grid as a PDF, or use the screen as a light box. You don&#x27;t draw inside the app. 400 yen once, no ads. Needs iOS 26.0 or later, and there is an Android version too.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Drawing Grid.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>The first eye is perfect. The second has no room</h2>
+            <p>You&#x27;re drawing a portrait from a photo. You start with one eye, right down to the lashes, and it&#x27;s lovely. The nose is fine too. Then you go to draw the other eye and notice that you have run out of paper.</p>
+            <p>Each part is right, but the size and position drift. It happens to everyone who copies from photos. The classic fix is to draw the same grid on the photo and the paper, then copy one cell at a time. This app works out that grid for the paper you have.</p>
+            <h2>Choose a photo and get the grid size for your paper</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/24/48/c7/2448c7b1-7d09-644a-426f-a366838a72f4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Drawing Grid</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835219952" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.drawinggrid" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Pick a photo and a paper size, and it tells you the cell size, such as 44.5 mm on A3. It covers A4, US Letter, drawing paper and canvases, or you can enter your own size. No more dividing, measuring and dividing again.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/drawing-grid-app/1.webp" width="440" height="956" alt="Grid settings showing 44.5 mm cells on A3" loading="lazy"></div>
+            <p>If your paper fits the printer, export the grid as a PDF, print it and draw right on top. For big paper or canvas, rule the lines in pencil using the size shown. Print at 100% to keep the size right.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/drawing-grid-app/6.webp" width="440" height="956" alt="Exporting the paper grid as a PDF" loading="lazy"></div>
+            <p>To draw, tap a cell to enlarge it. Cell C-6 is part of a cut lemon, with lines spreading from the center and a curved edge. Don&#x27;t try to draw a lemon. Just copy the lines you see. Then tap Done Drawing to move to the next cell.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/drawing-grid-app/5.webp" width="440" height="956" alt="Cell C-6 enlarged, showing part of a lemon" loading="lazy"></div>
+            <p>Your progress is kept, such as 3 of 48 cells, so you can finish another day. If the shadows are hard to read, split the photo into three to five tones.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/drawing-grid-app/3.webp" width="440" height="956" alt="Flowers in a vase split into four tones" loading="lazy"></div>
+            <p>On days when you would rather trace, use the Light Box. The screen goes bright, and you lay thin paper on top. Tap Lock Screen Touch and the picture stays put when your hand rests on it. Press gently, as this is still your phone.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/drawing-grid-app/4.webp" width="440" height="956" alt="The Light Box showing tulips at full brightness" loading="lazy"></div>
+            <p>You can also photograph your drawing and compare it. Cells that are too dark show in red, and too light in blue.</p>
+            <h2>The drawing happens on paper</h2>
+            <p>You can&#x27;t draw inside the app, so it is not for finishing a picture with an Apple Pencil. It doesn&#x27;t turn photos into finished drawings either.</p>
+            <p>The Light Box only works with paper thin enough for light to pass through. For thick paper or canvas, use the grid. Drawing paper and canvas can differ by a few millimeters between makers, so measure yours and enter it as My Paper.</p>
+            <p>If you copy someone else&#x27;s art or photo, keep it as practice for yourself. Before you post or sell it, check whether you need the artist&#x27;s permission.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Drawing Grid free?</dt><dd>No. It is a one-time purchase of 400 yen, with no ads, no extra purchases and no usage limits.</dd>
+                <dt>Can I change the grid?</dt><dd>Yes. Change the number of cells, the line color and width, add diagonals, or switch from square cells to setting rows and columns separately.</dd>
+                <dt>Can I trace at full size on large paper?</dt><dd>Yes. A picture larger than the screen is shown in overlapping parts, and you move the paper as you go.</dd>
+                <dt>Can I copy through the camera?</dt><dd>Yes. Set your device on a stand and the picture is laid over the camera view of your paper. You need your own stand.</dd>
+                <dt>Are my photos sent anywhere?</dt><dd>No. On iPhone and iPad, pictures sync through your own iCloud, and you can turn that off. The Android version doesn&#x27;t use the internet.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, on Google Play for Android 8.0 or later. It&#x27;s a separate purchase, also 400 yen once. Pictures don&#x27;t sync between Android and iPhone or iPad.</dd>
+            </dl>
+            <p>No photo ready? Start with the sample still life. The eyes can wait ✏️</p>
+            <div class="guide-notes">Features of Drawing Grid were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

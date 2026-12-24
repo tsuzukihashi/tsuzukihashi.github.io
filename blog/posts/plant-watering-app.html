@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/plant-watering-app.json から作る。直すのは JSON のほう -->
+    <title>水やりアプリ「指で水やり」土を確かめる日だけ教えます - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="水やりアプリ「指で水やり」は、観葉植物の土を確かめる日を朝の通知で教えます。乾いていたかの答えから、鉢ごとの間隔を覚えていきます。500円の買い切り、広告なしです。">
+    <meta name="title-en" content="First Knuckle: A Plant Watering App for Checking Soil by Hand - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="First Knuckle is a plant watering app that reminds you when to feel the soil. Answer dry or damp, and it learns the rhythm of each pot. No plant identification. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/plant-watering-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="水やりアプリ「指で水やり」土を確かめる日だけ教えます">
+    <meta property="og:description" content="水やりアプリ「指で水やり」は、観葉植物の土を確かめる日を朝の通知で教えます。乾いていたかの答えから、鉢ごとの間隔を覚えていきます。500円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/plant-watering-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/plant-watering-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/plant-watering-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "水やりアプリ「指で水やり」土を確かめる日だけ教えます",
+      "description": "水やりアプリ「指で水やり」は、観葉植物の土を確かめる日を朝の通知で教えます。乾いていたかの答えから、鉢ごとの間隔を覚えていきます。500円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/plant-watering-app.webp",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/plant-watering-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "指で水やり",
+          "url": "https://apps.apple.com/jp/app/id6849519413",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "指で水やり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6849519413",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "水やりアプリ「指で水やり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。500円の買い切りで、鉢はいくつでも登録できます。広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "観葉植物の水やりは、何日おきがいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "鉢や部屋でちがいます。アプリは、水をよく飲む植物は4日、ふつうは7日、乾かし気味は10日、サボテンや多肉は14日で乾くと見当をつけます。その少し手前から確かめて、答えで直していきます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "土が乾いたかは、どう見分けますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "指を第一関節まで差して、湿り気がなければ乾いています。指を汚したくない時は、割りばしを差して、湿って出てこないか見る方法もあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "確かめずに水をやった日はどうしますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "植物の画面で「確かめずに水をやった」を押します。その日から数え直し、間隔の学習には使いません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。通信も登録もなく、端末の中だけに残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "指で水やりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "水やりアプリ「指で水やり」土を確かめる日だけ教えます",
+          "item": "https://tsuzukit.com/blog/posts/plant-watering-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.24</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">水やりアプリ「指で水やり」土を確かめる日だけ教えます</span><span class="i18n-en">First Knuckle: A Plant Watering App for Checking Soil by Hand</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/plant-watering-app.webp" width="1200" height="800" alt="鉢植えの土をさわっているキャラクター" data-en-alt="The character touching the soil of a potted plant" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>指で水やりは、観葉植物の土を確かめる日を教えるアプリです。乾いていたか、まだ湿っていたかを答えると、鉢ごとの乾くはやさに合わせて次の日が決まります。通知をオンにすると、確かめる鉢がある朝に1回知らせます。植物を写真で調べる機能はありません。500円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。指で水やりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-24">2026.12.24</time> · 更新 <time datetime="2026-12-24">2026.12.24</time></p>
+                </div>
+            </div>
+            <h2>日曜日の水やりで、枯れる子とふやける子</h2>
+            <p>水やりは何日おきがいいのか調べると、たいてい「土が乾いたら」と書いてあります。その「乾いたら」がいつなのかを、知りたいんですよね。毎週日曜と決めてみると、窓辺のハーブはしおれて、棚のサボテンは根元がやわらかくなったりします。</p>
+            <p>鉢の大きさ、日当たり、季節で、土が乾くはやさは変わります。昔からある確かめ方は、指を第一関節まで土に差しこむこと。指で水やりは、その日が来た鉢だけを教えるアプリです。</p>
+            <h2>指で土をさわって、乾いていたか答える</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/76/95/a8/7695a8fc-be50-1e71-b20c-1b00cfee5e79/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">指で水やり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849519413" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>まず、植物の名前と部屋、水の好みを入れます。好みは、サボテンや多肉植物から、水をよく飲む植物まで4つ。最後に水をやった日を覚えていなくても、「覚えていない」が選べます。だれにも怒られません。</p>
+            <p>確かめる日になると、「今日」にその鉢が並びます。「見て回りを始める」を押して、1つずつ土をさわっていきます。気分は回診中の先生です。患者さんは、みんな無口です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/plant-watering-app/0.webp" width="440" height="956" alt="今日確かめる鉢が3つ並んだ画面" loading="lazy"></div>
+            <p>乾いていたら、水をやって「乾いていた・水をやった」。湿っていたら、何もせずに「まだ湿っていた・やらずに置く」。やらない、という答えがあるのが、このアプリのいちばん大事な所です。まちがえて押しても、取り消せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/plant-watering-app/1.webp" width="440" height="956" alt="乾いていたか、まだ湿っていたかを答える画面" loading="lazy"></div>
+            <p>答えをもとに、その鉢の間隔を直していきます。早く乾く鉢は短く、なかなか乾かない鉢は長くなります。乾いていた確認が2回たまると、画面が「学習済み」に変わります。それまでは「いまは見当です」と、正直に書いてあります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/plant-watering-app/3.webp" width="440" height="956" alt="モンステラの乾くまでの日数と、学習した回数が出た画面" loading="lazy"></div>
+            <p>植物の一覧は、部屋ごとに分かれます。絵の土の色を見ると、どれくらい乾いていそうかも分かります。通知をオンにすると、確かめる鉢がある朝に1回だけ知らせます。鉢が20個あっても、20回は鳴りません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/plant-watering-app/2.webp" width="440" height="956" alt="部屋ごとに植物と次の確認日が並んだ画面" loading="lazy"></div>
+            <h2>土の中までは、アプリには見えません</h2>
+            <p>次の日は、これまでの答えから出した予想です。季節が変わったり、置き場所を動かしたりすると、しばらくずれます。通知は2週間ほどアプリを開かないと止まるので、ときどきのぞいてください。葉がしおれている時は、予定の日を待たずに土をさわってください。どれだけ水をやるかも、アプリは教えません。</p>
+            <p>サボテンや多肉植物は、表面が乾いただけでは早いことがあります。とげもあるので、割りばしを奥まで差して、乾いていたら答えてください。胡蝶蘭のように水ごけやバークに植えた物、水で育てている物は、土と乾き方がちがいます。指を差しこむこの方法には向いていません。</p>
+            <p>写真で植物の名前を調べる、病気を見分ける、肥料の日を知らせる、といった機能はありません。家族といっしょに記録することもできないので、水やりの担当は1人に決めておくと、二重に水をやらずに済みます。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>水やりアプリ「指で水やり」は無料ですか？</dt><dd>無料ではありません。500円の買い切りで、鉢はいくつでも登録できます。広告も月額料金もありません。</dd>
+                <dt>観葉植物の水やりは、何日おきがいいですか？</dt><dd>鉢や部屋でちがいます。アプリは、水をよく飲む植物は4日、ふつうは7日、乾かし気味は10日、サボテンや多肉は14日で乾くと見当をつけます。その少し手前から確かめて、答えで直していきます。</dd>
+                <dt>土が乾いたかは、どう見分けますか？</dt><dd>指を第一関節まで差して、湿り気がなければ乾いています。指を汚したくない時は、割りばしを差して、湿って出てこないか見る方法もあります。</dd>
+                <dt>確かめずに水をやった日はどうしますか？</dt><dd>植物の画面で「確かめずに水をやった」を押します。その日から数え直し、間隔の学習には使いません。</dd>
+                <dt>記録はどこかに送られますか？</dt><dd>送りません。通信も登録もなく、端末の中だけに残ります。</dd>
+                <dt>指で水やりはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>いちばん近くの鉢に、いま指を差してみてください。乾いていたら水を、湿っていたら何もしないのが、今日のお世話です🪴</p>
+            <div class="guide-notes">指で水やりの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>First Knuckle tells you when to check the soil of your houseplants. Say whether it was dry or still damp, and it adjusts the next check to how fast each pot dries. Turn on reminders to get one on mornings when a pot is due. It doesn&#x27;t identify plants from photos. 500 yen once, no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made First Knuckle.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-24">2026-12-24</time> · Updated <time datetime="2026-12-24">2026-12-24</time></p>
+                </div>
+            </div>
+            <h2>Same Sunday, one too dry and one too wet</h2>
+            <p>Look up how often to water a houseplant and the answer is usually &quot;when the soil is dry&quot;. Yes, but when is that? So you settle on every Sunday, and the herbs by the window wilt while the cactus on the shelf goes soft at the base.</p>
+            <p>Pot size, light and season all change how fast soil dries. The old way to know is to push a finger in up to the first knuckle. First Knuckle tells you which pots are ready for that today.</p>
+            <h2>Feel the soil, then answer dry or damp</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/76/95/a8/7695a8fc-be50-1e71-b20c-1b00cfee5e79/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">First Knuckle</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849519413" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>First, add a name, a room and how thirsty the plant is, from cactus and succulent to thirsty plant. Don&#x27;t remember when you last watered it? There is a Not sure option, and nobody will judge you.</p>
+            <p>On the day, the pots that are due appear under Today. Press Start the round and go from one to the next like a doctor on a ward. The patients are all very quiet.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/plant-watering-app/0.webp" width="440" height="956" alt="Three pots to check today" loading="lazy"></div>
+            <p>If it&#x27;s dry, water it and tap &quot;Dry. I watered it&quot;. If it&#x27;s damp, do nothing and tap &quot;Still damp. Leave it&quot;. Having a button for doing nothing is the whole point. You can undo a wrong tap.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/plant-watering-app/1.webp" width="440" height="956" alt="Answering dry or still damp" loading="lazy"></div>
+            <p>Your answers adjust the interval for that pot. Fast ones get shorter, slow ones longer. After two dry checks, the plant is marked as learned. Until then the app openly says it is a guess for now.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/plant-watering-app/3.webp" width="440" height="956" alt="A monstera with its days to dry and number of dry checks" loading="lazy"></div>
+            <p>The plant list is grouped by room, and the soil color in each picture shows roughly how dry it should be. Turn on reminders and you get one on mornings when something is due. With twenty pots, it still only rings once.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/plant-watering-app/2.webp" width="440" height="956" alt="Plants grouped by room with the next check" loading="lazy"></div>
+            <h2>The app can&#x27;t see your soil</h2>
+            <p>The next date is a prediction from your past answers. It will be off for a while when the season changes or you move a pot. Reminders stop if you don&#x27;t open the app for about two weeks, so look in now and then. If the leaves droop, don&#x27;t wait for the date. The app doesn&#x27;t tell you how much water to give, either.</p>
+            <p>Cacti and succulents often need to dry out deeper down, and they have spines, so push in a wooden chopstick and answer by that. Orchids in bark or moss, and plants grown in water, don&#x27;t dry like soil, so the finger test doesn&#x27;t suit them.</p>
+            <p>It doesn&#x27;t identify plants, spot diseases or remind you about fertilizer. It can&#x27;t be shared with family either, so choose one person for the job or your plants may get two breakfasts.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is First Knuckle free?</dt><dd>No. It is a one-time purchase of 500 yen. Add as many pots as you like, with no ads and no subscription.</dd>
+                <dt>How often should I water houseplants?</dt><dd>It depends on the pot and the room. The app starts by guessing the soil dries in 4 days for thirsty plants, 7 for average ones, 10 for those that like it dry and 14 for cacti and succulents. It asks you to check a little before that and adjusts from there.</dd>
+                <dt>How can I tell if the soil is dry?</dt><dd>Push a finger in up to the first knuckle. If you feel no moisture, it&#x27;s dry. To keep your hands clean, push in a wooden chopstick and see if it comes out damp.</dd>
+                <dt>What if I watered without checking?</dt><dd>Tap &quot;I watered it without checking&quot; on the plant page. It counts from that day and leaves the learned interval alone.</dd>
+                <dt>Is my data sent anywhere?</dt><dd>No. There&#x27;s no account and no internet use. Everything stays on the device.</dd>
+                <dt>Is there an Android version?</dt><dd>It is only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Put a finger in the nearest pot right now. If it&#x27;s dry, water it. If it&#x27;s damp, doing nothing is today&#x27;s care 🪴</p>
+            <div class="guide-notes">Features of First Knuckle were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
