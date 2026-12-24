@@ -1488,17 +1488,23 @@
   "title_en": "A new feeds-and-speeds calculator was flagged for crashing after launch",
   "said_ja": "最初に起動したあとにクラッシュしたので審査を進められない、という自動のメッセージでした。端末やクラッシュの記録は付いていませんでした。",
   "said_en": "An automated message said the app crashed after the initial launch and the review could not proceed. No device details or crash log were attached.",
-  "cause_ja": "調査中です。まだ確定していません。",
-  "cause_en": "Under investigation; not confirmed yet.",
+  "cause_ja": "確定しました。案内のすぐ後の画面で材料のボタンを押すと、必ず落ちていました。データを書きかえる処理の中で、画面が同じデータをもう一度読んでいて、Swift の排他アクセスの検査に止められていました（Fatal access conflict detected）。単体テストは計算の部品だけを試していて、ボタンが通る所は試していませんでした。",
+  "cause_en": "Confirmed. Tapping any material button, right after onboarding, always crashed the app. The closure that was mutating the state also read the same state through the view, so Swift's runtime exclusivity check stopped the app (\"Fatal access conflict detected\"). Unit tests covered the calculation code but not the path used by the button.",
   "fix_ja": [
-   "提出した版と同じコードを Release でビルドし、案内から主な操作までを通して調べています。"
+   "提出した版を Release でビルドし、案内の後のボタンを1つずつ押して再現しました。クラッシュの記録で場所を特定しました。",
+   "状態を書きかえる共通の処理を、写しを直してから入れ替える形にして、同じ種類の落ち方をまとめて無くしました。",
+   "書きかえの途中で状態を読む単体テストを足しました。",
+   "小さい画面で材料のボタンが下のボタンに隠れていたので、見える位置に移しました。"
   ],
   "fix_en": [
-   "Building the submitted code in Release and walking through onboarding and the main actions to look for the crash."
+   "Built the submitted code in Release, tapped every button after onboarding, reproduced the crash, and located it from the crash report.",
+   "Changed the shared mutation helper to edit a copy and then assign it back, which removes this whole class of crash.",
+   "Added a unit test that reads the state while a change is in progress.",
+   "Moved the material buttons on small screens, where they were hidden behind the bottom button."
   ],
-  "result_ja": "対応中です。",
-  "result_en": "In progress.",
-  "prevention_ja": "起動だけでなく、主な操作と次の画面までを Release ビルドで通してから出します。",
-  "prevention_en": "Walk through the main actions and the following screens in a Release build, not just the launch, before submitting."
+  "result_ja": "直した版を出し直す準備をしています。",
+  "result_en": "Preparing to resubmit the fixed build.",
+  "prevention_ja": "出す前に、最初の画面のボタンを Release ビルドで全部押します。inout のクロージャの中では、画面側の状態を読まないようにします。",
+  "prevention_en": "Before submitting, tap every button on the first screens in a Release build. Never read view-side state inside an inout mutation closure."
  }
 ]
