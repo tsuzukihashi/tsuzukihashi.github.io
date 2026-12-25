@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/webtest-table-app.json から作る。直すのは JSON のほう -->
+    <title>玉手箱の計数アプリ「ひょうよみ」1問の秒数を見て練習 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="玉手箱・C-GABの計数を練習するアプリ「ひょうよみ」は、図表の読み取り31秒、四則逆算11秒、表の空欄推測60秒を目安に、1問の秒数を見て解けます。言語、英語、性格検査はなし。本番の問題ではありません。600円の買い切り。">
+    <meta name="title-en" content="Hyoyomi: Tamatebako Numerical Test Practice with a Timer - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Hyoyomi: practice the numerical part of Japan&#x27;s Tamatebako and C-GAB tests against per-question targets: charts 31 sec, missing numbers 11, table blanks 60. No verbal section. Questions are in Japanese. 600 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/webtest-table-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="玉手箱の計数アプリ「ひょうよみ」1問の秒数を見て練習">
+    <meta property="og:description" content="玉手箱・C-GABの計数を練習するアプリ「ひょうよみ」は、図表の読み取り31秒、四則逆算11秒、表の空欄推測60秒を目安に、1問の秒数を見て解けます。言語、英語、性格検査はなし。本番の問題ではありません。600円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/webtest-table-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/webtest-table-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/webtest-table-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "玉手箱の計数アプリ「ひょうよみ」1問の秒数を見て練習",
+      "description": "玉手箱・C-GABの計数を練習するアプリ「ひょうよみ」は、図表の読み取り31秒、四則逆算11秒、表の空欄推測60秒を目安に、1問の秒数を見て解けます。言語、英語、性格検査はなし。本番の問題ではありません。600円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/webtest-table-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/webtest-table-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ひょうよみ",
+          "url": "https://apps.apple.com/jp/app/id6835104074",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ひょうよみ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://apps.apple.com/jp/app/id6835104074",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "GABの対策にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Web-GABとC-GABの、図表の読み取りの練習に使えます。Web-GABを選ぶと、目安は1問53秒に変わります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "本番のように、時間を通して解けますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。本番の長さで解いて、時間が来たら終わりです。解説は最後にまとめて読めます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "本番でも電卓は使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "自宅で受ける玉手箱なら自分の電卓を使えるので、手元の電卓でも練習してください。C-GABは電卓を使えないとされているので、筆算の練習を。受検の案内も必ず確かめてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットにつながっていなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。問題は全部アプリに入っています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "玉手箱の計数アプリ「ひょうよみ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。600円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ひょうよみはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで600円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "玉手箱の計数アプリ「ひょうよみ」1問の秒数を見て練習",
+          "item": "https://tsuzukit.com/blog/posts/webtest-table-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">玉手箱の計数アプリ「ひょうよみ」1問の秒数を見て練習</span><span class="i18n-en">Hyoyomi: Tamatebako Numerical Test Practice with a Timer</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/webtest-table-app.webp" width="1200" height="800" alt="ストップウォッチを持つキャラクター" data-en-alt="The character holding a stopwatch" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ひょうよみは、就活や転職のWebテスト「玉手箱」「C-GAB」の計数だけを練習するアプリです。1問の目安は、図表の読み取り31秒、四則逆算11秒、空欄推測60秒。自分の秒数と並べて見られます。全3,867問に解説つき。言語、英語、性格検査、SPIの対策はできません。本番の問題も入っていません。600円の買い切り、広告なし。iOS 26.0以降、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ひょうよみの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>玉手箱の計数は、1問あたり何秒で解けばいい？</h2>
+            <p>計数は、数字を使う問題のことです。ひょうよみの目安では、図表の読み取りは1問31秒、式の□に入る数を求める四則逆算は11秒、表の空いた所の数を推測する問題は1分ちょうど。11秒というと、カップめんのふたを開けて、かやくの袋をさがしているくらいの時間です。</p>
+            <p>解き方は分かるのに、時間が足りない。このアプリは、そんな時に速く解く練習をするために作りました。最初に3問解くと、いまの自分が何秒かかっているかが、目安と並んで出ます。本番の問題数や時間は、受ける会社によって変わることがあります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/webtest-table-app/1.webp" width="440" height="956" alt="1問34秒の自分のペースと、目安を並べた画面" loading="lazy"></div>
+            <h2>図表の読み取り、四則逆算、空欄推測を日替わりで解く</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5d/8b/7e/5d8b7e19-e532-e212-2f9c-cda62a2fe753/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ひょうよみ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835104074" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.hyoyomi" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>［今日のセットを解く］を押すと、その日の分が始まります。図表なら10問。時間がない日は、少ない問題数にもできます。電車を降りる時は中断して、続きから戻れます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/webtest-table-app/7.webp" width="440" height="956" alt="ボタン1つで今日のセットを始めるホーム" loading="lazy"></div>
+            <p>画面には電卓と、指で書けるメモがあります。図表の問題では、答えると、使う数字が図表の上で光って、解説が出ます。「その列だったのか」と気づくまでが、1問です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/webtest-table-app/4.webp" width="440" height="956" alt="図表の下に電卓が出た画面" loading="lazy"></div>
+            <h2>苦手な計算と、時間がかかった問題をやり直す</h2>
+            <p>終わると、1問ずつの秒数が並びます。まちがえた問題だけでなく、正解でも時間がかかった問題を、その場で解き直せます。増加率や構成比など、苦手な計算の種類だけを続けて解くこともできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/webtest-table-app/2.webp" width="440" height="956" alt="苦手な計算の種類と、練習した日のカレンダー" loading="lazy"></div>
+            <p>60秒でどんどん答える暗算の練習もあります。ぴったりの数ではなく、「だいたいこのくらい」の見当をつける練習です。</p>
+            <h2>言語、英語、性格検査、SPIの対策は入っていません</h2>
+            <p>練習できるのは、計数の3つの形式だけです。長文を読む言語や英語、性格検査は、ほかの本などで準備してください。SPIは出題の形がちがうので、このアプリでは足りません。</p>
+            <p>問題と図表の数字は、すべて練習のために作ったものです。検査の会社とは関係がなく、本番の問題は入っていません。受けるテストがどの種類かは、企業の案内で確かめてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>GABの対策にも使えますか？</dt><dd>Web-GABとC-GABの、図表の読み取りの練習に使えます。Web-GABを選ぶと、目安は1問53秒に変わります。</dd>
+                <dt>本番のように、時間を通して解けますか？</dt><dd>できます。本番の長さで解いて、時間が来たら終わりです。解説は最後にまとめて読めます。</dd>
+                <dt>本番でも電卓は使えますか？</dt><dd>自宅で受ける玉手箱なら自分の電卓を使えるので、手元の電卓でも練習してください。C-GABは電卓を使えないとされているので、筆算の練習を。受検の案内も必ず確かめてください。</dd>
+                <dt>ネットにつながっていなくても使えますか？</dt><dd>使えます。問題は全部アプリに入っています。</dd>
+                <dt>玉手箱の計数アプリ「ひょうよみ」は無料ですか？</dt><dd>有料です。600円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ひょうよみはAndroidでも使えますか？</dt><dd>使えます。Google Playで600円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>最初の3問は、いまの秒数を知るためのものです。遅くても大丈夫。そこが出発点です⏱️</p>
+            <div class="guide-notes">ひょうよみの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Hyoyomi is for practicing the numerical section of Tamatebako and C-GAB, online tests used in Japanese job hunting. It shows your time against a target: 31 seconds for charts, 11 for arithmetic, 60 for table blanks. There are 3,867 original questions, all in Japanese. No verbal, English or personality sections, and no SPI. It&#x27;s a one-time 600 yen purchase with no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hyoyomi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How many seconds do you have per question?</h2>
+            <p>Hyoyomi&#x27;s targets are 31 seconds for a chart question, 11 for finding the missing number in an equation, and one minute for working out a blank in a table. Eleven seconds is about how long it takes to open a cup of noodles and find the soup packet.</p>
+            <p>Even when you know how to solve it, time can run out. This app is for building speed. Solve three questions first and you&#x27;ll see your pace next to the target. The real number of questions and time can vary by company.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/webtest-table-app/1.webp" width="440" height="956" alt="Your pace of 34 seconds next to the target" loading="lazy"></div>
+            <h2>A daily set of charts, arithmetic and table blanks</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5d/8b/7e/5d8b7e19-e532-e212-2f9c-cda62a2fe753/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hyoyomi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835104074" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.hyoyomi" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Tap to start today&#x27;s set, such as 10 chart questions. Short on time? Pick the shorter one. If your train arrives, pause and pick up where you left off.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/webtest-table-app/7.webp" width="440" height="956" alt="Home, where one button starts today&#x27;s set" loading="lazy"></div>
+            <p>There&#x27;s a calculator and a pad you can write on with a finger. On chart questions, the numbers you needed light up after you answer, with an explanation. &quot;Oh, that column&quot; is part of the lesson.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/webtest-table-app/4.webp" width="440" height="956" alt="A chart question with the calculator open" loading="lazy"></div>
+            <h2>Go back to what was wrong or slow</h2>
+            <p>At the end you see the seconds for each question. Redo the ones you missed, and the ones you got right but took too long on. You can also drill one weak type, such as growth rates or shares.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/webtest-table-app/2.webp" width="440" height="956" alt="Weak calculation types and a practice calendar" loading="lazy"></div>
+            <p>There&#x27;s a 60-second mental math sprint as well. It&#x27;s about getting a rough estimate, not the exact number.</p>
+            <h2>No verbal, English, personality or SPI practice</h2>
+            <p>It covers only the three numerical formats. For the verbal, English and personality sections, use another resource. SPI has different question types, so this app isn&#x27;t enough for it.</p>
+            <p>All questions and figures were made for practice. The app isn&#x27;t connected with the test provider and has no real test questions. Check the company&#x27;s instructions for which test you&#x27;ll take.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is it good for GAB too?</dt><dd>Yes, for the chart questions in Web-GAB and C-GAB. If you choose Web-GAB, the target changes to 53 seconds.</dd>
+                <dt>Can I do a full timed run?</dt><dd>Yes. It runs for the full length and stops when time is up. You read the explanations at the end.</dd>
+                <dt>Can I use a calculator on the real test?</dt><dd>For Tamatebako taken at home you can use your own, so practice with it too. C-GAB is reported not to allow one, so practice by hand. Always check your test instructions.</dd>
+                <dt>Does it work offline?</dt><dd>Yes. All the questions are in the app.</dd>
+                <dt>Is Hyoyomi free?</dt><dd>No. It&#x27;s a one-time purchase of 600 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 600 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>The first three questions are just to find out your time. Slow is fine. That&#x27;s your starting point ⏱️</p>
+            <div class="guide-notes">Features of Hyoyomi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/race-pace-app.json から作る。直すのは JSON のほう -->
+    <title>マラソンのペース配分を計算するアプリ「ペースストリップ」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="目標タイムと坂からマラソンのペース配分を計算し、腕に巻くペース表も作るアプリ「ペースストリップ」。GPSの計測はありません。500円の買い切り、iPhoneとiPad向け。">
+    <meta name="title-en" content="Marathon Pace Band App: Pacestrip Plans Every Split - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Pacestrip turns your goal time into a race pace for every section, hills included, and makes a marathon pace band to print and wear. No GPS tracking. 500 yen once, for iPhone and iPad.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/race-pace-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="マラソンのペース配分を計算するアプリ「ペースストリップ」">
+    <meta property="og:description" content="目標タイムと坂からマラソンのペース配分を計算し、腕に巻くペース表も作るアプリ「ペースストリップ」。GPSの計測はありません。500円の買い切り、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/race-pace-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/race-pace-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/race-pace-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "マラソンのペース配分を計算するアプリ「ペースストリップ」",
+      "description": "目標タイムと坂からマラソンのペース配分を計算し、腕に巻くペース表も作るアプリ「ペースストリップ」。GPSの計測はありません。500円の買い切り、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/race-pace-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/race-pace-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ペースストリップ",
+          "url": "https://apps.apple.com/jp/app/id6849610576",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ペースストリップ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6849610576",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "マイルでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。キロメートルとマイルを選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "目標タイムが決まっていない時は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目標を提案する機能はありません。同じ距離を走ったことがあれば、そのタイムの近くから。初めての距離なら、長めの練習で無理なく走れたペースに近づくまで、目標タイムを動かしてみてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "まわりの人に、自分の位置を知らせられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。位置を共有する機能はありません。ペース表の画像を先に送っておくと、通りそうな時刻は伝わります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットがなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。登録も要りません。記録は端末の中だけに残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ペース配分のアプリ「ペースストリップ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ペースストリップはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "マラソンのペース配分を計算するアプリ「ペースストリップ」",
+          "item": "https://tsuzukit.com/blog/posts/race-pace-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">マラソンのペース配分を計算するアプリ「ペースストリップ」</span><span class="i18n-en">Marathon Pace Band App: Pacestrip Plans Every Split</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/race-pace-app.webp" width="1200" height="800" alt="大きな金色のメダルを持つキャラクター" data-en-alt="The character holding a big gold medal" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ペースストリップは、目標タイムからマラソンのペース配分を計算するアプリです。前半をおさえる走り方や坂に合わせて区間ごとのペースを決め、通過時刻の表を画像にして印刷できます。レース中は、通過を自分で押すと、進みと遅れ、ゴールの予想が出ます。GPSで距離やペースを測る機能と、Apple Watchのアプリはありません。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ペースストリップの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>目標タイムから、マラソンのペース配分を計算する</h2>
+            <p>スタートの音が鳴ると、体が軽い。沿道は拍手。まわりも速い。「きょうの自分は、何かちがうぞ」。そう思った時は、たいてい、いつもより少しだけ飛ばしています。</p>
+            <p>ペースストリップは、そうなる前の日に、落ち着いた頭で計画を立てるアプリです。5キロ、10キロ、ハーフ、フルか、好きな距離を選び、目標タイムを入れると、区間ごとのペースが出ます。前半は、同じペース、少しおさえる、もっとおさえる、の3つから選べます。いちばんおさえても、出だしが4%ほど遅いだけで、だんだん上がります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/10/31/44/103144e8-0594-c26f-85b3-ce305731be66/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ペースストリップ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849610576" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/race-pace-app/0.webp" width="440" height="956" alt="距離と目標タイムからペースを決める画面" loading="lazy"></div>
+            <h2>坂のある区間は、ペースを変えておく</h2>
+            <p>グラフの点を上下に動かすと、その区間のペースが変わります。ほかの区間が自動で組み直されるので、ゴールのタイムは変わりません。グラフの下の「坂」の列をタップすると、上り、急な上り、下り、急な下りの順に印が変わり、坂に合わせてペースも変わります。</p>
+            <p>30キロの先にある長い坂を、当日の朝に思い出すのは、なかなかつらいものです。コースの地図を見ながら、先に印を付けておきましょう。うっかりグラフに触れてペースが動いた時は、「戻す」で直せます。</p>
+            <h2>マラソンのペース表を印刷して、腕に巻く</h2>
+            <p>「ペースバンド」は、5キロごとなどの地点に、通過時刻とペースを並べた表です。画像で共有して印刷すると、細く切って腕に巻けます。汗で紙がふやけるので、透明なテープでおおっておくと安心です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/race-pace-app/2.webp" width="440" height="956" alt="通過時刻を並べたペース表の画面" loading="lazy"></div>
+            <h2>レース中は、通過を押して遅れを確かめる</h2>
+            <p>スタートで「レースを始める」、地点を通るたびに大きな「通過」を押します。計画との差、ゴールの予想、残りをどのペースで走ればいいかが出ます。1つ押し忘れたら、次の地点で「通過」を2回押すと、いまの差に戻ります。押しすぎた時は「直前を取り消す」です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/race-pace-app/1.webp" width="440" height="956" alt="レース中に計画との差を見る画面" loading="lazy"></div>
+            <p>レース中は、アプリを開いている間ずっと画面が点いているので、電池は満タンにしておきましょう。人の多い所では、画面を見ながら走らないでください。まわりの人と足元が先です。スマホを持って走れない大会もあるので、決まりも確かめておいてください。その時は、腕に巻いた紙のペース表が頼りになります。</p>
+            <p>ゴールのあとは「ちょうどよい」「ばてた」「楽すぎた」から選んで、次の計画に使えます。手元に置ける計画は1つだけで、距離や単位を変えると坂の印は消えます。走り終えたレースの計画は記録から呼び出せますが、途中でやめたレースは残りません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/race-pace-app/4.webp" width="440" height="956" alt="レースの記録の画面" loading="lazy"></div>
+            <h2>GPSの計測は無い。体の調子を先に</h2>
+            <p>距離やいまのペースを自動で測ることはできません。Apple Watchのアプリも無いので、レース中はiPhoneで押します。練習のメニューや、心拍数の表示もありません。</p>
+            <p>計画は、走る前の目安です。胸の痛みや強い息切れ、めまいがしたら、目標が近くても止まって、すぐに近くのスタッフに知らせてください。暑い日は、目標のほうをゆるめましょう。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>マイルでも使えますか？</dt><dd>使えます。キロメートルとマイルを選べます。</dd>
+                <dt>目標タイムが決まっていない時は？</dt><dd>目標を提案する機能はありません。同じ距離を走ったことがあれば、そのタイムの近くから。初めての距離なら、長めの練習で無理なく走れたペースに近づくまで、目標タイムを動かしてみてください。</dd>
+                <dt>まわりの人に、自分の位置を知らせられますか？</dt><dd>できません。位置を共有する機能はありません。ペース表の画像を先に送っておくと、通りそうな時刻は伝わります。</dd>
+                <dt>ネットがなくても使えますか？</dt><dd>使えます。登録も要りません。記録は端末の中だけに残ります。</dd>
+                <dt>ペース配分のアプリ「ペースストリップ」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ペースストリップはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次のレースの前の晩は、計画を1枚、腕に巻いておいてください。スタートの音で舞い上がる自分に、やさしく「まだ早い」と言ってくれます🏃</p>
+            <div class="guide-notes">ペースストリップの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Pacestrip (Pacestrip: Race Pace Planner on the English App Store) is a race pace calculator app. Turn a goal time into a pace for each section, start easy, allow for hills, and share the splits as a marathon pace band to print. On race day, tap at each marker to see if you&#x27;re ahead or behind and your likely finish. No GPS tracking or Apple Watch app. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Pacestrip.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Race pace calculator: turn a goal time into splits</h2>
+            <p>The gun goes. Your legs feel wonderful. People are cheering. Something is different today, you think. Usually, it&#x27;s that you&#x27;re going a little too fast.</p>
+            <p>Pacestrip lets you make a plan the day before, while you&#x27;re still sensible. Pick 5K, 10K, half, marathon or your own distance and enter a goal time, and you get a pace for each section. Run the first half even, hold back or hold back more. Even the strongest setting starts only about 4% slower and speeds up gradually.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/10/31/44/103144e8-0594-c26f-85b3-ce305731be66/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Pacestrip</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849610576" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/race-pace-app/0.webp" width="440" height="956" alt="Making a plan" loading="lazy"></div>
+            <h2>Allow for the hills</h2>
+            <p>Drag a point on the chart to change that section, and the others rebalance so your finish time stays the same. Tap the Hills row under the chart to cycle through uphill, steep uphill, downhill and steep downhill, and the pace adjusts to match.</p>
+            <p>Race morning is a bad time to remember the long climb near the end. Look at the course map and mark it now. If you nudge the chart by accident, tap Reset.</p>
+            <h2>Print a marathon pace band for your wrist</h2>
+            <p>The pace band lists each marker with its clock time and pace. Share it as an image, print it, cut it out and wrap it around your wrist. Cover it with clear tape, because sweat and paper don&#x27;t get along.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/race-pace-app/2.webp" width="440" height="956" alt="The pace band" loading="lazy"></div>
+            <h2>Tap at each marker to see where you stand</h2>
+            <p>Tap Start race at the gun and the big Passed button at each marker. You see the gap to your plan, a finish estimate and the pace you need from here. If you miss a marker, tap Passed twice at the next one and the gap is right again. Tapped too many times? Use Undo last.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/race-pace-app/1.webp" width="440" height="956" alt="During the race" loading="lazy"></div>
+            <p>The screen stays on while the race is open, so start with a full battery. Don&#x27;t look at it while running in a crowd. Watch the people around you and your footing first. Some races don&#x27;t allow phones, so check the rules. If yours doesn&#x27;t, the paper band on your wrist still works.</p>
+            <p>Afterwards, say if it was just right, you hit the wall or it was too easy, and reuse the plan for your next race. You keep one plan at a time, and changing the distance or unit clears your hills. A race you end early isn&#x27;t saved.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/race-pace-app/4.webp" width="440" height="956" alt="Your races" loading="lazy"></div>
+            <h2>No GPS tracking, and your body comes first</h2>
+            <p>It can&#x27;t measure your distance or current pace, and there&#x27;s no Apple Watch app, so you tap on your iPhone during the race. There are no training plans or heart rate.</p>
+            <p>A plan is only a plan. If you have chest pain, get badly short of breath or feel dizzy, stop and tell the nearest volunteer, however close the finish is. On a hot day, ease off the goal.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I use miles?</dt><dd>Yes. Choose kilometers or miles.</dd>
+                <dt>What if I don&#x27;t have a goal time?</dt><dd>It doesn&#x27;t suggest a goal. If you&#x27;ve raced this distance before, start near that time. If it&#x27;s your first, adjust the goal time until the pace is close to what felt comfortable on your long runs.</dd>
+                <dt>Can my family follow me?</dt><dd>No, it doesn&#x27;t share your location. Send them the pace band image and they&#x27;ll know roughly when to expect you.</dd>
+                <dt>Does it work offline?</dt><dd>Yes, with no account. Your plans and races stay on your device.</dd>
+                <dt>Is Pacestrip free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Put the plan on your wrist the night before. When the gun goes and your legs get ideas, it will politely disagree 🏃</p>
+            <div class="guide-notes">Features of Pacestrip were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

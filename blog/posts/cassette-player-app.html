@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/cassette-player-app.json から作る。直すのは JSON のほう -->
+    <title>カセットプレーヤーアプリ「おとまき」ミックステープを作る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="カセットプレーヤーアプリ「おとまき」は、ミュージックの曲や音声ファイルを46〜120分のテープに詰め、A面とB面で聞けます。Spotifyの曲は使えず、本物のカセットの取りこみもできません。400円の買い切り。">
+    <meta name="title-en" content="Otomaki: A Cassette Player App for Making Mixtapes - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Otomaki is a cassette player app for making mixtapes from your Music library and audio files. Fill a 46 to 120 minute tape and play side A and side B. No Spotify songs, no digitizing real cassettes. 400 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/cassette-player-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="カセットプレーヤーアプリ「おとまき」ミックステープを作る">
+    <meta property="og:description" content="カセットプレーヤーアプリ「おとまき」は、ミュージックの曲や音声ファイルを46〜120分のテープに詰め、A面とB面で聞けます。Spotifyの曲は使えず、本物のカセットの取りこみもできません。400円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/cassette-player-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/cassette-player-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/cassette-player-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "カセットプレーヤーアプリ「おとまき」ミックステープを作る",
+      "description": "カセットプレーヤーアプリ「おとまき」は、ミュージックの曲や音声ファイルを46〜120分のテープに詰め、A面とB面で聞けます。Spotifyの曲は使えず、本物のカセットの取りこみもできません。400円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/cassette-player-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/cassette-player-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "おとまき",
+          "url": "https://apps.apple.com/jp/app/id6835220311",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "おとまき",
+      "operatingSystem": "iOS",
+      "applicationCategory": "MusicApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220311",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A面が終わったら、自動でB面になりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はじめは、面の終わりで止まります。オートリバースをオンにすると、続けてB面が流れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "好きな曲に、すぐ飛べますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "巻き戻しと早送りには、カセットらしく少し時間がかかります。すぐ飛びたい時には向いていません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "CDから取りこんだ曲も使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ミュージックのライブラリに入っているか、mp3、m4a、wav、aiff、flacのファイルなら使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "曲目カードは、どの紙に印刷できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A4とレターです。カセットケースの大きさのPDFにして、印刷や共有ができます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "カセットプレーヤーアプリ「おとまき」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。400円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "おとまきはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで700円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "カセットプレーヤーアプリ「おとまき」ミックステープを作る",
+          "item": "https://tsuzukit.com/blog/posts/cassette-player-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">カセットプレーヤーアプリ「おとまき」ミックステープを作る</span><span class="i18n-en">Otomaki: A Cassette Player App for Making Mixtapes</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/cassette-player-app.webp" width="1200" height="800" alt="カセットテープを持つキャラクター" data-en-alt="The character holding a cassette tape" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>おとまきは、カセットテープ気分でミックステープを作って聞く音楽プレーヤーです。片面の残り時間を見ながら、ミュージックのライブラリの曲や音声ファイルを詰めます。Spotifyの曲は使えず、本物のテープの取りこみもしません。カセットらしく、好きな曲へすぐには飛べません。400円の買い切り、広告なし。iOS 26.0以降、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。おとまきの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>カセットテープのように、46分に曲を選んで詰める</h2>
+            <p>おとまきは、手持ちの曲をA面とB面に詰めて聞く音楽プレーヤーです。いまは、何千曲でも持ち歩けます。だからこそ、46分だけ選ぶとなると手が止まります。この曲を入れるなら、あの曲は外す。1曲目はどうする。最後は静かに終わりたい。</p>
+            <p>その悩む時間も、楽しみのうちです。好きな人を思いうかべて選びはじめると、なぜか夜が明けます。</p>
+            <h2>テープの長さを決めて、A面とB面に曲を詰める</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3a/6c/06/3a6c0675-2554-afc2-a961-9ab41382b630/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">おとまき</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220311" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.cassetteplayer" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>長さは46分、60分、90分、120分の4つ。カセットは表のA面と裏のB面に分かれていて、46分テープなら片面は23分です。曲を選ぶと、A面から順に入り、入らなくなったらB面へ続きます。片面の残り時間がいつも見えていて、入らない曲には印が付きます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cassette-player-app/1.webp" width="440" height="956" alt="A面とB面の残り時間を見ながら、曲を詰める画面" loading="lazy"></div>
+            <p>あと少しだけ余った時は［ちょうど入る曲を探す］へ。残りの時間に収まる曲や、何曲かの組み合わせを、手持ちから見つけてくれます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cassette-player-app/2.webp" width="440" height="956" alt="残り9分14秒に入る曲と、組み合わせの一覧" loading="lazy"></div>
+            <h2>題は指で書いて、曲目カードもそえる</h2>
+            <p>レーベルには、指やApple Pencilで題を書けます。きれいな字でなくても大丈夫です。昔から、人にもらったテープの字は、だいたい少し曲がっていました。</p>
+            <p>曲名と時間は、曲目カードに並びます。カードは画像で送ったり、カセットケースの大きさで印刷したりできます。送れるのは絵だけで、曲の音は入りません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cassette-player-app/3.webp" width="440" height="956" alt="A面とB面の曲名が並んだ、手書きの題の曲目カード" loading="lazy"></div>
+            <h2>ライブラリの曲と音声ファイルは使えて、Spotifyは使えない</h2>
+            <p>入れられるのは、ミュージックのライブラリにある曲と、「ファイル」にあるmp3などの音声です。Apple Musicの曲は、ライブラリに入れてあるものが使えます。鳴らすには、Apple Musicの契約（有料）が必要です。SpotifyやYouTube Musicの曲は入れられません。</p>
+            <p>押し入れの本物のカセットを、デジタルにする機能もありません。テープ特有の「サーッ」という音やゆらぎは付けられますが、これは音声ファイルの曲だけです。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>A面が終わったら、自動でB面になりますか？</dt><dd>はじめは、面の終わりで止まります。オートリバースをオンにすると、続けてB面が流れます。</dd>
+                <dt>好きな曲に、すぐ飛べますか？</dt><dd>巻き戻しと早送りには、カセットらしく少し時間がかかります。すぐ飛びたい時には向いていません。</dd>
+                <dt>CDから取りこんだ曲も使えますか？</dt><dd>ミュージックのライブラリに入っているか、mp3、m4a、wav、aiff、flacのファイルなら使えます。</dd>
+                <dt>曲目カードは、どの紙に印刷できますか？</dt><dd>A4とレターです。カセットケースの大きさのPDFにして、印刷や共有ができます。</dd>
+                <dt>カセットプレーヤーアプリ「おとまき」は無料ですか？</dt><dd>有料です。400円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>おとまきはAndroidでも使えますか？</dt><dd>使えます。Google Playで700円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>1本目は、あのころ何度も聞いた曲から始めてみませんか。題は、書いてから照れてください📼</p>
+            <div class="guide-notes">おとまきの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Otomaki lets you make and play mixtapes the cassette way. Fill each side with songs from your Music library or audio files while watching the time left. It can&#x27;t use Spotify songs or digitize real tapes, and like a real cassette, it won&#x27;t jump straight to a song. It&#x27;s a one-time 400 yen purchase with no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Otomaki.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Choose songs for a 46-minute tape, like a real cassette</h2>
+            <p>Otomaki is a music player where you fill side A and side B with your own songs. You can carry thousands of songs now, which is exactly why choosing 46 minutes is hard. If this one goes in, that one comes out. What opens the tape? What should it end on?</p>
+            <p>That part is half the fun. Start choosing with someone in mind and suddenly it&#x27;s 2 a.m.</p>
+            <h2>Pick a tape length and fill side A and side B</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3a/6c/06/3a6c0675-2554-afc2-a961-9ab41382b630/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Otomaki</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220311" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.cassetteplayer" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Choose from 46, 60, 90 or 120 minutes. A cassette has two sides, A and B, so a 46 minute tape holds 23 minutes on each. Songs go on side A first, then carry over to side B. The time left on each side is always in view, and songs that won&#x27;t fit are marked.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cassette-player-app/1.webp" width="440" height="956" alt="Filling a tape while watching the time left per side" loading="lazy"></div>
+            <p>A little space left over? Tap Find a Song That Fits the Gap and it looks through your songs for one, or a few together, that fit.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cassette-player-app/2.webp" width="440" height="956" alt="Songs and combinations that fit the remaining 9:14" loading="lazy"></div>
+            <h2>Write the title by hand and make a track list card</h2>
+            <p>Write the title on the label with a finger or Apple Pencil. It doesn&#x27;t need to be neat. The writing on a tape from a friend was always a little crooked.</p>
+            <p>Song titles and times are listed on a track list card, called a J-card in the app, which you can send as a picture or print at cassette case size. Only the card is shared, not the music.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cassette-player-app/3.webp" width="440" height="956" alt="A card listing the songs on side A and side B" loading="lazy"></div>
+            <h2>It plays your Music library and audio files, not Spotify</h2>
+            <p>You can add songs from your Music library and audio files such as mp3 from the Files app. Apple Music songs work if they&#x27;re in your library and you have an active subscription. Songs from Spotify or YouTube Music can&#x27;t be added.</p>
+            <p>It can&#x27;t digitize the real tapes in your closet either. You can add tape hiss and wobble, but only to songs from audio files.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it flip to side B by itself?</dt><dd>It stops at the end of a side by default. Turn on Auto-Reverse to keep going.</dd>
+                <dt>Can I skip straight to a song?</dt><dd>Rewinding and fast-forwarding take a little time, like a real cassette. It isn&#x27;t made for quick skipping.</dd>
+                <dt>Can I use songs ripped from a CD?</dt><dd>Yes, if they&#x27;re in your Music library or saved as mp3, m4a, wav, aiff or flac files.</dd>
+                <dt>What paper can I print the card on?</dt><dd>A4 or Letter. It makes a PDF at cassette case size to print or share.</dd>
+                <dt>Is Otomaki free?</dt><dd>No. It&#x27;s a one-time purchase of 400 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 700 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>Start your first tape with a song you once played to death. Write the title first, and be embarrassed later 📼</p>
+            <div class="guide-notes">Features of Otomaki were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

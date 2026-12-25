@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/bento-packing-app.json から作る。直すのは JSON のほう -->
+    <title>お弁当の献立と彩りを前の晩に考えるアプリ「お弁当つめ」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="お弁当の献立を前の晩に絵で考えるアプリ「お弁当つめ」。5色の彩りとすき間が分かります。詰められるのは今日とあしたの分で、レシピはありません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Bento Planner App: Bento Pack Checks Colors and Gaps - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Bento Pack is a bento planner app for iPhone and iPad. Fill a drawn lunch box for today or tomorrow and check colors, gaps and repeats. No recipes or calorie counts. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/bento-packing-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="お弁当の献立と彩りを前の晩に考えるアプリ「お弁当つめ」">
+    <meta property="og:description" content="お弁当の献立を前の晩に絵で考えるアプリ「お弁当つめ」。5色の彩りとすき間が分かります。詰められるのは今日とあしたの分で、レシピはありません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/bento-packing-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/bento-packing-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/bento-packing-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "お弁当の献立と彩りを前の晩に考えるアプリ「お弁当つめ」",
+      "description": "お弁当の献立を前の晩に絵で考えるアプリ「お弁当つめ」。5色の彩りとすき間が分かります。詰められるのは今日とあしたの分で、レシピはありません。500円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/bento-packing-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/bento-packing-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "お弁当つめ",
+          "url": "https://apps.apple.com/jp/app/id6849548958",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "お弁当つめ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FoodApplication",
+      "url": "https://apps.apple.com/jp/app/id6849548958",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "きょうだい2人分のお弁当を分けられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1日に1つのお弁当です。人ごとに分ける機能はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "過ぎた日のお弁当も入れられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入れられません。食べたあとの記録なら、前の日の分も「お弁当」から付けられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "夜に思い出させてもらえますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。設定で「夜のお知らせ」を入れて、通知を許可してください。最初はオフです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。端末の中だけに残ります。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "お弁当の詰め方のアプリ「お弁当つめ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "お弁当つめはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "お弁当の献立と彩りを前の晩に考えるアプリ「お弁当つめ」",
+          "item": "https://tsuzukit.com/blog/posts/bento-packing-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">お弁当の献立と彩りを前の晩に考えるアプリ「お弁当つめ」</span><span class="i18n-en">Bento Planner App: Bento Pack Checks Colors and Gaps</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/bento-packing-app.webp" width="1200" height="800" alt="大きなお弁当箱を持つキャラクター" data-en-alt="The character holding a big lunch box" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>お弁当つめは、前の晩に、絵のお弁当箱へおかずを詰めて献立を考えるアプリです。赤、黄、緑、白、茶か黒の5色がそろっているか、すき間が空いていないか、直近3日とかぶっていないかが分かります。36品のほかに、自分のおかずも足せます。詰められるのは今日とあしたの分で、1日1つ。レシピや栄養の計算、写真の保存はできません。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。お弁当つめの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>お弁当の詰め方を、前の晩に絵で考える</h2>
+            <p>朝6時の台所で、お弁当箱が口を開けて待っています。ハンバーグ。唐揚げ。きのうの残りの煮物。ふたを閉める前に見ると、茶色い。おいしい色ですが、とても茶色い。</p>
+            <p>お弁当つめは、前の晩に、絵のお弁当箱へおかずを入れてみるアプリです。おかずを押すと、ごはんはごはんの所へ、主菜や副菜はそれぞれの所へ入ります。お弁当箱の中のおかずを押すと取り出せて、下の一覧でもう一度押すと、もう1つ入ります。詰め終わったら「詰めた」を押すと、記録に残ります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/eb/76/f5eb7687-02e8-8afa-42e1-3563ac7cc3ad/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">お弁当つめ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849548958" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bento-packing-app/0.webp" width="440" height="956" alt="おかずを押してお弁当箱に詰める画面" loading="lazy"></div>
+            <p>お弁当箱は、2つの仕切り、3つの仕切り、2段から選べます。詰められるのは今日とあしたの分で、1週間分の献立をまとめて立てることはできません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bento-packing-app/4.webp" width="440" height="956" alt="お弁当箱の形を選ぶ画面" loading="lazy"></div>
+            <h2>お弁当の彩りは5色。足りない色が分かる</h2>
+            <p>詰めていくと、赤、黄、緑、白、茶か黒の5つの丸に印が付いていきます。緑が足りないと分かれば、ブロッコリーを1つ。それだけで、お弁当がぱっと明るくなります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bento-packing-app/1.webp" width="440" height="956" alt="5色と詰め終わったお弁当の画面" loading="lazy"></div>
+            <p>5色は、彩りの目安としてよく言われる物です。そろわない日があっても、おいしければ、もう十分にお弁当です。</p>
+            <h2>すき間と、3日以内のかぶりも見える</h2>
+            <p>詰まり具合は％で出ます。すき間が大きいと、持ち歩くうちに中身が寄ってしまうので、ミニトマトやいんげんのような小さなおかずで埋めてみてください。通学かばんの中は、思ったより揺れています。</p>
+            <p>直近3日に入れたおかずには、印が付きます。もちろん、好きな物なら続けて入れても大丈夫です。</p>
+            <p>はじめから、ごはんやくだものも入れて36品あります。自分のおかずも、名前と絵文字、色、大きさ（3マスまで）を付けて足せます。あとから直せないので、まちがえたら設定で消して作り直してください。</p>
+            <h2>食べたあとを記録して、次のお弁当のヒントに</h2>
+            <p>食べたあとに「完食」「少し残した」「多かった」を選んでおくと、1週間の色のそろい方や、よく詰めるおかず、残しがちな日によく入っていたおかずが「お弁当」の画面に出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bento-packing-app/2.webp" width="440" height="956" alt="1週間の色とおかずの画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bento-packing-app/3.webp" width="440" height="956" alt="食べたあとを残す画面" loading="lazy"></div>
+            <p>うまくいった日は「もう一度これを詰める」で、次の空いた日にそのまま写せます。名作は、再演していいのです。</p>
+            <h2>レシピと栄養の計算は無い。熱い物は冷ましてから</h2>
+            <p>作り方や買い物の一覧、カロリーや栄養の計算はありません。お弁当の写真も残せません。</p>
+            <p>お弁当が傷まないように、おかずはしっかり火を通し、よく冷ましてからふたをしてください。暑い日は保冷剤もいっしょに。アレルギーのある食べ物は教えてくれないので、持たせる人が確かめてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>きょうだい2人分のお弁当を分けられますか？</dt><dd>1日に1つのお弁当です。人ごとに分ける機能はありません。</dd>
+                <dt>過ぎた日のお弁当も入れられますか？</dt><dd>入れられません。食べたあとの記録なら、前の日の分も「お弁当」から付けられます。</dd>
+                <dt>夜に思い出させてもらえますか？</dt><dd>できます。設定で「夜のお知らせ」を入れて、通知を許可してください。最初はオフです。</dd>
+                <dt>記録はどこかへ送られますか？</dt><dd>送られません。端末の中だけに残ります。登録も要りません。</dd>
+                <dt>お弁当の詰め方のアプリ「お弁当つめ」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>お弁当つめはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>今夜、冷蔵庫を1回のぞいてから、あしたの箱を詰めてみてください。朝の「何を入れよう」が、1つ減ります🍱</p>
+            <div class="guide-notes">お弁当つめの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Bento Pack (Bento Pack: Lunch Box Planner on the English App Store) is a bento planner app. Tap dishes into a drawn lunch box and check for five colors, empty gaps and repeats from the last three days. Use the 36 built-in dishes or add your own. You can plan one lunch a day, for today and tomorrow. It has no recipes, calorie counts or photos. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Bento Pack.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Plan tomorrow&#x27;s bento on a drawn box</h2>
+            <p>It&#x27;s 6 a.m. and the lunch box is waiting. A mini hamburger steak, fried chicken, last night&#x27;s simmered vegetables. You look before closing the lid. It&#x27;s brown. A delicious brown, but very brown.</p>
+            <p>Bento is a Japanese packed lunch with rice and several small dishes in one box. In Bento Pack you fill a drawn box the night before. Tap a dish and it goes to its place. Tap it inside the box to take it out, or again in the list to add another. When you&#x27;re done, tap &quot;Packed it&quot; to save the lunch.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/eb/76/f5eb7687-02e8-8afa-42e1-3563ac7cc3ad/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Bento Pack</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849548958" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bento-packing-app/0.webp" width="440" height="956" alt="Filling the box" loading="lazy"></div>
+            <p>Choose from two compartments, three compartments or two tiers. You can pack for today or tomorrow, but not plan a whole week at once.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bento-packing-app/4.webp" width="440" height="956" alt="Choosing a box" loading="lazy"></div>
+            <h2>Check your bento for five colors and see what&#x27;s missing</h2>
+            <p>As you pack, five dots fill in: red, yellow, green, white, and brown or black. Missing green? Add one piece of broccoli, and the whole box brightens up.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bento-packing-app/1.webp" width="440" height="956" alt="Packed and checked" loading="lazy"></div>
+            <p>Five colors is a common guideline for looks. If you miss one and it still tastes good, it&#x27;s a perfectly good lunch.</p>
+            <h2>Spot empty gaps and repeats</h2>
+            <p>A percentage shows how full the box is. Food slides around in a half-empty one, so fill gaps with small things like cherry tomatoes or green beans. School bags see more action than you&#x27;d think.</p>
+            <p>Dishes from the last three days are flagged. If it&#x27;s a favorite, of course, go ahead and pack it again.</p>
+            <p>There are 36 foods to start with, including rice and fruit. Add your own with a name, emoji, color and size, up to 3 squares. You can&#x27;t edit one later, so delete it in Settings and add it again.</p>
+            <h2>Log how lunch went for ideas next time</h2>
+            <p>After lunch, choose All gone, Left some or Too much. The Lunches tab then shows the week&#x27;s colors, your most packed dishes and the ones often in the box on days with leftovers.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bento-packing-app/2.webp" width="440" height="956" alt="This week&#x27;s lunches" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bento-packing-app/3.webp" width="440" height="956" alt="After lunch" loading="lazy"></div>
+            <p>When one goes well, tap Pack this again to copy it to your next free day. Good shows deserve a second run.</p>
+            <h2>No recipes or nutrition, and cool food before closing</h2>
+            <p>It has no recipes, shopping lists, calorie counts or photos.</p>
+            <p>To keep food safe, cook it through and let it cool before closing the lid, and add an ice pack on hot days. The app doesn&#x27;t warn about allergies, so check ingredients yourself.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I plan two boxes a day?</dt><dd>No. It&#x27;s one lunch a day, with no separate boxes per person.</dd>
+                <dt>Can I add a lunch for a past day?</dt><dd>No, but you can still note how an earlier lunch went in the Lunches tab.</dd>
+                <dt>Can it remind me in the evening?</dt><dd>Yes. Turn on the evening reminder in Settings and allow notifications. It&#x27;s off at first.</dd>
+                <dt>Is my data uploaded?</dt><dd>No. It stays on your device, with no account.</dd>
+                <dt>Is Bento Pack free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Tonight, take one look in the fridge and fill tomorrow&#x27;s box. That&#x27;s one less thing to decide in the morning 🍱</p>
+            <div class="guide-notes">Features of Bento Pack were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

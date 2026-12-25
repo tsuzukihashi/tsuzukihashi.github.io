@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/swim-lap-counter-app.json から作る。直すのは JSON のほう -->
+    <title>プールの往復や本数をタップで数えるアプリ「Lanetally」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="プールの往復や片道の本数を、プールサイドのスマホをタップして数えるアプリ「Lanetally」。距離とペースも出ます。自動では数えず、Apple Watchは非対応。500円の買い切り、iPhoneとiPad向け。">
+    <meta name="title-en" content="Swim Lap Counter App: Tap at Each Wall With Lanetally - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Lanetally is a swim lap counter app for iPhone and iPad. Tap your phone poolside to count lengths or round trips, with distance and pace. No automatic counting or Apple Watch app. 500 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/swim-lap-counter-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="プールの往復や本数をタップで数えるアプリ「Lanetally」">
+    <meta property="og:description" content="プールの往復や片道の本数を、プールサイドのスマホをタップして数えるアプリ「Lanetally」。距離とペースも出ます。自動では数えず、Apple Watchは非対応。500円の買い切り、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/swim-lap-counter-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/swim-lap-counter-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/swim-lap-counter-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "プールの往復や本数をタップで数えるアプリ「Lanetally」",
+      "description": "プールの往復や片道の本数を、プールサイドのスマホをタップして数えるアプリ「Lanetally」。距離とペースも出ます。自動では数えず、Apple Watchは非対応。500円の買い切り、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/swim-lap-counter-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/swim-lap-counter-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lanetally",
+          "url": "https://apps.apple.com/jp/app/id6849572094",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Lanetally",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6849572094",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "途中でアプリが閉じたら、数え直しですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "大丈夫です。それまでの本数は残ります。ただ、時計は動いたままなので、休む時は先に「止める」を押してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "泳いでいる間に画面は消えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "消えません。電池は減りやすくなるので、充電してから行くと安心です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ヘルスケアのアプリに記録できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。記録はアプリの中だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "海や川でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "プールのためのアプリです。海や川の距離は測れません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "泳いだ本数を数えるアプリ「Lanetally」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "LanetallyはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "プールの往復や本数をタップで数えるアプリ「Lanetally」",
+          "item": "https://tsuzukit.com/blog/posts/swim-lap-counter-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">プールの往復や本数をタップで数えるアプリ「Lanetally」</span><span class="i18n-en">Swim Lap Counter App: Tap at Each Wall With Lanetally</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/swim-lap-counter-app.webp" width="1200" height="800" alt="大きなビーチボールを持つキャラクター" data-en-alt="The character holding a big beach ball" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Lanetallyは、プールサイドに置いたスマホをタップして、泳いだ本数と距離、100あたりのペースを数えるアプリです。片道ごとか往復ごとかを選べ、1本ごとのタイムも出ます。自動では数えず、Apple Watchにも対応していません。スマホを持ちこめないプールもあるので、先に決まりを確かめてください。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Lanetallyの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>プールの往復や本数を、壁でタップして数える</h2>
+            <p>泳いでいると、頭の中が静かになります。晩ごはんのこと。昔の友だちのこと。それから、いま何本目かが、きれいに消えていることに気づきます。</p>
+            <p>Lanetallyは、プールサイドに置いて使う、泳いだ本数のカウンターです。片道で1本。壁に着いたら、画面の下の大きなボタンをタップ。本数と距離、100メートルあたりのペースが出て、画面の中の小さな泳者も、いっしょに向こうの壁へ泳いでいきます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f6/7e/f0/f67ef086-f214-cdbc-943d-17aee65da5d5/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Lanetally</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849572094" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/swim-lap-counter-app/0.webp" width="440" height="956" alt="泳いでいる時の本数と距離の画面" loading="lazy"></div>
+            <p>手前の壁だけでタップしたい時は、往復ごとに数える設定にすると、タップは半分です。タイムの棒と残りの数も、往復で1つになります。</p>
+            <h2>プールの長さと目標を決めて、泳ぎ始める</h2>
+            <p>長さは20、25、50のほか、5から100まで選べます。メートルもヤードも使えます。目標の距離は最初1000で、あと何本かが出ます。「あと少し」が数字で見えると、不思議と、あと少し泳げます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/swim-lap-counter-app/1.webp" width="440" height="956" alt="プールの長さと目標を決める画面" loading="lazy"></div>
+            <p>「泳ぎ始める」を押すと、時計はすぐ動きます。押しすぎた時は「取り消し」。壁で休む時は、先に1回タップしてから「止める」です。休んでいるあいだは時計も止まり、再開のタップは本数に入りません。</p>
+            <h2>1本ごとのタイムと、後半のペースが分かる</h2>
+            <p>終えると、1本ごとのタイムが棒になって並びます。いちばん速い1本は緑、いちばん遅い1本はだいだい。6本以上泳ぐと、最初の3分の1と最後の3分の1をくらべたペースの変化も出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/swim-lap-counter-app/2.webp" width="440" height="956" alt="1本ごとのタイムの画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/swim-lap-counter-app/3.webp" width="440" height="956" alt="週ごとの距離と履歴の画面" loading="lazy"></div>
+            <p>履歴には、週ごとの距離もたまっていきます。だいだいの1本は、たいてい、晩ごはんの献立を考えていた回です。</p>
+            <h2>スマホを置けるか、プールの決まりを先に確かめる</h2>
+            <p>公営のプールやジムには、スマホの持ちこみや、プールサイドに置くことを禁止している所があります。撮影を心配する人もいるので、使う前に、係の人に聞いてください。</p>
+            <p>置ける時も、水がかからず、人が通らない所に。iPhoneは水中での操作に向いていません。画面がぬれすぎると反応しにくいので、防水のケースに入れるのも手です。混んだレーンでは、タップのために止まらず、まわりの流れに合わせてください。数が抜けても、泳いだことは消えません。</p>
+            <h2>自動では数えない。Apple Watchにも非対応</h2>
+            <p>腕の動きやカメラで、本数を自動で数えることはできません。タップを忘れると、その分は少なくなります。</p>
+            <p>心拍数や消費カロリーは出ません。クロールか平泳ぎかの区別もしません。体の調子が悪い日は、目標が残っていても、そこで終わりにしてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>途中でアプリが閉じたら、数え直しですか？</dt><dd>大丈夫です。それまでの本数は残ります。ただ、時計は動いたままなので、休む時は先に「止める」を押してください。</dd>
+                <dt>泳いでいる間に画面は消えますか？</dt><dd>消えません。電池は減りやすくなるので、充電してから行くと安心です。</dd>
+                <dt>ヘルスケアのアプリに記録できますか？</dt><dd>できません。記録はアプリの中だけです。</dd>
+                <dt>海や川でも使えますか？</dt><dd>プールのためのアプリです。海や川の距離は測れません。</dd>
+                <dt>泳いだ本数を数えるアプリ「Lanetally」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>LanetallyはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次のプールでは、数えるほうをアプリに渡して、晩ごはんのことをゆっくり考えてください🏊</p>
+            <div class="guide-notes">Lanetallyの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Lanetally (Lanetally: Swim Lap Counter on the English App Store) is a swim lap counter app. Leave your phone at the pool edge and tap at the wall, every length or every round trip, to get distance, pace per 100 and a time for each one. It doesn&#x27;t count automatically and has no Apple Watch app. Some pools don&#x27;t allow phones, so check first. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Lanetally.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Tap at the wall to count lengths or round trips</h2>
+            <p>Swimming clears your head. Dinner drifts by, then an old friend. Then you notice that the number of lengths you&#x27;ve swum has been cleared out as well.</p>
+            <p>Lanetally is a counter you leave at the edge of the pool. One length is one trip across. Reach the wall, tap the big button, and you get your lengths, distance and pace per 100. A tiny swimmer on screen sets off for the far wall with you.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f6/7e/f0/f67ef086-f214-cdbc-943d-17aee65da5d5/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Lanetally</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849572094" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/swim-lap-counter-app/0.webp" width="440" height="956" alt="Counting while you swim" loading="lazy"></div>
+            <p>Prefer to tap only at the near end? Set it to count round trips and you tap half as often. Each bar, and the number left, then stands for a round trip.</p>
+            <h2>Set the pool length and a goal</h2>
+            <p>Choose 20, 25 or 50, or any length from 5 to 100, in meters or yards. The goal starts at 1000, and it shows how many lengths are left. &quot;Nearly there&quot; is easier to believe with a number on it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/swim-lap-counter-app/1.webp" width="440" height="956" alt="Pool length and goal" loading="lazy"></div>
+            <p>The clock starts as soon as you tap Start swimming. Tapped too many times? Undo. Resting at the wall? Tap for the length first, then Pause, and the clock stops too. The tap that resumes isn&#x27;t counted.</p>
+            <h2>See a time for every length and how you held up</h2>
+            <p>When you finish, every length is a bar, with the fastest in green and the slowest in amber. Swim six or more and a line below compares your last third with your first.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/swim-lap-counter-app/2.webp" width="440" height="956" alt="Every length" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/swim-lap-counter-app/3.webp" width="440" height="956" alt="Distance by week" loading="lazy"></div>
+            <p>Your history adds up the distance by week. The amber bar is usually the length where you were planning dinner.</p>
+            <h2>Check that your pool allows phones first</h2>
+            <p>Many public pools and gyms don&#x27;t allow phones in the pool area, often because of cameras. Ask the staff before you bring yours.</p>
+            <p>If it&#x27;s allowed, keep it out of splashes and walkways. iPhones aren&#x27;t meant to be used underwater, and a very wet screen may not respond, so a waterproof pouch helps. In a busy lane, go with the flow and don&#x27;t stop just to tap. A missed tap doesn&#x27;t undo the swim.</p>
+            <h2>No automatic counting and no Apple Watch</h2>
+            <p>It can&#x27;t count lengths from your movements or the camera. Miss a tap and that length is missing.</p>
+            <p>It doesn&#x27;t show heart rate or calories, or tell freestyle from breaststroke. If you don&#x27;t feel well, stop, whatever the goal says.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Do I lose my count if the app closes?</dt><dd>No. Your lengths are kept, but the clock keeps running unless you paused first.</dd>
+                <dt>Will the screen go dark while I swim?</dt><dd>No, it stays on. That uses more battery, so charge your phone first.</dd>
+                <dt>Does it save to Apple Health?</dt><dd>No. Swims stay in the app.</dd>
+                <dt>Can I use it in open water?</dt><dd>No. It&#x27;s made for pools and can&#x27;t measure open water.</dd>
+                <dt>Is Lanetally free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Next time, hand over the counting and give dinner your full attention 🏊</p>
+            <div class="guide-notes">Features of Lanetally were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

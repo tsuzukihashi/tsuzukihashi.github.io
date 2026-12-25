@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/soap-lye-calculator-app.json から作る。直すのは JSON のほう -->
+    <title>手作り石鹸の苛性ソーダを計算するアプリ「Batchbar」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="手作り石鹸の苛性ソーダと水の量を、16種類の油の鹸化価から計算するアプリ「Batchbar」。数字は目安なので、仕込む前に別の方法でも確かめてください。500円の買い切り、iPhoneとiPad向け。">
+    <meta name="title-en" content="Soap Lye Calculator App: Batchbar for Cold Process - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Batchbar is a soap lye calculator app for cold process soap. Choose from 16 oils to get lye and water from typical saponification values. Check the numbers a second way before you pour. 500 yen once, for iPhone and iPad.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/soap-lye-calculator-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="手作り石鹸の苛性ソーダを計算するアプリ「Batchbar」">
+    <meta property="og:description" content="手作り石鹸の苛性ソーダと水の量を、16種類の油の鹸化価から計算するアプリ「Batchbar」。数字は目安なので、仕込む前に別の方法でも確かめてください。500円の買い切り、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/soap-lye-calculator-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/soap-lye-calculator-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/soap-lye-calculator-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "手作り石鹸の苛性ソーダを計算するアプリ「Batchbar」",
+      "description": "手作り石鹸の苛性ソーダと水の量を、16種類の油の鹸化価から計算するアプリ「Batchbar」。数字は目安なので、仕込む前に別の方法でも確かめてください。500円の買い切り、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/soap-lye-calculator-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/soap-lye-calculator-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Batchbar",
+          "url": "https://apps.apple.com/jp/app/id6849991112",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Batchbar",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6849991112",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "一覧に無い油も使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "足せません。16種類の中だけで計算します。似た油で代用すると、苛性ソーダの量がずれるので使わないでください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "苛性ソーダの量を間違えるとどうなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "多すぎると、使うと肌を傷める石鹸になります。量り間違えたかもしれない物は、使わないでください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "作った石鹸を売る時にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "配合の計算はできますが、売るには国ごとの決まりがあります。日本では、体を洗う石鹸を作って売るには許可が要ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "石鹸の鹸化価から、苛性ソーダの量はどう計算しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "油ごとに、重さ（g）に鹸化価を掛けて1000で割り、さらに0.713を掛けます。全部の油の分を足し、過脂肪の割合だけ減らした数字が目安です。鹸化価は水酸化カリウムで表した値を使います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手作り石鹸の計算アプリ「Batchbar」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BatchbarはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "手作り石鹸の苛性ソーダを計算するアプリ「Batchbar」",
+          "item": "https://tsuzukit.com/blog/posts/soap-lye-calculator-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">手作り石鹸の苛性ソーダを計算するアプリ「Batchbar」</span><span class="i18n-en">Soap Lye Calculator App: Batchbar for Cold Process</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/soap-lye-calculator-app.webp" width="1200" height="800" alt="大きな緑色の石鹸を持つキャラクター" data-en-alt="The character holding a big green bar of soap" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Batchbarは、手作り石鹸の油の配合から、苛性ソーダと水の量を計算するアプリです。硬さや泡立ちの目安と、使える日も分かります。油は16種類だけで、自分では足せず、液体石鹸にも使えません。苛性ソーダは皮膚や目を傷める危険な薬品です。計算は目安なので、必ず別の方法でも確かめてください。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Batchbarの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>手作り石鹸の苛性ソーダを、16種類の油から計算する</h2>
+            <p>手作り石鹸は、油を苛性ソーダと水で石鹸に変える、台所の化学です。困るのは、油の種類で必要な苛性ソーダの量が違うこと。オリーブオイルをほんの少し増やしただけで、計算は最初からやり直しです。</p>
+            <p>Batchbarは、その計算を絵で済ませるアプリです。型の絵の中に油が層になって入っていて、丸い取っ手を上下に動かすと、割合が変わります。苛性ソーダと水、全体の重さも、すぐに付いてきます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/23/05/2e/23052eca-75e2-42b8-1714-db067a6b6a98/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Batchbar</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849991112" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/soap-lye-calculator-app/0.webp" width="440" height="956" alt="型の中の油の層と苛性ソーダの量の画面" loading="lazy"></div>
+            <p>油は、オリーブ、ココナッツ、パーム、シアバター、ひまし油、ラードなど16種類から、1回に8種類まで。1%ずつのボタンもあります。苛性ソーダ水の濃さと「過脂肪」も選べます。過脂肪は、石鹸にせずに残す油の割合です。最初は5%で、0%に近いほど、量り間違えた時に苛性ソーダが残りやすくなります。量はgとozのどちらでも出せます。</p>
+            <h2>硬さや泡立ちを、仕込む前に見くらべる</h2>
+            <p>配合を決めると、硬さ、洗浄力、しっとり、泡立ちなどの目安が並びます。緑の帯は、多くの石鹸作りの人が目安にする範囲です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/soap-lye-calculator-app/1.webp" width="440" height="956" alt="仕上がりの性質を見くらべる画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/soap-lye-calculator-app/4.webp" width="440" height="956" alt="油ごとの値が並ぶ画面" loading="lazy"></div>
+            <p>全部を真ん中に合わせようとすると、なぜか毎回だいたい同じ石鹸になります。硬さや泡立ちは、少しくらいかたよっていて大丈夫です。ただし、苛性ソーダと水の量は、出た数字から自己流で変えないでください。</p>
+            <h2>仕込んだ石鹸が使える日まで、棚で待つ</h2>
+            <p>仕込むと、石鹸が棚に並んで、使えるようになるまでの日数が出ます。ふつうは4週間、オリーブが6割以上の物ややわらかい配合は6週間です。仕込んだ日は今日になるので、当日に入れてください。型出しやカットの印と、重さの記録も付けられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/soap-lye-calculator-app/2.webp" width="440" height="956" alt="熟成中の石鹸が並ぶ棚の画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/soap-lye-calculator-app/3.webp" width="440" height="956" alt="使える日までの日数と重さの画面" loading="lazy"></div>
+            <p>毎日見に行っても、早くは乾きません。気持ちはよく分かります。うまくいった配合は、「この配合をもう一度使う」で呼び出せます。作りかけの配合は置きかわります。記録は端末の中だけに残り、登録も要りません。</p>
+            <h2>苛性ソーダは危険。計算は2つの方法で確かめる</h2>
+            <p>苛性ソーダは、皮膚や目をひどく傷めます。手袋と保護めがね、長そでを着け、換気をして、子どもやペットのいない所で作業してください。必ず、冷たい水のほうに苛性ソーダを少しずつ入れます。逆にすると、吹き出すことがあって危険です。正しい順でも、混ぜると液はとても熱くなり、刺激のある蒸気が出ます。顔を近づけず、吸いこまないでください。</p>
+            <p>アルミの容器は使えません。皮膚や目に付いたら、すぐに大量の水で洗い流し続けて、受診してください。飲みこんだ時は吐かせず、すぐに救急車を呼びましょう。</p>
+            <p>アプリの計算は、油の一般的な値からの目安です。苛性ソーダは純度100%として計算し、純度を入れる欄はありません。買った油と苛性ソーダの表示を見て、同じ配合を別の石鹸用の計算サイトにも入れ、量が近いか確かめてください。大きく違う時は、理由が分かるまで仕込まないでください。材料は、はかりで正確に量ります。液体石鹸に使う水酸化カリウムには対応していません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>一覧に無い油も使えますか？</dt><dd>足せません。16種類の中だけで計算します。似た油で代用すると、苛性ソーダの量がずれるので使わないでください。</dd>
+                <dt>苛性ソーダの量を間違えるとどうなりますか？</dt><dd>多すぎると、使うと肌を傷める石鹸になります。量り間違えたかもしれない物は、使わないでください。</dd>
+                <dt>作った石鹸を売る時にも使えますか？</dt><dd>配合の計算はできますが、売るには国ごとの決まりがあります。日本では、体を洗う石鹸を作って売るには許可が要ります。</dd>
+                <dt>石鹸の鹸化価から、苛性ソーダの量はどう計算しますか？</dt><dd>油ごとに、重さ（g）に鹸化価を掛けて1000で割り、さらに0.713を掛けます。全部の油の分を足し、過脂肪の割合だけ減らした数字が目安です。鹸化価は水酸化カリウムで表した値を使います。</dd>
+                <dt>手作り石鹸の計算アプリ「Batchbar」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>BatchbarはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは薬品を出す前に、画面の中で油の層だけ動かしてみてください。いくら混ぜても、台所は汚れません🧼</p>
+            <div class="guide-notes">Batchbarの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Batchbar (Batchbar: Soap Lye Calculator on the English App Store) is a soap lye calculator app for cold process soap. Choose from 16 oils to get lye, water and batch weight, see how the bar should turn out, and track curing. You can&#x27;t add your own oils, and it doesn&#x27;t cover liquid soap. Lye burns skin and eyes, and results are estimates, so check them a second way. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Batchbar.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Calculate lye for cold process soap from 16 oils</h2>
+            <p>Cold process soap is kitchen chemistry: oils, water and lye, also called sodium hydroxide. The catch is that every oil needs a different amount. Add a splash more olive oil and you&#x27;re back to the start of the math.</p>
+            <p>Batchbar does it in a picture. The oils sit in layers inside a mold. Drag the round handle between them to change the shares, and the lye, water and total weight follow.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/23/05/2e/23052eca-75e2-42b8-1714-db067a6b6a98/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Batchbar</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849991112" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/soap-lye-calculator-app/0.webp" width="440" height="956" alt="Oil layers and lye" loading="lazy"></div>
+            <p>There are 16 oils and fats, including olive, coconut, palm, shea, castor and lard, up to 8 in one batch, with buttons for 1 percent steps. You can also set how strong the lye water is, and the superfat, which is the share of oil left unchanged. Superfat starts at 5 percent. The closer it gets to 0, the more easily a weighing mistake leaves lye in the soap. Weights can be in grams or ounces.</p>
+            <h2>See how the bar should turn out</h2>
+            <p>Your mix gets a rating for hardness, cleansing, conditioning, bubbles and more. The green band marks the range many soap makers aim for.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/soap-lye-calculator-app/1.webp" width="440" height="956" alt="Expected qualities" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/soap-lye-calculator-app/4.webp" width="440" height="956" alt="The oils" loading="lazy"></div>
+            <p>Try to land every rating in the middle and you&#x27;ll make the same bar forever. A little lopsided is fine for hardness or bubbles. The lye and water are different: don&#x27;t adjust those by feel.</p>
+            <h2>Track the cure until it&#x27;s ready</h2>
+            <p>Pour a batch and it goes on the shelf with a countdown, usually four weeks, or six for soft recipes and those with 60 percent olive oil or more. The pour date is always today, so log it on the day. Mark when you unmold and cut, and log the weight as it dries.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/soap-lye-calculator-app/2.webp" width="440" height="956" alt="Curing on the shelf" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/soap-lye-calculator-app/3.webp" width="440" height="956" alt="One batch" loading="lazy"></div>
+            <p>Checking every day doesn&#x27;t make it dry faster, however much you&#x27;d like it to. When a batch turns out well, tap &quot;Use this recipe again.&quot; It replaces the mix you have open. Your records stay on your device, with no account.</p>
+            <h2>Lye is dangerous, so check the numbers twice</h2>
+            <p>Lye causes severe burns to skin and eyes. Wear gloves, goggles and long sleeves, work with fresh air, and keep children and pets out. Always add lye to cold water a little at a time, never water to lye, because it can erupt. Even in the right order, the mix gets very hot and gives off harsh fumes, so keep your face away and don&#x27;t breathe them in.</p>
+            <p>Don&#x27;t use aluminum containers. If lye touches skin or eyes, rinse with lots of running water right away and get medical help. If it&#x27;s swallowed, don&#x27;t cause vomiting; call emergency services.</p>
+            <p>The app uses typical values for each oil. It also assumes 100 percent pure lye and has no purity setting. Compare with the labels on yours, then run the same recipe through a second soap calculator. If the lye amounts are far apart, don&#x27;t make the soap until you know why. Weigh everything on a scale. It doesn&#x27;t cover potassium hydroxide for liquid soap.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I add my own oil?</dt><dd>No, only the 16 listed. Don&#x27;t stand in a similar one, because the lye amount would be wrong.</dd>
+                <dt>What happens if there&#x27;s too much lye?</dt><dd>The soap can burn skin. If you think you measured wrong, don&#x27;t use it.</dd>
+                <dt>Can I use it for soap I sell?</dt><dd>You can plan recipes, but selling soap is regulated differently in each country, so check your local rules first.</dd>
+                <dt>How do you calculate lye from saponification values?</dt><dd>For each oil, multiply the weight in grams by its saponification value (mg KOH per gram), divide by 1,000, then multiply by 0.713 to convert to sodium hydroxide. Add up the oils and reduce the total by your superfat percentage.</dd>
+                <dt>Is Batchbar free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Before you get any lye out, just play with the layers on screen. It&#x27;s the one kind of soap making with nothing to clean up 🧼</p>
+            <div class="guide-notes">Features of Batchbar were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

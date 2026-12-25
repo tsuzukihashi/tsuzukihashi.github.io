@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/multitrack-recorder-app.json から作る。直すのは JSON のほう -->
+    <title>簡単な多重録音アプリ「かさねどり」4トラックで重ね録り - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="多重録音のアプリ「かさねどり」は、前に録った音を聴きながら4トラックまで重ね録りし、WAVで送れます。残せるのは1曲ずつ。伴奏ファイルの取りこみやエフェクトはありません。600円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Multitrack Recorder App: Kasanedori, 4 Simple Tracks - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Kasanedori is a multitrack recorder app for iPhone and iPad. Layer up to four tracks and export a WAV. One song at a time, no audio import, no effects. 600 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/multitrack-recorder-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="簡単な多重録音アプリ「かさねどり」4トラックで重ね録り">
+    <meta property="og:description" content="多重録音のアプリ「かさねどり」は、前に録った音を聴きながら4トラックまで重ね録りし、WAVで送れます。残せるのは1曲ずつ。伴奏ファイルの取りこみやエフェクトはありません。600円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/multitrack-recorder-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/multitrack-recorder-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/multitrack-recorder-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "簡単な多重録音アプリ「かさねどり」4トラックで重ね録り",
+      "description": "多重録音のアプリ「かさねどり」は、前に録った音を聴きながら4トラックまで重ね録りし、WAVで送れます。残せるのは1曲ずつ。伴奏ファイルの取りこみやエフェクトはありません。600円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/multitrack-recorder-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/multitrack-recorder-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "かさねどり",
+          "url": "https://apps.apple.com/jp/app/id6843121761",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "かさねどり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "MusicApplication",
+      "url": "https://apps.apple.com/jp/app/id6843121761",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "カラオケの曲に合わせて歌を録れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "音のファイルをトラックに入れる機能はありません。伴奏も、マイクで録ったものを使います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MP3や、トラック別に書き出せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。書き出せるのは、全部を混ぜた1つのWAVです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "曲をいくつも残しておけますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "残せません。中に置けるのは1曲ぶんなので、次の曲を始める前にWAVで書き出してください。WAVはアプリに戻せないので、続きを録りたい曲は仕上げてからどうぞ。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "オーディオインターフェースは使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリに専用の設定はなく、使えるとは言いきれません。iPhoneやiPadのマイクで録る前提で考えてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "多重録音のアプリ「かさねどり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。600円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "かさねどりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "簡単な多重録音アプリ「かさねどり」4トラックで重ね録り",
+          "item": "https://tsuzukit.com/blog/posts/multitrack-recorder-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">簡単な多重録音アプリ「かさねどり」4トラックで重ね録り</span><span class="i18n-en">Multitrack Recorder App: Kasanedori, 4 Simple Tracks</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/multitrack-recorder-app.webp" width="1200" height="800" alt="マイクを持つキャラクター" data-en-alt="The character holding a microphone" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>かさねどりは、4本のトラックに1本ずつ音を重ねて録るアプリです。前に録った音を聴きながら歌や楽器を足し、混ぜてWAVのファイルで送れます。最初の長さでくり返すルーパーにもなります。残せるのは1曲ぶんで、エフェクトや切り貼りの編集はありません。録る時は有線のイヤホンがおすすめです。600円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。かさねどりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>前に録った音を聴きながら、4トラックまで重ねる</h2>
+            <p>鼻歌にハモりを付けたい。友だちを呼ぶほどでもない。だいいち、夜の11時です。</p>
+            <p>かさねどりは、1本目にギター、2本目に歌、3本目にハモり、と重ねて録るアプリです。前に録った音を聴きながら、次を録れます。音が合わない時に責める相手がいないのが、ひとり多重録音のいいところで、つらいところです。</p>
+            <p>気に入らなければ、その1本だけ録り直せます。音量も1本ずつ決められて、消音もできます。</p>
+            <h2>クリックと4つのカウント。イヤホンは有線で</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/52/e3/3d/52e33ded-49e7-c944-3527-5d587eca5963/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">かさねどり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843121761" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>録る前にテンポを決めて、クリック（カチカチという拍の音）を鳴らせます。4つ数えてから始まるので、ボタンを押した手が楽器に戻るまで間に合います。</p>
+            <p>イヤホンは付けてください。スピーカーから流すと、前に録った音とクリックがマイクに入り、全部の歌の後ろでカチカチ鳴り続けます。Bluetoothは音が遅れて聴こえやすいので、有線がおすすめです。</p>
+            <h2>録音のずれは自動で詰めて、手でも直せる</h2>
+            <p>iPhoneで重ねて録ると、機械の都合でほんの少し遅れて入ります。かさねどりは、その分を自動で前へ詰めます。まだずれて聴こえたら、1本ごとに300ミリ秒まで前後に動かせます。0.3秒ぶんです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/multitrack-recorder-app/2.webp" width="440" height="956" alt="トラックのずれを手で直す画面" loading="lazy"></div>
+            <p>自分のリズムが走ったぶんは、詰めてくれません。そこは、もう1回どうぞ。</p>
+            <h2>ルーパーにもなる。残せるのは1曲、編集や取りこみはなし</h2>
+            <p>ルーパーに切りかえると、最初に録った長さが1周になり、その上に1本ずつ重ねます。再生すると、くり返し鳴ります。4小節のコードを録って、その上で歌を考える、という使い方ができます。止めた所までが1周なので、小節の終わりで止めてください。切りかえられるのは、4本とも空の時だけです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/multitrack-recorder-app/1.webp" width="440" height="956" alt="ルーパーで3本重ねた画面" loading="lazy"></div>
+            <p>リバーブなどのエフェクト、音の切り貼り、5本目のトラックはありません。音のファイルの取りこみもできず、中に置けるのは1曲ぶんです。録った音は端末の中だけにあり、外には送りません。思いついたものを忘れないうちに形にして、混ぜたWAVを仲間に送る。そこまでのアプリです。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>カラオケの曲に合わせて歌を録れますか？</dt><dd>音のファイルをトラックに入れる機能はありません。伴奏も、マイクで録ったものを使います。</dd>
+                <dt>MP3や、トラック別に書き出せますか？</dt><dd>できません。書き出せるのは、全部を混ぜた1つのWAVです。</dd>
+                <dt>曲をいくつも残しておけますか？</dt><dd>残せません。中に置けるのは1曲ぶんなので、次の曲を始める前にWAVで書き出してください。WAVはアプリに戻せないので、続きを録りたい曲は仕上げてからどうぞ。</dd>
+                <dt>オーディオインターフェースは使えますか？</dt><dd>アプリに専用の設定はなく、使えるとは言いきれません。iPhoneやiPadのマイクで録る前提で考えてください。</dd>
+                <dt>多重録音のアプリ「かさねどり」は無料ですか？</dt><dd>有料です。600円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>かさねどりはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは「あー」を4回重ねて、ひとり合唱団から。夜の11時は、小さめの声でどうぞ🎙️</p>
+            <div class="guide-notes">かさねどりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Kasanedori records up to four tracks, one at a time, while you listen to the ones before. Add a voice or instrument, mix them, and share a WAV file. It also works as a looper. It holds one song at a time, with no effects or cut-and-paste editing. Wired earphones work best for recording. It&#x27;s a one-time 600 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kasanedori.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Layer up to four tracks, hearing each one as you go</h2>
+            <p>You want to add a harmony to a tune you&#x27;ve been humming. It isn&#x27;t worth calling a friend. Also, it&#x27;s eleven at night.</p>
+            <p>With Kasanedori you record guitar on track one, voice on two and harmony on three, listening to what&#x27;s there as you add the next. If it&#x27;s out of tune, there&#x27;s nobody to blame. That&#x27;s the charm and the problem.</p>
+            <p>Don&#x27;t like one? Record just that track again. Each has its own volume and mute.</p>
+            <h2>A click, a count-in, and wired earphones</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/52/e3/3d/52e33ded-49e7-c944-3527-5d587eca5963/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kasanedori</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843121761" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Set a tempo and turn on the click. It counts four before recording, enough time to get your hand from the button to the strings.</p>
+            <p>Wear earphones. From the speaker, your earlier tracks and the click leak into the mic and tick away behind every take. Bluetooth can lag, so wired ones are best.</p>
+            <h2>Timing is corrected for you, and by hand if needed</h2>
+            <p>Recorded layers land slightly late for technical reasons. Kasanedori shifts them forward for you. If one still sounds off, nudge it up to 300 milliseconds either way.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/multitrack-recorder-app/2.webp" width="440" height="956" alt="Nudging a track&#x27;s timing" loading="lazy"></div>
+            <p>It can&#x27;t fix rushing. For that there&#x27;s take two.</p>
+            <h2>A looper too, but one song at a time, no editing or import</h2>
+            <p>In looper mode your first recording sets the length of the loop, you add layers one at a time, and playback repeats. Record four bars of chords and write a tune over them. The loop ends where you stop, so stop on the bar. You can only switch modes when all four tracks are empty.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/multitrack-recorder-app/1.webp" width="440" height="956" alt="Three layers in looper mode" loading="lazy"></div>
+            <p>There&#x27;s no reverb or other effects, no cutting and pasting, no fifth track and no audio import, and it holds one song at a time. Recordings stay on your device. It&#x27;s for getting an idea down before it goes, then sending the mix as a WAV.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I sing over a backing track?</dt><dd>You can&#x27;t import audio into a track. The backing has to be recorded through the mic too.</dd>
+                <dt>Can I export MP3 or separate tracks?</dt><dd>No. It exports one WAV with everything mixed.</dd>
+                <dt>Can I keep several songs?</dt><dd>No. It holds one song at a time, so export a WAV before starting the next. That WAV can&#x27;t come back in, so finish a song before moving on.</dd>
+                <dt>Can I use an audio interface?</dt><dd>The app has no settings for one, so I can&#x27;t promise it. Plan on using the built-in mic.</dd>
+                <dt>Is Kasanedori free?</dt><dd>No. It&#x27;s a one-time purchase of 600 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Record &quot;aah&quot; four times and you&#x27;re a choir. After eleven, a quiet one 🎙️</p>
+            <div class="guide-notes">Features of Kasanedori were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/knife-sharpening-log-app.json から作る。直すのは JSON のほう -->
+    <title>包丁を研ぐ角度と頻度の目安が分かるアプリ「Whetstep」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="砥石で包丁を研ぐ順番と角度、往復の数を案内し、記録から次に研ぐ時期の目安を出すアプリ「Whetstep」。角度を測る機能はありません。500円の買い切り、iPhoneとiPad向け。">
+    <meta name="title-en" content="Knife Sharpening App and Log for Whetstones: Whetstep - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Whetstep is a knife sharpening app and log for iPhone and iPad. See the stone order, angle and strokes per side, and when to sharpen next. It can&#x27;t measure your angle, and you need your own whetstones. 500 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/knife-sharpening-log-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="包丁を研ぐ角度と頻度の目安が分かるアプリ「Whetstep」">
+    <meta property="og:description" content="砥石で包丁を研ぐ順番と角度、往復の数を案内し、記録から次に研ぐ時期の目安を出すアプリ「Whetstep」。角度を測る機能はありません。500円の買い切り、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/knife-sharpening-log-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/knife-sharpening-log-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/knife-sharpening-log-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "包丁を研ぐ角度と頻度の目安が分かるアプリ「Whetstep」",
+      "description": "砥石で包丁を研ぐ順番と角度、往復の数を案内し、記録から次に研ぐ時期の目安を出すアプリ「Whetstep」。角度を測る機能はありません。500円の買い切り、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/knife-sharpening-log-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/knife-sharpening-log-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Whetstep",
+          "url": "https://apps.apple.com/jp/app/id6849746449",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Whetstep",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6849746449",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "はじめて研ぐ人でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。順番と角度、往復の数を案内します。手の動かし方の動画は無いので、はじめは砥石の説明書や研ぎ方の動画も見ておくと安心です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "シャープナーで研いだ日も残せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "残せません。記録は、アプリの手順で研ぎ終えた時だけ付きます。前に研いだ日は、包丁を登録する時に1つだけ入れられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "はさみも登録できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。牛刀、三徳、ペティ、菜切り、出刃、柳刃の6種類です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。端末の中だけに残ります。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "包丁の研ぎのアプリ「Whetstep」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "WhetstepはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "包丁を研ぐ角度と頻度の目安が分かるアプリ「Whetstep」",
+          "item": "https://tsuzukit.com/blog/posts/knife-sharpening-log-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">包丁を研ぐ角度と頻度の目安が分かるアプリ「Whetstep」</span><span class="i18n-en">Knife Sharpening App and Log for Whetstones: Whetstep</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/knife-sharpening-log-app.webp" width="1200" height="800" alt="大きなトマトを持つキャラクター" data-en-alt="The character holding a big tomato" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Whetstepは、砥石で包丁を研ぐ順番、当てる角度、面ごとの往復の数を案内し、研いだ日と切れ味を残すアプリです。使い方と鋼材、これまでの記録から、包丁ごとの次に研ぐ日も出ます。角度を測る機能は無く、3Dプリンターがあれば角度の当て具を作れます。砥石は別に必要です。刃物なので、けがに気をつけてください。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Whetstepの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>包丁の研ぎ方を、砥石ごとに順番に案内する</h2>
+            <p>トマトに包丁を当てたら、皮がへこみました。もう少し押したら、トマトがつぶれました。包丁を研ごうと思ったのは、たしか去年の年末です。</p>
+            <p>Whetstepは、砥石で包丁を研ぐ人のための帳面です。設定で持っている砥石を選び、研ぐ前に刃の状態を選ぶと、荒砥、中砥、仕上げ砥、革砥のうち使う物が順に並びます。はじめは1000番と3000番が入っているので、自分の物に直してください。番手の数字が大きいほど、目の細かい砥石です。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a1/23/1b/a1231b6c-70d8-7153-543f-30912ca37187/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Whetstep</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849746449" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/knife-sharpening-log-app/1.webp" width="440" height="956" alt="砥石の上で往復を数える画面" loading="lazy"></div>
+            <p>1往復したら手を止めて、包丁を安定させてから画面の石を押すと、数が進みます。何回目だったか分からなくなって、結局もう一度最初から、という修行がなくなります。途中でアプリを閉じても数は残りますが、「やめる」を選ぶとその回は消えます。</p>
+            <h2>包丁を研ぐ角度の目安は出る。角度を測る機能は無い</h2>
+            <p>三徳なら15度、出刃なら20度のように、当てる角度と、面ごとの往復の数の目安が出ます。研いでいると、反対側に「カエリ」という細かいざらつきが出てきます。それが、刃を返す合図です。確かめる時は、指を刃先に沿ってすべらせないでください。触り方がこわい時は、お店の人に教わると安心です。柳刃や出刃のような片刃の包丁には、別の手順があります。</p>
+            <p>角度をカメラやセンサーで測る機能はありません。3Dプリンターを使える人は、15度、17度、20度の当て具のデータを書き出せます。研ぐ前に刃を寝かせて傾きを覚え、当て具は砥石から下ろしてから研ぎます。印刷した当て具の傾きは、分度器で確かめてください。</p>
+            <h2>紙で切れ味を試して、記録に残す</h2>
+            <p>研ぎ終わったら、紙に刃を通して、「すっと通る」から「引っかかって破れる」までの4つから選びます。紙に負けた日も、そのまま残してください。次に研ぐ日が、少し早めに出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/knife-sharpening-log-app/2.webp" width="440" height="956" alt="紙で試した切れ味を選ぶ画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/knife-sharpening-log-app/4.webp" width="440" height="956" alt="研いだ記録の一覧の画面" loading="lazy"></div>
+            <h2>包丁を研ぐ頻度の目安が、1本ごとに出る</h2>
+            <p>刃先の線の長さと色で、切れ味がどれくらい残っているかの目安が見えます。次に研ぐ日は、使い方と鋼材から出し、研いだ記録がたまると、その間隔に合わせて変わっていきます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/knife-sharpening-log-app/0.webp" width="440" height="956" alt="包丁ごとの切れ味の残りの画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/knife-sharpening-log-app/3.webp" width="440" height="956" alt="1本の包丁の記録の画面" loading="lazy"></div>
+            <p>研ぎ時の通知は、設定でオンにして許可した時だけ、その日の朝9時に届きます。日付は目安なので、トマトがつぶれたら、カレンダーよりトマトを信じてください。</p>
+            <h2>けがに気をつけて。刃こぼれは専門のお店へ</h2>
+            <p>砥石がすべらないようにぬれた布巾などを敷き、刃の先に指を出さず、ゆっくり動かしてください。急いでいる時や、小さな子が近くにいる時は、別の日にしましょう。数を押す時は、いったん手を止めて、包丁を安定させてからで大丈夫です。</p>
+            <p>大きな刃こぼれや、波刃のパン切り包丁、セラミックの包丁は、手順にありません。研ぎの専門店やメーカーに相談してください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>はじめて研ぐ人でも使えますか？</dt><dd>使えます。順番と角度、往復の数を案内します。手の動かし方の動画は無いので、はじめは砥石の説明書や研ぎ方の動画も見ておくと安心です。</dd>
+                <dt>シャープナーで研いだ日も残せますか？</dt><dd>残せません。記録は、アプリの手順で研ぎ終えた時だけ付きます。前に研いだ日は、包丁を登録する時に1つだけ入れられます。</dd>
+                <dt>はさみも登録できますか？</dt><dd>できません。牛刀、三徳、ペティ、菜切り、出刃、柳刃の6種類です。</dd>
+                <dt>記録はどこかへ送られますか？</dt><dd>送られません。端末の中だけに残ります。登録も要りません。</dd>
+                <dt>包丁の研ぎのアプリ「Whetstep」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>WhetstepはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは、いちばんよく使う1本を登録してみてください。次のトマトが、ちょっと楽しみになります🍅</p>
+            <div class="guide-notes">Whetstepの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Whetstep (Whetstep: Knife Sharpening Log on the English App Store) is a knife sharpening app for whetstones. It gives you the order of stones, the angle and strokes per side, then logs how the knife cuts and estimates when to sharpen next. It can&#x27;t measure your angle, but you can 3D print an angle guide. You need your own stones, and knives can cut you, so go slowly. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Whetstep.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>A guide for each whetstone, in order</h2>
+            <p>You put the knife on a tomato and the skin dents. You press a little harder and the tomato collapses. Sharpening that knife has been on the list since, oh, last December.</p>
+            <p>Whetstep is a guide and logbook for sharpening on whetstones. Set the stones you own in Settings, then choose how dull the edge is, and it lines up the ones to use: coarse, medium, finishing, then a leather strop. It starts with #1000 and #3000, so change those to match yours. The higher the grit number, the finer the stone.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a1/23/1b/a1231b6c-70d8-7153-543f-30912ca37187/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Whetstep</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849746449" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/knife-sharpening-log-app/1.webp" width="440" height="956" alt="Counting strokes" loading="lazy"></div>
+            <p>After each stroke, stop, steady the knife and tap the stone on screen to keep count. No more losing track and starting all over again. Your count is kept if you close the app partway, but choosing Stop discards that session.</p>
+            <h2>It shows the sharpening angle but can&#x27;t measure yours</h2>
+            <p>You see a suggested angle, such as 15 degrees for a santoku or 20 for a deba, and the strokes for each side. As you work, a fine roughness called a burr forms on the opposite side, which is your cue to flip the knife. When you check for it, never run a finger along the edge. If that makes you nervous, ask a knife shop to show you. Single-bevel knives such as yanagiba and deba have their own steps.</p>
+            <p>It can&#x27;t measure your angle with the camera or sensors. If you have access to a 3D printer, you can export guides for 15, 17 and 20 degrees. Rest the blade on one to learn the tilt, then take it off the stone before you sharpen. Check the printed slope with a protractor.</p>
+            <h2>Test the edge on paper and log it</h2>
+            <p>When you&#x27;re done, run the blade through a sheet of paper and pick from four results, from gliding through to snagging and tearing. If the paper wins, log it anyway. The next date will come a little sooner.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/knife-sharpening-log-app/2.webp" width="440" height="956" alt="The paper test" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/knife-sharpening-log-app/4.webp" width="440" height="956" alt="Sharpening log" loading="lazy"></div>
+            <h2>See how often to sharpen each knife</h2>
+            <p>The length and color of the line along each edge show roughly how much sharpness is left. The next date starts from how you use the knife and its steel, then adjusts as you log more sharpenings.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/knife-sharpening-log-app/0.webp" width="440" height="956" alt="Each knife at a glance" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/knife-sharpening-log-app/3.webp" width="440" height="956" alt="One knife" loading="lazy"></div>
+            <p>Reminders come at 9 a.m. on the day, and only if you turn them on in Settings and allow notifications. The date is an estimate, so if the tomato collapses, believe the tomato.</p>
+            <h2>Sharpen safely, and leave chips to a professional</h2>
+            <p>Put something like a damp cloth under the stone so it can&#x27;t slip, keep your fingers clear of the edge and move slowly. If you&#x27;re in a hurry or small children are around, leave it for another day. Stop and keep the knife steady before you reach for the screen.</p>
+            <p>It has no steps for big chips, serrated bread knives or ceramic blades. Ask a sharpening service or the maker.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is it OK for beginners?</dt><dd>Yes. It guides you through the order, angle and counts. There are no videos of the hand movements, so it helps to watch one first or read the guide that came with your stone.</dd>
+                <dt>Can I log a pull-through sharpener?</dt><dd>No. A log entry is added only when you finish a guided session. You can enter one earlier sharpening date when you add a knife.</dd>
+                <dt>Can I add scissors?</dt><dd>No. It covers gyuto, santoku, petty, nakiri, deba and yanagiba.</dd>
+                <dt>Is my data uploaded?</dt><dd>No. It stays on your device, with no account.</dd>
+                <dt>Is Whetstep free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start by adding the knife you use most. You may find yourself looking forward to the next tomato 🍅</p>
+            <div class="guide-notes">Features of Whetstep were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

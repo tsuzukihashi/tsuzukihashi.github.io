@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/iv-drip-app.json から作る。直すのは JSON のほう -->
+    <title>点滴の滴下計算アプリ「しずく式」式と途中の計算も見える - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="点滴の滴下計算アプリ「しずく式」は、量と時間から滴下数（滴/分）と流量（mL/h）を出し、式も並べます。検算や看護の勉強に。医療機器ではなく、薬の量や体重の計算はしません。250円の買い切り。">
+    <meta name="title-en" content="Shizukushiki: An IV Drip Rate Calculator App - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Shizukushiki is an IV drip rate calculator app. Enter volume and time to get drops/min and mL/h with every step shown. It&#x27;s a calculation aid, not a medical device, and doesn&#x27;t calculate drug doses. 250 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/iv-drip-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="点滴の滴下計算アプリ「しずく式」式と途中の計算も見える">
+    <meta property="og:description" content="点滴の滴下計算アプリ「しずく式」は、量と時間から滴下数（滴/分）と流量（mL/h）を出し、式も並べます。検算や看護の勉強に。医療機器ではなく、薬の量や体重の計算はしません。250円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/iv-drip-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/iv-drip-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/iv-drip-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "点滴の滴下計算アプリ「しずく式」式と途中の計算も見える",
+      "description": "点滴の滴下計算アプリ「しずく式」は、量と時間から滴下数（滴/分）と流量（mL/h）を出し、式も並べます。検算や看護の勉強に。医療機器ではなく、薬の量や体重の計算はしません。250円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/iv-drip-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/iv-drip-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "しずく式",
+          "url": "https://apps.apple.com/jp/app/id6835220832",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "しずく式",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220832",
+      "offers": {
+        "@type": "Offer",
+        "price": "250",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "「22時まで」のように、終わりの時刻から計算できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。終わりの時刻を選ぶと、いまからの時間が入ります。翌日になる時は画面で知らせます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "小数の量も入れられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入れられません。整数だけです。小数点が入っていると計算しません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "60滴の微量用の輸液セットでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。1mLの滴数で60を選んでください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "病棟で、電波がなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "計算も通知も端末の中でするので、使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "点滴の滴下計算アプリ「しずく式」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。250円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "しずく式はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで250円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "点滴の滴下計算アプリ「しずく式」式と途中の計算も見える",
+          "item": "https://tsuzukit.com/blog/posts/iv-drip-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">点滴の滴下計算アプリ「しずく式」式と途中の計算も見える</span><span class="i18n-en">Shizukushiki: An IV Drip Rate Calculator App</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/iv-drip-app.webp" width="1200" height="800" alt="水のびんを持つキャラクター" data-en-alt="The character holding a jar of water" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>しずく式は、点滴の滴下数と流量を計算する補助アプリです。答えといっしょに式と途中の数が出るので、自分で検算できます。医療機器ではありません。薬の名前や量、体重での換算は扱わず、入れられる数は整数だけです。250円の買い切り、広告なし。iOS 26.0以降、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。しずく式の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>500mLを4時間で落とすと、1分に何滴？</h2>
+            <p>答えは、1mLが20滴の輸液セットなら約42滴です。滴下数の式は、量×1mLの滴数÷時間（分）。4時間は240分なので、500×20÷240で約41.7。四捨五入して42滴です。流量のほうは、量÷時間で125mL/hになります。</p>
+            <p>式は覚えていても、急いでいる時ほど「時間を分に直したっけ」と不安になります。しずく式は、この計算をして、途中の数まで見せてくれるアプリです。看護の勉強で、自分の答えを確かめる時にも使えます。</p>
+            <h2>量、時間、1mLの滴数を入れると、式ごと答えが出る</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/35/d6/d8/35d6d8ba-9a68-b8cf-71c0-2e0023787a79/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">しずく式</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220832" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.dripcalc" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>入れるのは、量、時間、1mLの滴数の3つ。1mLの滴数は、輸液セットの包装に書いてある数を見て入れてください。15、19、20、60のボタンから、かならず包装と同じ数を選びます。無ければ自分で打ってください。</p>
+            <p>滴下数のほかに、流量、10秒あたりの滴数、1滴の間隔も出ます。その下には、式と、数を当てはめた計算が1行ずつ並びます。答えだけを信じずに、目で追って確かめられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/iv-drip-app/1.webp" width="440" height="956" alt="滴下数、流量、10秒あたりの滴数の式が並んだ画面" loading="lazy"></div>
+            <h2>流量や滴下数からも、逆に計算できる</h2>
+            <p>流量が分かっている時は「流量」、1分の滴数が分かっている時は「滴下数」を選んで、その数を入れます。計算したあとの画面では、点滴筒の滴に合わせてボタンを4回以上押すと、押した間隔から滴下数を出せます。押すタイミングのずれが入るので、目安です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/iv-drip-app/4.webp" width="440" height="956" alt="滴下数40滴から、流量と時間を出した画面" loading="lazy"></div>
+            <p>計算した間隔で、画面のしずくが光ります。点滴筒と見くらべる時の目安で、速すぎる時などは光りません。実際の滴下数は、施設の手順どおりに数えて確かめてください。</p>
+            <h2>ベッドごとの残り時間は、計算の上での目安</h2>
+            <p>計算した点滴は、「ベッド3」のような札にして並べられます。滴下を始めた札には残りの時間と終わりの時刻が出て、通知もできます。ただ、これは計算の上の時刻です。実際の速さは変わるので、かならず点滴筒と輸液バッグを見てください。札に患者さんの名前は入れないでください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/iv-drip-app/2.webp" width="440" height="956" alt="ベッドごとに残りの時間と滴下数が並んだ画面" loading="lazy"></div>
+            <p>しずく式は医療機器ではありません。薬の量を決めたり、体重から計算したりする機能もありません。仕事で使う時は、施設の手順と医師の指示に従い、数は自分でも確かめてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>「22時まで」のように、終わりの時刻から計算できますか？</dt><dd>できます。終わりの時刻を選ぶと、いまからの時間が入ります。翌日になる時は画面で知らせます。</dd>
+                <dt>小数の量も入れられますか？</dt><dd>入れられません。整数だけです。小数点が入っていると計算しません。</dd>
+                <dt>60滴の微量用の輸液セットでも使えますか？</dt><dd>使えます。1mLの滴数で60を選んでください。</dd>
+                <dt>病棟で、電波がなくても使えますか？</dt><dd>計算も通知も端末の中でするので、使えます。</dd>
+                <dt>点滴の滴下計算アプリ「しずく式」は無料ですか？</dt><dd>有料です。250円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>しずく式はAndroidでも使えますか？</dt><dd>使えます。Google Playで250円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>教科書の例題を入れると、途中の式まで見比べられます。同じ数が並ぶと、ほっとします💧</p>
+            <div class="guide-notes">しずく式の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Shizukushiki is an aid for calculating IV drip and flow rates. Every answer comes with the formula and the steps, so you can check it yourself. It isn&#x27;t a medical device. It doesn&#x27;t handle drugs, doses or body weight, and takes whole numbers only. It&#x27;s a one-time 250 yen purchase with no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Shizukushiki.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>500 mL over 4 hours: how many drops per minute?</h2>
+            <p>With a 20 drops/mL set, it&#x27;s about 42. The formula is volume × drops per mL ÷ minutes. Four hours is 240 minutes, so 500 × 20 ÷ 240 is about 41.7, which rounds to 42. The flow rate is volume ÷ hours: 125 mL/h.</p>
+            <p>You may know the formula by heart and still wonder, in a hurry, whether you turned the hours into minutes. Shizukushiki does the sum and shows each step. It&#x27;s also handy for checking your own answers while studying nursing.</p>
+            <h2>Enter volume, time and drop factor to see the full working</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/35/d6/d8/35d6d8ba-9a68-b8cf-71c0-2e0023787a79/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Shizukushiki</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220832" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.dripcalc" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Enter the volume, the time and the drops per mL. Read that last number from the infusion set&#x27;s package. There are buttons for 15, 19, 20 and 60. Always use the number on the package, and type it in if there&#x27;s no button for it.</p>
+            <p>Along with drops per minute you get the flow rate, drops per 10 seconds and the gap between drops. Below, each formula is written out with your numbers so you can follow it line by line.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/iv-drip-app/1.webp" width="440" height="956" alt="The formulas for drip rate, flow rate and drops per 10 seconds" loading="lazy"></div>
+            <h2>Work backwards from the flow rate or drip rate</h2>
+            <p>Choose flow rate if you know the mL/h, or drip rate if you know the drops per minute, and enter that number. Once you have a result, you can also tap a button each time a drop falls, four times or more, to get the rate from your taps. It&#x27;s approximate, since taps are never perfect.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/iv-drip-app/4.webp" width="440" height="956" alt="Getting the flow rate and time from 40 drops a minute" loading="lazy"></div>
+            <p>A drop on screen flashes at the calculated interval, as a rough guide to compare with the drip chamber. It doesn&#x27;t flash at very fast rates. Always count the actual drops, following your facility&#x27;s procedure.</p>
+            <h2>Time left for each bed is calculated, not measured</h2>
+            <p>Save each calculation as a tag such as &quot;Bed 3&quot;. Once you start the drip, you&#x27;ll see the time left and the finish time, and can get a notification. These are calculated times, and real drips change speed, so always check the chamber and the bag. Please don&#x27;t enter patients&#x27; names.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/iv-drip-app/2.webp" width="440" height="956" alt="Time left and drip rate for each bed" loading="lazy"></div>
+            <p>Shizukushiki isn&#x27;t a medical device. It doesn&#x27;t decide doses or calculate from body weight. At work, follow your facility&#x27;s procedures and the physician&#x27;s orders, and verify the numbers yourself.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I enter a finish time instead of hours?</dt><dd>Yes. Pick the finish time and the hours from now are filled in. It tells you if that&#x27;s tomorrow.</dd>
+                <dt>Can I enter decimals?</dt><dd>No, whole numbers only. It won&#x27;t calculate if there&#x27;s a decimal point.</dd>
+                <dt>Does it work with a 60 drops/mL microdrip set?</dt><dd>Yes. Choose 60 as the drops per mL.</dd>
+                <dt>Does it work without a signal?</dt><dd>Yes. The calculations and notifications all run on the device.</dd>
+                <dt>Is Shizukushiki free?</dt><dd>No. It&#x27;s a one-time purchase of 250 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 250 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>Put in an example from your textbook and you can compare every step. It&#x27;s a small relief when the numbers match 💧</p>
+            <div class="guide-notes">Features of Shizukushiki were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

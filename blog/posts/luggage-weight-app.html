@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/luggage-weight-app.json から作る。直すのは JSON のほう -->
+    <title>スーツケースの重さを家で足し算するアプリ「Lugline」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="スーツケースに入れる物の重さを足して、上限を超えないか見るアプリ「Lugline」。iPhoneで重さを測ることはできず、合計は目安です。480円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Luggage Weight App: Lugline Adds It Up as You Pack - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Lugline is a luggage weight app for iPhone and iPad. Add what you&#x27;re packing and see if each bag is under its limit. It estimates; it isn&#x27;t a scale. 480 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/luggage-weight-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="スーツケースの重さを家で足し算するアプリ「Lugline」">
+    <meta property="og:description" content="スーツケースに入れる物の重さを足して、上限を超えないか見るアプリ「Lugline」。iPhoneで重さを測ることはできず、合計は目安です。480円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/luggage-weight-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/luggage-weight-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/luggage-weight-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "スーツケースの重さを家で足し算するアプリ「Lugline」",
+      "description": "スーツケースに入れる物の重さを足して、上限を超えないか見るアプリ「Lugline」。iPhoneで重さを測ることはできず、合計は目安です。480円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/luggage-weight-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/luggage-weight-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lugline",
+          "url": "https://apps.apple.com/jp/app/id6849559243",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Lugline",
+      "operatingSystem": "iOS",
+      "applicationCategory": "TravelApplication",
+      "url": "https://apps.apple.com/jp/app/id6849559243",
+      "offers": {
+        "@type": "Offer",
+        "price": "480",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "空のスーツケースの重さも入りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入ります。はじめはスーツケースが3.5キロなど仮の重さなので、「バッグと上限」で自分のバッグの重さに直してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ポンドでも見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "見られます。キロとポンドを切りかえられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "家族と同じ旅を見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "見られません。記録は1台の中だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電波の無い機内や海外でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。ネットにつながっていなくても大丈夫です。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "荷物の重さのアプリ「Lugline」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。480円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "LuglineはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "スーツケースの重さを家で足し算するアプリ「Lugline」",
+          "item": "https://tsuzukit.com/blog/posts/luggage-weight-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">スーツケースの重さを家で足し算するアプリ「Lugline」</span><span class="i18n-en">Luggage Weight App: Lugline Adds It Up as You Pack</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/luggage-weight-app.webp" width="1200" height="800" alt="大きなスーツケースを持つキャラクター" data-en-alt="The character holding a big suitcase" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Luglineは、スーツケースに入れる物の重さを足していき、バッグごとの上限を超えないか見るアプリです。よくある持ち物31個は目安の重さ付き。超えたら、別のバッグに移す物や置いていく物を1つ提案します。iPhoneをはかりとして使うことはできず、合計は目安です。航空会社の決まりは調べられません。480円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Luglineの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>スーツケースの重さを、詰めながら足し算する</h2>
+            <p>空港のカウンターの近くで、スーツケースを開いて荷物を入れ替えている人がいます。床に並ぶのは、靴、充電器、おみやげの瓶。家族はなぜか、少し離れた所に立っています。</p>
+            <p>Luglineは、その作業を家の床ですませるためのアプリです。預け荷物は23キロ、機内持ち込みは7キロのように、航空会社に合わせてバッグの上限を決めます。入れる物を選んでいくと、つり下げ秤のような針が動きます。余裕があれば緑、近づくと黄色、超えると赤です。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/22/af/7b/22af7b91-478f-4264-6787-b6ad0d57c8a3/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Lugline</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849559243" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/luggage-weight-app/3.webp" width="440" height="956" alt="スーツケースの重さと残りが出る画面" loading="lazy"></div>
+            <h2>よくある持ち物31個は、目安の重さ付き</h2>
+            <p>ジーンズは0.7キロ、セーターは0.5キロ、靴下は1足60グラム。よく持っていく物は、目安の重さがもう入っています。個数も変えられるので、Tシャツ6枚も楽々です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/luggage-weight-app/2.webp" width="440" height="956" alt="荷物を選んで足す画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/luggage-weight-app/4.webp" width="440" height="956" alt="自分の持ち物を重さ付きで残す画面" loading="lazy"></div>
+            <p>自分の物は、一度重さを量って名前と一緒に残しておくと、次の旅でも使えます。ドライヤーの重さをすらすら言える人は、なかなかいません。ちょっと自慢できます。</p>
+            <h2>重さの上限を超えたら、減らす物を1つ提案</h2>
+            <p>上限を超えると、ほかのバッグに空きがあれば「これを移す」、無ければ「これを外す」と、直し方が1つ出ます。押すと、そのとおりに移すか、一覧から外します。まだ超えていれば、次の提案が出ます。取り消しのボタンは無いので、外した物を戻す時は足し直してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/luggage-weight-app/0.webp" width="440" height="956" alt="上限を超えた時の提案の画面" loading="lazy"></div>
+            <p>寒い所へ行くのに冬のコートを外すよう提案されたら、もちろん断って大丈夫です。着ていく、という手もあります。</p>
+            <h2>旅ごとに、預け荷物と機内持ち込みを分ける</h2>
+            <p>機内持ち込みと身の回り品、スーツケースと機内持ち込み、スーツケース2つと機内持ち込みの3つの型から旅を作れます。バッグはあとから足したり消したりできます。出発日も入れられて、全部に詰めた印が付き、どのバッグも上限以内なら、画面に短いお知らせが出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/luggage-weight-app/1.webp" width="440" height="956" alt="旅の一覧の画面" loading="lazy"></div>
+            <p>重さの上限は、航空会社や運賃の種類で違います。機内持ち込みは、手荷物を全部合わせた重さで決まることもあります。アプリは決まりを調べないので、予約の画面や航空会社のページを見て入れてください。大きさの制限も、そちらで。</p>
+            <h2>スーツケースの重さを測るなら体重計で。iPhoneでは測れない</h2>
+            <p>iPhoneをはかりの代わりにする機能はなく、合計は目安です。同じセーターでも重さは違うので、合計と実際の重さはずれます。</p>
+            <p>上限ぎりぎりの時は、家の体重計で確かめてください。スーツケースを持って乗った重さから、自分だけの重さを引くと分かります。帰りのおみやげの分は、少し空けておくと安心です。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>空のスーツケースの重さも入りますか？</dt><dd>入ります。はじめはスーツケースが3.5キロなど仮の重さなので、「バッグと上限」で自分のバッグの重さに直してください。</dd>
+                <dt>ポンドでも見られますか？</dt><dd>見られます。キロとポンドを切りかえられます。</dd>
+                <dt>家族と同じ旅を見られますか？</dt><dd>見られません。記録は1台の中だけです。</dd>
+                <dt>電波の無い機内や海外でも使えますか？</dt><dd>使えます。ネットにつながっていなくても大丈夫です。登録も要りません。</dd>
+                <dt>荷物の重さのアプリ「Lugline」は無料ですか？</dt><dd>有料です。480円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>LuglineはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは、いちばん重い靴から足してみてください。旅の荷物は、だいたい足元から増えます🧳</p>
+            <div class="guide-notes">Luglineの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Lugline (Lugline: Luggage Weight on the English App Store) is a luggage weight app. Add what you&#x27;re packing and it totals each bag against the limit you set. It has typical weights for 31 common items, and suggests one thing to move or leave behind when you&#x27;re over. It can&#x27;t weigh anything, so totals are estimates, and it doesn&#x27;t look up airline rules. 480 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Lugline.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Add up your suitcase as you pack</h2>
+            <p>Near every check-in desk, someone is kneeling beside an open suitcase. On the floor: shoes, a charger, a jar of something from the gift shop. Their family has taken two steps back.</p>
+            <p>Lugline lets you do that on your own floor at home. Set a limit for each bag to match your airline, such as 23 kg checked or 7 kg carry-on. Choose what&#x27;s going in, and a needle moves like a hanging scale: green with room to spare, amber when it&#x27;s close, red when it&#x27;s over.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/22/af/7b/22af7b91-478f-4264-6787-b6ad0d57c8a3/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Lugline</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849559243" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/luggage-weight-app/3.webp" width="440" height="956" alt="Weight and room left" loading="lazy"></div>
+            <h2>Typical weights for 31 common items</h2>
+            <p>Jeans are 0.7 kg, a sweater 0.5 kg, a pair of socks 60 g. Common items already have typical weights, and you can change how many you&#x27;re taking.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/luggage-weight-app/2.webp" width="440" height="956" alt="Adding items" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/luggage-weight-app/4.webp" width="440" height="956" alt="Your own items" loading="lazy"></div>
+            <p>Weigh your own things once, save them with a name, and they&#x27;re ready for the next trip. Not many people can tell you what their hair dryer weighs. You&#x27;ll be one of them.</p>
+            <h2>Over the limit? It suggests one thing to move</h2>
+            <p>When a bag is over, you get one fix: move an item to a bag with room, or leave one behind. Tap to do it, and if the bag is still over, you&#x27;ll get another. There&#x27;s no undo, so add an item back if you change your mind.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/luggage-weight-app/0.webp" width="440" height="956" alt="Over the limit" loading="lazy"></div>
+            <p>If it suggests leaving your winter coat and you&#x27;re headed somewhere cold, feel free to say no. You could always wear it.</p>
+            <h2>Separate checked bags and carry-ons for each trip</h2>
+            <p>Start with a carry-on and personal item, a suitcase and carry-on, or two suitcases and a carry-on, and add or remove bags later. Set a departure date, and once everything is ticked off with every bag within its limit, a short banner appears.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/luggage-weight-app/1.webp" width="440" height="956" alt="Your trips" loading="lazy"></div>
+            <p>Limits depend on the airline and your fare, and a carry-on limit may cover all your cabin bags together. The app doesn&#x27;t look them up, so check your booking or the airline&#x27;s site, and check the size limits there too.</p>
+            <h2>To weigh a suitcase, use a bathroom scale, not your iPhone</h2>
+            <p>It doesn&#x27;t turn your iPhone into a scale, and totals are estimates. Two sweaters rarely weigh the same, so the total won&#x27;t match exactly.</p>
+            <p>If you&#x27;re close, check with a bathroom scale: weigh yourself holding the suitcase, then subtract your own weight. Leave some room for the trip home, too.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it include the empty suitcase?</dt><dd>Yes. It starts with a placeholder, such as 3.5 kg for a suitcase, so enter your own bag&#x27;s weight under Bag and limit.</dd>
+                <dt>Can I use pounds?</dt><dd>Yes. Switch between kg and lb.</dd>
+                <dt>Can I share a trip with family?</dt><dd>No. Trips stay on one device.</dd>
+                <dt>Does it work offline, on a plane or abroad?</dt><dd>Yes. You don&#x27;t need a connection or an account.</dd>
+                <dt>Is Lugline free?</dt><dd>No. It&#x27;s a one-time purchase of 480 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with your heaviest shoes. It&#x27;s usually the shoes 🧳</p>
+            <div class="guide-notes">Features of Lugline were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

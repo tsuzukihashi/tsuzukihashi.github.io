@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/fish-identifier-app.json から作る。直すのは JSON のほう -->
+    <title>魚の名前を調べるアプリ「FishLens」。食べる判断は詳しい人に - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="釣った魚の名前を写真から調べるアプリ「FishLens」。AIが候補を最大5つ挙げ、毒やとげの注意と旬も出します。AIはまちがえるので、食べる判断は詳しい人に。無料の識別は2回まで。">
+    <meta name="title-en" content="Fish Identifier App: FishLens Names Fish, Not What&#x27;s Safe to Eat - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="FishLens is a fish identifier app for iPhone and iPad. AI suggests up to five names from a photo and warns about spines or poison. It can be wrong, so don&#x27;t use it to decide what to eat. Two free identifications, with ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/fish-identifier-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="魚の名前を調べるアプリ「FishLens」。食べる判断は詳しい人に">
+    <meta property="og:description" content="釣った魚の名前を写真から調べるアプリ「FishLens」。AIが候補を最大5つ挙げ、毒やとげの注意と旬も出します。AIはまちがえるので、食べる判断は詳しい人に。無料の識別は2回まで。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/fish-identifier-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/fish-identifier-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/fish-identifier-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "魚の名前を調べるアプリ「FishLens」。食べる判断は詳しい人に",
+      "description": "釣った魚の名前を写真から調べるアプリ「FishLens」。AIが候補を最大5つ挙げ、毒やとげの注意と旬も出します。AIはまちがえるので、食べる判断は詳しい人に。無料の識別は2回まで。",
+      "image": "https://tsuzukit.com/assets/images/posts/fish-identifier-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/fish-identifier-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "FishLens",
+          "url": "https://apps.apple.com/jp/app/id6762191447",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "FishLens",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://apps.apple.com/jp/app/id6762191447",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "食べられる魚か分かりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "このアプリだけでは分かりません。AIの判定はまちがえることがあるので、食べる前に詳しい人に確かめてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電波のない海や川でも調べられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "その場では調べられません。調べるにはネットが要るので、写真だけ撮っておいて、あとでアルバムから選んでください。図鑑は通信が無くても開けます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "撮った写真は送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られます。サーバーを通して、GoogleのAIに渡して調べます。結果と写真は端末に残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "釣ってよい大きさや禁漁の時期も出ますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "出ません。地域ごとの決まりは、漁協や都道府県の案内で確かめてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "FishLensは無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ダウンロードと2回までの識別は無料です。広告は画面のバナーのほか、アプリを開いた時やもどった時に全画面で出ることがあります。無制限に調べるには、週額か年額のプレミアムが要ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "FishLensはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "魚の名前を調べるアプリ「FishLens」。食べる判断は詳しい人に",
+          "item": "https://tsuzukit.com/blog/posts/fish-identifier-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">魚の名前を調べるアプリ「FishLens」。食べる判断は詳しい人に</span><span class="i18n-en">Fish Identifier App: FishLens Names Fish, Not What&#x27;s Safe to Eat</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/fish-identifier-app.webp" width="1200" height="800" alt="大きな丸い金魚鉢を持つキャラクター" data-en-alt="The character holding a big round fishbowl" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>FishLensは、魚を撮るとAIが名前の候補を最大5つ挙げるアプリです。1位の候補に毒やとげの危険がありそうなら、くわしい結果で知らせ、旬も出します。調べた魚は、3,600種以上の図鑑に入ります。AIはまちがえるので、食べられるかは詳しい人に確かめてください。無料の識別は合わせて2回で、広告があります。iOS 17.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。FishLensの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>釣った魚を写真で判別して、名前を調べる</h2>
+            <p>カメラで撮るか、アルバムの写真を選ぶと、AIが魚の名前の候補を最大5つ、確からしさと分類つきで挙げます。いちばん有力な候補には、大きさ、淡水か海水か汽水かも出ます。水族館や魚屋さんで気になった魚でも大丈夫。撮ってよい場所かは、先に見てください。</p>
+            <p>ぐぐっと来て、必死に巻いて、上がってきたのは、知らない魚。こちらもびっくりしていますが、向こうもびっくりした顔です。そういう時に撮るのがFishLensです。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1f/3c/13/1f3c13b9-322a-a9f6-b358-64200eab0502/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">FishLens</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6762191447" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fish-identifier-app/0.webp" width="440" height="956" alt="釣った魚を撮って名前が出た画面" loading="lazy"></div>
+            <h2>毒やとげの注意は、くわしい結果の上に出る</h2>
+            <p>いちばん有力な候補が、毒やとげ、歯に気をつけたい魚だと、くわしい結果の上のほうで知らせます。撮った直後の画面には名前しか出ないので、タップして開いてください。ほかの候補が危険な魚でも、注意は出ません。</p>
+            <p>AIは見まちがえるので、注意が出なくても、知らない魚は手でつかまないでください。とげは手袋を通ることもあります。魚をはさむ道具を使うか、さわらずに糸を切ります。とげに毒のある魚は、釣り上げたあとも、死んだあとも刺さります。</p>
+            <p>フグは、名前が分かっても自分でさばかず、食べず、人にもあげないでください。命にかかわる毒があります。魚を食べたあとに口や手足がしびれる、力が入らない、息が苦しい時は、すぐ119番へ。刺されたあとに息が苦しい、ふらつく時も同じです。刺された所の痛みが強い時は、早めに医療機関へ。</p>
+            <h2>旬が分かり、有料なら味と食べ方も出る</h2>
+            <p>くわしい結果には、その魚の旬が出ます。プレミアムだと、味わいとおすすめの食べ方も並びます。AIが1位の候補を危険と判定した時は、食べ方を出しません。ただ、AIが見落とした時や、ほかの候補に毒のある魚がいる時は、食べ方が出てしまいます。旬は、危険と判定された魚にも出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fish-identifier-app/2.webp" width="440" height="956" alt="旬と食べ方の札が出た結果の画面" loading="lazy"></div>
+            <p>だから、旬や食べ方が出ていても、食べて安全という意味ではありません。食べる前に、魚屋さんなど魚に詳しい人に、実物を見てもらってください。それでも名前がはっきりしない魚は、食べないでください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fish-identifier-app/4.webp" width="440" height="956" alt="見分け方と釣りのコツが読める画面" loading="lazy"></div>
+            <h2>3,600種以上の魚図鑑。無料で調べられるのは2回</h2>
+            <p>調べた魚は、図鑑の番号のマスに自分の写真で入ります。まだの魚は名前だけがうっすら。釣れなかった日も、水族館で1マス進められます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fish-identifier-app/1.webp" width="440" height="956" alt="見つけた魚の写真が並ぶ図鑑の画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fish-identifier-app/3.webp" width="440" height="956" alt="1種類ずつの図鑑のページ" loading="lazy"></div>
+            <p>無料で識別できるのは、合わせて2回です。もっと調べるにはプレミアムが必要です。味わいと食べ方、見分け方と似ている魚、釣りのコツ、栄養も読めて、広告も消えます。週額か年額の自動更新なので、値段と更新日を見てから決めてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>食べられる魚か分かりますか？</dt><dd>このアプリだけでは分かりません。AIの判定はまちがえることがあるので、食べる前に詳しい人に確かめてください。</dd>
+                <dt>電波のない海や川でも調べられますか？</dt><dd>その場では調べられません。調べるにはネットが要るので、写真だけ撮っておいて、あとでアルバムから選んでください。図鑑は通信が無くても開けます。</dd>
+                <dt>撮った写真は送られますか？</dt><dd>送られます。サーバーを通して、GoogleのAIに渡して調べます。結果と写真は端末に残ります。</dd>
+                <dt>釣ってよい大きさや禁漁の時期も出ますか？</dt><dd>出ません。地域ごとの決まりは、漁協や都道府県の案内で確かめてください。</dd>
+                <dt>FishLensは無料ですか？</dt><dd>ダウンロードと2回までの識別は無料です。広告は画面のバナーのほか、アプリを開いた時やもどった時に全画面で出ることがあります。無制限に調べるには、週額か年額のプレミアムが要ります。</dd>
+                <dt>FishLensはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>アルバムに眠っている「だれだか分からない魚」が1匹いたら、まずその写真からどうぞ🐟</p>
+            <div class="guide-notes">FishLensの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>FishLens (FishLens - Fish AI Guide on the English App Store) is a fish identifier app. AI suggests up to five names from a photo, and the full result shows the season and any danger warning for the top match. Finds fill a guide of 3,600+ species. AI makes mistakes, so ask someone knowledgeable before you eat a fish. You get two free identifications in total, with ads. For iPhone and iPad on iOS 17.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made FishLens.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Identify the fish you caught by picture</h2>
+            <p>Use the camera or pick a photo from your album, and AI suggests up to five names with confidence scores and families. The top match also shows its size and whether it lives in fresh, salt or brackish water. It works at aquariums and fish markets, too, if photos are allowed.</p>
+            <p>A tug, a fight, and up comes a fish you&#x27;ve never seen. You look surprised. So does the fish. That&#x27;s when you take the photo.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1f/3c/13/1f3c13b9-322a-a9f6-b358-64200eab0502/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">FishLens</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6762191447" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fish-identifier-app/0.webp" width="440" height="956" alt="A catch, named" loading="lazy"></div>
+            <h2>Poison and spine warnings are in the full result</h2>
+            <p>If the top match may have poison, venomous spines or dangerous teeth, a warning appears near the top of the full result. The first screen shows only the name, so tap to open it. There&#x27;s no warning if only a lower match is dangerous.</p>
+            <p>AI can be wrong, so don&#x27;t hold an unfamiliar fish in your hand even if there&#x27;s no warning. Spines can go through gloves. Use a fish gripper, or cut the line without touching the fish. Venomous spines can still sting after the fish is out of the water, or dead.</p>
+            <p>Never prepare or eat a pufferfish you caught, or give it to anyone, even if you&#x27;re sure what it is. The poison can kill. If someone has numbness in the mouth or limbs, weakness or trouble breathing after eating fish, call emergency services right away. Do the same for trouble breathing or faintness after a sting. If a sting hurts badly, get medical help soon.</p>
+            <h2>See the season; taste and cooking come with Premium</h2>
+            <p>The full result shows when the fish is in season. Premium adds its taste and suggested dishes. If the AI flags its top match as dangerous, no cooking ideas are shown. But they can still appear if the AI misses the danger, or if only a lower match is poisonous. The season appears even for fish flagged as dangerous.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fish-identifier-app/2.webp" width="440" height="956" alt="Season and cooking" loading="lazy"></div>
+            <p>So a season or a dish on the screen doesn&#x27;t mean the fish is safe to eat. Before you eat it, have a fishmonger or someone else who knows fish well look at the actual fish. If you still aren&#x27;t sure what it is, don&#x27;t eat it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fish-identifier-app/4.webp" width="440" height="956" alt="Tips with Premium" loading="lazy"></div>
+            <h2>A guide of 3,600+ fish, with two free identifications</h2>
+            <p>Each find fills its numbered slot with your photo. The rest show only a faint name. On days when nothing bites, the aquarium still counts.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fish-identifier-app/1.webp" width="440" height="956" alt="The guide" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fish-identifier-app/3.webp" width="440" height="956" alt="One species, one page" loading="lazy"></div>
+            <p>You get two free identifications in total. Premium makes them unlimited, adds taste and cooking ideas, how to tell similar fish apart, fishing tips and nutrition, and removes ads. It&#x27;s a weekly or yearly subscription that renews automatically, so check the price and renewal date first.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can it tell me if a fish is safe to eat?</dt><dd>Not on its own. AI can be wrong, so ask someone knowledgeable before you eat it.</dd>
+                <dt>Does it work at sea or on a river with no signal?</dt><dd>Not on the spot, because identifying needs a connection. Take a photo and check it later from your album. You can browse the guide offline.</dd>
+                <dt>Are my photos uploaded?</dt><dd>Yes. The photo goes through our server to Google&#x27;s AI. The photo and result are kept on your device.</dd>
+                <dt>Does it show size limits or closed seasons?</dt><dd>No. Check the local fishing rules for size limits and closed seasons.</dd>
+                <dt>Is FishLens free?</dt><dd>It&#x27;s free to download with two identifications. Besides a banner, a full-screen ad may appear when you open or return to the app. Unlimited use takes a weekly or yearly subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>If there&#x27;s a mystery fish in your photo album, start with that one 🐟</p>
+            <div class="guide-notes">Features of FishLens were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

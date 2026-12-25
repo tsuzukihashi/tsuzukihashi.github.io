@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/loan-prepayment-app.json から作る。直すのは JSON のほう -->
+    <title>住宅ローンの繰り上げ返済アプリ「へんさいちょう」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="住宅ローンの繰り上げ返済アプリ「へんさいちょう」は、減る利息と完済の月を試算し、期間短縮と返済額軽減を並べます。返済表も毎月と年ごとに。5年ルールや手数料は計算に入りません。500円の買い切り、広告なし。">
+    <meta name="title-en" content="Japan Mortgage Calculator App: Hensaicho, for Early Payoff - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Hensaicho is a Japan mortgage calculator app in English. See the interest an extra payment saves, the new payoff date and a full schedule in yen. Bank fees and the 5-year and 125% rules aren&#x27;t included. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/loan-prepayment-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="住宅ローンの繰り上げ返済アプリ「へんさいちょう」">
+    <meta property="og:description" content="住宅ローンの繰り上げ返済アプリ「へんさいちょう」は、減る利息と完済の月を試算し、期間短縮と返済額軽減を並べます。返済表も毎月と年ごとに。5年ルールや手数料は計算に入りません。500円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/loan-prepayment-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/loan-prepayment-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/loan-prepayment-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "住宅ローンの繰り上げ返済アプリ「へんさいちょう」",
+      "description": "住宅ローンの繰り上げ返済アプリ「へんさいちょう」は、減る利息と完済の月を試算し、期間短縮と返済額軽減を並べます。返済表も毎月と年ごとに。5年ルールや手数料は計算に入りません。500円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/loan-prepayment-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/loan-prepayment-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "へんさいちょう",
+          "url": "https://apps.apple.com/jp/app/id6835220735",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "へんさいちょう",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FinanceApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220735",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "途中まで返したローンも入れられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入れられます。借りた時の額と金利、返し始めた月を入れて、いまの残りを銀行の表に合わせてください。途中で金利が変わっていたら、変わった金利も入れられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "毎月少しずつ多く返す場合も分かりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分かります。毎月の上乗せの額を入れると、減る利息と早く終わる月数が出ます。1年早く終えるにはいくら要るか、と逆からも計算できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "銀行の口座とつながりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "つながりません。数字は自分で入れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ローンの内容は外に送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "開発者には送りません。端末の中と、自分のiCloud Driveの控え（バックアップ）だけに残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "住宅ローンの繰り上げ返済アプリ「へんさいちょう」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "へんさいちょうはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで500円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "住宅ローンの繰り上げ返済アプリ「へんさいちょう」",
+          "item": "https://tsuzukit.com/blog/posts/loan-prepayment-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">住宅ローンの繰り上げ返済アプリ「へんさいちょう」</span><span class="i18n-en">Japan Mortgage Calculator App: Hensaicho, for Early Payoff</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/loan-prepayment-app.webp" width="1200" height="800" alt="小さな家を持つキャラクター" data-en-alt="The character holding a small house" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>へんさいちょうは、住宅ローンや車、教育ローンの返済を1冊にまとめるアプリです。繰り上げ返済で減る利息と早く終わる月、金利が上がった時の毎月の額を試せます。5年ルールや手数料は計算に入らないので、正しい返済額は銀行の返済予定表で見てください。500円の買い切り、広告なし。iOS 26.0以降、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。へんさいちょうの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>繰り上げ返済で、減る利息と早く終わる月を試す</h2>
+            <p>100万円を先に返すと、利息はいくら減るのか。へんさいちょうは、返す月と額を入れるだけで、その答えを出すアプリです。</p>
+            <p>早く終わらせる「期間短縮」と、毎月を軽くする「返済額軽減」が横に並びます。3,500万円を0.475%、35年で借りて、45回目のあとに100万円を返すと、期間短縮は利息が約15万円減って、1年1か月早く終わります。返済額軽減は利息が約7万円減り、毎月が90,468円から87,309円になります。借入額や金利で変わるので、自分のローンを入れて見てください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/loan-prepayment-app/1.webp" width="440" height="956" alt="100万円の繰り上げ返済を、2つの方法で試した画面" loading="lazy"></div>
+            <h2>借入額、金利、年数を入れると返済表ができる</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ee/eb/bc/eeebbccb-99c7-ef4d-2e1f-a9e8a5bf2dbe/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">へんさいちょう</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220735" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.loancalc" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>返済表は毎月と年ごとの両方。毎月の額が同じ元利均等と、毎月返す元金が同じ元金均等から選べます。ボーナス払いも入れられます。利息がだんだん減っていくのが、棒の図で分かります。分厚い封筒で届く紙より、少しだけやさしい顔をしています。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/loan-prepayment-app/3.webp" width="440" height="956" alt="年ごとの元金と利息の棒の図" loading="lazy"></div>
+            <p>銀行の返済予定表と残りがずれたら、同じ月の残りの額を入れてください。そこから先を計算し直します。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/loan-prepayment-app/4.webp" width="440" height="956" alt="毎月の返済額と元金、利息、残りの表" loading="lazy"></div>
+            <h2>金利が上がった時の毎月と、銀行の案も並べて見る</h2>
+            <p>変動金利の人は、0.25%、0.5%、1%上がった時の毎月の額を見ておけます。上がるかどうかの予想はしません。数字を先に見ておくと、ニュースの日に少し落ち着いていられます。</p>
+            <p>これから借りる人は、銀行の案を並べて、毎月の額と利息の合計を見られます。車のローンなどもあれば、全部合わせた来月の返済額がホームに出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/loan-prepayment-app/2.webp" width="440" height="956" alt="3つの案の毎月の額と利息の合計" loading="lazy"></div>
+            <h2>銀行の5年ルールや手数料は、計算に入りません</h2>
+            <p>変動金利でよくある、毎月の額を5年変えない決まりや、見直したあとの額を前の125%までにする決まりは入っていません。この決まりがあるローンでは、金利が上がった時の額が、銀行の額とちがうことがあります。繰り上げ返済の手数料、保証料、住宅ローン控除も計算しません。</p>
+            <p>出る数字は試算です。申込みや返済は、銀行の窓口や公式のサービスで。手元のお金をどれくらい残すかも大事なので、大きな額を返す前に、銀行や家族と話してみてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>途中まで返したローンも入れられますか？</dt><dd>入れられます。借りた時の額と金利、返し始めた月を入れて、いまの残りを銀行の表に合わせてください。途中で金利が変わっていたら、変わった金利も入れられます。</dd>
+                <dt>毎月少しずつ多く返す場合も分かりますか？</dt><dd>分かります。毎月の上乗せの額を入れると、減る利息と早く終わる月数が出ます。1年早く終えるにはいくら要るか、と逆からも計算できます。</dd>
+                <dt>銀行の口座とつながりますか？</dt><dd>つながりません。数字は自分で入れます。</dd>
+                <dt>ローンの内容は外に送られますか？</dt><dd>開発者には送りません。端末の中と、自分のiCloud Driveの控え（バックアップ）だけに残ります。</dd>
+                <dt>住宅ローンの繰り上げ返済アプリ「へんさいちょう」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>へんさいちょうはAndroidでも使えますか？</dt><dd>使えます。Google Playで500円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>まずは銀行の返済予定表を手元に。たぶん、引き出しの奥のほうです🏠</p>
+            <div class="guide-notes">へんさいちょうの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Hensaicho keeps mortgages, car and education loans in one place. Try an extra payment to see the interest saved and the new payoff date, or see your payment if rates rise. It follows Japanese repayment methods in yen and leaves out bank fees and special rules, so your bank&#x27;s schedule comes first. It&#x27;s a one-time 500 yen purchase with no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hensaicho.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>See the interest saved and the new payoff date</h2>
+            <p>If you pay a million yen early, how much interest do you save? Enter the month and the amount, and Hensaicho tells you.</p>
+            <p>Finishing sooner and lowering your monthly payment are shown side by side. Take 35 million yen at 0.475% over 35 years, with a million yen paid after payment 45. Finishing sooner saves about 150,000 yen and 13 months. Lowering the payment saves about 70,000 yen and takes it from 90,468 to 87,309 yen a month. Enter your own loan to see yours.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/loan-prepayment-app/1.webp" width="440" height="956" alt="A one million yen payment tried both ways" loading="lazy"></div>
+            <h2>Enter the loan, rate and years for a full schedule</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ee/eb/bc/eeebbccb-99c7-ef4d-2e1f-a9e8a5bf2dbe/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hensaicho</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220735" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.loancalc" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>See the schedule by month or by year. Choose equal monthly payments or equal principal each month, with or without extra payments in bonus months. A bar chart shows how interest shrinks over time. It&#x27;s a little friendlier than the thick envelope from the bank.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/loan-prepayment-app/3.webp" width="440" height="956" alt="Principal and interest by year" loading="lazy"></div>
+            <p>If your balance differs from the bank&#x27;s schedule, enter the bank&#x27;s figure for that month and it recalculates from there.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/loan-prepayment-app/4.webp" width="440" height="956" alt="Monthly payment, principal, interest and balance" loading="lazy"></div>
+            <h2>Check higher rates and put bank offers side by side</h2>
+            <p>With a variable rate, see your payment if it rises by 0.25, 0.5 or 1 point. It doesn&#x27;t predict rates, but seeing the number first can make the news a little easier to take.</p>
+            <p>Haven&#x27;t borrowed yet? Line up offers with their monthly payments and total interest. If you have a car loan too, the home screen adds up next month&#x27;s payments.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/loan-prepayment-app/2.webp" width="440" height="956" alt="Monthly payments and total interest for three offers" loading="lazy"></div>
+            <h2>Bank fees and special rules aren&#x27;t included</h2>
+            <p>It leaves out rules common to Japanese variable loans, such as keeping payments the same for five years or capping a new payment at 125% of the old one. With those rules, the payment shown for a higher rate may differ from your bank&#x27;s. Prepayment fees, guarantee fees and the mortgage tax deduction aren&#x27;t included either.</p>
+            <p>The results are estimates. Applications and payments happen through your bank. How much cash you keep matters too, so talk to your bank and your family before paying a large amount.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I add a loan I&#x27;m already paying?</dt><dd>Yes. Enter the original amount, rate and start month, then match the balance to your bank&#x27;s schedule. If the rate has changed since, add that too.</dd>
+                <dt>Can I try paying a little extra each month?</dt><dd>Yes. Enter the monthly extra to see the interest saved and how many months sooner you finish. It also works backward, showing what it takes to finish a year sooner.</dd>
+                <dt>Does it connect to my bank?</dt><dd>No. You enter the numbers yourself.</dd>
+                <dt>Is my loan information sent anywhere?</dt><dd>Not to the developer. It stays on your device and in a backup in your own iCloud Drive.</dd>
+                <dt>Is Hensaicho free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 500 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>Start by finding your bank&#x27;s repayment schedule. It&#x27;s probably at the back of a drawer 🏠</p>
+            <div class="guide-notes">Features of Hensaicho were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

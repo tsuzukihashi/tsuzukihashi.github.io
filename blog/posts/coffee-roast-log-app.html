@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/coffee-roast-log-app.json から作る。直すのは JSON のほう -->
+    <title>コーヒー焙煎の記録アプリ「Firstcrack」降ろす時刻が出る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="コーヒーの焙煎を、温度と1ハゼのタップで記録するアプリ「Firstcrack」。豆を降ろす時刻も計算します。焙煎機や温度計とはつながりません。500円の買い切り、iPhoneとiPad向け。">
+    <meta name="title-en" content="Coffee Roast Log App: Firstcrack Tells You When to Drop - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Firstcrack is a coffee roast log app for home roasters. Log temperatures, tap at first crack and get the time to drop your beans. It doesn&#x27;t connect to roasters or probes. 500 yen once, for iPhone and iPad.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/coffee-roast-log-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="コーヒー焙煎の記録アプリ「Firstcrack」降ろす時刻が出る">
+    <meta property="og:description" content="コーヒーの焙煎を、温度と1ハゼのタップで記録するアプリ「Firstcrack」。豆を降ろす時刻も計算します。焙煎機や温度計とはつながりません。500円の買い切り、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/coffee-roast-log-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/coffee-roast-log-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/coffee-roast-log-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "コーヒー焙煎の記録アプリ「Firstcrack」降ろす時刻が出る",
+      "description": "コーヒーの焙煎を、温度と1ハゼのタップで記録するアプリ「Firstcrack」。豆を降ろす時刻も計算します。焙煎機や温度計とはつながりません。500円の買い切り、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/coffee-roast-log-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/coffee-roast-log-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Firstcrack",
+          "url": "https://apps.apple.com/jp/app/id6850087078",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Firstcrack",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FoodApplication",
+      "url": "https://apps.apple.com/jp/app/id6850087078",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "手網やフライパンの焙煎でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。温度が測れなくても、1ハゼを押せば降ろす時刻は出ます。色の変化とハゼの時刻だけでも記録になります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "焙煎中に画面は消えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "点けたままにする機能はありません。始める前に、iPhoneの設定で自動ロックの時間を長くしておくと安心です。画面が消えても時間はずれないので、開き直せば続きから使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "華氏でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。摂氏と華氏を切りかえられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。端末の中だけに残ります。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "コーヒー焙煎の記録アプリ「Firstcrack」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "FirstcrackはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "コーヒー焙煎の記録アプリ「Firstcrack」降ろす時刻が出る",
+          "item": "https://tsuzukit.com/blog/posts/coffee-roast-log-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">コーヒー焙煎の記録アプリ「Firstcrack」降ろす時刻が出る</span><span class="i18n-en">Coffee Roast Log App: Firstcrack Tells You When to Drop</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/coffee-roast-log-app.webp" width="1200" height="800" alt="大きなコーヒー豆を持つキャラクター" data-en-alt="The character holding a big coffee bean" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Firstcrackは、自宅のコーヒー焙煎を記録するアプリです。温度を入れて、豆の色が変わった時や1ハゼの時に押すと、曲線と、豆を降ろす時刻が出ます。焙煎後の重さや評価、飲みごろまでの日数も残せます。温度は自分で見て入れる形で、焙煎機や温度計とつながる機能はありません。火を使うので、その場を離れないでください。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Firstcrackの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>コーヒー焙煎の温度とハゼを、1タップで記録する</h2>
+            <p>自宅で豆を焼いていると、急にいそがしい時間が来ます。火を見て、温度を見て、時計を見て、耳をすます。両手は豆をゆすっています。ペンを持つ手は、もうどこにもありません。</p>
+            <p>Firstcrackは、その記録を大きなボタンで残すアプリです。画面の温度計をなぞって、手元の温度計と同じ数字に合わせ、ボタンを押すと点が打たれます。点がつながって、焙煎の曲線になります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a7/cb/13/a7cb13d7-3c0b-8e64-8362-19901ed48d8d/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Firstcrack</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850087078" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/coffee-roast-log-app/4.webp" width="440" height="956" alt="タイマーと温度計で焙煎を記録する画面" loading="lazy"></div>
+            <p>豆が黄色くなった時、1ハゼ、2ハゼ、降ろした時も、それぞれ1タップです。1ハゼは、焙煎中の豆が最初にぱちぱちと鳴り始めること。しばらくして、もう一度鳴り始めるのが2ハゼです。押しまちがえたハゼは、もう一度押すと消えます。打った温度の点は消せないので、数字を合わせてから押してください。</p>
+            <h2>1ハゼのあと、豆を降ろす時刻が出る</h2>
+            <p>豆を火から外すことを、降ろすと言います。1ハゼから降ろすまでが発達時間です。それを焙煎全体の何%にするか、たとえば18%と決めておくと、1ハゼを押した時に「9分45秒に降ろす」のように出て、残りを数えてくれます。焙煎を始めてからの時間です。音や振動では知らせないので、最後は画面を見ていてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/coffee-roast-log-app/0.webp" width="440" height="956" alt="豆を降ろす時刻が出た画面" loading="lazy"></div>
+            <p>いちばん評価の高い回の曲線は、次の焙煎で薄い線になって自動で重なります。前の自分のあとを追いかける焙煎です。前の自分は、待ってくれません。</p>
+            <h2>重さと評価を残し、飲みごろまでの日数を見る</h2>
+            <p>冷めた豆の重さを入れると、水分などが抜けて減った割合と、浅煎りから深煎りまでの目安が出ます。重さの欄には仮の数字が入っているので、量ったら必ず書きかえてください。豆の絵5つで評価して、味のメモも残せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/coffee-roast-log-app/1.webp" width="440" height="956" alt="段階の割合と減った重さの画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/coffee-roast-log-app/3.webp" width="440" height="956" alt="評価とメモを残した画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/coffee-roast-log-app/2.webp" width="440" height="956" alt="焙煎した豆の瓶が並ぶ棚の画面" loading="lazy"></div>
+            <p>焙煎した豆は、瓶になって棚に並びます。飲みごろまであと何日かも出るので、焼きたてをがまんする理由が、数字で見えます。守れるかどうかは、香りとの勝負です。</p>
+            <h2>焙煎機や温度計とはつながらない。温度は手で入れる</h2>
+            <p>焙煎機や温度計とつながって、自動で曲線を描く機能はありません。焙煎度と飲みごろの日数は目安なので、豆の色と香りも見て決めてください。</p>
+            <p>焙煎中は、火のそばを離れず、換気をしてください。豆や、はがれた薄皮に火がつくことがあります。燃えやすい物は近くに置かず、消火器を手の届く所に。火がついたら、まずコンロの火を止め、水はかけないでください。消えない時は、無理をせず離れて119番へ。スマホも火から離して置きます。鍋や豆は、冷めるまで素手でさわらないように。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>手網やフライパンの焙煎でも使えますか？</dt><dd>使えます。温度が測れなくても、1ハゼを押せば降ろす時刻は出ます。色の変化とハゼの時刻だけでも記録になります。</dd>
+                <dt>焙煎中に画面は消えますか？</dt><dd>点けたままにする機能はありません。始める前に、iPhoneの設定で自動ロックの時間を長くしておくと安心です。画面が消えても時間はずれないので、開き直せば続きから使えます。</dd>
+                <dt>華氏でも使えますか？</dt><dd>使えます。摂氏と華氏を切りかえられます。</dd>
+                <dt>記録はどこかへ送られますか？</dt><dd>送られません。端末の中だけに残ります。登録も要りません。</dd>
+                <dt>コーヒー焙煎の記録アプリ「Firstcrack」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>FirstcrackはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次に豆を焼く時は、1ハゼが鳴ったら1回だけ押してみてください。おいしくできた理由が、今度は残ります☕️</p>
+            <div class="guide-notes">Firstcrackの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Firstcrack (Firstcrack: Coffee Roast Log on the English App Store) is a coffee roast log app for home roasters. Log the temperature, tap when beans turn yellow and at first crack, and it draws the curve and counts down to the time to drop. Track weight loss, ratings and rest days too. You enter temperatures by hand; it doesn&#x27;t connect to roasters or probes. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Firstcrack.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Log temperatures and first crack with a tap</h2>
+            <p>Home roasting is calm until it isn&#x27;t. Watch the flame, watch the temperature, watch the clock and listen. Both hands are busy with the beans, and somehow you&#x27;re also meant to be holding a pen.</p>
+            <p>Firstcrack keeps the log with a few big buttons. Drag the thermometer on screen to match your own, press once and a dot goes on the chart. The dots become your roast curve.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a7/cb/13/a7cb13d7-3c0b-8e64-8362-19901ed48d8d/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Firstcrack</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850087078" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/coffee-roast-log-app/4.webp" width="440" height="956" alt="Logging a roast" loading="lazy"></div>
+            <p>Yellowing, first crack, second crack and the drop get one tap each. First crack is when coffee beans start popping, a bit like popcorn. Second crack is another round later on. Tapped a crack by mistake? Tap again to clear it. Temperature dots can&#x27;t be removed, so set the number before you press.</p>
+            <h2>After first crack, see when to drop</h2>
+            <p>Taking the beans off the heat is called dropping them, and the time between first crack and the drop is development time. Choose what share of the roast it should be, such as 18 percent, then tap at first crack. You get a time such as &quot;Drop at 9:45&quot;, counted from the start of the roast, and a countdown. There&#x27;s no sound or vibration, so keep an eye on the screen.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/coffee-roast-log-app/0.webp" width="440" height="956" alt="Time to drop" loading="lazy"></div>
+            <p>Your highest-rated roast shows up underneath as a faint line, so you can follow it. You&#x27;re chasing yourself, and yourself had a head start.</p>
+            <h2>Weigh, rate and wait for the best days</h2>
+            <p>Enter the weight once the beans are cool to see the weight loss and an estimate from light to dark. The box starts with a placeholder, so replace it with your own number. Rate the roast with five beans and note how it tasted.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/coffee-roast-log-app/1.webp" width="440" height="956" alt="The result" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/coffee-roast-log-app/3.webp" width="440" height="956" alt="Rating and notes" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/coffee-roast-log-app/2.webp" width="440" height="956" alt="Your batches" loading="lazy"></div>
+            <p>Each batch becomes a jar on the shelf with the days until it&#x27;s at its best. So there&#x27;s a number telling you to wait. And there&#x27;s the smell, telling you not to.</p>
+            <h2>No roaster or probe connection: you enter the temperature</h2>
+            <p>It doesn&#x27;t connect to roasters or probes, so nothing is recorded automatically. Roast levels and rest days are estimates, so go by color and smell too.</p>
+            <p>Never leave a roast unattended, and keep the room ventilated. Beans and chaff, the papery skin that comes off, can catch fire. Keep flammable things away and a fire extinguisher within reach. If something catches fire, turn off the heat first and don&#x27;t throw water on it. If it doesn&#x27;t go out, get away and call the fire department. Keep your phone away from the flame, and don&#x27;t touch the beans or roaster until they&#x27;ve cooled.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I use it with a pan or popcorn popper?</dt><dd>Yes. Even without a thermometer, tapping at first crack gives you the time to drop, and the times alone make a useful log.</dd>
+                <dt>Does the screen stay on while I roast?</dt><dd>It isn&#x27;t kept on, so set a longer Auto-Lock time in your iPhone&#x27;s settings before you start. If the screen does turn off, the timer still counts from the start; just open the app again.</dd>
+                <dt>Can I use Fahrenheit?</dt><dd>Yes. Switch between Celsius and Fahrenheit.</dd>
+                <dt>Is my data uploaded?</dt><dd>No. It stays on your device, with no account.</dd>
+                <dt>Is Firstcrack free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Next roast, just tap once when you hear first crack. If it turns out delicious, this time you&#x27;ll know why ☕️</p>
+            <div class="guide-notes">Features of Firstcrack were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

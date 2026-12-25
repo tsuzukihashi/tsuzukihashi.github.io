@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/oil-tank-level-app.json から作る。直すのは JSON のほう -->
+    <title>ホームタンクの灯油残量から注文日を出すアプリ「Tankside」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ホームタンクの灯油やプロパンガスの残量を記録し、空になる日と注文する日を出すアプリ「Tankside」。自動では測れません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Oil and Propane Tank Gauge App: Tankside Plans Your Order - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Tankside is an oil tank gauge app that also works for propane tanks. Log the level to see when it will run out and when to order. It can&#x27;t read the tank itself. 500 yen once, for iPhone and iPad.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/oil-tank-level-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ホームタンクの灯油残量から注文日を出すアプリ「Tankside」">
+    <meta property="og:description" content="ホームタンクの灯油やプロパンガスの残量を記録し、空になる日と注文する日を出すアプリ「Tankside」。自動では測れません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/oil-tank-level-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/oil-tank-level-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/oil-tank-level-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ホームタンクの灯油残量から注文日を出すアプリ「Tankside」",
+      "description": "ホームタンクの灯油やプロパンガスの残量を記録し、空になる日と注文する日を出すアプリ「Tankside」。自動では測れません。500円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/oil-tank-level-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/oil-tank-level-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Tankside",
+          "url": "https://apps.apple.com/jp/app/id6849589484",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Tankside",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6849589484",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ポリタンクやプロパンガスのボンベにも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目盛りで残量を読めるタンク向けです。目盛りの無いボンベの残量は測れず、ポリタンクの数を数える機能もありません。登録できるタンクは1つです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "タンクの大きさが分からない時は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "タンクに付いた銘板か、販売店で確かめてください。大きさが違うと、使った量も変わってしまいます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ガロンでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。最初の記録の前に、リットルかガロンを選んでください。あとで変えると、タンクの大きさが変わり、前の記録がずれることがあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。端末の中だけに残ります。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "タンクの残量のアプリ「Tankside」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "TanksideはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ホームタンクの灯油残量から注文日を出すアプリ「Tankside」",
+          "item": "https://tsuzukit.com/blog/posts/oil-tank-level-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ホームタンクの灯油残量から注文日を出すアプリ「Tankside」</span><span class="i18n-en">Oil and Propane Tank Gauge App: Tankside Plans Your Order</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/oil-tank-level-app.webp" width="1200" height="800" alt="大きなドラム缶を持つキャラクター" data-en-alt="The character holding a big oil drum" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Tanksideは、灯油やプロパンのタンクの目盛りを写して、残りの日数と、空になる日、注文する日を出すアプリです。2回記録すると使うペースが分かり、配達にかかる日数も引いて考えます。注文する日の朝に通知も出せます。タンクにセンサーを付けて自動で測る機能はなく、日にちは目安です。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Tanksideの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>灯油の残量から、空になる日と注文する日を出す</h2>
+            <p>外は雪。ストーブがふっと静かになります。家族が全員、同じ顔で、同じ方向を見ます。タンクのある方角です。だれも外へ行きたくありません。</p>
+            <p>Tanksideは、その前に注文するためのアプリです。タンクの目盛りを見て、画面のタンクを指でなぞり、同じ高さに合わせます。2回記録すると1日に使う量が計算され、今の残り、空になりそうな日、注文したほうがいい日が出ます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7b/0b/4c/7b0b4ca8-d3c4-cea8-d3c4-7b605642bc70/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Tankside</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849589484" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/oil-tank-level-app/0.webp" width="440" height="956" alt="残りの日数と注文する日の画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/oil-tank-level-app/1.webp" width="440" height="956" alt="タンクの目盛りを合わせる画面" loading="lazy"></div>
+            <p>使うペースは、直近60日の記録から出します。寒くなって減り方が早くなれば、日にちも早まります。寒くなったら、読む回数を少し増やしてください。</p>
+            <h2>配達の日数を入れて、間に合う日を知らせる</h2>
+            <p>頼んでから届くまでの日数は、最初は3日で、設定で変えられます。そこに2日の余裕を足して、注文する日が決まります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/oil-tank-level-app/5.webp" width="440" height="956" alt="タンクの大きさと配達の日数の画面" loading="lazy"></div>
+            <p>通知は最初はオフです。使う時は設定で入れて、通知を許可してください。注文する日の朝9時に、1回だけ届きます。大雪の前や年末年始は、配達が混みます。アプリの日付より、早めにどうぞ。</p>
+            <h2>横置きのホームタンクは、高さ4分の1で残りは約2割</h2>
+            <p>横に寝かせた丸いタンクは、真ん中がふくらんでいて、上と下が細くなっています。高さで半分ならちょうど半分ですが、4分の1の高さだと、残りは2割ほどしかありません。下のほうは、見た目より早く無くなります。</p>
+            <p>設定で横置きの丸い形を選ぶと、その分を直して計算してくれます。縦に立ったタンクも選べます。画面の％は量の割合なので、目盛りが％のタンクなら同じ数字に合わせてください。灯油は、縦置きの90リットルで始まります。プロパンのタンクには、満タンの目安になる8割の線も出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/oil-tank-level-app/3.webp" width="440" height="956" alt="プロパンのタンクの画面" loading="lazy"></div>
+            <h2>配達した量と金額を残して、冬をくらべる</h2>
+            <p>届いた日と量、1リットルあたりの値段を入れると、合計が出ます。残量のグラフと、直近12か月の支払いも見られます。灯油の値段に毎年おどろくのも、数字があれば、少しだけ落ち着いておどろけます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/oil-tank-level-app/2.webp" width="440" height="956" alt="残量のグラフと配達の記録の画面" loading="lazy"></div>
+            <h2>タンクは自動で測れない。日にちは目安</h2>
+            <p>センサーやカメラでタンクを測る機能はなく、灯油の注文もできません。使い方が急に変わると、日にちもずれます。残りが少ない時は、実際の目盛りをこまめに見てください。</p>
+            <p>灯油やガスのにおいがする、減り方が急に早い、という時は、もれているかもしれません。火を使わず、電気のスイッチにも触らないでください。ガスのにおいなら全員で外に出て、そこから販売店やガス会社の緊急の窓口へ連絡してください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ポリタンクやプロパンガスのボンベにも使えますか？</dt><dd>目盛りで残量を読めるタンク向けです。目盛りの無いボンベの残量は測れず、ポリタンクの数を数える機能もありません。登録できるタンクは1つです。</dd>
+                <dt>タンクの大きさが分からない時は？</dt><dd>タンクに付いた銘板か、販売店で確かめてください。大きさが違うと、使った量も変わってしまいます。</dd>
+                <dt>ガロンでも使えますか？</dt><dd>使えます。最初の記録の前に、リットルかガロンを選んでください。あとで変えると、タンクの大きさが変わり、前の記録がずれることがあります。</dd>
+                <dt>記録はどこかへ送られますか？</dt><dd>送られません。端末の中だけに残ります。登録も要りません。</dd>
+                <dt>タンクの残量のアプリ「Tankside」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>TanksideはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>今日の目盛りを1回、来週もう1回。それだけで、注文する日の目安が見えてきます🛢️</p>
+            <div class="guide-notes">Tanksideの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Tankside (Tankside: Oil &amp; Propane Tank on the English App Store) is an oil tank gauge app for heating oil, propane and kerosene. Copy your gauge twice and it works out your daily use, the day you&#x27;ll run out and the day to order, allowing for delivery time. It can remind you that morning. There&#x27;s no sensor, so you read the gauge yourself, and dates are estimates. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tankside.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>From gauge reading to order date</h2>
+            <p>It&#x27;s snowing. The heater goes quiet. Everyone in the room turns to look in the same direction, toward the tank. Nobody volunteers to go and check.</p>
+            <p>Tankside helps you order before that happens. Look at your gauge, then drag the level on the drawn tank to match. After two readings it works out your daily use, today&#x27;s level, the day it may run dry and the day to order.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7b/0b/4c/7b0b4ca8-d3c4-cea8-d3c4-7b605642bc70/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tankside</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849589484" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/oil-tank-level-app/0.webp" width="440" height="956" alt="Days left and when to order" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/oil-tank-level-app/1.webp" width="440" height="956" alt="Matching the gauge" loading="lazy"></div>
+            <p>Your pace comes from the last 60 days of readings, so when it turns colder and you use more, the dates move up. Check the gauge a little more often in winter.</p>
+            <h2>Allow for delivery time and get a reminder</h2>
+            <p>Delivery starts at 3 days, and you can change it in Settings. The order date is set that far ahead, plus a 2-day margin.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/oil-tank-level-app/5.webp" width="440" height="956" alt="Tank size and delivery days" loading="lazy"></div>
+            <p>The reminder is off at first. Turn it on in Settings, allow notifications, and it arrives once, at 9:00 on the day to order. Deliveries get busy before storms and holidays, so call early then.</p>
+            <h2>On a horizontal tank, a quarter of the height is about a fifth of the fuel</h2>
+            <p>A round tank on its side is widest in the middle and narrow at the top and bottom. Half the height is exactly half the fuel, but a quarter of the height is only about 20 percent. The last bit goes faster than it looks.</p>
+            <p>Choose the &quot;Lying down&quot; shape in Settings and the app corrects for that. There&#x27;s an upright tank too. The number on screen is percent of fuel, so if your gauge reads in percent, just match it. For propane, a line marks 80 percent, the most those tanks are filled to.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/oil-tank-level-app/3.webp" width="440" height="956" alt="A propane tank" loading="lazy"></div>
+            <h2>Log deliveries and see your costs</h2>
+            <p>Enter the date, amount and price per gallon or liter, and it works out the total. You also get a chart of the level and totals for the last 12 months. Fuel prices will still surprise you, but at least you&#x27;ll be surprised with data.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/oil-tank-level-app/2.webp" width="440" height="956" alt="History and totals" loading="lazy"></div>
+            <h2>It can&#x27;t read the tank, and dates are estimates</h2>
+            <p>It has no sensor or camera reading, and it can&#x27;t place an order. If your use suddenly changes, the dates will be off, so when the tank is low, check the real gauge often.</p>
+            <p>If you smell oil or gas, or the level drops much faster than usual, it could be a leak. Don&#x27;t light anything or touch electrical switches. If it&#x27;s gas, get everyone outside first, then call your supplier or the emergency number from there.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I use it for fuel cans or propane cylinders?</dt><dd>It&#x27;s for tanks with a gauge you can read. It can&#x27;t measure a cylinder without one, and it doesn&#x27;t count portable cans. The app holds one tank.</dd>
+                <dt>What if I don&#x27;t know my tank size?</dt><dd>Check the plate on the tank or ask your supplier. The wrong size throws off the amounts.</dd>
+                <dt>Can I use gallons?</dt><dd>Yes. Pick gallons or liters before your first reading. Changing it later resets the tank size and can alter past readings.</dd>
+                <dt>Is my data uploaded?</dt><dd>No. It stays on your device, with no account.</dd>
+                <dt>Is Tankside free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Read the gauge today and once more next week. That&#x27;s enough to get your first order date 🛢️</p>
+            <div class="guide-notes">Features of Tankside were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

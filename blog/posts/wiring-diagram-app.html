@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/wiring-diagram-app.json から作る。直すのは JSON のほう -->
+    <title>複線図アプリ「けっせん」第二種電気工事士の技能試験の練習 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="複線図アプリ「けっせん」は、第二種電気工事士の技能試験の候補問題13問（令和8年度）を、端子を押して線をつなぎ、その場で採点できます。学科試験の対策と、工具を使う作業の採点はできません。700円の買い切り。">
+    <meta name="title-en" content="Kessen: Wiring Diagram Practice for Japan&#x27;s Electrician Exam - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Kessen is a wiring diagram app for Japan&#x27;s Class 2 Electrician practical exam. Connect the 13 published problems (FY2026) and get them checked. Problems are in Japanese, menus in English. No written exam prep. 700 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/wiring-diagram-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="複線図アプリ「けっせん」第二種電気工事士の技能試験の練習">
+    <meta property="og:description" content="複線図アプリ「けっせん」は、第二種電気工事士の技能試験の候補問題13問（令和8年度）を、端子を押して線をつなぎ、その場で採点できます。学科試験の対策と、工具を使う作業の採点はできません。700円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/wiring-diagram-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/wiring-diagram-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/wiring-diagram-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "複線図アプリ「けっせん」第二種電気工事士の技能試験の練習",
+      "description": "複線図アプリ「けっせん」は、第二種電気工事士の技能試験の候補問題13問（令和8年度）を、端子を押して線をつなぎ、その場で採点できます。学科試験の対策と、工具を使う作業の採点はできません。700円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/wiring-diagram-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/wiring-diagram-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "けっせん",
+          "url": "https://apps.apple.com/jp/app/id6835219305",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "けっせん",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://apps.apple.com/jp/app/id6835219305",
+      "offers": {
+        "@type": "Offer",
+        "price": "700",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "筆記試験（学科）の対策もできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。技能試験の複線図と、スリーブの刻印などの練習だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "令和9年度の試験の練習にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "令和8年度の試験は12月で終わりました。入っているのはその年の候補問題13問なので、これから受ける人は、受ける年度に公表される問題と同じかを確かめてから買ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "日本語の用語がむずかしい人でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "画面は英語、ベトナム語、インドネシア語、中国語にもできます。問題と端子の名前は試験と同じ日本語で、読みと意味を見られます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "機種変更しても、記録は残りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "同じApple AccountでiCloudを使っていれば、引き継げます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "複線図アプリ「けっせん」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。700円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "けっせんはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで700円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "複線図アプリ「けっせん」第二種電気工事士の技能試験の練習",
+          "item": "https://tsuzukit.com/blog/posts/wiring-diagram-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">複線図アプリ「けっせん」第二種電気工事士の技能試験の練習</span><span class="i18n-en">Kessen: Wiring Diagram Practice for Japan&#x27;s Electrician Exam</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/wiring-diagram-app.webp" width="1200" height="800" alt="光る電球を持つキャラクター" data-en-alt="The character holding a glowing light bulb" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>けっせんは、第二種電気工事士の技能試験に向けて複線図を練習するアプリです。端子を押して線をつなぐと、誤接続、極性、線の色、スリーブの刻印を採点します。候補問題は令和8年度の13問で、来年度に受ける人は、公表される問題と同じかを先に確かめてください。学科試験と第一種には対応せず、実技も採点できません。非公式です。700円の買い切り、広告なし。iOS 26.0以降、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。けっせんの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>描いた複線図が合っているか、その場で採点する</h2>
+            <p>複線図は、1本の線で書かれた図を、実際の電線の本数に描き直した図です。技能試験では、これが描けると、どの線をどこにつなぐかで迷わなくなります。</p>
+            <p>困るのは、紙に描いたあとです。自信はある。でも合っているかは分からない。けっせんは、描いた図をすぐに採点して、まちがえた所を図の上で光らせます。赤ペンを持って待っていてくれる先輩のようなものです。</p>
+            <h2>端子を2つ押すと、線がつながる</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f9/52/73/f95273b0-8474-b221-6c35-77a32d4d4ae3/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">けっせん</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835219305" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.kessen" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>端子を2つ押すと、ケーブルに沿って線が引かれます。あとは線の色と、ボックスの中の接続を決めるだけ。スイッチは、すべての入り切りの組み合わせで、ちゃんと点くかまで見ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/wiring-diagram-app/1.webp" width="440" height="956" alt="端子を押して、複線図を描いている画面" loading="lazy"></div>
+            <p>描き方が分からない時は、手本を見てください。接地側の白い線、非接地側の黒い線、スイッチから器具へ、と1段ずつ進みます。上からなぞる練習もあります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/wiring-diagram-app/3.webp" width="440" height="956" alt="手本の複線図を、1段ずつ見る画面" loading="lazy"></div>
+            <h2>スリーブの大きさと刻印を、10問ずつ覚える</h2>
+            <p>「1.6mmが2本と2.0mmが1本なら、どのスリーブで、刻印は何？」こういう問いが10問続きます。まちがえた組み合わせは、見直せます。刻印は○と小と中の3つですが、電線の太さと本数の組み合わせで決まるので、まざりやすい所です。</p>
+            <p>問題ごとのページには、色だけ、接続と刻印だけの短い練習もあります。全部描く時間がない日に向いています。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/wiring-diagram-app/2.webp" width="440" height="956" alt="「色だけ」「接続と刻印だけ」を選べる問題のページ" loading="lazy"></div>
+            <p>材料と工具が手元にある人は、40分の通しもどうぞ。複線図を描く、ケーブルをむく、つなぐ、と工程ごとに時間をはかれます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/wiring-diagram-app/4.webp" width="440" height="956" alt="40分の残りと、工程ごとの時間が出た画面" loading="lazy"></div>
+            <h2>工具を使う作業は、採点できません</h2>
+            <p>寸法、被覆のむき方、ねじの締め方は、アプリでは分かりません。作った作品は、講習や詳しい人に見てもらうか、試験センターが公表している欠陥の判断基準と見くらべてください。</p>
+            <p>線の色やつなぎ方を決める施工条件は、練習用に作ったものです。本番では、問題用紙に書かれた条件に従ってください。僕が個人で作ったアプリで、試験センターとは関係ありません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>筆記試験（学科）の対策もできますか？</dt><dd>できません。技能試験の複線図と、スリーブの刻印などの練習だけです。</dd>
+                <dt>令和9年度の試験の練習にも使えますか？</dt><dd>令和8年度の試験は12月で終わりました。入っているのはその年の候補問題13問なので、これから受ける人は、受ける年度に公表される問題と同じかを確かめてから買ってください。</dd>
+                <dt>日本語の用語がむずかしい人でも使えますか？</dt><dd>画面は英語、ベトナム語、インドネシア語、中国語にもできます。問題と端子の名前は試験と同じ日本語で、読みと意味を見られます。</dd>
+                <dt>機種変更しても、記録は残りますか？</dt><dd>同じApple AccountでiCloudを使っていれば、引き継げます。</dd>
+                <dt>複線図アプリ「けっせん」は無料ですか？</dt><dd>有料です。700円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>けっせんはAndroidでも使えますか？</dt><dd>使えます。Google Playで700円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>一度も描いたことがなくても、手本をなぞる所から始められます。「欠陥なし」と出ると、けっこううれしいものです💡</p>
+            <div class="guide-notes">けっせんの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Kessen lets you practice the wiring diagrams for Japan&#x27;s Class 2 Electrician practical exam. Tap terminals to connect them and it checks connections, polarity, wire colors and crimp marks. It covers the 13 problems for FY2026, in Japanese with English menus. No written exam, no Class 1, no grading of hands-on work. Unofficial. One-time 700 yen purchase, no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kessen.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Find out right away if your diagram is correct</h2>
+            <p>A multi-line wiring diagram redraws a simple one-line plan with every actual wire. In the practical exam, having one means you know what connects to what.</p>
+            <p>The trouble comes after you draw it on paper. You feel sure, but nobody&#x27;s there to check. Kessen checks it on the spot and lights up the mistakes on the diagram, like a senior colleague standing by with a red pen.</p>
+            <h2>Tap two terminals to connect them</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f9/52/73/f95273b0-8474-b221-6c35-77a32d4d4ae3/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kessen</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835219305" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.kessen" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Tap two terminals and the wire follows the cable. Then set the wire colors and the joints inside the boxes. It tests every combination of switches to see whether the lamps light as they should.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/wiring-diagram-app/1.webp" width="440" height="956" alt="Drawing a diagram by tapping terminals" loading="lazy"></div>
+            <p>Not sure where to start? Open the model answer. It goes one step at a time: the white grounded wire, the black live wire, then from the switch to the light. You can also trace over it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/wiring-diagram-app/3.webp" width="440" height="956" alt="Stepping through a model answer" loading="lazy"></div>
+            <h2>Learn sleeve sizes and crimp marks, ten at a time</h2>
+            <p>&quot;Two 1.6 mm wires and one 2.0 mm: which sleeve, which mark?&quot; You get ten of these, and can review the ones you missed. There are three marks, but which one you need depends on the size and number of wires, so they&#x27;re easy to mix up.</p>
+            <p>Each problem also has short drills for wire colors only, or joints and marks only. Good for days when there&#x27;s no time to draw it all.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/wiring-diagram-app/2.webp" width="440" height="956" alt="A problem page with short drills" loading="lazy"></div>
+            <p>If you have the materials and tools, try the 40-minute build. It times each stage, from drawing to stripping to connecting.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/wiring-diagram-app/4.webp" width="440" height="956" alt="Time left of 40 minutes, with each stage timed" loading="lazy"></div>
+            <h2>It can&#x27;t grade work with real tools</h2>
+            <p>It can&#x27;t see your measurements, how you stripped the cable or how tight a screw is. Have someone who knows check your work, or compare it with the defect criteria published by the test center.</p>
+            <p>The work conditions, such as wire colors and how to join them, were written for practice. On the day, follow the ones printed on the exam paper. I made this as an individual, with no connection to the test center.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it cover the written exam?</dt><dd>No. It&#x27;s only for the practical exam: wiring diagrams, crimp marks and related practice.</dd>
+                <dt>Can I use it for the FY2027 exam?</dt><dd>The FY2026 exams ended in December, and the app has that year&#x27;s 13 problems. If you&#x27;re taking a later one, check them against the problems published for your year before you buy.</dd>
+                <dt>Is there help with the Japanese terms?</dt><dd>The interface comes in English, Vietnamese, Indonesian and Chinese. Problems and terminal names stay in Japanese as in the exam, with readings and meanings.</dd>
+                <dt>Will my records move to a new iPhone?</dt><dd>Yes, if you use iCloud with the same Apple Account.</dd>
+                <dt>Is Kessen free?</dt><dd>No. It&#x27;s a one-time purchase of 700 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 700 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>Never drawn one before? Start by tracing the model. A result with no defects feels good, even on a screen 💡</p>
+            <div class="guide-notes">Features of Kessen were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

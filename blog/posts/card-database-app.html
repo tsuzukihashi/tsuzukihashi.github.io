@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/card-database-app.json から作る。直すのは JSON のほう -->
+    <title>iPhoneのカード型データベースアプリ「ふだちょう」台帳を自作 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="カード型データベースのアプリ「ふだちょう」は、文字、数、日付、写真などの項目を自分で決めて台帳を作れます。検索や並べかえ、CSVの出し入れも。同期や共同編集はありません。600円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Card Database App for iPhone: Fudacho, Your Own Fields - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Fudacho is a card database app for iPhone and iPad. Choose your own fields, add photos and formulas, search and sort, and import or export CSV. No sync or shared editing. 600 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/card-database-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="iPhoneのカード型データベースアプリ「ふだちょう」台帳を自作">
+    <meta property="og:description" content="カード型データベースのアプリ「ふだちょう」は、文字、数、日付、写真などの項目を自分で決めて台帳を作れます。検索や並べかえ、CSVの出し入れも。同期や共同編集はありません。600円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/card-database-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/card-database-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/card-database-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "iPhoneのカード型データベースアプリ「ふだちょう」台帳を自作",
+      "description": "カード型データベースのアプリ「ふだちょう」は、文字、数、日付、写真などの項目を自分で決めて台帳を作れます。検索や並べかえ、CSVの出し入れも。同期や共同編集はありません。600円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/card-database-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/card-database-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ふだちょう",
+          "url": "https://apps.apple.com/jp/app/id6843151364",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ふだちょう",
+      "operatingSystem": "iOS",
+      "applicationCategory": "ProductivityApplication",
+      "url": "https://apps.apple.com/jp/app/id6843151364",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "機種変更の時、台帳を移せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CSVに書き出して、新しい端末で読みこめば作り直せます。写真は入らないので、入れ直しになります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Accessのように、表どうしをつなげますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "つなげません。1冊の台帳の中だけで完結する作りです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "名簿に使っても大丈夫ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "通信をしないので、中身が外に送られることはありません。端末にはパスコードをかけて、書き出したCSVの置き場所にも気をつけてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "バーコードを読み取れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "読み取れません。番号は文字の項目に打ってください。数の項目だと、長い番号はCSVにした時に下の桁が消えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "カード型データベースのアプリ「ふだちょう」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。600円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ふだちょうはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "iPhoneのカード型データベースアプリ「ふだちょう」台帳を自作",
+          "item": "https://tsuzukit.com/blog/posts/card-database-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">iPhoneのカード型データベースアプリ「ふだちょう」台帳を自作</span><span class="i18n-en">Card Database App for iPhone: Fudacho, Your Own Fields</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/card-database-app.webp" width="1200" height="800" alt="木の箱を持つキャラクター" data-en-alt="The character holding a wooden box" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ふだちょうは、集め物や備品、名簿を、自分で決めた項目で記録するカード型のデータベースです。項目は文字、数、日付、候補から選ぶもの、チェック、写真、計算の7種類。合計、しぼりこみ、CSVの出し入れもできます。端末どうしの同期はなく、アプリを消すと台帳も消えます。600円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ふだちょうの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>項目を自分で決めて、カード型の台帳を作る</h2>
+            <p>お店で切手を見て、「これは持っていない」と確信して買う。家に帰ると、同じ顔が2枚、アルバムからこちらを見ています。</p>
+            <p>ふだちょうは、物や人を1枚の札に書いて並べる台帳のアプリです。何を書くかは自分で決めます。切手なら国と年と値段、備品なら置き場所と個数。本、集め物、備品、会員の名簿、レシピのひな形もあるので、白紙の前で腕を組まなくて大丈夫です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/card-database-app/4.webp" width="440" height="956" alt="本や備品のひな形を選ぶ画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/card-database-app/3.webp" width="440" height="956" alt="札に書く項目を決める画面" loading="lazy"></div>
+            <h2>計算の項目と、台帳の合計。写真とチェックも</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/f4/b5/d3f4b534-f8f1-c2ff-6cd9-e9e136636cbb/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ふだちょう</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843151364" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>計算の項目には、{値段} * {数} のように書きます。むずかしそうに見えますが、かけ算が1つあるだけです。1枚ずつの金額が出て、見えている札ぜんぶの合計も出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/card-database-app/2.webp" width="440" height="956" alt="値段と数から、合計が出た札" loading="lazy"></div>
+            <p>集め物の合計は、心の準備をしてから見てください。</p>
+            <h2>札でも表でも見られて、読みがなでも探せる</h2>
+            <p>写真を見たい時は札の形、並べてくらべたい時は表の形にします。種類やチェックで絞り、列で並べかえもできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/card-database-app/1.webp" width="440" height="956" alt="名簿を表で見る画面" loading="lazy"></div>
+            <p>検索は、ひらがなとカタカナ、全角と半角の違いを気にしません。かなで打つと漢字の言葉も読みで探しますが、名前の読みは外れることもあります。</p>
+            <h2>同期はない。大事な台帳はCSVでも残しておく</h2>
+            <p>台帳は、この端末の中だけにあります。iPhoneとiPadで同じ物は見られず、ほかの人といっしょに書くこともできません。アプリを消すと台帳も消えるので、大事な物はCSV（表計算アプリで開ける、文字だけの表）にして別の場所にも置いてください。入るのは見えている札だけなので、検索と絞りこみを外してから書き出します。写真は入らないので、元の写真も消さずに取っておいてください。</p>
+            <p>Excelなどの一覧は、カンマ区切りのCSVで保存すれば台帳として読みこめます。項目を消すと、そこに書いた中身は戻せないので、消す前だけは一呼吸おいてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>機種変更の時、台帳を移せますか？</dt><dd>CSVに書き出して、新しい端末で読みこめば作り直せます。写真は入らないので、入れ直しになります。</dd>
+                <dt>Accessのように、表どうしをつなげますか？</dt><dd>つなげません。1冊の台帳の中だけで完結する作りです。</dd>
+                <dt>名簿に使っても大丈夫ですか？</dt><dd>通信をしないので、中身が外に送られることはありません。端末にはパスコードをかけて、書き出したCSVの置き場所にも気をつけてください。</dd>
+                <dt>バーコードを読み取れますか？</dt><dd>読み取れません。番号は文字の項目に打ってください。数の項目だと、長い番号はCSVにした時に下の桁が消えます。</dd>
+                <dt>カード型データベースのアプリ「ふだちょう」は無料ですか？</dt><dd>有料です。600円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ふだちょうはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは10枚だけ、いちばん好きな物から。次にお店で確信した時、台帳を開いてみてください📇</p>
+            <div class="guide-notes">ふだちょうの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Fudacho is a card-style database for collections, supplies or member lists, with fields you choose. There are seven kinds: text, number, date, choice, checkbox, photo and formula. Get totals, filter, and move data in and out as CSV. There&#x27;s no sync, and deleting the app deletes your data. It&#x27;s a one-time 600 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Fudacho.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Build a card database with your own fields</h2>
+            <p>In the shop you&#x27;re certain you don&#x27;t have this stamp. At home, two of them look up at you from the album.</p>
+            <p>In Fudacho, each thing or person gets a card, and you decide what goes on it: country, year and price for stamps, or place and quantity for supplies. Templates for books, collections, supplies, members and recipes save you from staring at a blank page.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/card-database-app/4.webp" width="440" height="956" alt="Choosing a template" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/card-database-app/3.webp" width="440" height="956" alt="Deciding the fields on a card" loading="lazy"></div>
+            <h2>Formulas, totals, photos and checkboxes</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/f4/b5/d3f4b534-f8f1-c2ff-6cd9-e9e136636cbb/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Fudacho</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843151364" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>A formula looks like {Price} * {Qty}. It&#x27;s one multiplication in a fancy coat. Each card gets its amount, and you see the total for all the cards on screen.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/card-database-app/2.webp" width="440" height="956" alt="A card with a total from price and count" loading="lazy"></div>
+            <p>Brace yourself before you look at the total for a collection.</p>
+            <h2>View as cards or a table, and search by part of a word</h2>
+            <p>Use cards when you want photos and a table when you want to compare. Filter by choice or checkbox, and sort by column.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/card-database-app/1.webp" width="440" height="956" alt="A member list as a table" loading="lazy"></div>
+            <p>Search finds partial matches from a single character. For Japanese text it also ignores kana and width differences and tries readings of kanji, which can miss for names.</p>
+            <h2>No sync, so keep a CSV of anything important</h2>
+            <p>Your data lives only on this device. You can&#x27;t see it on both iPhone and iPad or edit with someone else. Deleting the app deletes it, so export anything important as CSV, a plain table that spreadsheet apps can open. Only the cards shown are exported, so clear any search or filter first. Photos aren&#x27;t included, so keep the originals.</p>
+            <p>A list from Excel or another spreadsheet can come in once you save it as a comma-separated CSV. If you delete a field, its contents can&#x27;t be brought back, so pause before that one.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I move my data to a new phone?</dt><dd>Export it as CSV and import that on the new device. Photos aren&#x27;t included, so you&#x27;d add those again.</dd>
+                <dt>Can I link tables like in Access?</dt><dd>No. Each database stands on its own.</dd>
+                <dt>Is it okay for a member list?</dt><dd>It never uses the network, so nothing is sent out. Use a passcode, and be careful where you keep exported files.</dd>
+                <dt>Can it scan barcodes?</dt><dd>No. Type the number into a text field; a number field can lose digits of long codes in the CSV.</dd>
+                <dt>Is Fudacho free?</dt><dd>No. It&#x27;s a one-time purchase of 600 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with ten cards of your favorite things. Next time you feel certain in a shop, open the app first 📇</p>
+            <div class="guide-notes">Features of Fudacho were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

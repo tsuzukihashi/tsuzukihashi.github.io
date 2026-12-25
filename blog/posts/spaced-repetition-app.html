@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/spaced-repetition-app.json から作る。直すのは JSON のほう -->
+    <title>忘却曲線の復習アプリ「おもいだしび」次の復習日を知らせる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="忘却曲線をもとに復習日を知らせるアプリ「おもいだしび」は、覚えたことを1行書くと、1・3・7・14・30日後の予定を作ります。問題を出す単語帳ではありません。300円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Simple Spaced Repetition App: Omoidashibi, No Flashcards - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Omoidashibi is a simple spaced repetition app for iPhone and iPad. Write one line and get review dates after 1, 3, 7, 14 and 30 days. A schedule, not flashcards. 300 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/spaced-repetition-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="忘却曲線の復習アプリ「おもいだしび」次の復習日を知らせる">
+    <meta property="og:description" content="忘却曲線をもとに復習日を知らせるアプリ「おもいだしび」は、覚えたことを1行書くと、1・3・7・14・30日後の予定を作ります。問題を出す単語帳ではありません。300円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/spaced-repetition-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/spaced-repetition-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/spaced-repetition-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "忘却曲線の復習アプリ「おもいだしび」次の復習日を知らせる",
+      "description": "忘却曲線をもとに復習日を知らせるアプリ「おもいだしび」は、覚えたことを1行書くと、1・3・7・14・30日後の予定を作ります。問題を出す単語帳ではありません。300円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/spaced-repetition-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/spaced-repetition-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "おもいだしび",
+          "url": "https://apps.apple.com/jp/app/id6843173150",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "おもいだしび",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://apps.apple.com/jp/app/id6843173150",
+      "offers": {
+        "@type": "Offer",
+        "price": "300",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "覚え具合に合わせて、間隔は自動で変わりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "変わりません。決めた日数のとおりに進み、「忘れていた」を押すと最初の間隔に戻ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "前に覚えたことも入れられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入れられます。足したら、「覚えていた」などを押す前に「おぼえた日」を直してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "間隔を変えると、もう入れた予定も変わりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "間隔を決める時に、もう入れた物にも当てはめるかを選べます。選ばなければ、これから足す物だけに使います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "iPhoneとiPadで同じ予定を見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "見られません。同期も通信もしないアプリなので、予定も写真もその端末の中だけにあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "忘却曲線の復習アプリ「おもいだしび」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "おもいだしびはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "忘却曲線の復習アプリ「おもいだしび」次の復習日を知らせる",
+          "item": "https://tsuzukit.com/blog/posts/spaced-repetition-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">忘却曲線の復習アプリ「おもいだしび」次の復習日を知らせる</span><span class="i18n-en">Simple Spaced Repetition App: Omoidashibi, No Flashcards</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/spaced-repetition-app.webp" width="1200" height="800" alt="カレンダーを持つキャラクター" data-en-alt="The character holding a calendar" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>おもいだしびは、覚えたことの「次の復習日」を管理するアプリです。1行書くと、1・3・7・14・30日後に復習の予定が入り、設定でオンにするとその日に知らせます。「覚えていた」なら次へ、「忘れていた」なら最初の間隔へ戻ります。間隔は変えられます。問題や単語カードの機能、端末どうしの同期はありません。300円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。おもいだしびの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>忘却曲線をもとに、決まった間隔で復習日を入れてくれる</h2>
+            <p>「1日後、3日後、1週間後に復習しましょう」。本にはそう書いてあります。問題は、今日が何の3日後なのか、だれも覚えていないことです。</p>
+            <p>人は覚えたことを、時間がたつほど忘れます。その様子を表した線が、エビングハウスの忘却曲線です。おもいだしびは、忘れるころにもう一度見る、という予定の部分だけを引き受けます。</p>
+            <p>「英単語 p.24〜27」のように1行書けば、1・3・7・14・30日後に復習が入ります。教科書やノートの写真も1枚付けられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/spaced-repetition-app/1.webp" width="440" height="956" alt="写真とメモを付けた復習の画面" loading="lazy"></div>
+            <h2>「忘れていた」を押すと、最初の間隔に戻る</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/05/70/2e/05702e1f-3c94-43b4-0e0b-aff65f4f8c05/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">おもいだしび</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843173150" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>復習の日には、今日の分が一覧に出ます。思い出せたら「覚えていた」を押して次の予定へ。だめだったら「忘れていた」を押すと、今日を最初の日にして数え直します。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/spaced-repetition-app/2.webp" width="440" height="956" alt="復習の予定の一覧" loading="lazy"></div>
+            <p>休んだ日があっても大丈夫です。遅れて復習しても、次の復習までの日数は短くなりません。今日できない物は、明日に延ばせます。</p>
+            <h2>復習の間隔は自分で変えられる。知らせは予定の来る日に1回</h2>
+            <p>1・7・30日後のようなゆるい形や、180日後まで続く形も選べます。自分で日数を決めて、10回まで作れます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/spaced-repetition-app/3.webp" width="440" height="956" alt="復習の間隔を選ぶ画面" loading="lazy"></div>
+            <p>知らせは、設定の「復習の日に知らせる」をオンにすると届きます。復習の予定が来る日に1回だけで、やり残した分を毎日は知らせません。アプリを一度も開かないままだと60回で止まるので、ときどき開いてください。</p>
+            <h2>問題は出ない。単語カードでもない</h2>
+            <p>おもいだしびが覚えているのは、日付だけです。問題を出したり、答えを隠したりはしません。復習そのものは、いつもの教科書やノートでします。だから英単語でも、数学の例題でも、ピアノの指使いでも使えます。</p>
+            <p>成績が上がると約束する物ではありません。知らせが来た日に、5分だけ教科書を開く。そのきっかけに使ってください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>覚え具合に合わせて、間隔は自動で変わりますか？</dt><dd>変わりません。決めた日数のとおりに進み、「忘れていた」を押すと最初の間隔に戻ります。</dd>
+                <dt>前に覚えたことも入れられますか？</dt><dd>入れられます。足したら、「覚えていた」などを押す前に「おぼえた日」を直してください。</dd>
+                <dt>間隔を変えると、もう入れた予定も変わりますか？</dt><dd>間隔を決める時に、もう入れた物にも当てはめるかを選べます。選ばなければ、これから足す物だけに使います。</dd>
+                <dt>iPhoneとiPadで同じ予定を見られますか？</dt><dd>見られません。同期も通信もしないアプリなので、予定も写真もその端末の中だけにあります。</dd>
+                <dt>忘却曲線の復習アプリ「おもいだしび」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>おもいだしびはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは、今日覚えたことを1行。明日の自分に、小さな宿題を出しておきましょう📖</p>
+            <div class="guide-notes">おもいだしびの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Omoidashibi is a simple spaced repetition app that tracks when to review. Write one line, and it schedules reviews after 1, 3, 7, 14 and 30 days, with optional reminders. If you forgot, it starts the intervals again. You can change them. It has no flashcards or quizzes and doesn&#x27;t sync. It&#x27;s a one-time 300 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Omoidashibi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Spaced repetition dates from one line of text</h2>
+            <p>&quot;Review after one day, three days and a week,&quot; says the book. Fine. But three days after what? Nobody remembers.</p>
+            <p>We forget more as time passes, and Ebbinghaus&#x27;s forgetting curve is a line that shows it. Omoidashibi takes care of one part: telling you when to look again.</p>
+            <p>Write a line such as &quot;Vocabulary pp. 24–27&quot; and reviews are set for 1, 3, 7, 14 and 30 days later. You can attach one photo of the page.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/spaced-repetition-app/1.webp" width="440" height="956" alt="An entry with a photo and a note" loading="lazy"></div>
+            <h2>If you forgot, it starts the intervals again</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/05/70/2e/05702e1f-3c94-43b4-0e0b-aff65f4f8c05/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Omoidashibi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843173150" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>On the day, the list shows what&#x27;s due. Tap to say whether you remembered. If you did, it moves on to the next date. If you forgot, the count starts over from today.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/spaced-repetition-app/2.webp" width="440" height="956" alt="A list of upcoming reviews" loading="lazy"></div>
+            <p>Missing a day is fine. A late review doesn&#x27;t shorten the wait for the next one, and you can push anything to tomorrow.</p>
+            <h2>Change the intervals; one reminder when a review comes due</h2>
+            <p>Choose a lighter pattern such as 1, 7 and 30 days, a long one that runs to 180 days, or set your own with up to ten reviews.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/spaced-repetition-app/3.webp" width="440" height="956" alt="Choosing the intervals" loading="lazy"></div>
+            <p>Turn on review-day reminders in Settings to get one at the time you choose. It comes once, on the day a review is due, and won&#x27;t keep nagging about ones you&#x27;ve left. If you never open the app they stop after 60, so look in now and then.</p>
+            <h2>It doesn&#x27;t quiz you, and it isn&#x27;t flashcards</h2>
+            <p>All it remembers is the date. It won&#x27;t ask questions or hide answers. You review with your usual book or notes, so it works for vocabulary, math problems or a piano fingering alike.</p>
+            <p>It doesn&#x27;t promise better grades. It&#x27;s a nudge to open the book for five minutes on the right day.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it adjust the intervals to how well I remember?</dt><dd>No. It follows the days you set, and goes back to the first interval if you forgot.</dd>
+                <dt>Can I add something I learned earlier?</dt><dd>Yes. Add it, then change the day you learned it before you mark any review.</dd>
+                <dt>Does changing the intervals affect existing entries?</dt><dd>Only if you choose to. By default the new pattern applies to new entries.</dd>
+                <dt>Can I see the same schedule on iPhone and iPad?</dt><dd>No. There&#x27;s no sync, and the app never uses the network, so entries and photos stay on that device.</dd>
+                <dt>Is Omoidashibi free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Write down one thing you learned today. Tomorrow-you will get a very small assignment 📖</p>
+            <div class="guide-notes">Features of Omoidashibi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

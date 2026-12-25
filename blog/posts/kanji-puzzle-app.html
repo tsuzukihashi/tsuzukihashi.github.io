@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/kanji-puzzle-app.json から作る。直すのは JSON のほう -->
+    <title>漢字の落ちものパズルアプリ「へんつくり」部品で字を作る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="漢字の落ちものパズルアプリ「へんつくり」は、「日」の右に「月」を置いて「明」を作るゲームです。練習は小学1〜3年の字が中心。手書きやクイズはなく、検定の対策でもありません。120円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Kanji Puzzle Game: Hentsukuri, Build Kanji from Parts - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Hentsukuri is a kanji puzzle game for iPhone and iPad. Drop 月 to the right of 日 and you get 明 (bright). Collect 370 kanji with readings and meanings. No handwriting or quizzes. 120 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/kanji-puzzle-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="漢字の落ちものパズルアプリ「へんつくり」部品で字を作る">
+    <meta property="og:description" content="漢字の落ちものパズルアプリ「へんつくり」は、「日」の右に「月」を置いて「明」を作るゲームです。練習は小学1〜3年の字が中心。手書きやクイズはなく、検定の対策でもありません。120円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/kanji-puzzle-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/kanji-puzzle-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/kanji-puzzle-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "漢字の落ちものパズルアプリ「へんつくり」部品で字を作る",
+      "description": "漢字の落ちものパズルアプリ「へんつくり」は、「日」の右に「月」を置いて「明」を作るゲームです。練習は小学1〜3年の字が中心。手書きやクイズはなく、検定の対策でもありません。120円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/kanji-puzzle-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/kanji-puzzle-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "へんつくり",
+          "url": "https://apps.apple.com/jp/app/id6835221241",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "へんつくり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "GameApplication",
+      "url": "https://apps.apple.com/jp/app/id6835221241",
+      "offers": {
+        "@type": "Offer",
+        "price": "120",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "小学生でも遊べますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "遊べます。小学1〜3年の漢字を習っている子なら、その字が中心でヒントも出る「れんしゅう」からどうぞ。「ふつう」には、大人でも迷うむずかしい字が出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "日本語が分からなくても遊べますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "遊べます。画面は英語、中国語、韓国語でも出ます。漢字と読みは日本のものなので、少し漢字を知っているほうが楽しめます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電車の中や圏外でも遊べますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "遊べます。「今日の部品セット」も電波なしで動きます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "途中でやめたら続きから遊べますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "一時停止はできます。ホームへ戻ると盤面と点は消え、作った字だけが図鑑に残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "漢字のパズルアプリ「へんつくり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。120円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "へんつくりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "漢字の落ちものパズルアプリ「へんつくり」部品で字を作る",
+          "item": "https://tsuzukit.com/blog/posts/kanji-puzzle-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">漢字の落ちものパズルアプリ「へんつくり」部品で字を作る</span><span class="i18n-en">Kanji Puzzle Game: Hentsukuri, Build Kanji from Parts</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/kanji-puzzle-app.webp" width="1200" height="800" alt="木のブロックを持つキャラクター" data-en-alt="The character holding a wooden block" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>へんつくりは、漢字の部品を落として字を作る落ちものパズルです。「日」の右に「月」を置くと「明」になって消えます。ゆっくりの練習から連鎖の挑戦まで4つの遊び方があり、作った字は370字の図鑑にたまります。手書きや、問題に答えるクイズはありません。120円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。へんつくりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>漢字の部品を落として、1つの字を作る</h2>
+            <p>「女」が落ちてきました。右に「子」を置けば「好」です。ところが、来たのは「さんずい」。</p>
+            <p>へんつくりは、上から落ちてくる部品を2つ並べて漢字を作るゲームです。字ができると消えて、上の部品が下がり、また字になれば連鎖します。いちばん上まで積もったら、おしまいです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/kanji-puzzle-app/1.webp" width="440" height="956" alt="「女」と「子」などの部品を置いていく盤面" loading="lazy"></div>
+            <p>大事なのは向きです。「日」の右に「月」なら「明」。反対に置くと、だまって積もります。</p>
+            <h2>ゆっくりの練習から連鎖まで、4つの遊び方</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/05/31/ef/0531ef3f-95d2-e097-1b45-0214857b317a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">へんつくり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835221241" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>「れんしゅう」はゆっくり落ちて、作れる字のヒントも出ます。日本の小学1〜3年で習う字が中心です。「ふつう」は、字を作るほど速くなります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/kanji-puzzle-app/2.webp" width="440" height="956" alt="ヒントを見ながら遊ぶ「れんしゅう」" loading="lazy"></div>
+            <p>「連鎖チャレンジ」は、決まった数の部品で、連鎖をどこまでのばせるかに挑みます。考えているあいだは部品が落ちてこないので、急がずに置けます。「今日の部品セット」は、だれの端末でもその日は同じ順で落ちてくるので、点を見せ合えます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/kanji-puzzle-app/3.webp" width="440" height="956" alt="16この部品で連鎖をねらう画面" loading="lazy"></div>
+            <h2>作った字は370字の図鑑へ。読みと意味も見られる</h2>
+            <p>はじめて作った字は図鑑に入り、音読み、訓読み、意味、部品の名前が見られます。まだの字は「？」のままです。気になる「？」を選ぶと、手がかりを見ながらその字だけをねらう稽古ができます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/kanji-puzzle-app/4.webp" width="440" height="956" alt="作った字と「？」が並ぶ図鑑" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/kanji-puzzle-app/5.webp" width="440" height="956" alt="「林」の読みと意味のページ" loading="lazy"></div>
+            <p>漢字は常用漢字だけで、存在しない字は入れていません。「これ、本当にある字？」と思ったら、本当にあります。</p>
+            <h2>手書きや検定の問題はありません。遊びの1本です</h2>
+            <p>漢字を書いて覚える練習や、読みを答えるクイズはありません。検定の合格や成績が上がることも約束できません。漢字の形をながめて、部品の組み合わせをおもしろがるためのゲームです。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>小学生でも遊べますか？</dt><dd>遊べます。小学1〜3年の漢字を習っている子なら、その字が中心でヒントも出る「れんしゅう」からどうぞ。「ふつう」には、大人でも迷うむずかしい字が出ます。</dd>
+                <dt>日本語が分からなくても遊べますか？</dt><dd>遊べます。画面は英語、中国語、韓国語でも出ます。漢字と読みは日本のものなので、少し漢字を知っているほうが楽しめます。</dd>
+                <dt>電車の中や圏外でも遊べますか？</dt><dd>遊べます。「今日の部品セット」も電波なしで動きます。</dd>
+                <dt>途中でやめたら続きから遊べますか？</dt><dd>一時停止はできます。ホームへ戻ると盤面と点は消え、作った字だけが図鑑に残ります。</dd>
+                <dt>漢字のパズルアプリ「へんつくり」は無料ですか？</dt><dd>有料です。120円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>へんつくりはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは「れんしゅう」で「明」を1つ。そのうち、駅の看板まで部品に見えてきます💡</p>
+            <div class="guide-notes">へんつくりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Hentsukuri (Kanji Puzzle on an English iPhone) is a falling-block game where you build kanji from their parts. Place 日 (sun) left of 月 (moon) and you get 明 (bright). There are four modes, from slow practice to chain challenges, and a collection of 370 kanji. There&#x27;s no handwriting or quiz. It&#x27;s a one-time 120 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hentsukuri.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Drop parts to build a kanji</h2>
+            <p>女 (woman) falls. Put 子 (child) to its right and you get 好 (like). But what arrives is 氵 (water).</p>
+            <p>In Hentsukuri, two falling parts placed together make a kanji. It clears, the parts above drop, and if they form another, you get a chain. The game ends when the pile reaches the top.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/kanji-puzzle-app/1.webp" width="440" height="956" alt="Placing parts on the board" loading="lazy"></div>
+            <p>Direction matters. 月 goes to the right of 日. The other way round, they just sit there.</p>
+            <h2>Four modes, from slow practice to chains</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/05/31/ef/0531ef3f-95d2-e097-1b45-0214857b317a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hentsukuri</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835221241" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Practice falls slowly and hints at kanji you can make, mostly ones taught in the first three years of school in Japan. Normal speeds up as you go.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/kanji-puzzle-app/2.webp" width="440" height="956" alt="Practice mode with hints" loading="lazy"></div>
+            <p>In Chain Challenge, you see how long a chain you can build with a set number of parts. They don&#x27;t fall while you think, so there&#x27;s no rush. The daily set drops the same parts in the same order on every device, so you can compare scores with others.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/kanji-puzzle-app/3.webp" width="440" height="956" alt="Chasing chains with sixteen parts" loading="lazy"></div>
+            <h2>Collect 370 kanji with readings and meanings</h2>
+            <p>New kanji go into your collection with readings and meanings. The rest stay as question marks. Pick one and you can practice just that kanji with clues.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/kanji-puzzle-app/4.webp" width="440" height="956" alt="The collection with question marks" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/kanji-puzzle-app/5.webp" width="440" height="956" alt="The page for the kanji for &quot;grove&quot;" loading="lazy"></div>
+            <p>Only standard-use kanji are included, with no made-up ones. If you think &quot;that can&#x27;t be real,&quot; it is.</p>
+            <h2>No handwriting or test prep. It&#x27;s a game</h2>
+            <p>There&#x27;s no writing practice or reading quiz, and it can&#x27;t promise a better test score. It&#x27;s a game for enjoying how kanji fit together.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is it suitable for children?</dt><dd>Yes. Start with Practice: it&#x27;s slow, gives hints and mostly uses kanji from the first three school years in Japan. Normal has harder ones that can stump adults too.</dd>
+                <dt>Can I play without knowing Japanese?</dt><dd>Yes. Menus and meanings are in English. The kanji and readings are Japanese, so knowing a few helps.</dd>
+                <dt>Can I play offline?</dt><dd>Yes, including the daily set.</dd>
+                <dt>Can I pause a game?</dt><dd>You can pause. If you go back to the home screen, the board and score are lost, but the kanji you made stay in your collection.</dd>
+                <dt>Is Hentsukuri free?</dt><dd>No. It&#x27;s a one-time purchase of 120 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Make one &quot;bright&quot; in Practice. Soon every sign you pass will come apart in your head 💡</p>
+            <div class="guide-notes">Features of Hentsukuri were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

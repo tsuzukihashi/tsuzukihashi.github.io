@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/air-traffic-control-game-app.json から作る。直すのは JSON のほう -->
+    <title>飛行機の管制官ゲームアプリ「しま管制塔」指で着陸 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="飛行機を着陸させるスマホの管制官ゲームアプリ「しま管制塔」。指で線を引いて、同じ色の滑走路へ降ろします。無線のやりとりや本物の空港は出てきません。150円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Air Traffic Control Game App for iPhone: Island Tower - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Island Tower is an air traffic control game for iPhone and iPad. Draw a line from each plane to the runway of the same color. No radio talk or real airports. 150 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/air-traffic-control-game-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="飛行機の管制官ゲームアプリ「しま管制塔」指で着陸">
+    <meta property="og:description" content="飛行機を着陸させるスマホの管制官ゲームアプリ「しま管制塔」。指で線を引いて、同じ色の滑走路へ降ろします。無線のやりとりや本物の空港は出てきません。150円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/air-traffic-control-game-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/air-traffic-control-game-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/air-traffic-control-game-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "飛行機の管制官ゲームアプリ「しま管制塔」指で着陸",
+      "description": "飛行機を着陸させるスマホの管制官ゲームアプリ「しま管制塔」。指で線を引いて、同じ色の滑走路へ降ろします。無線のやりとりや本物の空港は出てきません。150円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/air-traffic-control-game-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/air-traffic-control-game-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "しま管制塔",
+          "url": "https://apps.apple.com/jp/app/id6845821254",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "しま管制塔",
+      "operatingSystem": "iOS",
+      "applicationCategory": "GameApplication",
+      "url": "https://apps.apple.com/jp/app/id6845821254",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "飛行機を操縦できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "操縦はしません。地上から、飛ぶ道を引く側です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "離れた友だちと対戦できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。iPadなら、1台を2人で一緒に触って遊べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "子どもでも遊べますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。指で線を引くだけです。はじめは、飛行機がぶつからないゆったりモードから、一緒にどうぞ。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットがなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。飛行機の中でも遊べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "飛行機の管制官ゲーム「しま管制塔」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。150円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "しま管制塔はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "飛行機の管制官ゲームアプリ「しま管制塔」指で着陸",
+          "item": "https://tsuzukit.com/blog/posts/air-traffic-control-game-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">飛行機の管制官ゲームアプリ「しま管制塔」指で着陸</span><span class="i18n-en">Air Traffic Control Game App for iPhone: Island Tower</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/air-traffic-control-game-app.webp" width="1200" height="800" alt="ヘッドホンをつけて白い雲を持つキャラクター" data-en-alt="The character in headphones holding a white cloud" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>しま管制塔は、小さな島の飛行場で、飛行機から滑走路まで指で線を引いて着陸させる管制官のゲームアプリです。4つの島に、勤務と呼ばれるステージが24あり、風で滑走路の向きが変わったり、雷雲が来たりします。ぶつからない「ゆったりモード」もあります。無線や本物の空港は出てきません。オンライン対戦もなし。150円の買い切り、広告なし。iOS 26.1以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。しま管制塔の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>指で線を引いて、同じ色の滑走路に着陸させる</h2>
+            <p>赤い飛行機が来ました。赤い滑走路へ、すーっと線を引きます。かんたんです。青い飛行機が来ました。黄色いヘリも来ました。線が、あやとりみたいになってきました。</p>
+            <p>しま管制塔は、飛行機から滑走路まで指でなぞって、ぶつけずに降ろすゲームです。引いた線のとおりに飛び、線はいつでも引き直せます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0d/62/f0/0d62f0fd-0d8a-ecdf-7f50-c6486e4a5b8d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">しま管制塔</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845821254" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/air-traffic-control-game-app/1.webp" width="440" height="956" alt="色の違う飛行機に線を引いた画面" loading="lazy"></div>
+            <p>滑走路には、矢印の側からしか入れません。反対から来た飛行機には、ぐるっと回ってもらいます。ヘリコプターだけは、どこからでも降りられます。近づきすぎると赤い輪が出るので、そこで線を直してください。</p>
+            <h2>4つの島で24の勤務。風や雷雲も来る</h2>
+            <p>はじめの「やしの湾」は、滑走路が2本だけ。「もみじ港」にはヘリコプター、「雪の岬」では風が変わって滑走路の向きが逆になります。せっかく引いた線も、引き直しです。最初に開いているのは、やしの湾の1つ目だけ。3つ終えると次の島が開きます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/air-traffic-control-game-app/2.webp" width="440" height="956" alt="風向きが変わる雪の岬" loading="lazy"></div>
+            <p>「夜の入り江」には、水に降りる飛行機、燃料の少ない飛行機、流れてくる雷雲まで来ます。赤い輪を一度も出さずに終えると星3つ。1、2回なら2つです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/air-traffic-control-game-app/3.webp" width="440" height="956" alt="雷雲と水上機が来る夜の入り江" loading="lazy"></div>
+            <h2>毎日ちがう勤務と、終わりのない勤務</h2>
+            <p>「今日の勤務」では、毎日ちがう並びで飛行機が来ます。「終わりなし」は、ぶつかるか燃料が切れるまで続きます。その島で3つ終えると開き、いちばん多く降ろした数が残ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/air-traffic-control-game-app/5.webp" width="440" height="956" alt="24の勤務と今日の勤務が並ぶ画面" loading="lazy"></div>
+            <p>何本の指でも同時に線を引けます。iPadなら、2人で並んで遊べます。「そっち見て」「見てる」と言い合うところまでが、管制の仕事です。</p>
+            <h2>ぶつからないゆったりモードも。無線の英語は無し</h2>
+            <p>ぶつかるのが苦手なら、「ゆったりモード」をどうぞ。飛行機はぶつからず、燃料も切れません。右上の歯車から入れます。星は1つになりますが、次の勤務はちゃんと開きます。</p>
+            <p>本物の管制官のような無線の英語、実在する空港、レーダーの画面はありません。進み具合は端末の中だけに残り、アプリを消すと無くなります。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>飛行機を操縦できますか？</dt><dd>操縦はしません。地上から、飛ぶ道を引く側です。</dd>
+                <dt>離れた友だちと対戦できますか？</dt><dd>できません。iPadなら、1台を2人で一緒に触って遊べます。</dd>
+                <dt>子どもでも遊べますか？</dt><dd>はい。指で線を引くだけです。はじめは、飛行機がぶつからないゆったりモードから、一緒にどうぞ。</dd>
+                <dt>ネットがなくても使えますか？</dt><dd>使えます。飛行機の中でも遊べます。</dd>
+                <dt>飛行機の管制官ゲーム「しま管制塔」は無料ですか？</dt><dd>有料です。150円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>しま管制塔はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>最初のお客さんは、赤い飛行機です。ゆっくり、線を1本だけ引いてあげてください🛬</p>
+            <div class="guide-notes">しま管制塔の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Island Tower (Island Tower: Air Traffic on the English App Store) is an air traffic control game on small islands. Draw a line from each plane to its runway and land them all. There are 24 levels, called shifts, on four islands, with changing wind and storm clouds, plus a relaxed mode with no crashes. No realistic simulation or online play. It&#x27;s a one-time 150 yen purchase with no ads, for iPhone and iPad on iOS 26.1 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Island Tower.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Draw a line to the runway of the same color</h2>
+            <p>A red plane arrives. You draw a line to the red runway. Easy. A blue one arrives. Then a yellow helicopter. Your lines start to look like spilled spaghetti.</p>
+            <p>In Island Tower, you drag from a plane to its runway, and it follows your line exactly. You can redraw at any time.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0d/62/f0/0d62f0fd-0d8a-ecdf-7f50-c6486e4a5b8d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Island Tower</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845821254" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/air-traffic-control-game-app/1.webp" width="440" height="956" alt="Guiding planes of different colors" loading="lazy"></div>
+            <p>Runways can only be entered from the arrow side, so a plane coming the wrong way has to loop around. Only helicopters can land from any side. A red ring means two are too close: time to change a line.</p>
+            <h2>24 shifts on four islands, with wind and storms</h2>
+            <p>Palm Bay, the first island, has just two runways. Maple Port adds helicopters. At Snow Cape, the wind turns and so do the runways, and your beautiful lines have to be drawn again. You start with one shift, and clearing three on an island opens the next island.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/air-traffic-control-game-app/2.webp" width="440" height="956" alt="The wind is about to change" loading="lazy"></div>
+            <p>Night Harbor brings seaplanes, planes low on fuel and drifting storm clouds. Finish without a single red ring and you get three stars. One or two rings, two stars.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/air-traffic-control-game-app/3.webp" width="440" height="956" alt="Storm clouds at night" loading="lazy"></div>
+            <h2>A new shift every day, and an endless one</h2>
+            <p>Today&#x27;s shift brings a different line-up every day. Open shift, which unlocks after three on an island, runs until two planes collide or one runs out of fuel, and keeps your best number.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/air-traffic-control-game-app/5.webp" width="440" height="956" alt="Shifts and today&#x27;s duty" loading="lazy"></div>
+            <p>You can draw with several fingers at once, so two people can share an iPad. Saying &quot;watch that one!&quot; at the same moment is part of the job.</p>
+            <h2>A relaxed mode with no crashes, and no radio talk</h2>
+            <p>If crashes stress you out, try the relaxed mode. Planes never collide or run out of fuel. Turn it on in Settings, the gear at the top right. You get one star per shift, but new ones still open.</p>
+            <p>There&#x27;s no radio talk, real airports or radar screen. Progress stays on your device and goes if you delete the app.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Do I fly the planes?</dt><dd>No. You&#x27;re the one on the ground drawing the way.</dd>
+                <dt>Can I play online with friends?</dt><dd>No, but two people can share one iPad.</dd>
+                <dt>Can children play?</dt><dd>Yes. All they do is draw lines with a finger. The relaxed mode, where nothing crashes, is a nice place to start together.</dd>
+                <dt>Does it work offline?</dt><dd>Yes. You can even play it on a plane.</dd>
+                <dt>Is Island Tower free?</dt><dd>No. It&#x27;s a one-time purchase of 150 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Your first plane is on its way. Give it one slow, careful line 🛬</p>
+            <div class="guide-notes">Features of Island Tower were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

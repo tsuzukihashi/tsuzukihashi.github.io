@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/depth-of-field-app.json から作る。直すのは JSON のほう -->
+    <title>被写界深度の計算アプリ「Nearfar」過焦点距離も - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="被写界深度と過焦点距離の計算アプリ「Nearfar」は、ピントの合う範囲を図で見せます。カメラの操作や撮影はできません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Depth of Field Calculator App: Nearfar, Plus Hyperfocal - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Nearfar is a depth of field calculator app for iPhone and iPad. See where focus begins and ends on a scale, plus hyperfocal distance. It doesn&#x27;t control your camera. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/depth-of-field-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="被写界深度の計算アプリ「Nearfar」過焦点距離も">
+    <meta property="og:description" content="被写界深度と過焦点距離の計算アプリ「Nearfar」は、ピントの合う範囲を図で見せます。カメラの操作や撮影はできません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/depth-of-field-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/depth-of-field-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/depth-of-field-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "被写界深度の計算アプリ「Nearfar」過焦点距離も",
+      "description": "被写界深度と過焦点距離の計算アプリ「Nearfar」は、ピントの合う範囲を図で見せます。カメラの操作や撮影はできません。500円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/depth-of-field-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/depth-of-field-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Nearfar",
+          "url": "https://apps.apple.com/jp/app/id6846588131",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Nearfar",
+      "operatingSystem": "iOS",
+      "applicationCategory": "PhotographyApplication",
+      "url": "https://apps.apple.com/jp/app/id6846588131",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "持っているレンズを登録できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。機種名からは探せないので、焦点距離、開放と最小の絞り、最短撮影距離を自分で選びます。焦点距離は＋と－で、20mmから先は5mm刻みです。24mmなどは、近い数字で代わりにしてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "メートルとフィートを切りかえられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "切りかえられます。設定にあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "許容錯乱円は変えられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "変えられます。ピントが合って見える基準のことで、標準と厳しめのほかに、自分で数字も入れられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電波のない山でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。アカウント登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "被写界深度の計算アプリ「Nearfar」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NearfarはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "被写界深度の計算アプリ「Nearfar」過焦点距離も",
+          "item": "https://tsuzukit.com/blog/posts/depth-of-field-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">被写界深度の計算アプリ「Nearfar」過焦点距離も</span><span class="i18n-en">Depth of Field Calculator App: Nearfar, Plus Hyperfocal</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/depth-of-field-app.webp" width="1200" height="800" alt="大きなカメラを持つキャラクター" data-en-alt="The character holding a big camera" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Nearfarは、被写界深度と過焦点距離の計算アプリです。カメラとレンズを選んで、絞り、焦点距離、ピントの距離を動かすと、どこからどこまで合うかが図で出ます。合わせたい範囲から、ピントの位置と絞りも逆算できます。値は目安で、距離は自分で入れます。撮影やカメラの操作はできません。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Nearfarの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>被写界深度を、図で見ながら計算する</h2>
+            <p>手前の花にピントを合わせて、奥の山もくっきり入れたい。家に帰って大きな画面で開くと、花は完ぺき。山は、だれかがぬれた筆でなでていました。</p>
+            <p>ピントが合って見える奥行きの範囲を、被写界深度といいます。Nearfarは、その範囲を図で見せる計算アプリです。カメラとレンズを一度選んだら、絞り、焦点距離、ピントの距離を動かすだけ。どこから合って、どこまで合うかが、距離の物差しに出ます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/34/59/7e/34597e7f-5deb-0e8d-8fa5-d2e6ccf55e7f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Nearfar</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6846588131" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>背景までの距離を入れると、ぼけの大きさも絵で見られます。写る範囲の幅と高さも出ます。</p>
+            <h2>過焦点距離の計算はひと押し。絞りごとの早見表も</h2>
+            <p>過焦点距離は、そこにピントを置くと、手前のあるところから無限遠まで合って見える距離のことです。風景を手前から奥までくっきり撮りたい時に使います。押すと、ピントがそこへ移ります。</p>
+            <p>「早見表」には、絞りごとの過焦点距離が大きな字で並びます。距離と絞りごとに、合う範囲を並べた表もあります。外で暗算をしているあいだに、夕日は沈みます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/depth-of-field-app/3.webp" width="440" height="956" alt="絞りごとの過焦点距離の早見表" loading="lazy"></div>
+            <h2>合わせたい範囲から、ピントと絞りを逆算する</h2>
+            <p>「手前の花から、奥の山まで」と決まっているなら、「範囲から」が早いです。一番手前と一番奥を入れると、ピントを置く距離と、要る絞りが出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/depth-of-field-app/2.webp" width="440" height="956" alt="合わせたい範囲から絞りを出す画面" loading="lazy"></div>
+            <p>いちばん絞っても届かない時や、絞りすぎで写真全体が少しぼんやりしそうな時は、知らせてくれます。</p>
+            <h2>レンズやカメラを替えたら、並べて比べる</h2>
+            <p>いまの設定をAとして留めておくと、レンズや絞りを変えたBを、同じ物差しに並べられます。買う前のレンズも、「機材」に登録すれば比べられます。比べるだけなら、お財布は無傷です。Aは、アプリを終わらせると消えます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/depth-of-field-app/1.webp" width="440" height="956" alt="2つの設定を並べて比べる画面" loading="lazy"></div>
+            <p>カメラは、センサーの大きさで選びます。APS-Cやフルサイズはもちろん、1型から4×5のシートフィルムまであります。どれか分からない時は、カメラの説明書の「センサーサイズ」を見てみてください。スマホのカメラは選べません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/depth-of-field-app/4.webp" width="440" height="956" alt="カメラの大きさを選ぶ画面" loading="lazy"></div>
+            <h2>値は目安。距離は自分で入れ、撮影はできない</h2>
+            <p>ピントが合って見えるかは、どれくらい大きく見るかでも変わります。値は、よく使われる式で出した目安です。大事な1枚は、カメラの画面を拡大して確かめてください。</p>
+            <p>写真を撮ったり、カメラにつないで動かしたり、距離を測ったりする機能はありません。距離は目測で入れます。レンズに距離の目盛りがあれば、それも使えます。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>持っているレンズを登録できますか？</dt><dd>できます。機種名からは探せないので、焦点距離、開放と最小の絞り、最短撮影距離を自分で選びます。焦点距離は＋と－で、20mmから先は5mm刻みです。24mmなどは、近い数字で代わりにしてください。</dd>
+                <dt>メートルとフィートを切りかえられますか？</dt><dd>切りかえられます。設定にあります。</dd>
+                <dt>許容錯乱円は変えられますか？</dt><dd>変えられます。ピントが合って見える基準のことで、標準と厳しめのほかに、自分で数字も入れられます。</dd>
+                <dt>電波のない山でも使えますか？</dt><dd>使えます。アカウント登録も要りません。</dd>
+                <dt>被写界深度の計算アプリ「Nearfar」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>NearfarはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは手持ちのレンズを1本。花も山も、どちらも主役にできる距離が見つかるかもしれません⛰️</p>
+            <div class="guide-notes">Nearfarの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Nearfar (Nearfar: Depth of Field Calc on the English App Store) is a depth of field calculator app. Set your camera, lens, aperture and focus distance, and see on a scale where sharpness begins and ends. Or enter the range you want and get the focus point and aperture. Results are guides, you enter distances yourself, and it can&#x27;t take photos or control a camera. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Nearfar.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>See depth of field on a scale as you calculate</h2>
+            <p>You focused on the flower and hoped for the mountain too. Back home on the big screen, the flower is perfect. The mountain looks like somebody stroked it with a wet brush.</p>
+            <p>The stretch that looks sharp from front to back is called depth of field. Nearfar draws it for you. Choose your camera and lens once, then move the aperture, focal length and focus distance. A scale shows where sharpness begins and where it ends.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/34/59/7e/34597e7f-5deb-0e8d-8fa5-d2e6ccf55e7f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Nearfar</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6846588131" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Enter the distance to the background and see how big the blur will be. You also get the width and height the picture will cover.</p>
+            <h2>Hyperfocal distance in one tap, plus a table by aperture</h2>
+            <p>Hyperfocal distance is the focus point that keeps everything sharp from fairly near all the way to infinity. It&#x27;s handy for landscapes. Tap it and the focus moves there.</p>
+            <p>The Cards tab lists it for each full stop in large type. Another table shows the sharp range by distance and aperture. Sunsets don&#x27;t wait for mental arithmetic.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/depth-of-field-app/3.webp" width="440" height="956" alt="The hyperfocal table" loading="lazy"></div>
+            <h2>Start from the range you want in focus</h2>
+            <p>If you already know you want the flower and the mountain, open From range. Enter the nearest and farthest points and you get the focus distance and the aperture you need.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/depth-of-field-app/2.webp" width="440" height="956" alt="From range to aperture" loading="lazy"></div>
+            <p>It tells you when even the smallest aperture won&#x27;t reach, or when an aperture that small may soften the whole picture.</p>
+            <h2>Compare two setups side by side</h2>
+            <p>Pin the current setup as A, change the lens or aperture and see B on the same scale. You can try a lens you don&#x27;t own by adding it under Gear first. Looking won&#x27;t hurt your wallet. Buying is another story. A is cleared when the app quits.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/depth-of-field-app/1.webp" width="440" height="956" alt="Comparing A and B" loading="lazy"></div>
+            <p>You choose your camera by sensor size: APS-C, full frame, and everything from 1-inch sensors to 4x5 sheet film. If you&#x27;re not sure which is yours, look for &quot;sensor size&quot; in the camera&#x27;s manual. Phone cameras aren&#x27;t on the list.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/depth-of-field-app/4.webp" width="440" height="956" alt="Choosing a format" loading="lazy"></div>
+            <h2>Results are a guide, and you enter the distance yourself</h2>
+            <p>Whether something looks sharp also depends on how large you view it. The numbers come from the standard formula, so for an important shot, zoom in on the camera&#x27;s screen and check.</p>
+            <p>It doesn&#x27;t take photos, connect to your camera or measure distance. Estimate the distance yourself, or read it from the lens if yours has a distance scale.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I add my own lenses?</dt><dd>Yes. There&#x27;s no lens database, so you choose the focal length, apertures and closest focus yourself. Above 20 mm the focal length moves in steps of 5, so for a 24 mm lens pick the closest value.</dd>
+                <dt>Does it use feet or meters?</dt><dd>Both. Switch in Settings.</dd>
+                <dt>Can I change the circle of confusion?</dt><dd>Yes. It sets how strict the focus limit is. Choose standard or strict, or enter your own value.</dd>
+                <dt>Does it work with no signal?</dt><dd>Yes, and there&#x27;s no account.</dd>
+                <dt>Is Nearfar free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Add one lens you own. There may be a distance where the flower and the mountain both get to star ⛰️</p>
+            <div class="guide-notes">Features of Nearfar were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

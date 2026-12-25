@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/cloud-identifier-app.json から作る。直すのは JSON のほう -->
+    <title>雲の名前を調べるアプリ「CloudLens」。写真で種類が分かる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="雲の名前を写真から調べるアプリ「CloudLens」。AIが十種雲形のどれかを見分け、このあとの天気のヒントも出します。60種の雲図鑑つき。無料の識別は2回まで、広告があります。天気予報の代わりにはなりません。">
+    <meta name="title-en" content="Cloud Identifier App: CloudLens Names Clouds From a Photo - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="CloudLens is a cloud identifier app for iPhone and iPad. Take a photo and AI names the cloud type, with a hint about the weather and a guide of 60 clouds. Two free identifications, with ads. Not a weather forecast.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/cloud-identifier-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="雲の名前を調べるアプリ「CloudLens」。写真で種類が分かる">
+    <meta property="og:description" content="雲の名前を写真から調べるアプリ「CloudLens」。AIが十種雲形のどれかを見分け、このあとの天気のヒントも出します。60種の雲図鑑つき。無料の識別は2回まで、広告があります。天気予報の代わりにはなりません。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/cloud-identifier-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/cloud-identifier-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/cloud-identifier-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "雲の名前を調べるアプリ「CloudLens」。写真で種類が分かる",
+      "description": "雲の名前を写真から調べるアプリ「CloudLens」。AIが十種雲形のどれかを見分け、このあとの天気のヒントも出します。60種の雲図鑑つき。無料の識別は2回まで、広告があります。天気予報の代わりにはなりません。",
+      "image": "https://tsuzukit.com/assets/images/posts/cloud-identifier-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/cloud-identifier-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "CloudLens",
+          "url": "https://apps.apple.com/jp/app/id6762191608",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "CloudLens",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://apps.apple.com/jp/app/id6762191608",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AIの答えは必ず当たりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "当たらないこともあります。何種類かの雲が重なった空や、夜や逆光の写真はとくにむずかしいので、ほかの候補も見くらべてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "飛行機雲やレンズ雲の名前も出ますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "10の種類だけでなく、飛行機雲やレンズ雲のような名前も候補に出ることがあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "通信が無くても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "調べるにはネットが要ります。図鑑は通信が無くても開けます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "撮った写真は送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られます。サーバーを通して、GoogleのAIに渡して調べます。結果と写真は端末に残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "CloudLensは無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ダウンロードと2回までの識別は無料です。広告は画面のバナーのほか、アプリを開いた時やもどった時に全画面で出ることがあります。無制限に調べるには、週額か年額のプレミアムが要ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "CloudLensはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "雲の名前を調べるアプリ「CloudLens」。写真で種類が分かる",
+          "item": "https://tsuzukit.com/blog/posts/cloud-identifier-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">雲の名前を調べるアプリ「CloudLens」。写真で種類が分かる</span><span class="i18n-en">Cloud Identifier App: CloudLens Names Clouds From a Photo</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/cloud-identifier-app.webp" width="1200" height="800" alt="大きな白い雲を持つキャラクター" data-en-alt="The character holding a big white cloud" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>CloudLensは、空を撮るとAIが雲の名前を調べるアプリです。十種雲形のどれに近いかと候補を最大5つ、このあとの天気のヒントも出します。調べた雲は、60種の図鑑に自分の写真で入ります。無料の識別は合わせて2回で、広告があります。AIの目安なので、天気予報や警報の代わりにはなりません。iOS 17.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。CloudLensの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>雲の名前は、空を撮って調べる</h2>
+            <p>カメラで撮るか、アルバムの写真を選ぶと、AIが雲の名前の候補を最大5つ、確からしさの数字つきで挙げます。いちばん有力な候補には、高い所の雲か、中くらいか、低い所の雲かも出ます。</p>
+            <p>雲は大きく10の種類に分けられていて、これを十種雲形と呼びます。高い所の巻雲、巻積雲、巻層雲、中くらいの高積雲、高層雲、乱層雲、低い所の層積雲、層雲、それに積雲と積乱雲。わた雲は積雲、うろこ雲は巻積雲です。見なれたあの雲にも、ちゃんと漢字の名前がありました。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bc/35/9c/bc359ca4-e7c6-fe39-398b-bf26f69dab47/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">CloudLens</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6762191608" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cloud-identifier-app/0.webp" width="440" height="956" alt="撮った雲に積雲と名前が出た画面" loading="lazy"></div>
+            <p>雲は、待ってくれません。きれいな形を見つけたら、調べるのはあとにして、まず1枚。写真があれば、あとからアルバムで選べます。まぶしい太陽は、画面ごしでも直接でも見つめないでくださいね。</p>
+            <h2>このあとの天気のヒントも出る。予報の代わりにはしない</h2>
+            <p>撮った直後の画面に出るのは名前です。タップしてくわしい結果を開くと、その雲から読める天気の見通しが大きく出ます。雨のサインになる雲なら、傘があると安心、と知らせます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cloud-identifier-app/2.webp" width="440" height="956" alt="このあとの天気が出た結果の画面" loading="lazy"></div>
+            <p>ただ、これは1枚の写真を見たAIの目安です。雨のサインが出なくても、安全という意味にはなりません。雷を起こす積乱雲でも、決まって出るのは傘のお知らせだけで、雷の警報は出ません。山や海、川へ行く前は天気予報と警報を確かめて、行くかどうかはそちらで決めてください。</p>
+            <p>空が急に暗くなった、雷が聞こえる、冷たい風が吹いてきた。そういう時は撮らずに、すぐ頑丈な建物か車の中へ。山では近くに建物が無いことも多いので、あやしいと思ったら早めに引き返してください。</p>
+            <h2>60種の雲図鑑を、自分の写真で埋める</h2>
+            <p>調べた雲は、図鑑の番号のマスに自分の写真で入ります。まだの雲は、名前だけがうっすら。60なら、いつか全部会えそうな気がしてきます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cloud-identifier-app/1.webp" width="440" height="956" alt="見つけた雲の写真が並ぶ図鑑の画面" loading="lazy"></div>
+            <p>見つけた種類のページには、説明と高さ、天気のサイン、はじめて見つけた日と回数が出ます。まだの種類で読めるのは、名前と分類までです。名前がちがうと思ったら、結果の画面で正しい名前を入力できます。天気の見通しは、AIが最初に出した雲のままです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cloud-identifier-app/3.webp" width="440" height="956" alt="巻雲の説明と天気のサインが出た図鑑のページ" loading="lazy"></div>
+            <h2>無料で調べられるのは2回。続けて使うなら有料</h2>
+            <p>無料で識別できるのは、1日2回ではなく、合わせて2回です。プレミアムにすると回数の制限がなくなり、くわしい見通し、雲のでき方、似ている雲との見分け方、撮影のコツも読めて、広告も消えます。無料のうちに調べた記録には、あとからくわしい情報は入りません。</p>
+            <p>調べるにはネットが要るので、電波の届かない山の上では識別できません。週額か年額の自動更新なので、値段と更新日を見てから決めてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cloud-identifier-app/4.webp" width="440" height="956" alt="雲のでき方や撮影のコツが読める画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>AIの答えは必ず当たりますか？</dt><dd>当たらないこともあります。何種類かの雲が重なった空や、夜や逆光の写真はとくにむずかしいので、ほかの候補も見くらべてください。</dd>
+                <dt>飛行機雲やレンズ雲の名前も出ますか？</dt><dd>10の種類だけでなく、飛行機雲やレンズ雲のような名前も候補に出ることがあります。</dd>
+                <dt>通信が無くても使えますか？</dt><dd>調べるにはネットが要ります。図鑑は通信が無くても開けます。</dd>
+                <dt>撮った写真は送られますか？</dt><dd>送られます。サーバーを通して、GoogleのAIに渡して調べます。結果と写真は端末に残ります。</dd>
+                <dt>CloudLensは無料ですか？</dt><dd>ダウンロードと2回までの識別は無料です。広告は画面のバナーのほか、アプリを開いた時やもどった時に全画面で出ることがあります。無制限に調べるには、週額か年額のプレミアムが要ります。</dd>
+                <dt>CloudLensはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>いま窓の外に雲があれば、それが1枚目です。何も無ければ、それはそれで、いい天気です☁️</p>
+            <div class="guide-notes">CloudLensの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>CloudLens (CloudLens - Cloud AI Guide on the English App Store) is a cloud identifier app. AI matches your photo to one of the ten main cloud types, suggests up to five names and gives a weather hint. Your finds fill a guide of 60 clouds. You get two free identifications in total, with ads. It&#x27;s an estimate, not a forecast or a storm warning. For iPhone and iPad on iOS 17.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made CloudLens.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Identify a cloud by photo</h2>
+            <p>Use the camera or pick a photo from your album, and AI suggests up to five names with confidence scores. The top match also shows whether it&#x27;s a high, middle or low cloud.</p>
+            <p>Clouds are sorted into ten main types: cirrus, cirrocumulus and cirrostratus up high, altocumulus, altostratus and nimbostratus in the middle, stratocumulus and stratus down low, plus cumulus and cumulonimbus. The fluffy one is a cumulus. The rows of tiny ripples are a cirrocumulus. You&#x27;ve known them for years and only now been introduced.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bc/35/9c/bc359ca4-e7c6-fe39-398b-bf26f69dab47/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">CloudLens</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6762191608" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cloud-identifier-app/0.webp" width="440" height="956" alt="A cloud, named" loading="lazy"></div>
+            <p>Clouds don&#x27;t hold still, so take the picture first and look it up later from your album. Don&#x27;t stare at the sun while you&#x27;re lining up the shot.</p>
+            <h2>You get a weather hint, not a forecast</h2>
+            <p>The first screen shows the name. Tap it for the full result, with what the cloud suggests about the weather ahead. If it&#x27;s a sign of rain, you&#x27;ll see a note to bring an umbrella.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cloud-identifier-app/2.webp" width="440" height="956" alt="The weather hint" loading="lazy"></div>
+            <p>It&#x27;s an AI estimate from a single photo, and no rain sign doesn&#x27;t mean it&#x27;s safe. Even for a thundercloud, the built-in note is only about an umbrella. The app doesn&#x27;t issue lightning warnings. Before you head for mountains or water, check the forecast and warnings, and let those decide whether you go.</p>
+            <p>If the sky darkens suddenly, you hear thunder or a cold wind picks up, skip the photo and get inside a solid building or a car. In the mountains there may be no shelter nearby, so turn back early if you have any doubt.</p>
+            <h2>Fill a guide of 60 clouds with your own photos</h2>
+            <p>Every find fills its numbered slot with your photo. The rest show only a faint name. Sixty sounds almost possible, which is how it gets you.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cloud-identifier-app/1.webp" width="440" height="956" alt="The guide" loading="lazy"></div>
+            <p>Once you&#x27;ve found a cloud, its page has a description, height, weather sign, the date you first found it and how many times. Until then, you see only its names and group. If a name looks wrong, type the right one on the result screen. The weather hint stays as it was for the AI&#x27;s first answer.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cloud-identifier-app/3.webp" width="440" height="956" alt="One cloud, one page" loading="lazy"></div>
+            <h2>Two free identifications, then a subscription</h2>
+            <p>That&#x27;s two in total, not two a day. Premium gives you unlimited identifications, adds a longer outlook, how the cloud forms, similar clouds and photo tips, and removes ads. Clouds you identified for free don&#x27;t gain the extra details when you upgrade.</p>
+            <p>Identifying needs a connection, so it won&#x27;t work on a mountain with no signal. It&#x27;s a weekly or yearly subscription that renews automatically, so check the price and renewal date first.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cloud-identifier-app/4.webp" width="440" height="956" alt="More with Premium" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is the AI always right?</dt><dd>No. Layered skies, night shots and photos into the sun are especially hard, so compare the other candidates, too.</dd>
+                <dt>Can it name contrails or lenticular clouds?</dt><dd>It can. Besides the ten main types, AI may suggest names such as contrail or lenticular cloud.</dd>
+                <dt>Does it work offline?</dt><dd>Identifying needs a connection. You can browse the guide offline.</dd>
+                <dt>Are my photos uploaded?</dt><dd>Yes. The photo goes through our server to Google&#x27;s AI. The photo and result are kept on your device.</dd>
+                <dt>Is CloudLens free?</dt><dd>It&#x27;s free to download with two identifications. Besides a banner, a full-screen ad may appear when you open or return to the app. Unlimited use takes a weekly or yearly subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Look out of the window. If there&#x27;s a cloud, that&#x27;s your first one. If there isn&#x27;t, enjoy the sunshine ☁️</p>
+            <div class="guide-notes">Features of CloudLens were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

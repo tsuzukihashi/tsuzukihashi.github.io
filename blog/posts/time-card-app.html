@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/time-card-app.json から作る。直すのは JSON のほう -->
+    <title>タイムカードアプリ「でたいり」小さなお店の打刻を1台で - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="タイムカードアプリ「でたいり」は、お店に置いた1台で、スタッフの出勤、休憩、退勤を記録します。月の時間と給料の目安、出勤簿のPDFも。各自のスマホからの打刻や位置の確認はありません。700円の買い切り。">
+    <meta name="title-en" content="Detairi: A Time Clock App for Small Businesses in Japan - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Detairi is a time clock app for small businesses in Japan. Staff clock in and out on one shared device, not their own phones. You get monthly hours, pay estimates under Japan&#x27;s rules and PDF timesheets. 700 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/time-card-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="タイムカードアプリ「でたいり」小さなお店の打刻を1台で">
+    <meta property="og:description" content="タイムカードアプリ「でたいり」は、お店に置いた1台で、スタッフの出勤、休憩、退勤を記録します。月の時間と給料の目安、出勤簿のPDFも。各自のスマホからの打刻や位置の確認はありません。700円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/time-card-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/time-card-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/time-card-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "タイムカードアプリ「でたいり」小さなお店の打刻を1台で",
+      "description": "タイムカードアプリ「でたいり」は、お店に置いた1台で、スタッフの出勤、休憩、退勤を記録します。月の時間と給料の目安、出勤簿のPDFも。各自のスマホからの打刻や位置の確認はありません。700円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/time-card-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/time-card-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "でたいり",
+          "url": "https://apps.apple.com/jp/app/id6835220955",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "でたいり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220955",
+      "offers": {
+        "@type": "Offer",
+        "price": "700",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "夜勤で日をまたいでも、正しく数えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "数えます。退勤が次の日でも、出勤した日の1つの勤務になります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "時給が途中で上がった時は、どうしますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "新しい時給に「いつから」の日を付けて足します。それより前の勤務は、前の時給のままです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "iPadを買いかえたら、記録は移せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "移せます。［帳面を書き出す］で作ったファイルを、新しい端末で読みこみます。新しい端末にあった帳面とは入れかわります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Excelで開けますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "開けます。集計と勤務の一覧を、CSVで書き出せます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "タイムカードアプリ「でたいり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。700円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "でたいりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで700円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "タイムカードアプリ「でたいり」小さなお店の打刻を1台で",
+          "item": "https://tsuzukit.com/blog/posts/time-card-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">タイムカードアプリ「でたいり」小さなお店の打刻を1台で</span><span class="i18n-en">Detairi: A Time Clock App for Small Businesses in Japan</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/time-card-app.webp" width="1200" height="800" alt="タイムカードの機械の横に立つキャラクター" data-en-alt="The character next to a time clock" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>でたいりは、お店のiPadやiPhone1台を、みんなのタイムカードにするアプリです。押し忘れは印で気づけて、直した記録も残ります。給料は残業や深夜の割増を入れた目安です。法律で求められる勤務の記録として足りるかは、確かめていません。各自のスマホからは打刻できません。700円の買い切り、広告なし。iOS 26.0以降、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。でたいりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>紙のタイムカードを、お店の1台に置きかえる</h2>
+            <p>月末、紙のタイムカードを並べて、電卓をたたきます。8時58分から17時32分、休憩45分。3人目で、いま何を足していたのか分からなくなりました。</p>
+            <p>でたいりは、レジの横に置いたiPadやiPhone1台を、スタッフみんなのタイムカードにするアプリです。足し算はアプリがします。700円の買い切りで、人数がふえても料金は変わりません。</p>
+            <h2>スタッフは自分の札を押して、出勤と退勤を押すだけ</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fd/72/b8/fd72b884-8572-94fb-55c2-ac200464f2f7/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">でたいり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220955" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.timeclock" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>画面には、スタッフの札が並びます。自分の札を押すと、いま押せるボタンだけが出ます。勤務中なら［休憩に入る］と［退勤］の2つ。押しまちがえても、10秒のあいだは取り消せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-card-app/1.webp" width="440" height="956" alt="勤務中の人に、休憩に入ると退勤のボタンが出た画面" loading="lazy"></div>
+            <p>代わりに押されるのが心配なら、4桁の番号を1人ずつ決められます。記録、集計、設定の画面には、店長だけの番号をかけておけます。</p>
+            <h2>退勤の押し忘れは、印で気づいて直す</h2>
+            <p>出勤から16時間たっても退勤がないと、札と記録に印が付きます。時刻を勝手に入れることはしません。本人に聞いて直すと、直す前の時刻と、直した日時も残ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-card-app/4.webp" width="440" height="956" alt="出勤と退勤の時刻を直し、直した記録が残る画面" loading="lazy"></div>
+            <h2>月の勤務時間と給料の目安、出勤簿のPDFを出す</h2>
+            <p>集計を開くと、1人ずつの勤務時間と金額の目安が出ます。残業、深夜、法律で決まった休日に働いた分の割増は、日本の労働基準法の決まりで1分ずつ数えます。金額は円だけです。月末締めでも、20日締めでも大丈夫です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-card-app/2.webp" width="440" height="956" alt="1人ずつの勤務時間と、金額の目安が並んだ集計の画面" loading="lazy"></div>
+            <p>出勤簿は、1人ずつA4のPDFにできます。署名の欄もあります。</p>
+            <h2>金額は目安です。振り込みと、各自のスマホでの打刻はできません</h2>
+            <p>忙しい時期だけ1日の勤務を長くする決まり（変形労働時間制）や、残業代を毎月決まった額で払う決まり（固定残業代）は計算できません。税金を引いた額も出ません。給料を払う前に、かならず自分のお店の決まりで確かめてください。この記録が、法律で求められる勤務の記録の条件を満たすかどうかも、確かめていません。</p>
+            <p>打刻できるのは、その1台だけです。外回りの人が自分のスマホで押すことや、2つの店の記録を合わせることはできません。記録もその端末の中だけにあるので、ときどき［帳面を書き出す］で、外に残しておいてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>夜勤で日をまたいでも、正しく数えますか？</dt><dd>数えます。退勤が次の日でも、出勤した日の1つの勤務になります。</dd>
+                <dt>時給が途中で上がった時は、どうしますか？</dt><dd>新しい時給に「いつから」の日を付けて足します。それより前の勤務は、前の時給のままです。</dd>
+                <dt>iPadを買いかえたら、記録は移せますか？</dt><dd>移せます。［帳面を書き出す］で作ったファイルを、新しい端末で読みこみます。新しい端末にあった帳面とは入れかわります。</dd>
+                <dt>Excelで開けますか？</dt><dd>開けます。集計と勤務の一覧を、CSVで書き出せます。</dd>
+                <dt>タイムカードアプリ「でたいり」は無料ですか？</dt><dd>有料です。700円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>でたいりはAndroidでも使えますか？</dt><dd>使えます。Google Playで700円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。</dd>
+            </dl>
+            <p>自分の札を1枚作って、出勤から退勤まで1日押してみてください。月末の電卓が、少しひまになります🕘</p>
+            <div class="guide-notes">でたいりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Detairi turns one iPad or iPhone in your shop into everyone&#x27;s time card. Missed clock-outs are flagged, and edits leave a record. Pay is an estimate that includes Japan&#x27;s overtime and late-night rates. I haven&#x27;t confirmed whether the records meet the legal requirements for attendance. Staff can&#x27;t clock in from their own phones. It&#x27;s a one-time 700 yen purchase with no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Detairi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Replace paper time cards with one device</h2>
+            <p>It&#x27;s the end of the month. You lay out the paper time cards and reach for the calculator. 8:58 to 17:32, minus 45. By the third person, you&#x27;ve lost track of what you were adding.</p>
+            <p>Detairi turns one iPad or iPhone beside the till into a time card for everyone, and does the adding up. It&#x27;s 700 yen once, and the price doesn&#x27;t change as you hire.</p>
+            <h2>Staff tap their card, then Clock In or Clock Out</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fd/72/b8/fd72b884-8572-94fb-55c2-ac200464f2f7/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Detairi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220955" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.timeclock" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>The screen shows a card for each person. Tap yours and only the buttons that make sense appear: while you&#x27;re working, that&#x27;s Start Break and Clock Out. Tapped the wrong one? You have 10 seconds to undo.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-card-app/1.webp" width="440" height="956" alt="Start Break and Clock Out for someone who is working" loading="lazy"></div>
+            <p>If you&#x27;re worried about people clocking in for each other, give each person a 4-digit PIN. You can also lock the records, summary and settings with a manager PIN.</p>
+            <h2>Missed clock-outs are flagged so you can fix them</h2>
+            <p>If someone hasn&#x27;t clocked out 16 hours after starting, their card and the record are marked. The app never fills in a time by itself. Ask the person and correct it, and the original time stays on record along with when it was changed.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-card-app/4.webp" width="440" height="956" alt="Correcting a shift, with the edit history below" loading="lazy"></div>
+            <h2>Get monthly hours, estimated pay and a PDF timesheet</h2>
+            <p>Summary shows each person&#x27;s hours and estimated pay. Extra pay for overtime, late nights and legal holidays follows Japan&#x27;s labor law, counted to the minute, in yen only. Close the month on its last day or any day from the 1st to the 28th.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-card-app/2.webp" width="440" height="956" alt="Hours and estimated pay for each person" loading="lazy"></div>
+            <p>You can also make an A4 PDF timesheet for each person, with a space to sign.</p>
+            <h2>Pay is an estimate, and staff can&#x27;t clock in from their own phones</h2>
+            <p>It can&#x27;t handle rules particular to your workplace, such as variable working hours or a fixed monthly amount for overtime, and it doesn&#x27;t take off tax. Always check against your own rules before paying anyone. I also haven&#x27;t confirmed whether these records meet the legal requirements for keeping attendance.</p>
+            <p>Only that one device can clock people in, and two shops can&#x27;t share a record. Everything is stored on that device, so use Export Ledger now and then to keep a copy elsewhere.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it handle overnight shifts?</dt><dd>Yes. Even if someone clocks out the next day, it counts as one shift on the day they started.</dd>
+                <dt>What if someone gets a raise mid-month?</dt><dd>Add the new wage with a start date. Shifts before that date keep the old one.</dd>
+                <dt>Can I move the records to a new iPad?</dt><dd>Yes. Export the ledger and import it on the new device. It replaces any ledger already there.</dd>
+                <dt>Can I open the records in Excel?</dt><dd>Yes. Export the summary and the shift list as CSV.</dd>
+                <dt>Is Detairi free?</dt><dd>No. It&#x27;s a one-time purchase of 700 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 700 yen in Japan. This article describes the iPhone version, so some screens and features may differ.</dd>
+            </dl>
+            <p>Make one card for yourself and try it for a day. Your calculator may find itself with less to do 🕘</p>
+            <div class="guide-notes">Features of Detairi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

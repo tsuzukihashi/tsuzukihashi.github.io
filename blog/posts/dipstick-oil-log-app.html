@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/dipstick-oil-log-app.json から作る。直すのは JSON のほう -->
+    <title>エンジンオイルの点検と交換を記録するアプリ「Dipmark」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="エンジンオイルの点検と交換を記録するアプリ「Dipmark」。オイルゲージの油の位置を絵に写すと、足す時期かどうかが分かります。車とはつながりません。500円の買い切り。">
+    <meta name="title-en" content="Engine Oil Level and Oil Change Log App: Dipmark - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Dipmark is an engine oil level and oil change log app. Match your dipstick on screen, log top-ups and see when a change is due. It doesn&#x27;t connect to your car. 500 yen once, for iPhone and iPad.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/dipstick-oil-log-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="エンジンオイルの点検と交換を記録するアプリ「Dipmark」">
+    <meta property="og:description" content="エンジンオイルの点検と交換を記録するアプリ「Dipmark」。オイルゲージの油の位置を絵に写すと、足す時期かどうかが分かります。車とはつながりません。500円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/dipstick-oil-log-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/dipstick-oil-log-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/dipstick-oil-log-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "エンジンオイルの点検と交換を記録するアプリ「Dipmark」",
+      "description": "エンジンオイルの点検と交換を記録するアプリ「Dipmark」。オイルゲージの油の位置を絵に写すと、足す時期かどうかが分かります。車とはつながりません。500円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/dipstick-oil-log-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/dipstick-oil-log-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Dipmark",
+          "url": "https://apps.apple.com/jp/app/id6850128928",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Dipmark",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6850128928",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "電気自動車やハイブリッド車でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "電気自動車にはエンジンオイルがありません。ハイブリッド車はエンジンがあるので使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "オイルゲージの無い車でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "向いていません。ゲージの無い車は、車の画面で油量を見る形なので、説明書を確かめてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "交換の時期に通知は届きますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "通知は届きません。アプリを開くと、残りの距離か日数が出ています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。端末の中だけに残ります。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "エンジンオイルの点検アプリ「Dipmark」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DipmarkはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "エンジンオイルの点検と交換を記録するアプリ「Dipmark」",
+          "item": "https://tsuzukit.com/blog/posts/dipstick-oil-log-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">エンジンオイルの点検と交換を記録するアプリ「Dipmark」</span><span class="i18n-en">Engine Oil Level and Oil Change Log App: Dipmark</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/dipstick-oil-log-app.webp" width="1200" height="800" alt="大きな黄色いオイルの容器を持つキャラクター" data-en-alt="The character holding a big yellow oil can" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Dipmarkは、車のエンジンオイルの点検を記録するアプリです。オイルゲージを引き抜いて、油が付いていた位置を画面の絵に合わせると、上限の印までの量と、足す時期かどうかが分かります。継ぎ足しと交換も記録でき、減り方と次の交換の目安が出ます。車とはつながりません。赤い警告灯がついた時は、すぐ安全な所に止めてください。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Dipmarkの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>エンジンオイルの点検方法と、オイルゲージの見方</h2>
+            <p>ボンネットを開けて、細長い棒を引き抜く。先が黒くぬれている。うん、オイルだ。と、そこで点検が終わってしまうことがあります。</p>
+            <p>その棒が、オイルゲージです。先のほうに上限と下限の印が2つあり、油がその間にあれば大丈夫。下限に近いか、下回っていたら、継ぎ足す合図です。上限を超えていたら入れすぎです。印の形は、線、穴、LとFの文字など、車によって違います。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/dipstick-oil-log-app/4.webp" width="440" height="956" alt="印の読み方の案内の画面" loading="lazy"></div>
+            <p>点検は、平らな所に止めてエンジンを切り、数分待ってから。走ったあとは、まわりの金属が熱いので、さわらないように。ゲージを抜いて布でふき、奥まで差し、もう一度抜いて、油が付いた所を見ます。ゲージの場所、待つ時間、温めてから見るかどうかは車で違うので、取扱説明書に合わせてください。</p>
+            <h2>エンジンオイルの点検を、油の位置で記録する</h2>
+            <p>Dipmarkは、見たゲージをそのまま写すアプリです。はじめに、前回のオイル交換を記録しておきましょう。走行距離は前の記録より小さくできないので、点検を先に入れると、あとから足せません。点検の時は、画面の棒の油を同じ位置まで指で動かします。上限の印まであとどれくらいか、足したほうがいいかが出るので、走行距離を入れて保存してください。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/96/f6/c1/96f6c1a9-db79-ebab-5971-c010e15548a6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Dipmark</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850128928" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/dipstick-oil-log-app/0.webp" width="440" height="956" alt="ゲージの油の位置を合わせる画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/dipstick-oil-log-app/1.webp" width="440" height="956" alt="継ぎ足す時期が近い画面" loading="lazy"></div>
+            <p>油が下限より下なら、走る前に足します。入れるのはゲージの穴ではなく、エンジンの上にあるオイルのふたの所です。少しずつ足しては、ゲージで確かめましょう。上限を超えていたら、そのまま走らず、整備工場に相談してください。入れすぎも、エンジンにはよくありません。足した量はアプリに残せます。必要な量は、2本の印の間を1リットルとして計算するので、説明書の量が違う時は、設定で車を選んで直してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/dipstick-oil-log-app/3.webp" width="440" height="956" alt="継ぎ足した量を記録する画面" loading="lazy"></div>
+            <h2>エンジンオイルの交換記録と、減り方が分かる</h2>
+            <p>点検を何回か残すと、油面がグラフになり、1,000キロあたりどれくらい減るかも出ます。この数字は全部の記録の平均です。急に減り始めた時は、「なんとなく」ではなく、グラフと履歴を整備士さんに見せられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/dipstick-oil-log-app/2.webp" width="440" height="956" alt="油面の変化のグラフと履歴の画面" loading="lazy"></div>
+            <p>オイル交換の間隔は、距離と期間で決めます。最初は1万キロまたは6か月なので、説明書に合わせて直してください。前回の交換を記録しておくと、あと何キロか何日か、早いほうが出ます。記録は車ごとに分かれます。</p>
+            <h2>警告灯がついたら、記録より先に車を止める</h2>
+            <p>赤い油圧の警告灯がついたら、走り続けず、安全な所に止めてエンジンを切り、販売店やロードサービスに連絡してください。アプリは車とつながらず、色は自分で入れた位置からの目安です。エンジンの故障は見つけられません。</p>
+            <p>走ったすぐあとのエンジンは熱いので、やけどに気をつけてください。オイルの種類は、必ず説明書に書いてある物を。下に油のしみがある、減り方が速い、白く濁っている。そんな時は整備工場で見てもらいましょう。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>電気自動車やハイブリッド車でも使えますか？</dt><dd>電気自動車にはエンジンオイルがありません。ハイブリッド車はエンジンがあるので使えます。</dd>
+                <dt>オイルゲージの無い車でも使えますか？</dt><dd>向いていません。ゲージの無い車は、車の画面で油量を見る形なので、説明書を確かめてください。</dd>
+                <dt>交換の時期に通知は届きますか？</dt><dd>通知は届きません。アプリを開くと、残りの距離か日数が出ています。</dd>
+                <dt>記録はどこかへ送られますか？</dt><dd>送られません。端末の中だけに残ります。登録も要りません。</dd>
+                <dt>エンジンオイルの点検アプリ「Dipmark」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>DipmarkはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次の休みの日、エンジンが冷めている時に、ゲージを見て、絵に写してみてください。2回目からは、くらべる相手ができます🚗</p>
+            <div class="guide-notes">Dipmarkの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Dipmark (Dipmark: Oil Level Log on the English App Store) is an engine oil level app built around the dipstick. Drag the mark on screen to match yours to see how far below MAX you are and whether to top up. It also tracks oil use and when a change is due. It doesn&#x27;t connect to your car. If the red oil light comes on, stop safely and turn the engine off. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Dipmark.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to check your engine oil level with a dipstick</h2>
+            <p>You open the hood and pull out the long metal stick. The end is dark and wet. Yes, that&#x27;s oil all right. And that&#x27;s where a lot of oil checks end.</p>
+            <p>That stick is the dipstick. Near the end are two marks for MAX and MIN, and the oil level should sit between them. Close to MIN or below it, it&#x27;s time to add oil. Above MAX, there&#x27;s too much. The marks might be lines, holes or letters, depending on the car.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/dipstick-oil-log-app/4.webp" width="440" height="956" alt="Reading the marks" loading="lazy"></div>
+            <p>Park on level ground, turn the engine off and wait a few minutes. The metal around it stays hot after a drive, so don&#x27;t touch it. Pull the dipstick out, wipe it with a cloth, push it all the way in, pull it out again and see where the oil stops. Where it is, how long to wait and whether the engine should be warm depend on the car, so follow your manual.</p>
+            <h2>Drag the mark and save the check</h2>
+            <p>Dipmark copies what you saw. Log your last oil change first: mileage can&#x27;t go lower than your latest entry, so you can&#x27;t add it after a newer check. Then, at each check, drag the oil on the drawn dipstick to the same spot. You see how far it is below the MAX mark and whether to add some. Enter the mileage and save.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/96/f6/c1/96f6c1a9-db79-ebab-5971-c010e15548a6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Dipmark</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850128928" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/dipstick-oil-log-app/0.webp" width="440" height="956" alt="Matching the dipstick" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/dipstick-oil-log-app/1.webp" width="440" height="956" alt="Getting low" loading="lazy"></div>
+            <p>If the oil is below MIN, add some before you drive. It goes in under the oil filler cap on top of the engine, not down the dipstick tube. Pour in a little at a time and check again. If it&#x27;s above MAX, don&#x27;t drive; call a garage, because too much oil is also bad for the engine. You can log how much you add. The app assumes 1 quart or 1 liter between the marks. If your manual says otherwise, change it under your car in Settings.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/dipstick-oil-log-app/3.webp" width="440" height="956" alt="Logging a top-up" loading="lazy"></div>
+            <h2>An oil change log that shows oil use too</h2>
+            <p>After a few checks, you get a chart and your average oil use per 1,000 miles or kilometers. If the level suddenly starts dropping faster, you can show your mechanic the chart and the log instead of describing a feeling.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/dipstick-oil-log-app/2.webp" width="440" height="956" alt="The history" loading="lazy"></div>
+            <p>Set your oil change interval by distance and time to match your manual; it starts at 5,000 miles or 6 months on US settings. Once your last change is logged, it shows the miles or days left, whichever comes first. Each car has its own log.</p>
+            <h2>If the warning light comes on, stop first</h2>
+            <p>If the red oil pressure light comes on, don&#x27;t keep driving. Stop somewhere safe, turn off the engine and call for help. The app doesn&#x27;t connect to your car, and its colors only reflect the mark you entered. It can&#x27;t detect an engine problem.</p>
+            <p>The engine is hot after a drive, so take care not to burn yourself. Use only the oil your manual lists. If there are spots under the car, the level drops quickly or the oil looks milky, have it checked.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it work for electric cars or hybrids?</dt><dd>Electric cars have no engine oil. Hybrids do have an engine, so yes.</dd>
+                <dt>What if my car has no dipstick?</dt><dd>It isn&#x27;t a good fit. Cars without one show the level on the dashboard, so check your manual.</dd>
+                <dt>Does it remind me to change the oil?</dt><dd>No. Open the app to see the miles or days left.</dd>
+                <dt>Is my data uploaded?</dt><dd>No. It stays on your device, with no account.</dd>
+                <dt>Is Dipmark free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>On your next day off, while the engine is cool, check the dipstick and copy it in. From the second check on, you&#x27;ll have something to compare it with 🚗</p>
+            <div class="guide-notes">Features of Dipmark were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

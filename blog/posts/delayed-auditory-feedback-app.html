@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/delayed-auditory-feedback-app.json から作る。直すのは JSON のほう -->
+    <title>DAF（遅延聴覚フィードバック）アプリ「レイトエコー」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="DAF（遅延聴覚フィードバック）のアプリ「レイトエコー」は、自分の声を50〜200ミリ秒遅らせてイヤホンに返します。診断や治療をするものではありません。1,000円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Delayed Auditory Feedback App: Late Echo for iPhone - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Late Echo is a delayed auditory feedback (DAF) app for iPhone and iPad. Hear your own voice through earphones, 50 to 200 ms late, as you read aloud. Doesn&#x27;t diagnose or treat anything. 1,000 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/delayed-auditory-feedback-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="DAF（遅延聴覚フィードバック）アプリ「レイトエコー」">
+    <meta property="og:description" content="DAF（遅延聴覚フィードバック）のアプリ「レイトエコー」は、自分の声を50〜200ミリ秒遅らせてイヤホンに返します。診断や治療をするものではありません。1,000円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/delayed-auditory-feedback-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/delayed-auditory-feedback-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/delayed-auditory-feedback-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "DAF（遅延聴覚フィードバック）アプリ「レイトエコー」",
+      "description": "DAF（遅延聴覚フィードバック）のアプリ「レイトエコー」は、自分の声を50〜200ミリ秒遅らせてイヤホンに返します。診断や治療をするものではありません。1,000円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/delayed-auditory-feedback-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/delayed-auditory-feedback-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "レイトエコー",
+          "url": "https://apps.apple.com/jp/app/id6846434363",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "レイトエコー",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6846434363",
+      "offers": {
+        "@type": "Offer",
+        "price": "1000",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "電話の時にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "通話中の声を遅らせることはできません。アプリを開いて、文章を読む時に使います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "イヤホンは要りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "用意してください。スピーカーは「それでもスピーカーで使う」を選んだ時だけ使えます。音量は、自分でごく小さくしてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "自分の文章を読んでもよいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "もちろんです。本でも手紙でも、手元に置いて声に出してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットがなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。アカウント登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DAFのアプリ「レイトエコー」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。1,000円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "レイトエコーはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "DAF（遅延聴覚フィードバック）アプリ「レイトエコー」",
+          "item": "https://tsuzukit.com/blog/posts/delayed-auditory-feedback-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">DAF（遅延聴覚フィードバック）アプリ「レイトエコー」</span><span class="i18n-en">Delayed Auditory Feedback App: Late Echo for iPhone</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/delayed-auditory-feedback-app.webp" width="1200" height="800" alt="ヘッドホンをつけてマイクを持つキャラクター" data-en-alt="The character in headphones holding a microphone" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>レイトエコーは、話した声を少し遅らせてイヤホンに返す、DAF（遅延聴覚フィードバック）のアプリです。遅れは50から200ミリ秒まで、10ミリ秒ずつ選べます。読む文章が24本あり、録音も聞き返せます。医療機器ではなく、診断や治療はしません。話し方で気になることがある時は、言語聴覚士や医師に相談してください。1,000円の買い切り、広告なし。iOS 26.1以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。レイトエコーの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>DAFは、自分の声を少し遅らせてイヤホンで聞くしくみ</h2>
+            <p>山に向かって「ヤッホー」と言うと、少しあとで返ってきます。あれのもっと短いものを、イヤホンの中で起こすのがDAFです。日本語では、遅延聴覚フィードバックといいます。</p>
+            <p>レイトエコーは、そのDAFをiPhoneとイヤホンで使えるようにしたアプリです。イヤホンをつけて、大きなボタンを押したら、好きな文章を声に出して読みます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b9/f9/eb/b9f9ebf7-c37c-f9d6-078d-26d79b689851/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">レイトエコー</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6846434363" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/delayed-auditory-feedback-app/1.webp" width="440" height="956" alt="大きなボタンを押して文章を読む画面" loading="lazy"></div>
+            <p>はじめに、マイクの許可を聞かれます。声は端末の中だけで処理して、どこにも送りません。</p>
+            <h2>遅れは50から200ミリ秒。イヤホンの遅れも出る</h2>
+            <p>1ミリ秒は、1秒の1000分の1です。遅れは50から200まで、10ずつ変えられます。声を聞きながら動かせるので、違いをその場で確かめられます。声の高さも、少し上げ下げできます。</p>
+            <p>Bluetoothのイヤホンは、つないだだけで少し遅れます。レイトエコーは、その遅れの目安を画面に出して、設定した数字から差し引きます。目安なので、ぴったりとは限りません。イヤホンの遅れが設定より長い時は、それより短くはできず、画面でそう知らせます。有線のほうが安定します。声を拾うのはiPhoneのマイクなので、近くに置いて読んでください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/delayed-auditory-feedback-app/2.webp" width="440" height="956" alt="イヤホンの遅れの目安が出る画面" loading="lazy"></div>
+            <p>スピーカーは、はじめは使えないようになっています。出した声をマイクがまた拾って、キーンと鳴ることがあるからです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/delayed-auditory-feedback-app/4.webp" width="440" height="956" alt="イヤホンをつなぐよう知らせる画面" loading="lazy"></div>
+            <h2>読む文章は24本。録音して聞き返せる</h2>
+            <p>何を読むか、自分で考えなくても始められます。読む文章が、日本語、英語、韓国語、中国語で6本ずつ入っています。数行のものから長めのものまであるので、好きなものを自分のペースで読んでください。</p>
+            <p>練習は、遅れをつけない、そのままの声で録音されます。日付、長さ、その時の設定と、今週の合計も見られます。録音したくない時は「自分の声を録音する」を切ってください。5秒より短い練習は残らず、消す時は確認が出ません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/delayed-auditory-feedback-app/3.webp" width="440" height="956" alt="録音と今週の合計が並ぶ画面" loading="lazy"></div>
+            <h2>医療機器ではない。音量に注意、運転中は使わない</h2>
+            <p>レイトエコーは練習の道具です。診断や治療はせず、効果も約束しません。聞こえ方や感じ方は人によって違います。話し方に不安がある時は、言語聴覚士や医師に相談してください。</p>
+            <p>音量は無理のない大きさで。気分が悪くなったら、すぐに止めてください。運転中は使わないでください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>電話の時にも使えますか？</dt><dd>通話中の声を遅らせることはできません。アプリを開いて、文章を読む時に使います。</dd>
+                <dt>イヤホンは要りますか？</dt><dd>用意してください。スピーカーは「それでもスピーカーで使う」を選んだ時だけ使えます。音量は、自分でごく小さくしてください。</dd>
+                <dt>自分の文章を読んでもよいですか？</dt><dd>もちろんです。本でも手紙でも、手元に置いて声に出してください。</dd>
+                <dt>ネットがなくても使えますか？</dt><dd>使えます。アカウント登録も要りません。</dd>
+                <dt>DAFのアプリ「レイトエコー」は無料ですか？</dt><dd>有料です。1,000円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>レイトエコーはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずはイヤホンをつけて、短い文章を1本。急がなくて大丈夫です🎧</p>
+            <div class="guide-notes">レイトエコーの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Late Echo (Late Echo: Delayed Feedback on the App Store) is a delayed auditory feedback app, or DAF app. It plays your own voice back through earphones 50 to 200 milliseconds late. It has 24 texts to read aloud, and records you. It isn&#x27;t a medical device and doesn&#x27;t diagnose or treat anything; for concerns about your speech, see a speech therapist or doctor. It&#x27;s a one-time 1,000 yen purchase with no ads, for iPhone and iPad on iOS 26.1 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Late Echo.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>DAF: hear your own voice in your earphones, a moment later</h2>
+            <p>Shout across a valley and your voice comes back a little later. Delayed auditory feedback, or DAF, does something like that inside your earphones, only much faster.</p>
+            <p>Late Echo brings it to an iPhone and a pair of earphones. Put them on, press the big button and read a text you like aloud.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b9/f9/eb/b9f9ebf7-c37c-f9d6-078d-26d79b689851/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Late Echo</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6846434363" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/delayed-auditory-feedback-app/1.webp" width="440" height="956" alt="Reading aloud" loading="lazy"></div>
+            <p>It asks to use the microphone first. Your voice is handled on your device and never sent anywhere.</p>
+            <h2>Set 50 to 200 ms, and see your earphones&#x27; own delay</h2>
+            <p>A millisecond is a thousandth of a second. Move the delay from 50 to 200 in steps of 10, even while you&#x27;re speaking, and hear the difference. You can also raise or lower the pitch a little.</p>
+            <p>Bluetooth earphones are a little late all by themselves. Late Echo shows an estimate of that and subtracts it from your setting. If the earphones&#x27; own delay is longer than your setting, it can&#x27;t go any shorter, and the app tells you so. Wired earphones are steadier. The iPhone&#x27;s microphone is the one listening, so keep it close.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/delayed-auditory-feedback-app/2.webp" width="440" height="956" alt="The estimated delay" loading="lazy"></div>
+            <p>The speaker is off by default, because the microphone can pick the sound up again and squeal.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/delayed-auditory-feedback-app/4.webp" width="440" height="956" alt="A reminder to plug in" loading="lazy"></div>
+            <h2>24 texts to read, and recordings to play back</h2>
+            <p>You don&#x27;t have to think of something to say. There are six texts each in English, Japanese, Korean and Chinese, from a few lines to a longer paragraph. Pick one you like and take it at your own pace.</p>
+            <p>Sessions are recorded in your natural voice, without the delay. You see the date, length and settings of each one, and this week&#x27;s total. Turn off Record my voice if you&#x27;d rather not be recorded. Sessions under five seconds aren&#x27;t kept, and deleting one doesn&#x27;t ask twice.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/delayed-auditory-feedback-app/3.webp" width="440" height="956" alt="Your recordings" loading="lazy"></div>
+            <h2>Not a medical device; mind the volume, and never while driving</h2>
+            <p>Late Echo is a practice tool. It doesn&#x27;t diagnose, treat or promise results, and people respond to it differently. If you have concerns about your speech, talk to a speech-language pathologist or a doctor.</p>
+            <p>Keep the volume comfortable, and stop if it makes you feel unwell. Don&#x27;t use it while driving.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it work during phone calls?</dt><dd>No, it can&#x27;t delay your voice during a call. It&#x27;s for reading aloud with the app open.</dd>
+                <dt>Do I need earphones?</dt><dd>Yes, please use them. The speaker works only if you tap Use the speaker anyway. Turn the volume very low yourself.</dd>
+                <dt>Can I read something of my own?</dt><dd>Of course. Read from a book or a letter in front of you.</dd>
+                <dt>Does it work offline?</dt><dd>Yes, and there&#x27;s no account.</dd>
+                <dt>Is Late Echo free?</dt><dd>No. It&#x27;s a one-time purchase of 1,000 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Put on your earphones and read one short text. There&#x27;s no hurry 🎧</p>
+            <div class="guide-notes">Features of Late Echo were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/composition-camera-app.json から作る。直すのは JSON のほう -->
+    <title>構図カメラアプリ「ずぼし」矢印で主役の置き場所が分かる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="構図カメラアプリ「ずぼし」は、主役をどちらへ動かせばいいかを矢印で教えます。三分割や黄金比など12種類の線、撮った写真の点数と切り取り案も。色の加工や美肌はありません。300円の買い切り、広告なし。">
+    <meta name="title-en" content="Zuboshi: A Composition Camera App with Arrow Guides - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Zuboshi is a composition camera app. Arrows show which way to move your subject, with 12 guides such as rule of thirds and golden ratio, then a score and crop ideas. No filters or retouching. 300 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/composition-camera-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="構図カメラアプリ「ずぼし」矢印で主役の置き場所が分かる">
+    <meta property="og:description" content="構図カメラアプリ「ずぼし」は、主役をどちらへ動かせばいいかを矢印で教えます。三分割や黄金比など12種類の線、撮った写真の点数と切り取り案も。色の加工や美肌はありません。300円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/composition-camera-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/composition-camera-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/composition-camera-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "構図カメラアプリ「ずぼし」矢印で主役の置き場所が分かる",
+      "description": "構図カメラアプリ「ずぼし」は、主役をどちらへ動かせばいいかを矢印で教えます。三分割や黄金比など12種類の線、撮った写真の点数と切り取り案も。色の加工や美肌はありません。300円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/composition-camera-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/composition-camera-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ずぼし",
+          "url": "https://apps.apple.com/jp/app/id6835220234",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ずぼし",
+      "operatingSystem": "iOS",
+      "applicationCategory": "PhotographyApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220234",
+      "offers": {
+        "@type": "Offer",
+        "price": "300",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "料理や花の写真にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。人がいない時は、画面の中で目立つ物を主役として見ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "構図の線は、写真に写りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "写りません。撮る時の画面に出るだけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "正方形や4:5に切り取れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "切り取れます。元の比のほか、1:1、4:5、3:4、2:3、16:9から選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "写真はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。調べるのは端末の中だけで、通信もしません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "構図カメラアプリ「ずぼし」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ずぼしはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで300円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "構図カメラアプリ「ずぼし」矢印で主役の置き場所が分かる",
+          "item": "https://tsuzukit.com/blog/posts/composition-camera-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">構図カメラアプリ「ずぼし」矢印で主役の置き場所が分かる</span><span class="i18n-en">Zuboshi: A Composition Camera App with Arrow Guides</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/composition-camera-app.webp" width="1200" height="800" alt="額縁を持つキャラクター" data-en-alt="The character holding a picture frame" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ずぼしは、写真の構図を教えてくれるカメラアプリです。人や顔、目立つ物を見つけて、よい位置へ動かす向きを矢印で出します。撮ったあとは点数と切り取りの案が出て、前に撮った写真も1枚ずつ見られます。点数は主役の位置だけで決まります。色の加工はできません。300円の買い切り、広告なし。iOS 26.0以降、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ずぼしの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>構図とは、主役を写真のどこに置くかのこと</h2>
+            <p>夕焼けの海で、友だちを撮りました。まん中に、直立で。後ろの海はすばらしいのに、なぜか証明写真に見えます。</p>
+            <p>主役を少し横へずらすだけで、同じ景色が広く見えることがあります。ずぼしは、その「少し横」がどちらへどれくらいなのかを、撮る時に教えるカメラです。</p>
+            <h2>主役を矢印の先へ。構図の線は三分割など12種類</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a9/4a/55/a94a5576-d429-2daf-6c91-63bb5d0670f1/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ずぼし</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220234" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.compositioncamera" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>カメラを向けると、顔や人、目立つ物を見つけて、主役を動かしたい向きを矢印で出します。カメラは、矢印と反対のほうへ振ってください。ぴったり重なると「ずぼし！」。水平になった時は、振動と線の色で分かります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/composition-camera-app/1.webp" width="440" height="956" alt="主役が線に重なって「ずぼし！」と出た画面" loading="lazy"></div>
+            <p>画面に出る線は、三分割、四分割、黄金比、黄金螺旋、対角線、三角、日の丸、放射、シンメトリーと、人物用の目の高さの線が3つ。迷ったら、縦横を3つに分ける「三分割」から始めてください。ほかは、慣れてからで大丈夫です。</p>
+            <h2>撮ったあとは点数と、切り取りの案で見直す</h2>
+            <p>撮った写真に主役が見つかると、置いた位置の点数が0から100で出て、近い構図も分かります。79点の写真に、この範囲だけ残すと100点、という案が付くこともあります。切り取ったものは別の写真として保存されるので、元の写真はそのままです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/composition-camera-app/3.webp" width="440" height="956" alt="切り取ったあとの点数が出た画面" loading="lazy"></div>
+            <p>写真アプリにある前の写真も、1枚ずつ選んで見られます。撮り続けると、「主役がいつも右にずれている」のようなクセも出ます。次に撮る時、どちらに気をつければいいかが分かります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/composition-camera-app/4.webp" width="440" height="956" alt="得意な構図と、ずれるクセが出た画面" loading="lazy"></div>
+            <h2>点数は目安。明るさや表情までは見ていません</h2>
+            <p>点数を決めているのは、主役の位置です。光のきれいさや、笑った顔のよさは分かりません。だから、点が低くても好きな写真は、そのまま残してください。</p>
+            <p>明るさや色を変える加工、美肌、動画の撮影はありません。主役が小さかったり、似た物がたくさん並んでいたりすると、ちがう物を主役だと思うこともあります。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>料理や花の写真にも使えますか？</dt><dd>使えます。人がいない時は、画面の中で目立つ物を主役として見ます。</dd>
+                <dt>構図の線は、写真に写りますか？</dt><dd>写りません。撮る時の画面に出るだけです。</dd>
+                <dt>正方形や4:5に切り取れますか？</dt><dd>切り取れます。元の比のほか、1:1、4:5、3:4、2:3、16:9から選べます。</dd>
+                <dt>写真はどこかに送られますか？</dt><dd>送りません。調べるのは端末の中だけで、通信もしません。</dd>
+                <dt>構図カメラアプリ「ずぼし」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ずぼしはAndroidでも使えますか？</dt><dd>使えます。Google Playで300円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>机の上のマグカップを、三分割の線に重ねて撮ってみてください。いつものカップが、少し喫茶店になります☕</p>
+            <div class="guide-notes">ずぼしの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Zuboshi is a camera app that teaches composition. It finds a person, a face or whatever stands out, and an arrow shows which way to move it. Then you get a score and crop ideas, and you can check photos you already have. The score only looks at where your subject sits. There are no filters. It&#x27;s a one-time 300 yen purchase with no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Zuboshi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Composition is about where you put the subject</h2>
+            <p>You photograph a friend by the sea at sunset. Right in the middle, standing straight. The view is gorgeous, and somehow it looks like a passport photo.</p>
+            <p>Moving the subject a little to one side can make the same view feel wider. Zuboshi tells you which side, and how far, while you&#x27;re taking the picture.</p>
+            <h2>Move your subject along the arrow, with 12 guides</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a9/4a/55/a94a5576-d429-2daf-6c91-63bb5d0670f1/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Zuboshi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220234" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.compositioncamera" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Point the camera and it finds a face, a person or whatever stands out, then an arrow shows where that subject should go. Turn the camera the opposite way, and when it lines up you&#x27;ll see &quot;Bullseye!&quot; A vibration and a color change tell you when the camera is level.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/composition-camera-app/1.webp" width="440" height="956" alt="The subject lined up with the guide" loading="lazy"></div>
+            <p>The guides are thirds, quarters, golden ratio, golden spiral, diagonal, triangle, center, radial and symmetry, plus three eye-level lines for portraits. If you&#x27;re not sure, start with thirds, which splits the picture into three each way. The rest can wait.</p>
+            <h2>Then check the score and the crop ideas</h2>
+            <p>If it finds a subject in your shot, you get a score from 0 to 100 for where it sits, and the closest guides. A photo that scored 79 might come with a crop that scores 100. The crop is saved as a new photo, so the original stays as it was.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/composition-camera-app/3.webp" width="440" height="956" alt="The score after cropping" loading="lazy"></div>
+            <p>You can also check older photos, one at a time. Keep shooting and it shows your habits, such as always placing the subject too far right. So you know what to watch for next time.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/composition-camera-app/4.webp" width="440" height="956" alt="Your best guide and the way you tend to miss" loading="lazy"></div>
+            <h2>The score is a guide and doesn&#x27;t judge light or expressions</h2>
+            <p>The score comes from where the subject is. It can&#x27;t see beautiful light or a great smile. If you love a low-scoring photo, keep it.</p>
+            <p>There are no color edits, retouching or video. If the subject is small or there are many similar things, it may pick the wrong one.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it work for food and flowers?</dt><dd>Yes. When there&#x27;s no person, it looks for whatever stands out.</dd>
+                <dt>Do the guide lines appear in the photo?</dt><dd>No. They&#x27;re only on screen while you shoot.</dd>
+                <dt>Can I crop to a square or 4:5?</dt><dd>Yes. Choose the original ratio, 1:1, 4:5, 3:4, 2:3 or 16:9.</dd>
+                <dt>Are my photos uploaded?</dt><dd>No. Everything happens on the device, with no network use.</dd>
+                <dt>Is Zuboshi free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 300 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>Try lining up the mug on your desk with the rule of thirds. Same mug, slightly more of a café ☕</p>
+            <div class="guide-notes">Features of Zuboshi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

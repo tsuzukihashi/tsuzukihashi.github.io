@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/drone-logbook-app.json から作る。直すのは JSON のほう -->
+    <title>ドローンの飛行日誌アプリ「とびにっし」様式1〜3のPDF - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ドローンの飛行日誌アプリ「とびにっし」は、離陸と着陸のボタンで時刻が入り、国の様式1〜3の項目に合わせたPDFを出せます。国の公式アプリではなく、飛行計画の通報や申請はできません。500円の買い切り、広告なし。">
+    <meta name="title-en" content="Drone Logbook App for Flying in Japan: Tobinisshi - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Tobinisshi is a drone logbook app for iPhone and iPad, built around Japan&#x27;s official flight log forms. Tap for takeoff and landing, then export PDFs. No flight plan or permit filing. Not a government app. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/drone-logbook-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ドローンの飛行日誌アプリ「とびにっし」様式1〜3のPDF">
+    <meta property="og:description" content="ドローンの飛行日誌アプリ「とびにっし」は、離陸と着陸のボタンで時刻が入り、国の様式1〜3の項目に合わせたPDFを出せます。国の公式アプリではなく、飛行計画の通報や申請はできません。500円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/drone-logbook-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/drone-logbook-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/drone-logbook-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ドローンの飛行日誌アプリ「とびにっし」様式1〜3のPDF",
+      "description": "ドローンの飛行日誌アプリ「とびにっし」は、離陸と着陸のボタンで時刻が入り、国の様式1〜3の項目に合わせたPDFを出せます。国の公式アプリではなく、飛行計画の通報や申請はできません。500円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/drone-logbook-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/drone-logbook-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "とびにっし",
+          "url": "https://apps.apple.com/jp/app/id6843187767",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "とびにっし",
+      "operatingSystem": "iOS",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://apps.apple.com/jp/app/id6843187767",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "紙でなく、アプリの飛行日誌でもいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "令和4年12月の取扱要領では、様式の内容がそろっていれば電子の記録でもよいとされています。飛ばす時に見せられるように持ち歩き、最新の案内も確かめてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電波のない山の中でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "記録はできます。地図と住所の表示には通信が要るので、場所は手で入れるか、前に使った場所から選んでください。いまの位置は、住所のかわりに緯度経度で入ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Excelの飛行日誌を取りこめますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "取りこめません。読みこめるのは、このアプリで書き出した控えのファイルだけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "機体から自動で飛行データを読みますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "読みません。機体やメーカーのアプリとはつながっていません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ドローンの飛行日誌アプリ「とびにっし」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "とびにっしはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ドローンの飛行日誌アプリ「とびにっし」様式1〜3のPDF",
+          "item": "https://tsuzukit.com/blog/posts/drone-logbook-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ドローンの飛行日誌アプリ「とびにっし」様式1〜3のPDF</span><span class="i18n-en">Drone Logbook App for Flying in Japan: Tobinisshi</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/drone-logbook-app.webp" width="1200" height="800" alt="ドローンを持つキャラクター" data-en-alt="The character holding a drone" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>とびにっしは、ドローンの飛行記録（様式1）、日常点検（様式2）、点検整備（様式3）をつけるアプリです。離陸と着陸のボタンで時刻が入り、飛行時間も足されます。国土交通省の様式の項目に合わせたPDFで出せます。国の公式アプリではなく、飛行計画の通報や許可の申請はできません。出した内容は最新の案内で確かめてください。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。とびにっしの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>離陸と着陸を押すだけで、飛行日誌に時刻が入る</h2>
+            <p>空撮が終わって、機体を片づける。さて飛行日誌。1回目の離陸は何時だったか。写真の時刻を見て、引き算をして、指を折って。空より紙のほうが、よほど難しい。</p>
+            <p>許可や承認の要る特定飛行をする時は、飛行日誌をつけることが義務です。とびにっしは、「離陸する」と「着陸した」を押すと時刻が入り、着陸のあとの画面で内容を確かめて保存します。飛行時間と、機体の総飛行時間は自動で足されます。押し忘れた時は、あとから記録もできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/drone-logbook-app/1.webp" width="440" height="956" alt="飛行中の時間と「着陸した」のボタン" loading="lazy"></div>
+            <p>操縦しながら画面を見るのは危ないので、押すのは飛ばす直前と、着陸して止まってからにしてください。</p>
+            <h2>場所、目的、特定飛行の形態は、選ぶだけ</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/11/ed/bf/11edbf51-eaac-fffe-329b-02f1e3bed7b0/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">とびにっし</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843187767" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>場所は、いまの位置、地図、前に使った場所から選べます。飛行の目的も一覧から。「特定飛行」は、人口集中地区の上や夜間など、原則として国の許可や承認が要る飛び方のことで、その形態も押して選びます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/drone-logbook-app/2.webp" width="440" height="956" alt="離陸と着陸の場所や目的を選ぶ画面" loading="lazy"></div>
+            <p>機体が複数あっても、分けて記録できます。不具合があった時は、その内容と対応も書いておけます。</p>
+            <h2>日常点検は様式の9項目。自分の項目も足せる</h2>
+            <p>飛ばす前の点検は、機体全般、プロペラ、フレームなど、様式の9項目に正常か異常かを付けます。自分で決めた項目も足せます。その日の点検がまだの時は、画面で分かります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/drone-logbook-app/3.webp" width="440" height="956" alt="日常点検の項目に正常と付ける画面" loading="lazy"></div>
+            <p>「すべて正常にする」というボタンもあります。便利ですが、押す前に機体のほうを見てください。プロペラのひびは、ボタンでは直りません。</p>
+            <p>部品の交換などは、点検整備の記録に内容、理由、場所、実施者を残せます。</p>
+            <h2>様式1〜3の項目でPDFを出す。申請や通報はできない</h2>
+            <p>機体と期間を選ぶと、A4横のPDFになります。元にしているのは、国土交通省の「無人航空機の飛行日誌の取扱要領」（令和4年12月1日制定）の様式です。飛行記録はCSVでも出せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/drone-logbook-app/4.webp" width="440" height="956" alt="飛行記録のPDF" loading="lazy"></div>
+            <p>とびにっしは国の公式アプリではありません。制度や様式は変わることがあるので、出したPDFと最新の案内を見くらべて使ってください。飛行計画の通報や、許可と承認の申請は、国の窓口でしてください。</p>
+            <p>記録は端末の中だけにあります。大事な記録なので、控えを書き出して別の場所にも置いてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>紙でなく、アプリの飛行日誌でもいいですか？</dt><dd>令和4年12月の取扱要領では、様式の内容がそろっていれば電子の記録でもよいとされています。飛ばす時に見せられるように持ち歩き、最新の案内も確かめてください。</dd>
+                <dt>電波のない山の中でも使えますか？</dt><dd>記録はできます。地図と住所の表示には通信が要るので、場所は手で入れるか、前に使った場所から選んでください。いまの位置は、住所のかわりに緯度経度で入ります。</dd>
+                <dt>Excelの飛行日誌を取りこめますか？</dt><dd>取りこめません。読みこめるのは、このアプリで書き出した控えのファイルだけです。</dd>
+                <dt>機体から自動で飛行データを読みますか？</dt><dd>読みません。機体やメーカーのアプリとはつながっていません。</dd>
+                <dt>ドローンの飛行日誌アプリ「とびにっし」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>とびにっしはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは機体と操縦者を登録して、次の飛行から。帰りの車では、景色のほうを思い出してください🚁</p>
+            <div class="guide-notes">とびにっしの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Tobinisshi keeps the three logs used for drones in Japan: flights, daily checks and maintenance. Takeoff and landing buttons record the time and add up flight hours. PDFs follow the transport ministry&#x27;s Forms 1 to 3, with built-in choices in Japanese. It isn&#x27;t an official app and can&#x27;t file flight plans or permits, so check the latest rules. It&#x27;s a one-time 500 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tobinisshi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Tap for takeoff and landing to log the times</h2>
+            <p>The shoot is done and the drone is packed. Now the logbook. When was that first takeoff? You check photo timestamps, subtract, and count on your fingers. The flying was the easy part.</p>
+            <p>In Japan, a flight log is required for &quot;specified flights,&quot; the kinds that need permission. In Tobinisshi you tap once for takeoff and once for landing, then check the details and save. Flight time and the aircraft&#x27;s total are added up for you, and you can enter a flight later if you forgot.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/drone-logbook-app/1.webp" width="440" height="956" alt="Time in the air and the landing button" loading="lazy"></div>
+            <p>Don&#x27;t look at your phone while you&#x27;re flying. Tap just before takeoff, and again once the drone has landed and stopped.</p>
+            <h2>Pick the place, purpose and type of flight</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/11/ed/bf/11edbf51-eaac-fffe-329b-02f1e3bed7b0/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tobinisshi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843187767" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Choose the place from your current location, a map or somewhere you&#x27;ve used before, and the purpose from a list. &quot;Specified flights&quot; are the kinds that generally need government permission or approval, such as flying over densely populated areas or at night, and you pick the type with a tap.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/drone-logbook-app/2.webp" width="440" height="956" alt="Choosing places and purpose" loading="lazy"></div>
+            <p>Several aircraft can be kept apart. If something went wrong, write down what happened and what you did.</p>
+            <h2>Daily checks: the form&#x27;s nine items plus your own</h2>
+            <p>Before flying, mark the nine items on the form, such as airframe, propellers and frame, as normal or not. You can add your own items too. The app shows when today&#x27;s check hasn&#x27;t been done.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/drone-logbook-app/3.webp" width="440" height="956" alt="Marking daily check items" loading="lazy"></div>
+            <p>There&#x27;s a button to mark everything normal. Handy, but look at the drone before you press it. A button can&#x27;t fix a cracked propeller.</p>
+            <p>Repairs and part changes go in the maintenance log with the reason, place and person.</p>
+            <h2>Export PDFs for Forms 1 to 3; it can&#x27;t file flight plans or permits</h2>
+            <p>Choose an aircraft and period to get an A4 landscape PDF, based on the transport ministry&#x27;s guidelines for drone flight logs from December 1, 2022. Built-in choices are in Japanese. Flight records can also be exported as CSV.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/drone-logbook-app/4.webp" width="440" height="956" alt="A flight record PDF" loading="lazy"></div>
+            <p>This isn&#x27;t a government app, and rules and forms change, so compare your PDF with the latest guidance. File flight plans and permit requests through the official system.</p>
+            <p>Records are kept only on your device. They matter, so export a backup and store it somewhere else.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can the log be digital instead of paper?</dt><dd>The December 2022 guidelines allow electronic records if they cover everything in the forms. Have the log with you when you fly, and check the latest guidance.</dd>
+                <dt>Does it work without a signal?</dt><dd>You can log flights. Maps and addresses need a connection, so type the place or pick an earlier one. Your current location is entered as coordinates.</dd>
+                <dt>Can I import an Excel logbook?</dt><dd>No. It can only import backup files exported from this app.</dd>
+                <dt>Does it read data from the drone?</dt><dd>No. It isn&#x27;t connected to any drone or manufacturer&#x27;s app.</dd>
+                <dt>Is Tobinisshi free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Add your aircraft and a pilot, then start with your next flight. On the way home, think about the view 🚁</p>
+            <div class="guide-notes">Features of Tobinisshi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

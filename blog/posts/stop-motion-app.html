@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/stop-motion-app.json から作る。直すのは JSON のほう -->
+    <title>コマ撮りアプリ「うごかし」iPhoneで1コマずつ動画に - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="コマ撮りアプリ「うごかし」は、前のコマを薄く重ねて見ながら1コマずつ撮り、動画にして保存できます。明るさを固定してちらつきを抑え、音も付けられます。500円の買い切り、広告もロゴの焼きこみもなし。">
+    <meta name="title-en" content="Ugokashi: A Stop Motion App for iPhone with Onion Skin - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Ugokashi is a stop motion app for iPhone. See the previous frame as you shoot, lock exposure to cut flicker, add sound and save a video. 500 yen once, no ads, no watermark.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/stop-motion-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="コマ撮りアプリ「うごかし」iPhoneで1コマずつ動画に">
+    <meta property="og:description" content="コマ撮りアプリ「うごかし」は、前のコマを薄く重ねて見ながら1コマずつ撮り、動画にして保存できます。明るさを固定してちらつきを抑え、音も付けられます。500円の買い切り、広告もロゴの焼きこみもなし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/stop-motion-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/stop-motion-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/stop-motion-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "コマ撮りアプリ「うごかし」iPhoneで1コマずつ動画に",
+      "description": "コマ撮りアプリ「うごかし」は、前のコマを薄く重ねて見ながら1コマずつ撮り、動画にして保存できます。明るさを固定してちらつきを抑え、音も付けられます。500円の買い切り、広告もロゴの焼きこみもなし。",
+      "image": "https://tsuzukit.com/assets/images/posts/stop-motion-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/stop-motion-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "うごかし",
+          "url": "https://apps.apple.com/jp/app/id6843027801",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "うごかし",
+      "operatingSystem": "iOS",
+      "applicationCategory": "PhotographyApplication",
+      "url": "https://apps.apple.com/jp/app/id6843027801",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "コマ撮りアプリ「うごかし」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も、動画に入る宣伝の文字もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "撮ったあとで速さを変えられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "変えられます。1秒に1〜30コマで選べます。同じ枚数なら、コマ数を増やすほど動きは速く、動画は短くなります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "撮ってある写真から作れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "作れます。写真Appから何百枚でもまとめて取りこめます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "三脚がなくても撮れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本の間にはさむなど、スマホが動かなければ撮れます。シャッターは音量ボタンでも切れますが、押した時にずれないように気をつけてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "iPhoneのミュージックの曲を付けられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "直接は選べません。「ファイル」に入れてある音声ファイルを使います。写真も音も端末の中だけで扱い、外へは送りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "うごかしはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "コマ撮りアプリ「うごかし」iPhoneで1コマずつ動画に",
+          "item": "https://tsuzukit.com/blog/posts/stop-motion-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">コマ撮りアプリ「うごかし」iPhoneで1コマずつ動画に</span><span class="i18n-en">Ugokashi: A Stop Motion App for iPhone with Onion Skin</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/stop-motion-app.webp" width="1200" height="800" alt="ねんどの人形を動かすキャラクター" data-en-alt="The character nudging a clay figure" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>うごかしは、写真を1コマずつ撮ってコマ撮りアニメを作るアプリです。前のコマが薄く重なって見え、明るさ、ピント、色を固定できます。1秒に1〜30コマで再生し、音声ファイルを付けて動画に保存します。作れる作品は一度に1本で、背景を消す機能はありません。500円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。うごかしの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>コマ撮りは1秒12枚が目安。まず消しゴムで試せる</h2>
+            <p>少し動かして、撮る。また少し動かして、撮る。それをつなげると、止まっている物が動いて見えます。コマ撮りアニメに要るのは、iPhoneかiPadと、動かす物と、少しの根気です。</p>
+            <p>1秒に12コマで見せるなら、5秒の作品で60枚。多そうに聞こえますが、消しゴムを1cmずつ押していくだけなら、すぐです。撮り終わるころには、消しゴムに名前が付いていると思います。</p>
+            <h2>前のコマを見ながら撮って、動画にする手順</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b1/ad/1b/b1ad1b73-d8c5-c202-5323-6d907a286a05/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">うごかし</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843027801" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>スマホを三脚や本で動かないように立てたら、［撮る］の画面へ。前に撮ったコマがうっすら重なって見えるので、どれだけ動かしたかが分かります。濃さはつまみで変えられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/stop-motion-app/0.webp" width="440" height="956" alt="前のコマが薄く重なって見えている撮影の画面" loading="lazy"></div>
+            <p>1枚目を撮る前に、［固定する］で明るさとピントと色を固定しておくのがこつです。固定しないと、カメラが1枚ごとに気をきかせて明るさを変え、つなげた時にちかちかします。窓ぎわは雲が通るだけで明るさが変わるので、カーテンを閉めて、部屋の明かりで撮ると落ち着きます。明るさがずれたコマは、あとからちらつきチェックで見つけて、消すか撮り直せます。</p>
+            <p>撮ったコマは一覧で並べかえたり、消したり、コピーしたりできます。「ここで一度止まって、びっくりする」という場面なら、そのコマの長さを増やします。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/stop-motion-app/1.webp" width="440" height="956" alt="コマごとの長さを変えられる一覧" loading="lazy"></div>
+            <p>［見る］ですぐに再生できます。1秒に6コマならかくかく、24コマならなめらかです。「ファイル」にある音声ファイルをひとつ重ねたら、動画にして写真Appに保存します。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/stop-motion-app/2.webp" width="440" height="956" alt="1秒に12コマで再生し、音を付ける画面" loading="lazy"></div>
+            <h2>作品は一度に1本。糸や手を消す加工はできません</h2>
+            <p>空を飛ばす場面で使った糸や、うっかり写った自分の手を消す機能はありません。手が入ったコマは、あとで1枚だけ消してください。前後がつながっていれば、意外と気づかれません。</p>
+            <p>背景を別の絵にかえる合成もできません。背景も作品のうちなので、画用紙を1枚立てるところから始めるのがおすすめです。</p>
+            <p>持てる作品は一度に1本です。次を始める時はコマを全部消すので、その前に動画にして保存してください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>コマ撮りアプリ「うごかし」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も、動画に入る宣伝の文字もありません。</dd>
+                <dt>撮ったあとで速さを変えられますか？</dt><dd>変えられます。1秒に1〜30コマで選べます。同じ枚数なら、コマ数を増やすほど動きは速く、動画は短くなります。</dd>
+                <dt>撮ってある写真から作れますか？</dt><dd>作れます。写真Appから何百枚でもまとめて取りこめます。</dd>
+                <dt>三脚がなくても撮れますか？</dt><dd>本の間にはさむなど、スマホが動かなければ撮れます。シャッターは音量ボタンでも切れますが、押した時にずれないように気をつけてください。</dd>
+                <dt>iPhoneのミュージックの曲を付けられますか？</dt><dd>直接は選べません。「ファイル」に入れてある音声ファイルを使います。写真も音も端末の中だけで扱い、外へは送りません。</dd>
+                <dt>うごかしはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>最初の作品は、消しゴムが机のはしまで歩いて、落ちる。それだけで、たぶん3回は見返します🎬</p>
+            <div class="guide-notes">うごかしの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Ugokashi makes stop motion animation one photo at a time. The previous frame shows faintly over the camera, and you can lock exposure, focus and color. Play back at 1 to 30 frames per second, add an audio file and save a video. It holds one project at a time and has no background removal. 500 yen once, no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Ugokashi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Start with 12 photos a second and an eraser</h2>
+            <p>Move it a little and shoot. Move it a little more and shoot again. String the photos together and something that never moved is moving. All you need is an iPhone or iPad, an object and a bit of patience.</p>
+            <p>At 12 frames per second, a five-second film takes 60 photos. That sounds like a lot, but nudging an eraser a centimeter at a time goes quickly. By the end you&#x27;ll probably have given it a name.</p>
+            <h2>How to shoot with the last frame visible and make a video</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b1/ad/1b/b1ad1b73-d8c5-c202-5323-6d907a286a05/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Ugokashi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843027801" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Prop up your phone so it can&#x27;t move, then open Shoot. The last frame you took shows faintly over the camera, so you can see how far you&#x27;ve moved things. A slider changes how strong it is.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/stop-motion-app/0.webp" width="440" height="956" alt="Shooting with the previous frame faintly overlaid" loading="lazy"></div>
+            <p>The trick is to tap Lock before your first photo, so exposure, focus and color stay the same. Otherwise the camera helpfully adjusts itself for every photo and the result flickers. By a window, a single cloud changes the light, so close the curtains and use a lamp. Flicker check finds frames whose brightness is off, and you can delete or reshoot them.</p>
+            <p>You can reorder, delete and duplicate frames in the list. If your hero should freeze in surprise, make that frame last longer.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/stop-motion-app/1.webp" width="440" height="956" alt="The list of frames, each with its own length" loading="lazy"></div>
+            <p>Play it right away in the Play tab. Six frames a second looks jerky, 24 looks smooth. Add one audio file from the Files app, then save the video to Photos.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/stop-motion-app/2.webp" width="440" height="956" alt="Playing at 12 frames a second and adding sound" loading="lazy"></div>
+            <h2>One project at a time, and no erasing strings</h2>
+            <p>There&#x27;s no tool to erase the thread that makes a toy fly, or the hand you left in the shot. Delete that frame. If the ones around it match, people rarely notice.</p>
+            <p>You can&#x27;t swap the background for another picture either. Make it part of the film: a sheet of colored paper behind your set works well.</p>
+            <p>The app holds one project at a time. Starting the next one means clearing the frames, so save your video first.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Ugokashi free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads and no watermark on your videos.</dd>
+                <dt>Can I change the speed after shooting?</dt><dd>Yes, from 1 to 30 frames a second. With the same photos, a higher number means faster movement and a shorter video.</dd>
+                <dt>Can I use photos I already have?</dt><dd>Yes. Import hundreds at once from the Photos app.</dd>
+                <dt>Do I need a tripod?</dt><dd>No, as long as the phone stays put, such as between two books. The volume button also works as a shutter, but be careful not to nudge the phone.</dd>
+                <dt>Can I use songs from the Music app?</dt><dd>Not directly. Pick an audio file stored in Files. Photos and sound are handled on your device and never uploaded.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>For your first film, let the eraser walk to the edge of the desk and fall off. You&#x27;ll watch it at least three times 🎬</p>
+            <div class="guide-notes">Features of Ugokashi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

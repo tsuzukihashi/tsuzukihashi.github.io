@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/shogi-roguelike-app.json から作る。直すのは JSON のほう -->
+    <title>将棋ローグライク「持ち駒」5×6のミニ将棋で12戦 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="5×6のミニ将棋で戦うローグライクのアプリ「持ち駒」。全12戦、勝つたびに駒やルールが増えます。ふつうの9×9の将棋や対人戦はありません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Shogi Roguelike in English: Mochigoma, on a 5×6 Board - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Mochigoma is a shogi roguelike you can play in English on iPhone and iPad. Win 12 battles on a 5x6 board and pick a new piece or rule after each. No 9x9 shogi or online play. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/shogi-roguelike-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="将棋ローグライク「持ち駒」5×6のミニ将棋で12戦">
+    <meta property="og:description" content="5×6のミニ将棋で戦うローグライクのアプリ「持ち駒」。全12戦、勝つたびに駒やルールが増えます。ふつうの9×9の将棋や対人戦はありません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/shogi-roguelike-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/shogi-roguelike-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/shogi-roguelike-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "将棋ローグライク「持ち駒」5×6のミニ将棋で12戦",
+      "description": "5×6のミニ将棋で戦うローグライクのアプリ「持ち駒」。全12戦、勝つたびに駒やルールが増えます。ふつうの9×9の将棋や対人戦はありません。500円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/shogi-roguelike-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/shogi-roguelike-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "持ち駒",
+          "url": "https://apps.apple.com/jp/app/id6846610278",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "持ち駒",
+      "operatingSystem": "iOS",
+      "applicationCategory": "GameApplication",
+      "url": "https://apps.apple.com/jp/app/id6846610278",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "将棋を知らなくても遊べますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "遊べます。最初の戦は1手ずつ教えてくれます。難しさは入門から始まり、敵は1手先までしか読みません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "負けたら最初からですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。旅は最初の戦からになります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "音は消せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "消せます。音と振動を、別々に切れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットがなくても遊べますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "遊べます。アカウント登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "将棋のローグライク「持ち駒」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "持ち駒はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "将棋ローグライク「持ち駒」5×6のミニ将棋で12戦",
+          "item": "https://tsuzukit.com/blog/posts/shogi-roguelike-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">将棋ローグライク「持ち駒」5×6のミニ将棋で12戦</span><span class="i18n-en">Shogi Roguelike in English: Mochigoma, on a 5×6 Board</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/shogi-roguelike-app.webp" width="1200" height="800" alt="大きな将棋の駒を持つキャラクター" data-en-alt="The character holding a big shogi piece" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>持ち駒は、5×6の小さな盤で戦う将棋のローグライクゲームです。全12戦で、勝つたびに新しい駒か、ルールを変える家宝を1つ選びます。駒の動きや二歩などは本物の将棋と同じで、残った駒が次の戦の隊になります。ふつうの9×9の対局や、人との対戦はありません。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。持ち駒の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>5×6のミニ将棋で、ローグライクを遊ぶ</h2>
+            <p>将棋には、ほかの盤上の遊びではめずらしい決まりがあります。取った相手の駒が、自分の味方になるのです。さっきまで敵だった銀が、何食わぬ顔で隣に座っています。</p>
+            <p>持ち駒は、その決まりを真ん中に置いたローグライクです。ローグライクは、毎回ちがうごほうびを選びながら、負けたら最初からやり直すゲームのこと。相手の玉を詰ませたら勝ち。盤は5×6で、1戦は自分の手で30手まで。電車で1戦、くらいの長さです。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/a1/fc/58a1fc35-0495-6fdd-6b4e-24f8377bc22c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">持ち駒</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6846610278" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shogi-roguelike-app/1.webp" width="440" height="956" alt="持ち駒を打つ所を選ぶ画面" loading="lazy"></div>
+            <h2>勝つたびに、駒かルールをひとつもらう</h2>
+            <p>1戦勝つと、ごほうびを3つの中から選びます。新しい駒、駒を強くなった「成り」のままにできる札、それから家宝。中身は毎回変わります。家宝は14種類あって、「同じ縦の列に歩を2枚置いてもよい」「桂馬が横にも動く」のように、将棋の決まりそのものを変えます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shogi-roguelike-app/2.webp" width="440" height="956" alt="勝ったあとのほうびを選ぶ画面" loading="lazy"></div>
+            <p>将棋の先生が見たら、お茶をこぼすような決まりです。このゲームの中では、堂々と指してください。</p>
+            <h2>残った駒が次の戦へ行く。12戦と3人の頭目</h2>
+            <p>戦が終わった時に盤に残っていた自分の駒が、次の戦の隊になります。取って打った駒も入ります。打たずに持ち越せるのは3枚まで。取られた駒は、基本的にもどりません。だから、勝てそうな時ほど、銀1枚を惜しむことになります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shogi-roguelike-app/3.webp" width="440" height="956" alt="12戦の道のりと頭目の画面" loading="lazy"></div>
+            <p>4戦ずつ、3つの章があります。章の終わりには頭目がいて、歩が全部、金と同じ動きの「と金」になっていたり、飛車が2枚いたりします。30手で詰ませられない時は、ごほうびなしで駒が1枚去り、次の戦へ。最後の頭目だけは、詰ませないと旅が終わりです。</p>
+            <h2>駒の動きは本物の将棋と同じ。点で動ける所が分かる</h2>
+            <p>王、飛車、角、金、銀、桂馬、香車、歩。動きも、二歩と打ち歩詰めの禁止も、本物の将棋と同じです。同じ筋に歩を2枚置くのが二歩、歩を打って詰ませるのが打ち歩詰めです。盤が小さいので、成れるのはいちばん奥の1段だけ。成った駒は、次の戦では元にもどります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shogi-roguelike-app/4.webp" width="440" height="956" alt="成るか成らないかを選ぶ画面" loading="lazy"></div>
+            <p>駒には、動ける向きの小さな点が付いています。うろ覚えでも、点を見ながら指せます。慣れたら消せます。難しさは3つ、待ったは1戦に2回。待ったを言っても、だれもため息をつきません。</p>
+            <h2>9×9の対局や、人との対戦はない</h2>
+            <p>ふつうの大きさの将棋盤での対局、棋譜の記録、詰将棋、人との対戦はありません。将棋の強さを測る物でもなく、将棋の駒で遊ぶ1人用のゲームです。</p>
+            <p>途中で閉じても、続きから遊べます。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>将棋を知らなくても遊べますか？</dt><dd>遊べます。最初の戦は1手ずつ教えてくれます。難しさは入門から始まり、敵は1手先までしか読みません。</dd>
+                <dt>負けたら最初からですか？</dt><dd>はい。旅は最初の戦からになります。</dd>
+                <dt>音は消せますか？</dt><dd>消せます。音と振動を、別々に切れます。</dd>
+                <dt>ネットがなくても遊べますか？</dt><dd>遊べます。アカウント登録も要りません。</dd>
+                <dt>将棋のローグライク「持ち駒」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>持ち駒はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは最初の1戦。取った歩を1枚、ここぞという所にぱちんと打ってみてください♟️</p>
+            <div class="guide-notes">持ち駒の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Mochigoma (Mochigoma: Shogi Roguelike on the English App Store) is a shogi roguelike played on a 5x6 board. Fight 12 battles, and after each win choose a new piece or an heirloom that bends the rules. Moves and drops follow real shogi, and the pieces that survive go on to the next battle. There&#x27;s no 9x9 shogi and no play against people. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Mochigoma.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>A shogi roguelike on a small 5x6 board</h2>
+            <p>Shogi, often called Japanese chess, has an unusual rule. A piece you capture joins your side, and you can drop it back on the board. The silver that attacked you a minute ago is now standing next to you, looking innocent.</p>
+            <p>Mochigoma builds a roguelike around that. A roguelike is a game where every run gives you different rewards, and losing means starting over. Checkmate the enemy king to win. The board is 5x6 and you get 30 moves of your own per battle, so one fits into a train ride.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/a1/fc/58a1fc35-0495-6fdd-6b4e-24f8377bc22c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Mochigoma</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6846610278" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shogi-roguelike-app/1.webp" width="440" height="956" alt="Choosing where to drop" loading="lazy"></div>
+            <h2>Win, then take a piece or bend a rule</h2>
+            <p>After a win, choose one of three rewards: a new piece, a scroll that keeps a piece promoted for good, or an heirloom. The mix changes every time. There are 14 heirlooms, and they change shogi itself. One allows two pawns on a file. Another lets knights move sideways.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shogi-roguelike-app/2.webp" width="440" height="956" alt="Choosing a reward" loading="lazy"></div>
+            <p>A shogi teacher might spill their tea. In here, it&#x27;s perfectly legal.</p>
+            <h2>Survivors march on through 12 battles and 3 bosses</h2>
+            <p>Your pieces still on the board after a battle become your army for the next one, including captured pieces you dropped. Up to three undropped pieces carry over. Lost pieces usually don&#x27;t come back, so you may find yourself protecting a single silver even when you&#x27;re winning.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shogi-roguelike-app/3.webp" width="440" height="956" alt="The road of 12 battles" loading="lazy"></div>
+            <p>There are three chapters of four battles. Each ends with a boss who has bent the rules too. One starts with every pawn promoted, so they all move like golds. Another brings two rooks. Run out of your 30 moves and you go on with no reward and one piece fewer, but the final boss must be checkmated or the run ends.</p>
+            <h2>Real shogi moves, with dots to help you learn</h2>
+            <p>King, rook, bishop, gold, silver, knight, lance and pawn all move as they do in shogi. So do the bans on two pawns in a file and on checkmate by dropping a pawn. On this small board, only the far row promotes, and promoted pieces turn back for the next battle.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shogi-roguelike-app/4.webp" width="440" height="956" alt="Promote or not" loading="lazy"></div>
+            <p>Pieces are marked in kanji, even in English. Small dots on each piece show where it can go, and a Pieces list gives the English names, so you can play while you learn. Turn them off later if you like. There are three difficulty levels and two takebacks per battle, and nobody sighs when you use one.</p>
+            <h2>No full-size shogi and no online play</h2>
+            <p>There&#x27;s no 9x9 board, game records, puzzles or play against people. It&#x27;s a solo game played with shogi pieces.</p>
+            <p>Close it partway and you can continue later.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I play without knowing shogi?</dt><dd>Yes. Your first battle teaches you move by move, and on Novice the enemy reads only one move ahead.</dd>
+                <dt>Do I start over if I lose?</dt><dd>Yes. The run starts again from the first battle.</dd>
+                <dt>Can I turn the sound off?</dt><dd>Yes. Sound and vibration have separate switches.</dd>
+                <dt>Does it work offline?</dt><dd>Yes, and there&#x27;s no account.</dd>
+                <dt>Is Mochigoma free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Play the first battle. Take one pawn, wait for the right moment, and snap it down ♟️</p>
+            <div class="guide-notes">Features of Mochigoma were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/nitrox-mod-app.json から作る。直すのは JSON のほう -->
+    <title>ナイトロックスの最大水深を計算「ディープミックス」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ナイトロックスの酸素の割合から、最大水深（MOD）とppO2を計算するアプリ「ディープミックス」。認定を持つダイバーの計画用で、減圧の計算はしません。500円の買い切り。">
+    <meta name="title-en" content="Nitrox Calculator App: Find Your MOD with Deepmix - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Deepmix is a nitrox MOD calculator app for certified divers. Turn a dial to your oxygen percentage to see your max depth, or find the best mix for a depth. No decompression planning. 500 yen once, for iPhone and iPad.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/nitrox-mod-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ナイトロックスの最大水深を計算「ディープミックス」">
+    <meta property="og:description" content="ナイトロックスの酸素の割合から、最大水深（MOD）とppO2を計算するアプリ「ディープミックス」。認定を持つダイバーの計画用で、減圧の計算はしません。500円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/nitrox-mod-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/nitrox-mod-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/nitrox-mod-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ナイトロックスの最大水深を計算「ディープミックス」",
+      "description": "ナイトロックスの酸素の割合から、最大水深（MOD）とppO2を計算するアプリ「ディープミックス」。認定を持つダイバーの計画用で、減圧の計算はしません。500円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/nitrox-mod-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/nitrox-mod-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ディープミックス",
+          "url": "https://apps.apple.com/jp/app/id6850055548",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ディープミックス",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6850055548",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ナイトロックスの認定が無くても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "計画には使わないでください。先に、ダイビングの団体の講習を受けましょう。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ナイトロックス32%の最大水深は何メートルですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ppO2の上限が1.4なら、海水で約33メートルです。1.4を0.32で割り、1を引いて10を掛けます。同じ計算で、34%は約31メートルです。上限は講習で習った値に合わせ、タンクは必ず分析してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "トライミックスや40%をこえる混合も計算できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ダイヤルで見られるのは、酸素21から40%までのナイトロックスです。トライミックスには対応していません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットがなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。登録も要りません。記録は端末の中だけに残ります。陸の上で計画と記録に使う物なので、水中では使わないでください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ナイトロックスの計算アプリ「ディープミックス」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ディープミックスはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ナイトロックスの最大水深を計算「ディープミックス」",
+          "item": "https://tsuzukit.com/blog/posts/nitrox-mod-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ナイトロックスの最大水深を計算「ディープミックス」</span><span class="i18n-en">Nitrox Calculator App: Find Your MOD with Deepmix</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/nitrox-mod-app.webp" width="1200" height="800" alt="大きな浮き輪を持つキャラクター" data-en-alt="The character holding a big life ring" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ディープミックスは、ナイトロックスの認定を持つダイバーのための計算アプリです。ダイヤルを酸素の割合に回すと、最大水深が出ます。潜る深さに合う混合や、充填の手順、ダイブの記録も扱えます。減圧や潜水時間の計算はできず、ダイブコンピュータの代わりにはなりません。タンクは必ず自分で分析してください。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ディープミックスの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>ナイトロックスの最大水深を、ダイヤルで見る</h2>
+            <p>ナイトロックスは、空気より酸素を多くした、ダイビング用のガスです。酸素が多い分、深く潜れる限界は浅くなります。講習で計算式を習ったはずなのに、前の晩の宿で思い出せるのは、いっしょに食べた魚がおいしかったことだけだったりします。</p>
+            <p>ディープミックスは、その計算を絵で見せるアプリです。ダイヤルを21から40%の酸素の割合に合わせると、MODと呼ばれる最大水深が出ます。単位は、メートルとbar、フィートとpsiから選べます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/17/a6/5b/17a65b91-5608-c2e5-066b-6ef78d4e0aae/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ディープミックス</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850055548" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/nitrox-mod-app/0.webp" width="440" height="956" alt="ダイヤルを回して最大水深を見る画面" loading="lazy"></div>
+            <p>ppO2の上限は、1.2、1.4、1.6から選べます。最初は1.4です。ppO2は、吸っているガスの中の酸素の圧力で、深いほど上がります。高すぎると水中でけいれんを起こし、おぼれる危険があります。1.4は潜っている間の、1.6は止まっている時だけの上限として習うことが多い数字です。自分の講習で習った値に合わせてください。酸素は1%きざみなので、最大水深を見る時は、分析した数字の小数を切り上げます。</p>
+            <h2>潜る深さから、合う混合を出す</h2>
+            <p>反対に、予定の深さから酸素の割合を出すこともできます。上限をこえないように、1%未満は切り下げです。何でもおまけしてほしい世の中ですが、ここだけは、おまけしないのが親切です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/nitrox-mod-app/1.webp" width="440" height="956" alt="予定の深さから混合を出す画面" loading="lazy"></div>
+            <p>「水深を知る」に切りかえると、予定の深さでのppO2と、窒素の量を空気に置きかえた深さも見られます。ひとつ気をつけてください。深い所では、空気でも上限をこえるのに「空気で足ります」と出ることがあります。上限1.4なら57メートルからです。21%の最大水深も、必ず確かめましょう。</p>
+            <h2>充填の計画は訓練を受けた人向け。ダイブの記録も残せる</h2>
+            <p>充填の画面では、いまの残り、純酸素を足す圧力、空気で満たす圧力が3段で出ます。目標に届かない時や、先に抜く必要がある時は、注意だけが出ます。温度やガスの縮み方は計算に入りません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/nitrox-mod-app/2.webp" width="440" height="956" alt="充填を3段で計画する画面" loading="lazy"></div>
+            <p>純酸素は、わずかな油やよごれでも激しく燃えることがあります。混合を作る作業は、専門の訓練を受けた人と、対応した器材のあるお店にまかせてください。資格の無い人が、画面を見ながら試すための物ではありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/nitrox-mod-app/3.webp" width="440" height="956" alt="ダイブの記録が並ぶ画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/nitrox-mod-app/4.webp" width="440" height="956" alt="ダイブを1本記録する画面" loading="lazy"></div>
+            <p>潜ったあとは、場所、混合、最大水深、時間を記録できます。</p>
+            <h2>減圧の計算はしない。タンクは必ず分析する</h2>
+            <p>潜れる時間、減圧停止、くり返し潜る時の計算はできません。出てくる最大水深は、酸素から見た限界だけです。自分の認定で潜れる深さより深い数字が出ることもあるので、必ず浅いほうに合わせてください。潜る時は、講習の内容とガイドの指示、ダイブコンピュータに従ってください。</p>
+            <p>タンクは、札の数字を信じきらず、潜る前に自分で酸素を分析します。前の晩の計画と違う数字が出たら、ダイヤルを合わせ直して、最大水深を見直してください。ダイブコンピュータにも、分析した数字を入れます。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ナイトロックスの認定が無くても使えますか？</dt><dd>計画には使わないでください。先に、ダイビングの団体の講習を受けましょう。</dd>
+                <dt>ナイトロックス32%の最大水深は何メートルですか？</dt><dd>ppO2の上限が1.4なら、海水で約33メートルです。1.4を0.32で割り、1を引いて10を掛けます。同じ計算で、34%は約31メートルです。上限は講習で習った値に合わせ、タンクは必ず分析してください。</dd>
+                <dt>トライミックスや40%をこえる混合も計算できますか？</dt><dd>ダイヤルで見られるのは、酸素21から40%までのナイトロックスです。トライミックスには対応していません。</dd>
+                <dt>ネットがなくても使えますか？</dt><dd>使えます。登録も要りません。記録は端末の中だけに残ります。陸の上で計画と記録に使う物なので、水中では使わないでください。</dd>
+                <dt>ナイトロックスの計算アプリ「ディープミックス」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ディープミックスはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次のダイブの前の晩、講習のノートを横に置いて、ダイヤルを1回まわしてみてください。計算式も、いっしょに思い出せます🤿</p>
+            <div class="guide-notes">ディープミックスの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Deepmix (Deepmix: Nitrox MOD Planner on the English App Store) is a nitrox calculator app for certified nitrox divers. Turn a dial from 21 to 40 percent oxygen to see your maximum operating depth, find the best mix for a planned depth, work out a fill and log dives. It doesn&#x27;t calculate decompression or replace a dive computer. Always analyze your tank. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Deepmix.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Turn the dial to see your max depth</h2>
+            <p>Nitrox is breathing gas with more oxygen than air, and the more oxygen it has, the shallower your limit. You learned the formula in class. The night before a dive, what you remember is lunch.</p>
+            <p>Deepmix does the math in a picture. Set the dial anywhere from 21 to 40 percent oxygen and you get the maximum operating depth, or MOD. Choose feet and psi or meters and bar.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/17/a6/5b/17a65b91-5608-c2e5-066b-6ef78d4e0aae/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Deepmix</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850055548" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/nitrox-mod-app/0.webp" width="440" height="956" alt="The oxygen dial" loading="lazy"></div>
+            <p>Choose a ppO2 limit of 1.2, 1.4 or 1.6. It starts at 1.4. That&#x27;s the pressure of the oxygen you&#x27;re breathing, and it rises as you go deeper. Too high and you can have a seizure underwater and drown. Many courses teach 1.4 for the working part of a dive and 1.6 only for resting stops, so use what you were trained on. The dial works in whole percents, so round your analyzed figure up.</p>
+            <h2>Find the best mix for a planned depth</h2>
+            <p>It works the other way too. Enter the depth you plan and it gives you the best mix, rounded down to a whole percent. Rounding up is lovely for tips and terrible for oxygen.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/nitrox-mod-app/1.webp" width="440" height="956" alt="Best mix" loading="lazy"></div>
+            <p>Switch to Find depth to see the ppO2 at your planned depth and the equivalent air depth. One warning: at deep settings it can say air is enough when air is already over your limit, from 57 m or 190 ft at 1.4. Always check the max depth for 21 percent too.</p>
+            <h2>Fill planning for trained blenders, plus a dive log</h2>
+            <p>The fill card shows three steps: what&#x27;s in the tank, how much pure oxygen to add and where to top up with air. It warns you if you need to bleed the tank first or can&#x27;t reach the mix. It ignores temperature and real-gas effects.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/nitrox-mod-app/2.webp" width="440" height="956" alt="A fill in three steps" loading="lazy"></div>
+            <p>Pure oxygen can cause a fire or explosion with the slightest trace of oil or dirt. Leave blending to trained people with oxygen-clean equipment. This card isn&#x27;t a guide for trying it yourself.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/nitrox-mod-app/3.webp" width="440" height="956" alt="The dive log" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/nitrox-mod-app/4.webp" width="440" height="956" alt="Logging a dive" loading="lazy"></div>
+            <p>After the dive, log the site, mix, max depth, time and gas.</p>
+            <h2>No deco planning, and always analyze your tank</h2>
+            <p>It doesn&#x27;t work out bottom time, decompression stops or repeat dives. The MOD is only the limit for oxygen. It can be deeper than your certification allows, so always go by the shallower of the two. Follow your training, your guide and your dive computer.</p>
+            <p>Never trust only the label. Analyze the oxygen yourself before every dive. If it isn&#x27;t what you planned the night before, set the dial again and check the new MOD. Set your computer to the analyzed number too.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I use it without nitrox certification?</dt><dd>Please don&#x27;t plan dives with it. Take a nitrox course first.</dd>
+                <dt>What is the MOD for 32 percent nitrox?</dt><dd>At a ppO2 limit of 1.4, it&#x27;s about 111 feet (33 meters) in seawater. Divide 1.4 by 0.32, subtract 1, then multiply by 33 for feet or 10 for meters. The same math gives about 102 feet for 34 percent. Use the limit you were trained on and always analyze your tank.</dd>
+                <dt>Does it handle trimix or mixes above 40 percent?</dt><dd>The dial covers nitrox from 21 to 40 percent. It doesn&#x27;t do trimix.</dd>
+                <dt>Does it work offline?</dt><dd>Yes, with no account. Your log stays on your device. It&#x27;s for planning and logging on land, so don&#x27;t use it underwater.</dd>
+                <dt>Is Deepmix free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>The night before your next dive, get out your course notes and turn the dial once. The formula will start coming back too 🤿</p>
+            <div class="guide-notes">Features of Deepmix were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

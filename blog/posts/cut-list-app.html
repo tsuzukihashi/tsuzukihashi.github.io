@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/cut-list-app.json から作る。直すのは JSON のほう -->
+    <title>板取り図アプリ「いたきり」合板や2×4の木取り図を作る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="板取り図アプリ「いたきり」は、部材の寸法と数を入れると、合板や2×4からの切り出し方と切る順番を図にします。刃の厚みも計算。曲線や斜めのカットには使えません。500円の買い切り、広告なし。">
+    <meta name="title-en" content="Itakiri: A Cut List Optimizer App for Plywood and 2x4s - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Itakiri is a cut list optimizer app. Enter your parts and it lays them out on plywood or 2x4s, with numbered cuts and blade kerf included. Sizes in mm or cm, not inches. Straight cuts only. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/cut-list-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="板取り図アプリ「いたきり」合板や2×4の木取り図を作る">
+    <meta property="og:description" content="板取り図アプリ「いたきり」は、部材の寸法と数を入れると、合板や2×4からの切り出し方と切る順番を図にします。刃の厚みも計算。曲線や斜めのカットには使えません。500円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/cut-list-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/cut-list-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/cut-list-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "板取り図アプリ「いたきり」合板や2×4の木取り図を作る",
+      "description": "板取り図アプリ「いたきり」は、部材の寸法と数を入れると、合板や2×4からの切り出し方と切る順番を図にします。刃の厚みも計算。曲線や斜めのカットには使えません。500円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/cut-list-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/cut-list-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "いたきり",
+          "url": "https://apps.apple.com/jp/app/id6835220175",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "いたきり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220175",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "刃の厚みは何mmにすればいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使うのこぎりや、お店の機械の刃の厚みを入れます。1mm単位なので、2.2mmなら3mmと、大きめに入れてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "板を何枚買えばいいかも分かりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分かります。使う板の数と、カットの数が出ます。端材を入れておくと、その分も数に入ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "iPadでも同じ作品を開けますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "開けます。同じApple Accountなら、iCloudでそろいます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "インチで入れられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入れられません。mmかcmです。2×4や4×8の板は、mmに直した大きさで入っています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "板取り図アプリ「いたきり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "いたきりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで500円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "板取り図アプリ「いたきり」合板や2×4の木取り図を作る",
+          "item": "https://tsuzukit.com/blog/posts/cut-list-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">板取り図アプリ「いたきり」合板や2×4の木取り図を作る</span><span class="i18n-en">Itakiri: A Cut List Optimizer App for Plywood and 2x4s</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/cut-list-app.webp" width="1200" height="800" alt="木の板を持つキャラクター" data-en-alt="The character holding a wooden board" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>いたきりは、DIYの部材を合板や角材からどう切り出すかを計算して、板取り図（木取り図）を作るアプリです。使う板の枚数も分かります。図はPDFにして、ホームセンターのカット受付に見せられます。直線のカットだけで、曲線や斜め、家具の設計には使えません。500円の買い切り、広告なし。iOS 26.0以降、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。いたきりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>寸法と数を入れると、合板の切り方が図になる</h2>
+            <p>方眼紙に合板をかいて、部材を並べてみる。側板が2枚、棚板が2枚、天板と底板。よし、1枚に収まった。ところが、のこぎりの刃にも厚みがあるのを忘れていて、最後の棚板が3mm足りません。</p>
+            <p>いたきりは、この並べ方を計算するアプリです。刃の厚みと、板の端を切り落とす分も入れて、2通りの並べ方から材料が少ないほうを出します。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cut-list-app/1.webp" width="440" height="956" alt="部材の名前、幅、長さ、数を入れる画面" loading="lazy"></div>
+            <h2>合板も2×4も、端材があれば先に使う</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/51/90/0c/51900c29-3f23-b993-02e8-c81125472e0f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">いたきり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220175" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.cutlist" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>合板やMDFなら「板」、2×4や角材、パイプなら「長物」を選びます。サブロクと呼ばれる910×1820mmの板のような決まった大きさのほか、好きな寸法も入れられます。</p>
+            <p>家に余った板があるなら、その大きさも足してください。新しい板を出す前に、入る端材から使います。いつか使うはずだった、あの板の「いつか」がやっと来ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cut-list-app/3.webp" width="440" height="956" alt="2×4の端材から、先に切り出す図" loading="lazy"></div>
+            <p>木目の向きをそろえたい部材は、回さないように固定できます。入らない部材があれば、「板より大きい」のように理由が出ます。</p>
+            <h2>切る順番の図を、ホームセンターで見せる</h2>
+            <p>［店に見せる］を開くと、切る順の番号と寸法が大きく入った図になります。PDFや画像にしたり、印刷したりできます。部材の表はCSVでも送れます。端から端までまっすぐ切る線だけで組んであるので、大きな板を切る機械（パネルソー）でも切れる形です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cut-list-app/4.webp" width="440" height="956" alt="切る順の番号と寸法が大きく出た、店に見せる図" loading="lazy"></div>
+            <p>ただ、切ってもらえる大きさや回数、刃の厚みは、お店によってちがいます。刃の厚みで並べ方も変わるので、図を作る前に聞いておくと安心です。</p>
+            <p>板の値段と1カットの値段を入れれば、合計も出ます。値段は自動では入らないので、お店の札を見て入れてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cut-list-app/6.webp" width="440" height="956" alt="材料費とカット代の合計が出た画面" loading="lazy"></div>
+            <h2>曲線や斜めのカット、家具の設計はできません</h2>
+            <p>計算できるのは、まっすぐ切る四角い部材と、長さで切る棒だけです。丸テーブルの天板や、斜めに切る脚には使えません。棚の形から部材の寸法を出してくれる機能もないので、設計図は先に用意してください。</p>
+            <p>並べ方は、横の段と縦の列の2通りを試して、材料が少ないほうを選びます。すべての組み合わせを試すわけではないので、手で並べかえるともっと詰まることもあります。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>刃の厚みは何mmにすればいいですか？</dt><dd>使うのこぎりや、お店の機械の刃の厚みを入れます。1mm単位なので、2.2mmなら3mmと、大きめに入れてください。</dd>
+                <dt>板を何枚買えばいいかも分かりますか？</dt><dd>分かります。使う板の数と、カットの数が出ます。端材を入れておくと、その分も数に入ります。</dd>
+                <dt>iPadでも同じ作品を開けますか？</dt><dd>開けます。同じApple Accountなら、iCloudでそろいます。</dd>
+                <dt>インチで入れられますか？</dt><dd>入れられません。mmかcmです。2×4や4×8の板は、mmに直した大きさで入っています。</dd>
+                <dt>板取り図アプリ「いたきり」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>いたきりはAndroidでも使えますか？</dt><dd>使えます。Google Playで500円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>買い物の前に、部材を入れてみてください。車に積む板が、1枚減るかもしれません🪚</p>
+            <div class="guide-notes">いたきりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Itakiri works out how to cut your DIY parts from plywood sheets or lengths of timber, draws the layout and shows how many boards you need. Save it as a PDF to show the shop&#x27;s cutting counter. Sizes are in mm or cm, not inches. Straight cuts only, and it doesn&#x27;t design furniture. It&#x27;s a one-time 500 yen purchase with no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Itakiri.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Enter sizes and quantities, get a cutting diagram</h2>
+            <p>You sketch the sheet on graph paper and fit everything in: two sides, two shelves, top and bottom. It all fits on one board. Then you remember the saw blade has a thickness too, and the last shelf is 3 mm short.</p>
+            <p>Itakiri does this for you. It allows for the blade thickness and the edges you trim off, tries two layouts, and picks the one that uses less material.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cut-list-app/1.webp" width="440" height="956" alt="Entering each part&#x27;s name, width, length and quantity" loading="lazy"></div>
+            <h2>Plywood or 2x4s, starting with your offcuts</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/51/90/0c/51900c29-3f23-b993-02e8-c81125472e0f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Itakiri</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220175" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.cutlist" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Choose sheets for plywood and MDF, or lengths for 2x4s, square timber and pipe. Pick a standard size such as 4 x 8 ft, or enter your own. Sizes are in mm or cm, not inches.</p>
+            <p>If you have leftover boards at home, add them and the app tries them before opening a new board. That piece you kept because it might be useful someday? Its day has come.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cut-list-app/3.webp" width="440" height="956" alt="Cutting from a leftover 2x4 first" loading="lazy"></div>
+            <p>You can lock the grain direction for parts that shouldn&#x27;t be turned. If something doesn&#x27;t fit, it tells you why, such as being larger than the board.</p>
+            <h2>Show the numbered diagram at the shop</h2>
+            <p>Open Show to the Shop for a large diagram with numbered cuts and sizes. Save it as a PDF or image, or print it. The parts list also exports as CSV. Every cut runs straight from edge to edge, the kind a panel saw can make.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cut-list-app/4.webp" width="440" height="956" alt="A large diagram with cut numbers and sizes" loading="lazy"></div>
+            <p>Shops differ in what sizes they&#x27;ll cut, how many cuts they allow and how thick the blade is. The thickness changes the layout, so ask before you make the diagram.</p>
+            <p>Enter the price per board and per cut to see the total. Prices aren&#x27;t filled in for you.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cut-list-app/6.webp" width="440" height="956" alt="The total for materials and cutting" loading="lazy"></div>
+            <h2>No curves, angled cuts or furniture design</h2>
+            <p>It handles rectangular parts and pieces cut to length. A round table top or an angled leg won&#x27;t work. It doesn&#x27;t turn a furniture design into parts either, so have your plan ready first.</p>
+            <p>It tries two layouts, in rows and in columns, and picks the one that uses less. It doesn&#x27;t test every possible arrangement, so you might sometimes beat it by hand.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What blade thickness should I enter?</dt><dd>Use the thickness of your own saw blade or the shop&#x27;s. It&#x27;s in whole millimeters, so round up: enter 3 for a 2.2 mm blade.</dd>
+                <dt>Will it tell me how many boards to buy?</dt><dd>Yes. It shows the number of boards and cuts, taking any offcuts you&#x27;ve added into account.</dd>
+                <dt>Can I open the same project on an iPad?</dt><dd>Yes. Projects sync through iCloud with the same Apple Account.</dd>
+                <dt>Can I use inches?</dt><dd>No, only mm or cm. Standard sizes such as 2x4 and 4 x 8 ft are included, shown in mm.</dd>
+                <dt>Is Itakiri free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 500 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>Enter your parts before you go shopping. There may be one less board to squeeze into the car 🪚</p>
+            <div class="guide-notes">Features of Itakiri were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

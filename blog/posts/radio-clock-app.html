@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/radio-clock-app.json から作る。直すのは JSON のほう -->
+    <title>電波時計を合わせるアプリ「でんぱまき」JJYの信号を音で - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="電波時計を合わせるアプリ「でんぱまき」は、日本の標準電波JJYの信号をiPhoneの音で作ります。本物の電波ではないので、時計によっては合いません。200円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="JJY Radio Clock App: Denpamaki, Sync a Japanese Clock - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Denpamaki is a JJY radio clock app that plays Japan&#x27;s time signal through your iPhone or iPad speaker. It isn&#x27;t a real radio signal, so some clocks won&#x27;t sync. Japan&#x27;s JJY only. 200 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/radio-clock-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="電波時計を合わせるアプリ「でんぱまき」JJYの信号を音で">
+    <meta property="og:description" content="電波時計を合わせるアプリ「でんぱまき」は、日本の標準電波JJYの信号をiPhoneの音で作ります。本物の電波ではないので、時計によっては合いません。200円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/radio-clock-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/radio-clock-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/radio-clock-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "電波時計を合わせるアプリ「でんぱまき」JJYの信号を音で",
+      "description": "電波時計を合わせるアプリ「でんぱまき」は、日本の標準電波JJYの信号をiPhoneの音で作ります。本物の電波ではないので、時計によっては合いません。200円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/radio-clock-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/radio-clock-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "でんぱまき",
+          "url": "https://apps.apple.com/jp/app/id6843127032",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "でんぱまき",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6843127032",
+      "offers": {
+        "@type": "Offer",
+        "price": "200",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "海外で日本の電波時計を合わせられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "試せます。送るのは日本時間です。合うかどうかは、時計と端末によります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "腕時計でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "日本のJJYを受ける物なら試せます。受信する場所と手順は、腕時計の説明書で確かめてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "送る時刻は正確ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "出す前に、時刻のサーバーから正しい時刻を取ります。取れない時は端末の時計を使い、画面にそう出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bluetoothのスピーカーでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "iPhoneやiPadの本体のスピーカーで使ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電波時計を合わせるアプリ「でんぱまき」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。200円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "でんぱまきはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "電波時計を合わせるアプリ「でんぱまき」JJYの信号を音で",
+          "item": "https://tsuzukit.com/blog/posts/radio-clock-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">電波時計を合わせるアプリ「でんぱまき」JJYの信号を音で</span><span class="i18n-en">JJY Radio Clock App: Denpamaki, Sync a Japanese Clock</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/radio-clock-app.webp" width="1200" height="800" alt="目覚まし時計を持つキャラクター" data-en-alt="The character holding an alarm clock" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>でんぱまきは、電波が届かない部屋の電波時計を、手元で合わせるためのアプリです。時計を受信にしてスピーカーに近づけ、40kHz（東日本）か60kHz（西日本）の信号を音で2分から10分流します。本物の電波ではないので、時計や端末によっては合いません。海外の電波には対応していません。200円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。でんぱまきの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>電波が届かない部屋の電波時計を、音で合わせる</h2>
+            <p>電波時計は、自分で時刻を直してくれるえらい時計です。ただし、電波が来れば、の話。マンションの奥の部屋では、ただの、ちょっと高い時計です。</p>
+            <p>日本の電波時計は、JJYという標準電波を受けて時刻を直します。でんぱまきは、それと同じ形の信号をiPhoneのスピーカーから音で出し、すぐそばの時計に受けてもらうアプリです。出すのは、本物の3分の1の高さの音。その時スピーカーから一緒にもれる、3倍の高さの成分を時計が拾うしくみです。</p>
+            <p>すべての時計で合うとは言えません。200円とはいえ、買う前に知っておいてほしい所です。</p>
+            <h2>使い方は、時計を受信にして近くに置き、押すだけ</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2f/f0/5c/2ff05c62-4ede-2803-536c-cac774d8ed43/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">でんぱまき</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843127032" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>まず、時計を電波を受ける状態にします。「受信」などのボタンを押す物が多いので、時計の説明書を見てください。</p>
+            <p>次に、時計の受信する所を、iPhoneの下の端のスピーカーに近づけます。音量はいっぱいに。信号は、東日本の40kHzと西日本の60kHzの2つ。まず時計のある地域のほうを選び、合わなければもう片方も試します。どちらかしか受けない時計もあります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/radio-clock-app/1.webp" width="440" height="956" alt="周波数と、出す長さを選ぶ画面" loading="lazy"></div>
+            <p>長さを2分、5分、10分から選んで［電波を出す］を押すと、次の分の頭に合わせて始まります。終わるまで、この画面を出したままにしてください。ほかのアプリに移ると止まります。終わったら、時計が合ったかを見ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/radio-clock-app/2.webp" width="440" height="956" alt="次の分の頭を待つ画面" loading="lazy"></div>
+            <h2>音量は最大。人や動物の耳から離して使う</h2>
+            <p>出しているのは13kHzから20kHzくらいの高い音です。大人には聞こえにくくても、子どもやペットには大きく聞こえることがあります。耳を近づけず、終わったら音量を戻してください。次の動画が最大音量で始まると、時計どころではなくなります。</p>
+            <p>消音モードでも鳴ります。</p>
+            <h2>合わない時は、向き、ケース、もう片方の周波数</h2>
+            <p>まず、音量が最大か、イヤホンがつながっていないかを見ます。次にiPhoneのケースとフィルムを外し、時計をくっつけて向きを変えます。それでもだめなら、もう片方の周波数、長さは10分で。</p>
+            <p>それでも合わない組み合わせはあります。その時は、時計を窓の近くに一晩置いてみてください。日本の中なら、本物の電波が来るかもしれません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>海外で日本の電波時計を合わせられますか？</dt><dd>試せます。送るのは日本時間です。合うかどうかは、時計と端末によります。</dd>
+                <dt>腕時計でも使えますか？</dt><dd>日本のJJYを受ける物なら試せます。受信する場所と手順は、腕時計の説明書で確かめてください。</dd>
+                <dt>送る時刻は正確ですか？</dt><dd>出す前に、時刻のサーバーから正しい時刻を取ります。取れない時は端末の時計を使い、画面にそう出ます。</dd>
+                <dt>Bluetoothのスピーカーでも使えますか？</dt><dd>iPhoneやiPadの本体のスピーカーで使ってください。</dd>
+                <dt>電波時計を合わせるアプリ「でんぱまき」は無料ですか？</dt><dd>有料です。200円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>でんぱまきはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは説明書を探すところから。3年ずれていた時計が合ったら、小さく拍手してあげてください⏰</p>
+            <div class="guide-notes">でんぱまきの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Denpamaki (Japan Radio Clock Sync on the English App Store) tries to set a Japanese radio-controlled clock where the signal can&#x27;t reach. Put the clock in receive mode by the speaker and play the 40 kHz (east Japan) or 60 kHz (west Japan) JJY pattern for 2 to 10 minutes. It isn&#x27;t real radio, so some clocks won&#x27;t sync. Other countries&#x27; signals aren&#x27;t supported. One-time 200 yen purchase, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Denpamaki.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Set a radio clock where the signal can&#x27;t reach</h2>
+            <p>A radio clock sets itself, as long as the signal arrives. In the back room of a concrete building, it&#x27;s just a slightly expensive clock.</p>
+            <p>Clocks sold for Japan set themselves from a radio signal called JJY. Denpamaki plays a signal with the same pattern through your speaker so that a clock right beside it can pick it up. The tone is a third of the real frequency, and the clock catches the component at three times that pitch that the speaker also gives off.</p>
+            <p>It won&#x27;t work with every clock. Even at 200 yen, I&#x27;d like you to know that before you buy.</p>
+            <h2>Put the clock in receive mode, set it close, and tap</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2f/f0/5c/2ff05c62-4ede-2803-536c-cac774d8ed43/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Denpamaki</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843127032" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>First put the clock into receive mode, often with a button marked for reception. Check its manual.</p>
+            <p>Then place the clock&#x27;s receiver, usually at the back, next to the speaker at the bottom of your iPhone and turn the volume all the way up. There are two signals: 40 kHz for eastern Japan and 60 kHz for western Japan. Start with the one for your area, then try the other. Some clocks only receive one.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/radio-clock-app/1.webp" width="440" height="956" alt="Choosing the frequency and how long to send" loading="lazy"></div>
+            <p>Choose two, five or ten minutes and tap the send button. It starts at the top of the next minute. Keep the app on screen until it ends, because switching apps stops it. Then look at the clock.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/radio-clock-app/2.webp" width="440" height="956" alt="Waiting for the next minute" loading="lazy"></div>
+            <h2>Full volume: keep it away from ears, children and pets</h2>
+            <p>The sound is very high, around 13 to 20 kHz. You may barely notice it, but children and pets can. Don&#x27;t put your ear near it, and turn the volume back down afterward, before your next video starts.</p>
+            <p>It plays even in silent mode.</p>
+            <h2>If it doesn&#x27;t sync: position, case, frequency</h2>
+            <p>Check that the volume is at maximum and no earphones are connected. Take off the case and screen film, put the clock right against the phone and turn it. Then try the other frequency, for ten minutes.</p>
+            <p>Some pairs simply won&#x27;t work. If you&#x27;re in Japan, try leaving the clock by a window overnight for the real signal.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I use it to set a Japanese clock abroad?</dt><dd>You can try. It sends Japan time, and success depends on the clock and device.</dd>
+                <dt>Does it work with a watch?</dt><dd>You can try with a watch that receives JJY. Check its manual for where and how it receives.</dd>
+                <dt>Is the time accurate?</dt><dd>It gets the time from a server before sending. If it can&#x27;t, it uses the device clock and says so.</dd>
+                <dt>Can I use a Bluetooth speaker?</dt><dd>Use the speaker built into your iPhone or iPad.</dd>
+                <dt>Is Denpamaki free?</dt><dd>No. It&#x27;s a one-time purchase of 200 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Step one is finding the manual. If the clock comes right, give it a small round of applause ⏰</p>
+            <div class="guide-notes">Features of Denpamaki were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

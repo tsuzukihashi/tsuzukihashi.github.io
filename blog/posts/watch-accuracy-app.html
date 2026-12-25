@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/watch-accuracy-app.json から作る。直すのは JSON のほう -->
+    <title>機械式時計の日差を測るアプリ「日差帳」精度の記録に - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="機械式時計の精度を記録するアプリ「日差帳」。秒針が12に来た時にタップし、1日以上あけてもう一度測ると日差が出ます。音で測る機能はありません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Mechanical Watch Accuracy App for iPhone: Daydrift - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Daydrift is a mechanical watch accuracy app for iPhone and iPad. Tap when the second hand hits 12, then again a day or more later, to get seconds per day. It doesn&#x27;t listen to the movement. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/watch-accuracy-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="機械式時計の日差を測るアプリ「日差帳」精度の記録に">
+    <meta property="og:description" content="機械式時計の精度を記録するアプリ「日差帳」。秒針が12に来た時にタップし、1日以上あけてもう一度測ると日差が出ます。音で測る機能はありません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/watch-accuracy-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/watch-accuracy-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/watch-accuracy-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "機械式時計の日差を測るアプリ「日差帳」精度の記録に",
+      "description": "機械式時計の精度を記録するアプリ「日差帳」。秒針が12に来た時にタップし、1日以上あけてもう一度測ると日差が出ます。音で測る機能はありません。500円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/watch-accuracy-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/watch-accuracy-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "日差帳",
+          "url": "https://apps.apple.com/jp/app/id6849510356",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "日差帳",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6849510356",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "秒針の無い時計でも測れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "秒針が12に来た時に押す作りなので、向いていません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "測る時に時計を止める必要はありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ありません。動いたまま、画面の横で見比べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apple Watchで使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ありません。iPhoneかiPadの画面を使います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。端末の中だけに残ります。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "時計の日差の記録アプリ「日差帳」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "日差帳はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "機械式時計の日差を測るアプリ「日差帳」精度の記録に",
+          "item": "https://tsuzukit.com/blog/posts/watch-accuracy-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">機械式時計の日差を測るアプリ「日差帳」精度の記録に</span><span class="i18n-en">Mechanical Watch Accuracy App for iPhone: Daydrift</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/watch-accuracy-app.webp" width="1200" height="800" alt="大きな懐中時計を持つキャラクター" data-en-alt="The character holding a big pocket watch" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>日差帳は、機械式時計が1日に何秒進むか、遅れるかを記録するアプリです。基準の時計と見比べて、秒針が12に来た瞬間にタップすると、ずれが0.1秒単位で出ます。1日以上あけてもう一度測ると、日差が分かります。置き方ごとの違いも見られます。測る正確さはタップ次第で、音で時計の調子を調べる機能はありません。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。日差帳の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>秒針が12に来たらタップ。時計のずれを0.1秒単位で見る</h2>
+            <p>機械式の時計は、毎日ほんの少しずつ、自分の時間で生きています。1日に4秒進む子もいれば、7秒遅れる子もいる。性格のような物なので、知っておくと、つきあいやすくなります。</p>
+            <p>日差は、1日に進んだり遅れたりする秒数のことです。日差帳には基準の大きな文字盤があります。時計を画面の横に構えて、自分の時計の秒針が12に来た瞬間にタップすると、ずれが0.1秒単位で出ます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/51/67/89/5167896e-e5bd-ab41-3e04-96a6ce134443/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">日差帳</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849510356" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/watch-accuracy-app/1.webp" width="440" height="956" alt="タップしてずれが出た画面" loading="lazy"></div>
+            <p>30秒以上ずれている時計は、先に時刻を合わせてから始めると迷いません。自分のタップがいつも少し遅いなら、設定の「タップの遅れ」に入れておくと、次の測定から直してくれます。時計の性格を調べるつもりが、先に自分の性格が分かります。</p>
+            <h2>1日以上あけて、もう一度測ると日差が出る</h2>
+            <p>日差は、2回測って初めて分かります。メーターの日差は、12時間以上あくまで出ません。短いとタップの誤差が大きく出るので、できれば1日以上あけてください。何日かあけるほど、数字は落ち着きます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/watch-accuracy-app/0.webp" width="440" height="956" alt="日差のメーターとグラフの画面" loading="lazy"></div>
+            <p>メーターの緑の帯は、目標の幅です。いちばん厳しい「スーペルラティブ」は1日に−2から+2秒、「クロノメーター（COSC）」は−4から+6秒、「普段使い」は−10から+15秒。どれも目安で、アプリが認定するわけではありません。あと何日で1分ずれるかも出ます。</p>
+            <h2>時計の置き方ごとに、日差の違いをくらべる</h2>
+            <p>時計は、寝かせ方でも進み方が変わります。次に測るまで、腕に着けるのか、文字盤を上か下か、龍頭を上か下かを選んでおくと、置き方ごとの日差が並びます。龍頭は、横に付いているつまみのことです。夜の置き方を調べるなら、寝る前と朝に1回ずつ測ってください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/watch-accuracy-app/2.webp" width="440" height="956" alt="測った日と置き方の記録の画面" loading="lazy"></div>
+            <p>昼に進んだ分を、夜の置き方で少し取り戻せることもあります。時計にも、合う寝相があるようです。</p>
+            <h2>時計ごとに履歴を分ける。クオーツにも</h2>
+            <p>自動巻き、手巻き、クオーツを、1本ずつ登録できます。時刻を直す時は、画面の時計に秒まで合わせてから「時計を合わせた」を押すと、そこから数え直します。時計を横に払って消すと、確認なしで記録ごと消えるので気をつけてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/watch-accuracy-app/3.webp" width="440" height="956" alt="持っている時計の一覧の画面" loading="lazy"></div>
+            <h2>音では測れない。正確さはタップしだい</h2>
+            <p>マイクで時計の音を聞いて、中の機械の調子を調べる機能はありません。1回のタップには、どうしても少しの誤差があります。その場で精密に測りたい時は、時計店の測定器にお願いしてください。</p>
+            <p>基準はiPhoneの時刻です。ふだんはネットワークの時刻に自動で合っています。設定で手動に変えている人は、自動に戻してから測ってください。急に大きくずれるようになった時は、点検の合図かもしれません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>秒針の無い時計でも測れますか？</dt><dd>秒針が12に来た時に押す作りなので、向いていません。</dd>
+                <dt>測る時に時計を止める必要はありますか？</dt><dd>ありません。動いたまま、画面の横で見比べます。</dd>
+                <dt>Apple Watchで使えますか？</dt><dd>ありません。iPhoneかiPadの画面を使います。</dd>
+                <dt>記録はどこかへ送られますか？</dt><dd>送られません。端末の中だけに残ります。登録も要りません。</dd>
+                <dt>時計の日差の記録アプリ「日差帳」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>日差帳はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは今日の1回目をどうぞ。明日の同じころ、相棒の性格が秒で分かります⌚️</p>
+            <div class="guide-notes">日差帳の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Daydrift (Daydrift: Watch Accuracy Log on the English App Store) is a watch accuracy app for mechanical and quartz watches. Tap as the second hand reaches 12, measure again a day or more later, and see how many seconds it gains or loses per day. You can compare resting positions too. Results depend on your timing, and it doesn&#x27;t analyze the ticking sound. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Daydrift.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Tap when the second hand hits 12 to see how far off your watch is</h2>
+            <p>Mechanical watches live on their own time, by a few seconds a day. One runs four seconds fast, another seven slow. It&#x27;s a bit like personality, and knowing it makes for a better friendship.</p>
+            <p>The daily rate is how many seconds a watch gains or loses in a day. Daydrift shows a large reference dial. Hold your watch beside the screen and tap at the moment its second hand reaches 12. The difference appears to a tenth of a second.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/51/67/89/5167896e-e5bd-ab41-3e04-96a6ce134443/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Daydrift</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849510356" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/watch-accuracy-app/1.webp" width="440" height="956" alt="The result of a tap" loading="lazy"></div>
+            <p>If your watch is more than 30 seconds off, set it to the right time first. If you always tap a little late, enter your tap delay in Settings and readings from then on are corrected. You came to study your watch and learned something about yourself.</p>
+            <h2>Measure again after a day to get seconds per day</h2>
+            <p>It takes two readings to work out the daily rate. The gauge stays empty until your readings are at least 12 hours apart. Small errors in your tap count for a lot over a short time, so wait a full day if you can. A few days is even better.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/watch-accuracy-app/0.webp" width="440" height="956" alt="The rate and drift graph" loading="lazy"></div>
+            <p>The green band is your target. Superlative is the strictest at −2 to +2 seconds a day, Chronometer (COSC) is −4 to +6, and Everyday is −10 to +15. These are reference ranges, not a certificate. It also tells you how many days until the watch is a minute off.</p>
+            <h2>Compare your watch&#x27;s daily rate in different positions</h2>
+            <p>A watch can run differently depending on how it rests. Before the next reading, choose worn, dial up, dial down, crown up or crown down, and compare the results. The crown is the small knob on the side. To test a nighttime position, measure before bed and again in the morning.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/watch-accuracy-app/2.webp" width="440" height="956" alt="Readings and positions" loading="lazy"></div>
+            <p>If your watch gains during the day, the right position overnight may cancel some of that out. Think of it as finding its favorite side of the bed.</p>
+            <h2>Keep a history for each watch, quartz included</h2>
+            <p>Add automatic, hand-wound and quartz watches one by one. When you set the time, match the on-screen clock to the second, then tap &quot;I set my watch&quot; and counting restarts. Swiping to delete a watch removes its readings too, with no confirmation.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/watch-accuracy-app/3.webp" width="440" height="956" alt="Your watches" loading="lazy"></div>
+            <h2>It doesn&#x27;t listen, and accuracy depends on your tap</h2>
+            <p>It doesn&#x27;t use the microphone to listen to the movement and check how it&#x27;s running. Every tap has a small error. For a precise reading on the spot, ask a watchmaker with a timing machine.</p>
+            <p>The reference is your iPhone&#x27;s clock, normally set from the network. If you&#x27;ve switched that off, turn it back on before measuring. A sudden change in rate may be a sign that your watch needs a check.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I measure a watch without a second hand?</dt><dd>It isn&#x27;t suited to that, since you tap when the second hand reaches 12.</dd>
+                <dt>Do I need to stop the watch?</dt><dd>No. Leave it running and hold it beside the screen.</dd>
+                <dt>Is there an Apple Watch app?</dt><dd>No. It uses your iPhone or iPad screen.</dd>
+                <dt>Is my data uploaded?</dt><dd>No. It stays on your device, with no account.</dd>
+                <dt>Is Daydrift free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Take your first reading today. Around this time tomorrow, you&#x27;ll know your watch a few seconds better ⌚️</p>
+            <div class="guide-notes">Features of Daydrift were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

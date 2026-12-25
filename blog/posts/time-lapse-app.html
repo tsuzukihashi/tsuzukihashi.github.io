@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/time-lapse-app.json から作る。直すのは JSON のほう -->
+    <title>タイムラプスアプリ「こまどり」間隔を決めて空や花を撮る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="タイムラプスアプリ「こまどり」は、1秒〜1時間の間隔で撮り、その場で動画にします。明るさの固定とちらつき除去、日没の予約つき。撮る間はアプリを開いたままにします。250円の買い切り、広告なし。">
+    <meta name="title-en" content="Komadori: A Time Lapse App for iPhone, 1 Second to 1 Hour - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Komadori is a time lapse app for iPhone. Shoot every 1 second to 1 hour, reduce flicker, schedule by sunset and make the video on the spot. Keep the app open. 250 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/time-lapse-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="タイムラプスアプリ「こまどり」間隔を決めて空や花を撮る">
+    <meta property="og:description" content="タイムラプスアプリ「こまどり」は、1秒〜1時間の間隔で撮り、その場で動画にします。明るさの固定とちらつき除去、日没の予約つき。撮る間はアプリを開いたままにします。250円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/time-lapse-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/time-lapse-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/time-lapse-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "タイムラプスアプリ「こまどり」間隔を決めて空や花を撮る",
+      "description": "タイムラプスアプリ「こまどり」は、1秒〜1時間の間隔で撮り、その場で動画にします。明るさの固定とちらつき除去、日没の予約つき。撮る間はアプリを開いたままにします。250円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/time-lapse-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/time-lapse-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "こまどり",
+          "url": "https://apps.apple.com/jp/app/id6835220213",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "こまどり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "PhotographyApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220213",
+      "offers": {
+        "@type": "Offer",
+        "price": "250",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "途中で電池が切れたら、写真は消えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "消えません。次に開いた時に、続きを撮るか、そこまでで動画にするかを選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "10秒の動画には何枚要りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1秒に30コマなら300枚です。10秒ごとに撮ると、およそ50分かかります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "シャッターの音は鳴りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "撮る前に［無音で撮る］を入れると、音を出さずに撮れます。はじめは切れています。人のいる所では、写っている人への気づかいを忘れずに。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "動画に撮った日時を入れられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入れられます。右下に、日付と時刻、または時刻だけを出せます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "タイムラプスアプリ「こまどり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。250円の買い切りで、広告も追加の課金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "こまどりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで250円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "タイムラプスアプリ「こまどり」間隔を決めて空や花を撮る",
+          "item": "https://tsuzukit.com/blog/posts/time-lapse-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">タイムラプスアプリ「こまどり」間隔を決めて空や花を撮る</span><span class="i18n-en">Komadori: A Time Lapse App for iPhone, 1 Second to 1 Hour</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/time-lapse-app.webp" width="1200" height="800" alt="丘に座って雲を待つキャラクター" data-en-alt="The character sitting on a hill under a cloud" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>こまどりは、決めた間隔で写真を撮り、タイムラプス動画にするアプリです。間隔は1秒から1時間。何秒の動画にしたいかから決めることもできます。1枚ずつ端末に保存するので、途中で止まっても続きを撮れます。撮影中はアプリを開いたままにし、三脚と充電があると安心です。250円の買い切り、広告なし。iOS 26.0以降で使え、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。こまどりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>雲の流れや花が開く所を、10秒の動画にする</h2>
+            <p>空の雲は、見ているとほとんど動きません。目を離して、戻ってくると、もう別の形になっています。その「目を離していた間」を見せてくれるのが、タイムラプスです。</p>
+            <p>こまどりは、決めた間隔で写真を撮り続けて、つなげて動画にするカメラです。夕焼け、つぼみ、机で勉強している自分。自分だけは、あまり動いていないかもしれません。</p>
+            <h2>間隔と時間を決めて、三脚に置いて待つ</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/66/cc/8c/66cc8cb3-c4aa-59ed-4058-cd21f1d80c21/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">こまどり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220213" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.intervalcamera" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>撮る間隔は1秒から1時間まで。数字で迷ったら、「何時間撮って、何秒の動画にしたいか」を選ぶと、間隔が決まります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-lapse-app/7.webp" width="440" height="956" alt="5秒ごとに10分撮ると、4秒の動画になると分かる画面" loading="lazy"></div>
+            <p>スマホを三脚に立てて、［撮影をはじめる］。明るさとピントは固定して撮るので、ちらつきをおさえられます。画面は暗くなって電池を節約します。電話がかかってくると撮影は止まりますが、そこまでの写真は1枚ずつ保存されています。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-lapse-app/1.webp" width="440" height="956" alt="120枚のうち18枚を撮った、撮影中の画面" loading="lazy"></div>
+            <h2>ちらつきをおさえて、その場で動画にする</h2>
+            <p>撮り終えたら［動画にする］。1秒に見せるコマ数を選ぶと、動画の長さがその場で分かります。明るさがちかちかする時は、ちらつき除去のつまみを上げてみてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-lapse-app/2.webp" width="440" height="956" alt="コマごとの明るさのゆれを、ちらつき除去でおさえる画面" loading="lazy"></div>
+            <h2>日没の30分前から、のように予約する</h2>
+            <p>夕焼けをねらうなら、日没の30分前から2時間、のような予約ができます。場所を使いたくない人は、時刻を自分で入れても大丈夫です。夕焼けは明るさが大きく変わるので、［明るさとピントを固定して撮る］は切っておきます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-lapse-app/6.webp" width="440" height="956" alt="日没の30分前から2時間の予約をする画面" loading="lazy"></div>
+            <h2>撮っている間は、アプリを開いたままにする</h2>
+            <p>iPhoneのカメラは、アプリを開いている間しか動きません。予約した時も同じで、画面を暗くして待つ形になります。長く撮る日は、そのスマホで動画を見たりメッセージを返したりはできません。スマホを使う予定のない時間に撮るのがおすすめです。</p>
+            <p>長い撮影は、充電しながらどうぞ。夏の窓ぎわのように熱くなる場所では、アプリが自分で終えて保存することがあります。外で撮る時は、スマホから目を離しすぎないでくださいね。雲より先に、スマホがいなくなると困ります。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>途中で電池が切れたら、写真は消えますか？</dt><dd>消えません。次に開いた時に、続きを撮るか、そこまでで動画にするかを選べます。</dd>
+                <dt>10秒の動画には何枚要りますか？</dt><dd>1秒に30コマなら300枚です。10秒ごとに撮ると、およそ50分かかります。</dd>
+                <dt>シャッターの音は鳴りますか？</dt><dd>撮る前に［無音で撮る］を入れると、音を出さずに撮れます。はじめは切れています。人のいる所では、写っている人への気づかいを忘れずに。</dd>
+                <dt>動画に撮った日時を入れられますか？</dt><dd>入れられます。右下に、日付と時刻、または時刻だけを出せます。</dd>
+                <dt>タイムラプスアプリ「こまどり」は無料ですか？</dt><dd>有料です。250円の買い切りで、広告も追加の課金もありません。</dd>
+                <dt>こまどりはAndroidでも使えますか？</dt><dd>使えます。Google Playで250円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。</dd>
+            </dl>
+            <p>はじめの1本は、家の窓から空を10分だけ。5秒ごとに撮ると、4秒の動画になります☁️</p>
+            <div class="guide-notes">こまどりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Komadori takes photos at an interval you choose and makes a time lapse video. Intervals run from 1 second to 1 hour, or work backwards from the video length you want. Each shot is saved as it&#x27;s taken, so you can continue after an interruption. The app must stay open, and a tripod and charger help. It&#x27;s a one-time 250 yen purchase with no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Komadori.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Turn an hour of clouds into ten seconds</h2>
+            <p>Watch a cloud and it hardly moves. Look away, look back, and it&#x27;s a different shape. A time lapse shows you the part you missed.</p>
+            <p>Komadori is a camera that keeps taking photos at a set interval and joins them into a video. A sunset, a flower bud, yourself at your desk. You may turn out to be the one that moved least.</p>
+            <h2>Set the interval, put it on a tripod and wait</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/66/cc/8c/66cc8cb3-c4aa-59ed-4058-cd21f1d80c21/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Komadori</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220213" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.intervalcamera" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Choose an interval from 1 second to 1 hour. If you&#x27;re not sure which to pick, say how long you&#x27;ll shoot and how long the video should be, and it works out the interval.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-lapse-app/7.webp" width="440" height="956" alt="Every 5 seconds for 10 minutes makes a 4-second video" loading="lazy"></div>
+            <p>Put the phone on a tripod and tap Start shooting. Exposure and focus are locked while you shoot, which keeps flicker down, and the screen dims to save battery. A phone call pauses the shoot, but the photos you already have are saved.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-lapse-app/1.webp" width="440" height="956" alt="Shooting, 18 of 120 frames taken" loading="lazy"></div>
+            <h2>Reduce flicker and make the video on the spot</h2>
+            <p>When it&#x27;s done, tap Make a video. Choose the frames per second and you see how long the video will be. If the brightness jumps around, turn up the flicker removal.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-lapse-app/2.webp" width="440" height="956" alt="Smoothing the brightness of each frame with flicker removal" loading="lazy"></div>
+            <h2>Schedule a shoot around sunset</h2>
+            <p>For a sunset, schedule something like 30 minutes before sunset for two hours. If you&#x27;d rather not use your location, type in a time instead. The light changes a lot at sunset, so turn off the setting that locks exposure and focus.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-lapse-app/6.webp" width="440" height="956" alt="Scheduling two hours, starting 30 minutes before sunset" loading="lazy"></div>
+            <h2>The app has to stay open while it shoots</h2>
+            <p>An iPhone&#x27;s camera only runs while the app is open. That goes for schedules too, where it waits with the screen dimmed. On a long shoot you can&#x27;t use that phone for videos or messages, so pick a time when you won&#x27;t need it.</p>
+            <p>Charge while you shoot for hours. Somewhere hot, like a sunny window in summer, the app may stop and save by itself. Outdoors, stay near your phone. It would be a shame if it vanished faster than the clouds.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Do I lose the photos if the battery dies?</dt><dd>No. Next time you open the app, continue shooting or make a video from what you have.</dd>
+                <dt>How many photos make a 10-second video?</dt><dd>At 30 frames per second, 300. One every 10 seconds takes about 50 minutes.</dd>
+                <dt>Does it make a shutter sound?</dt><dd>Turn on Shoot silently before you start and it won&#x27;t. It&#x27;s off by default. If there are people around, please be considerate about who is in the frame.</dd>
+                <dt>Can I show the date and time on the video?</dt><dd>Yes. Add the date and time, or just the time, in the bottom right.</dd>
+                <dt>Is Komadori free?</dt><dd>No. It&#x27;s a one-time purchase of 250 yen in Japan, and your App Store shows the local price. No ads or extra purchases.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 250 yen in Japan. This article describes the iPhone version, so some screens and features may differ.</dd>
+            </dl>
+            <p>For your first one, point it at the sky from a window for ten minutes. At one shot every 5 seconds, that makes a 4-second video ☁️</p>
+            <div class="guide-notes">Features of Komadori were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

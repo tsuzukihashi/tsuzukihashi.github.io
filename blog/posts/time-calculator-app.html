@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/time-calculator-app.json から作る。直すのは JSON のほう -->
+    <title>時間計算アプリ「たすひく」時と分をそのまま足し引き - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="時間計算アプリ「たすひく」は、1時間30分＋2時間45分のような計算を、時と分のまま打てる電卓です。出勤、退勤、休憩から実働時間と賃金の目安も出せます。通信なし、150円の買い切り、広告なし。">
+    <meta name="title-en" content="Tasuhiku: An Hours Calculator App with a Work Sheet - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Tasuhiku is an hours calculator app. Add and subtract hours and minutes as they are, and total your work hours, overtime and estimated pay from start, end and break. 150 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/time-calculator-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="時間計算アプリ「たすひく」時と分をそのまま足し引き">
+    <meta property="og:description" content="時間計算アプリ「たすひく」は、1時間30分＋2時間45分のような計算を、時と分のまま打てる電卓です。出勤、退勤、休憩から実働時間と賃金の目安も出せます。通信なし、150円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/time-calculator-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/time-calculator-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/time-calculator-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "時間計算アプリ「たすひく」時と分をそのまま足し引き",
+      "description": "時間計算アプリ「たすひく」は、1時間30分＋2時間45分のような計算を、時と分のまま打てる電卓です。出勤、退勤、休憩から実働時間と賃金の目安も出せます。通信なし、150円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/time-calculator-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/time-calculator-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "たすひく",
+          "url": "https://apps.apple.com/jp/app/id6845259110",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "たすひく",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6845259110",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1時間30分を「1.5時間」のような小数で出せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。答えの下に、小数の時間と分の両方が出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "休憩を何回か取った日は、どう入れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "その日の休憩を合計して、5分きざみで入れてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Siriやショートカットで使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。時間の式を計算する操作と、出勤、退勤、休憩から実働時間を出す操作があります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "9:00から17:30まで何時間か、計算できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。17:30−9:00と打つと、8:30と出ます。休憩を引く時や、日をまたぐ時は、勤務表に出勤と退勤を入れてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "時間計算アプリ「たすひく」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。150円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "たすひくはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "時間計算アプリ「たすひく」時と分をそのまま足し引き",
+          "item": "https://tsuzukit.com/blog/posts/time-calculator-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">時間計算アプリ「たすひく」時と分をそのまま足し引き</span><span class="i18n-en">Tasuhiku: An Hours Calculator App with a Work Sheet</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/time-calculator-app.webp" width="1200" height="800" alt="時計を抱えるキャラクター" data-en-alt="The character holding a clock" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>たすひくは、時間を時間のまま計算する電卓です。足し算、引き算、掛け算、割り算ができ、打っている途中から答えが出ます。勤務表に出勤、退勤、休憩を入れると、実働、残業、深夜の時間と賃金の目安を合計します。勤務表は1枚で、月ごとには分かれません。150円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。たすひくの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>1時間は60分なのに、電卓は100で繰り上がる</h2>
+            <p>1:30と0:45を足したい。ふつうの電卓に130＋45と打つと、答えは175です。1時間75分と読みたくなりますが、正しくは2時間15分です。</p>
+            <p>たすひくは、時間のための電卓です。「時」「分」「秒」のキーで、1時間30分と口で言う順に打てます。2:30や1.5時間の書き方でも大丈夫です。</p>
+            <h2>時間の足し算も、割り算も、打った途中で答えが出る</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5f/94/b8/5f94b878-4c7d-3ba6-77db-ad5e3dbb32ca/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">たすひく</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845259110" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>「7:30 + 1:45 × 2」のような式も、そのまま入ります。掛け算が先に計算されます。「=」を押す前から、下に11時間、660分と答えが出ていて、押すと11:00になります。</p>
+            <p>12時間30分を5で割れば、1つあたり2時間30分。動画の長さを合計したり、作業を人数で分けたりする時に使えます。「=」で出した答えは履歴に残り、押すともう一度使えます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-calculator-app/3.webp" width="440" height="956" alt="計算した式と答えが並ぶ履歴の画面" loading="lazy"></div>
+            <h2>出勤と退勤を入れて、実働時間と賃金の目安を出す</h2>
+            <p>もう1つの画面は勤務表です。出勤9:00、退勤18:00、休憩60分と入れると、その場で実働8時間と出ます。22時から翌朝5時のように日をまたぐ勤務は、退勤を翌日の時刻として計算します。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-calculator-app/2.webp" width="440" height="956" alt="出勤、退勤、休憩を入れて、実働8時間と出た画面" loading="lazy"></div>
+            <p>時給を決めておくと、賃金も出ます。1日何時間からを残業にするか、深夜は何時からか、15分や30分で切り捨てるか。職場ごとにちがう決まりは、自分で合わせられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-calculator-app/4.webp" width="440" height="956" alt="残業、深夜、切り捨ての決まりを合わせる画面" loading="lazy"></div>
+            <h2>勤務表は1枚、時給も1つ。月の終わりに合計を控える</h2>
+            <p>合計は、入れた日の全部です。月ごとに表を分けることはまだできないので、月が変わる時は、合計を控えてから表を空にしてください。時給も1つだけです。掛け持ちの2つの時給を、1枚の表では分けられません。</p>
+            <p>賃金は目安です。税金や手当は入りません。給与明細と合わない時は、休憩や切り捨ての決まりから見比べてみてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>1時間30分を「1.5時間」のような小数で出せますか？</dt><dd>できます。答えの下に、小数の時間と分の両方が出ます。</dd>
+                <dt>休憩を何回か取った日は、どう入れますか？</dt><dd>その日の休憩を合計して、5分きざみで入れてください。</dd>
+                <dt>Siriやショートカットで使えますか？</dt><dd>使えます。時間の式を計算する操作と、出勤、退勤、休憩から実働時間を出す操作があります。</dd>
+                <dt>9:00から17:30まで何時間か、計算できますか？</dt><dd>できます。17:30−9:00と打つと、8:30と出ます。休憩を引く時や、日をまたぐ時は、勤務表に出勤と退勤を入れてください。</dd>
+                <dt>時間計算アプリ「たすひく」は無料ですか？</dt><dd>有料です。150円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>たすひくはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>今日の出勤、退勤、休憩を、勤務表に入れてみてください。思ったより働いていたら、お茶をどうぞ🍵</p>
+            <div class="guide-notes">たすひくの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Tasuhiku calculates with hours and minutes directly: add, subtract, multiply or divide, and see the answer as you type. Its work sheet totals worked time, overtime, night hours and estimated pay from your start, end and break. There&#x27;s one sheet, not one per month. It&#x27;s a one-time 150 yen purchase with no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tasuhiku.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>An hour has 60 minutes, but calculators carry at 100</h2>
+            <p>You want to add 1:30 and 0:45. Type 130 + 45 into an ordinary calculator and you get 175. It looks like 1 hour 75 minutes, but the real answer is 2 hours 15 minutes.</p>
+            <p>Tasuhiku is a calculator made for time. It has keys for hours, minutes and seconds, so you type 1 hour 30 minutes in the order you&#x27;d say it. Writing 2:30 or 1.5 hours works too.</p>
+            <h2>Add or divide time, and see the answer as you type</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5f/94/b8/5f94b878-4c7d-3ba6-77db-ad5e3dbb32ca/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tasuhiku</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845259110" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>You can type something like 7:30 + 1:45 × 2 as it is. Multiplication goes first. Before you press =, the answer already shows below as 11 hours and 660 minutes. Press = and it becomes 11:00.</p>
+            <p>Divide 12:30 by 5 and you get 2:30 each, handy for totaling video lengths or sharing out a job. Answers you get with = stay in the history. Tap one to use it again.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-calculator-app/3.webp" width="440" height="956" alt="The history, with each calculation and its answer" loading="lazy"></div>
+            <h2>Total your work hours and see an estimate of your pay</h2>
+            <p>The other screen is a work sheet. Enter a 9:00 start, an 18:00 end and a 60-minute break, and it shows 8 hours worked. If a shift runs past midnight, the end time is treated as the next day.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-calculator-app/2.webp" width="440" height="956" alt="Start, end and break entered, showing 8 hours worked" loading="lazy"></div>
+            <p>Set your hourly rate and it adds up the pay as well. When overtime starts, which hours count as night work, whether to round down to 15 or 30 minutes: you match these to your workplace.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-calculator-app/4.webp" width="440" height="956" alt="Setting the rules for overtime, night hours and rounding" loading="lazy"></div>
+            <h2>One sheet and one hourly rate, so note the total each month</h2>
+            <p>The total covers every day you&#x27;ve entered. The sheet can&#x27;t be split by month yet, so at the end of a month, write down the total before you clear it. There&#x27;s also just one hourly rate, so two jobs with different pay won&#x27;t fit in one sheet.</p>
+            <p>The pay is an estimate, without taxes or allowances. If it doesn&#x27;t match your payslip, compare the breaks and the rounding rule first.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can it show 1 hour 30 minutes as 1.5 hours?</dt><dd>Yes. The decimal hours and the total minutes appear under the answer.</dd>
+                <dt>What if I took several breaks?</dt><dd>Add them up and set the total, in 5-minute steps.</dd>
+                <dt>Does it work with Siri and Shortcuts?</dt><dd>Yes. One action calculates a time expression, and another works out worked time from start, end and break.</dd>
+                <dt>Can it work out the hours between two times, like 9:00 to 17:30?</dt><dd>Yes. Type 17:30 − 9:00 and you get 8:30. To take off a break, or for a shift past midnight, enter the start and end in the work sheet.</dd>
+                <dt>Is Tasuhiku free?</dt><dd>No. It&#x27;s a one-time purchase of 150 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Enter today&#x27;s start, end and break in the work sheet. If it&#x27;s longer than you thought, you&#x27;ve earned a cup of tea 🍵</p>
+            <div class="guide-notes">Features of Tasuhiku were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

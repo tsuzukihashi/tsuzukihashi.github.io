@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/map-pins-app.json から作る。直すのは JSON のほう -->
+    <title>自分だけの地図を作るアプリ「ここしるし」ピンにメモと写真 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="お店や行きたい場所に、メモと写真付きのピンを立てる地図アプリ「ここしるし」。iPhoneとiPad向けで、登録なしで使えます。共同編集や端末どうしの同期はできません。250円の買い切り、広告なし。">
+    <meta name="title-en" content="Pin Map App for iPhone: Kokoshirushi, Notes and Photos - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Kokoshirushi is a pin map app for iPhone and iPad. Save places with notes and photos, with no account. Maps can&#x27;t be synced or edited with others. 250 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/map-pins-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="自分だけの地図を作るアプリ「ここしるし」ピンにメモと写真">
+    <meta property="og:description" content="お店や行きたい場所に、メモと写真付きのピンを立てる地図アプリ「ここしるし」。iPhoneとiPad向けで、登録なしで使えます。共同編集や端末どうしの同期はできません。250円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/map-pins-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/map-pins-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/map-pins-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "自分だけの地図を作るアプリ「ここしるし」ピンにメモと写真",
+      "description": "お店や行きたい場所に、メモと写真付きのピンを立てる地図アプリ「ここしるし」。iPhoneとiPad向けで、登録なしで使えます。共同編集や端末どうしの同期はできません。250円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/map-pins-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/map-pins-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ここしるし",
+          "url": "https://apps.apple.com/jp/app/id6848555676",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ここしるし",
+      "operatingSystem": "iOS",
+      "applicationCategory": "TravelApplication",
+      "url": "https://apps.apple.com/jp/app/id6848555676",
+      "offers": {
+        "@type": "Offer",
+        "price": "250",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ほかの地図に貯めた場所を移せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KMLかGPXのファイルなら読みこめます。CSVは、緯度と経度が入っている物だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "場所を友だちに送れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送れます。しるしの画面の「場所を送る」からどうぞ。届くのは名前とGoogleマップのリンクで、メモや写真は入りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "位置情報を許可しないと使えませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "許可しなくても、長押しや検索で置けます。近い順や、いまいる所に置く時に使います。許可しない時、一覧は新しい順に並びます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "着いたら通知してくれますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "通知はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "地図にメモを残すアプリ「ここしるし」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。250円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ここしるしはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "自分だけの地図を作るアプリ「ここしるし」ピンにメモと写真",
+          "item": "https://tsuzukit.com/blog/posts/map-pins-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">自分だけの地図を作るアプリ「ここしるし」ピンにメモと写真</span><span class="i18n-en">Pin Map App for iPhone: Kokoshirushi, Notes and Photos</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/map-pins-app.webp" width="1200" height="800" alt="大きな星を持つキャラクター" data-en-alt="The character holding a big star" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ここしるしは、気に入った店や景色、あとで行きたい所を、メモと写真付きで地図に残すアプリです。長押し、検索、ほかの地図アプリの共有から置けて、分類ごとに出したり隠したりできます。登録は要らず、内容は端末の中だけに残ります。ほかの人との共同編集や、端末どうしの同期はできません。250円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ここしるしの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>気に入った場所に、メモと写真を付けて地図に残す</h2>
+            <p>「あそこのプリン、固くておいしかったよね」。みんなうなずきます。でも、だれも店の名前を覚えていません。覚えているのは、固さだけです。</p>
+            <p>ここしるしは、自分だけの地図に場所を貯めていくアプリです。地図に立てるピンを、このアプリでは「しるし」と呼びます。しるしには名前、メモ、写真、住所、電話番号、リンクが付けられて、行ったことがあるかどうかも残せます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0c/f2/f9/0cf2f944-2df1-f851-4908-4eb1ea8426ef/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ここしるし</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6848555676" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/map-pins-app/1.webp" width="440" height="956" alt="喫茶店のメモと写真の画面" loading="lazy"></div>
+            <p>「窓の席から海が見える。プリンは固め」。この1行があれば、来年の自分が助かります。</p>
+            <h2>長押し、検索、ほかの地図アプリの共有で置く</h2>
+            <p>地図を長押しすれば、店の名前が無い海辺や曲がり角にも置けます。名前や住所で探して置くことも、いまいる所に置くこともできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/map-pins-app/3.webp" width="440" height="956" alt="名前で探して置く画面" loading="lazy"></div>
+            <p>ほかの地図アプリで見つけた店は、「共有」でここしるしを選ぶと、次に開いた時に受け取れます。場所がはっきりしない時は、名前の似た候補が出るので、選ぶだけです。うまく受け取れない時は、店の名前で検索してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/map-pins-app/2.webp" width="440" height="956" alt="共有した場所を受け取る画面" loading="lazy"></div>
+            <h2>分類ごとに出したり隠したり。近い順にも並ぶ</h2>
+            <p>喫茶店、景色、買い物、行きたい。分類は色と絵を選んで作れます。今日はごはんの日、と決めたら、ほかは隠してしまいましょう。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/map-pins-app/5.webp" width="440" height="956" alt="分類を出したり隠したりする画面" loading="lazy"></div>
+            <p>一覧は近い順に並ぶので、知らない駅で時間があいた時に見ると、「行きたい」が意外と近くにあったりします。まだ行っていない所だけにも絞れます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/map-pins-app/4.webp" width="440" height="956" alt="近い順に並んだ一覧の画面" loading="lazy"></div>
+            <p>行くと決めたら、道案内はAppleのマップで開きます。設定でGoogleマップにも変えられます。</p>
+            <h2>共同編集と同期はできない。しるしは端末の中だけ</h2>
+            <p>お気に入りの場所は、けっこう個人的な物です。しるしもメモも写真も端末の中だけに置き、登録もありません。</p>
+            <p>そのかわり、iPhoneとiPadの間で自動でそろえたり、家族と1つの地図を作ったりはできません。アプリを消すとしるしも消えます。大事な地図は、ときどき書き出しておいてください。KML、GPX、CSVという、地図や表でよく使う形に対応しています。写真は書き出しに入らないので、元の写真も残しておくと安心です。</p>
+            <p>地図の絵と検索には、通信が要ります。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ほかの地図に貯めた場所を移せますか？</dt><dd>KMLかGPXのファイルなら読みこめます。CSVは、緯度と経度が入っている物だけです。</dd>
+                <dt>場所を友だちに送れますか？</dt><dd>送れます。しるしの画面の「場所を送る」からどうぞ。届くのは名前とGoogleマップのリンクで、メモや写真は入りません。</dd>
+                <dt>位置情報を許可しないと使えませんか？</dt><dd>許可しなくても、長押しや検索で置けます。近い順や、いまいる所に置く時に使います。許可しない時、一覧は新しい順に並びます。</dd>
+                <dt>着いたら通知してくれますか？</dt><dd>通知はありません。</dd>
+                <dt>地図にメモを残すアプリ「ここしるし」は無料ですか？</dt><dd>有料です。250円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ここしるしはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは、いちばん好きなお店をひとつ。「あの店どこだっけ」に、すぐ地図を出せます📍</p>
+            <div class="guide-notes">ここしるしの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Kokoshirushi (Kokoshirushi - My Map Pins on the English App Store) is a pin map app for saving places you like or want to visit, with notes and photos. Long-press the map, search, or share a place from another map app. Show or hide pins by category. There&#x27;s no account, and everything stays on your device, so maps can&#x27;t be synced or edited with others. 250 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kokoshirushi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Save places on a map with notes and photos</h2>
+            <p>&quot;Remember that pudding? So good.&quot; Everyone nods. Nobody remembers the name of the cafe. Only the pudding.</p>
+            <p>Kokoshirushi builds a map that&#x27;s just yours. Each pin holds a name, note, photos, address, phone number and link, plus whether you&#x27;ve been there.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0c/f2/f9/0cf2f944-2df1-f851-4908-4eb1ea8426ef/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kokoshirushi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6848555676" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/map-pins-app/1.webp" width="440" height="956" alt="A cafe with notes and photos" loading="lazy"></div>
+            <p>&quot;Window seat, view of the sea, firm pudding.&quot; One line like that will make next year&#x27;s you very happy.</p>
+            <h2>Long-press, search or share from another map app</h2>
+            <p>Long-press anywhere, even a nameless beach or street corner. You can also search by name or address, or pin where you&#x27;re standing.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/map-pins-app/3.webp" width="440" height="956" alt="Searching for a place" loading="lazy"></div>
+            <p>Found a place in another map app? Choose Kokoshirushi in the share menu and it&#x27;s waiting the next time you open the app. If the exact spot isn&#x27;t clear, you&#x27;ll see matches by name, so just pick one. If a link can&#x27;t be read, search for the place by name.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/map-pins-app/2.webp" width="440" height="956" alt="Receiving a shared place" loading="lazy"></div>
+            <h2>Show or hide categories, and sort by distance</h2>
+            <p>Cafes, views, shopping, want to go. Make your own categories with colors and icons. If today is all about lunch, hide the rest.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/map-pins-app/5.webp" width="440" height="956" alt="Showing and hiding categories" loading="lazy"></div>
+            <p>The list sorts by distance. Open it with an hour to spare near an unfamiliar station and something on your wish list may turn out to be around the corner. You can show only places you haven&#x27;t been.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/map-pins-app/4.webp" width="440" height="956" alt="Pins sorted by distance" loading="lazy"></div>
+            <p>When you&#x27;re ready to go, directions open in Apple Maps, or switch to Google Maps in Settings.</p>
+            <h2>No syncing or shared maps: pins stay on your device</h2>
+            <p>Your favorite places are a personal thing. Pins, notes and photos stay on your device, with no account.</p>
+            <p>That also means it doesn&#x27;t sync between devices, and you can&#x27;t build one map with your family. Pins are deleted along with the app, so export a copy now and then. It reads and writes KML, GPX and CSV, common formats for maps and spreadsheets. Photos aren&#x27;t included, so keep the originals too.</p>
+            <p>The map picture and search need an internet connection.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I import places from another app?</dt><dd>Yes, from KML or GPX files. A CSV file also works if it includes latitude and longitude.</dd>
+                <dt>Can I send a place to a friend?</dt><dd>Yes. Open the pin and tap &quot;Send place.&quot; It sends the name and a Google Maps link, not your note or photos.</dd>
+                <dt>Do I have to allow location access?</dt><dd>No. You can still long-press or search. Location is used for sorting by distance and pinning where you are. Without it, the list shows your newest pins first.</dd>
+                <dt>Does it notify me when I&#x27;m near a pin?</dt><dd>No, there are no notifications.</dd>
+                <dt>Is Kokoshirushi free?</dt><dd>No. It&#x27;s a one-time purchase of 250 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Pin your favorite cafe first. Next time someone says &quot;that place,&quot; you&#x27;ll have the map ready 📍</p>
+            <div class="guide-notes">Features of Kokoshirushi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

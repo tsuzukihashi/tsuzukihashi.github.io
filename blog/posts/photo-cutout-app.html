@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/photo-cutout-app.json から作る。直すのは JSON のほう -->
+    <title>写真合成アプリ「かさねぎ」切り抜いて別の写真に重ねる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="写真合成アプリ「かさねぎ」は、人やペットを自動で切り抜いて、別の写真に重ねます。影や色なじませ、消しすぎた所の直しも指で。写真は端末の外に出ません。400円の買い切り、広告も枚数の制限もなし。">
+    <meta name="title-en" content="Kasanegi: A Cut Out Photo App for Layered Collages - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Kasanegi is a cut out photo app. It cuts out people or pets automatically and layers them on another photo, with shadow and color matching. Photos stay on your device. 400 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/photo-cutout-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="写真合成アプリ「かさねぎ」切り抜いて別の写真に重ねる">
+    <meta property="og:description" content="写真合成アプリ「かさねぎ」は、人やペットを自動で切り抜いて、別の写真に重ねます。影や色なじませ、消しすぎた所の直しも指で。写真は端末の外に出ません。400円の買い切り、広告も枚数の制限もなし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/photo-cutout-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/photo-cutout-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/photo-cutout-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "写真合成アプリ「かさねぎ」切り抜いて別の写真に重ねる",
+      "description": "写真合成アプリ「かさねぎ」は、人やペットを自動で切り抜いて、別の写真に重ねます。影や色なじませ、消しすぎた所の直しも指で。写真は端末の外に出ません。400円の買い切り、広告も枚数の制限もなし。",
+      "image": "https://tsuzukit.com/assets/images/posts/photo-cutout-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/photo-cutout-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "かさねぎ",
+          "url": "https://apps.apple.com/jp/app/id6843140532",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "かさねぎ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "PhotographyApplication",
+      "url": "https://apps.apple.com/jp/app/id6843140532",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "写真はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。切り抜きも書き出しも端末の中だけで行い、通信しません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "SNS用の正方形や縦長にできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。元の写真のままのほか、1対1、4対5、9対16などから選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "元の写真は変わりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "変わりません。新しい画像として保存します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "どの形式で保存できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JPEG、PNG、HEICから選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "写真合成アプリ「かさねぎ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。400円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "かさねぎはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "写真合成アプリ「かさねぎ」切り抜いて別の写真に重ねる",
+          "item": "https://tsuzukit.com/blog/posts/photo-cutout-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">写真合成アプリ「かさねぎ」切り抜いて別の写真に重ねる</span><span class="i18n-en">Kasanegi: A Cut Out Photo App for Layered Collages</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/photo-cutout-app.webp" width="1200" height="800" alt="犬を抱っこするキャラクター" data-en-alt="The character holding a small dog" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>かさねぎは、写真の人や動物を自動で切り抜いて、背景の写真に重ねる合成アプリです。大きさ、向き、影、色を指で整え、切り抜きの失敗はブラシで直せます。重ねる枚数に上限はなく、あとから直せます。髪や細い毛はうまく抜けないことがあります。400円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。かさねぎの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>集合写真にいない人を、別の写真から足す</h2>
+            <p>みんなの笑顔がそろった、いい集合写真。よく見ると、ひとり足りません。撮っていた人です。</p>
+            <p>かさねぎは、別の写真からその人を切り抜いて、背景の写真に重ねるアプリです。留守番だった犬を、旅先の海に連れていくこともできます。本人は、たぶんごはんのほうが気になっています。</p>
+            <h2>写真を選ぶと、自動で切り抜いて重なる</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b4/e6/c5/b4e6c573-54f9-594a-fa29-259cfa0299f6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">かさねぎ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843140532" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>まず背景にする写真を選び、［重ねる］で足したい写真を選びます。写っている人や動物が自動で切り抜かれて、背景の上に乗ります。あとは指で動かし、つまんで大きさを変え、2本の指で回します。</p>
+            <h2>影と色で、シールを貼ったような感じを減らす</h2>
+            <p>乗せただけだと、シールを貼ったように見えることがあります。影ははじめから付いているので、濃さや向きを変えてみてください。背景に色を寄せると、同じ夕日を浴びている感じになります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/photo-cutout-app/1.webp" width="440" height="956" alt="夕焼けの海に置いた犬の、影を整える画面" loading="lazy"></div>
+            <p>重なる順番は一覧で入れかえられます。気球を人の後ろへ回す、といった調整もここで。重ねる枚数に上限はないので、うちの犬を12匹に増やすこともできます。散歩が大変そうです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/photo-cutout-app/2.webp" width="440" height="956" alt="人、犬、気球の順番を入れかえる画面" loading="lazy"></div>
+            <p>できたら書き出します。大きく残したい時は、大きさを［最大］に。作った合成はアプリの中に残るので、「やっぱり、もう少し右」と思った翌日に直せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/photo-cutout-app/4.webp" width="440" height="956" alt="形式と大きさを選んで書き出す画面" loading="lazy"></div>
+            <h2>髪の毛やふわふわの毛は、手で直すことがあります</h2>
+            <p>自動の切り抜きは、いつも成功するわけではありません。背景と服の色が近い写真や、毛のふわふわした動物は苦手です。欠けたり残ったりした所は、［切り抜き］の画面で、消すブラシともどすブラシを使って直せます。拡大すると、細かい所もなぞれます。</p>
+            <p>選ぶ写真でも変わります。体の全部が写っていて、背景とはっきり色が違う1枚だと、直す所が少なくて済みます。</p>
+            <p>書き出せる大きさは、背景の写真の大きさまでで、長い辺は4096画素が上限です。小さな画像を背景にすると、できあがりも小さくなります。それから、人を合成した写真をSNSなどに載せる時は、写っている人にひとこと聞いてからにしてくださいね。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>写真はどこかに送られますか？</dt><dd>送りません。切り抜きも書き出しも端末の中だけで行い、通信しません。</dd>
+                <dt>SNS用の正方形や縦長にできますか？</dt><dd>できます。元の写真のままのほか、1対1、4対5、9対16などから選べます。</dd>
+                <dt>元の写真は変わりますか？</dt><dd>変わりません。新しい画像として保存します。</dd>
+                <dt>どの形式で保存できますか？</dt><dd>JPEG、PNG、HEICから選べます。</dd>
+                <dt>写真合成アプリ「かさねぎ」は無料ですか？</dt><dd>有料です。400円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>かさねぎはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>最初の1枚は、全身が写っていて、背景と色がはっきり違うペットの写真でどうぞ。行き先は、本人の代わりに決めてあげてください🐕</p>
+            <div class="guide-notes">かさねぎの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Kasanegi cuts out the subject of a photo and places it on another. Adjust size, angle, shadow and color with your fingers, and fix a bad cutout with a brush. Layer as many as you like and edit later. Fine hair and fur may not cut out cleanly. It&#x27;s a one-time 400 yen purchase with no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kasanegi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Add the person missing from the group photo</h2>
+            <p>It&#x27;s a lovely group photo. Everyone is smiling. Someone is missing, though, and it&#x27;s whoever was holding the phone.</p>
+            <p>Kasanegi cuts that person out of another picture and places them on this one. It can also take the dog who stayed home to the beach you visited. The dog, I suspect, is more interested in dinner.</p>
+            <h2>Choose a photo and it&#x27;s cut out and layered</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b4/e6/c5/b4e6c573-54f9-594a-fa29-259cfa0299f6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kasanegi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843140532" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Choose a background, then tap Add and pick the photo to put on it. The person or animal is cut out and placed on top. Drag to move it, pinch to resize and turn it with two fingers.</p>
+            <h2>Use shadow and color so it looks less like a sticker</h2>
+            <p>At first it can look like a sticker. It already has a shadow, so try adjusting it. Matching the background color puts everyone under the same sunset.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/photo-cutout-app/1.webp" width="440" height="956" alt="Adjusting the shadow of a dog on a sunset beach" loading="lazy"></div>
+            <p>Change the order in the list, for example to move a balloon behind a person. There&#x27;s no limit on layers, so your one dog can become twelve. I wouldn&#x27;t want to walk them.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/photo-cutout-app/2.webp" width="440" height="956" alt="Reordering a person, a dog and a balloon" loading="lazy"></div>
+            <p>Then export it, choosing Maximum if you want to keep it large. Your collage stays in the app, so when you decide the next day that it should be a little to the right, you can still move it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/photo-cutout-app/4.webp" width="440" height="956" alt="Choosing a format and size to export" loading="lazy"></div>
+            <h2>Hair and fluffy fur may need a touch-up</h2>
+            <p>Automatic cutouts don&#x27;t always work. Clothes that match the background and fluffy animals are hard. Open Cutout and use the erase and restore brushes to fix what&#x27;s missing or left over. Zoom in for the small parts.</p>
+            <p>The photo matters too. One that shows the whole body, against a clearly different color, needs the least work.</p>
+            <p>The result can only be as large as the background photo, up to 4096 pixels on the long side, so a small background makes a small picture. And if you&#x27;re going to post a composite with someone else in it, please ask them first.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Are my photos uploaded?</dt><dd>No. Cutting out and exporting both happen on your device, with no network use.</dd>
+                <dt>Can I make a square or a vertical image?</dt><dd>Yes. Keep the original shape or choose 1:1, 4:5, 9:16 and others.</dd>
+                <dt>Does it change my original photos?</dt><dd>No. The result is saved as a new image.</dd>
+                <dt>Which formats can I save in?</dt><dd>JPEG, PNG or HEIC.</dd>
+                <dt>Is Kasanegi free?</dt><dd>No. It&#x27;s a one-time purchase of 400 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with a photo that shows your whole pet against a clearly different color. You&#x27;ll have to choose the destination for them 🐕</p>
+            <div class="guide-notes">Features of Kasanegi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

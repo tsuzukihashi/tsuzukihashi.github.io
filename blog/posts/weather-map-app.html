@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/weather-map-app.json から作る。直すのは JSON のほう -->
+    <title>天気図アプリ「てんきずめくり」気象庁の図を動かして見る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="天気図アプリ「てんきずめくり」は、気象庁の実況天気図と24・48時間後の予想図をめくって見ます。低気圧や前線の動きが分かります。雨雲レーダーや週間予報、警報はありません。250円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Japan Weather Map App: Tenkizu Mekuri, Charts in Motion - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Tenkizu Mekuri is a Japan weather map app. Flip through the Japan Meteorological Agency&#x27;s surface charts and 24 and 48 hour forecasts to see how lows and fronts move. No rain radar or warnings. 250 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/weather-map-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="天気図アプリ「てんきずめくり」気象庁の図を動かして見る">
+    <meta property="og:description" content="天気図アプリ「てんきずめくり」は、気象庁の実況天気図と24・48時間後の予想図をめくって見ます。低気圧や前線の動きが分かります。雨雲レーダーや週間予報、警報はありません。250円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/weather-map-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/weather-map-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/weather-map-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "天気図アプリ「てんきずめくり」気象庁の図を動かして見る",
+      "description": "天気図アプリ「てんきずめくり」は、気象庁の実況天気図と24・48時間後の予想図をめくって見ます。低気圧や前線の動きが分かります。雨雲レーダーや週間予報、警報はありません。250円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/weather-map-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/weather-map-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "てんきずめくり",
+          "url": "https://apps.apple.com/jp/app/id6835221222",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "てんきずめくり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6835221222",
+      "offers": {
+        "@type": "Offer",
+        "price": "250",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "何日前の天気図まで見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "取りに行けるのは約3日ぶんです。一度取った図は、図の時刻から7日残り、自分で残した図はその後も消えません。去年の天気図などは見られません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "山の中でも見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "電波のある所で取っておいた図なら、圏外でも開けます。新しい図は取れないので、時刻を確かめて見てください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "天気図は何時間ごとに新しくなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "日本の実況図は、おおむね3時間ごとです。裏で取ることもありますが、時刻は決められません。すぐ見たい時は［新しい図を取る］を押してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "気象庁のホームページで見るのと何がちがいますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "図は気象庁が公開している物と同じです。時刻の順に再生する、ためた図を圏外で開く、前の予想図と実況図を重ねる、といった見方ができます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "天気図アプリ「てんきずめくり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。250円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "てんきずめくりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "天気図アプリ「てんきずめくり」気象庁の図を動かして見る",
+          "item": "https://tsuzukit.com/blog/posts/weather-map-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">天気図アプリ「てんきずめくり」気象庁の図を動かして見る</span><span class="i18n-en">Japan Weather Map App: Tenkizu Mekuri, Charts in Motion</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/weather-map-app.webp" width="1200" height="800" alt="レインハットをかぶって、長ぐつを持つキャラクター" data-en-alt="The character in a rain hat holding a rain boot" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>てんきずめくりは、気象庁が公開している天気図を、時刻の順にめくって見るアプリです。日本とアジアの実況図と、24・48時間後の予想図があります。取った図は7日ほど残り、電波のない所でも開けます。雨雲レーダー、市町村の予報、警報はありません。250円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。てんきずめくりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>気象庁の天気図をめくって、低気圧の動きを見る</h2>
+            <p>天気図を1枚だけ見せられて「西高東低ですね」とうなずく。まわりもうなずく。だれも、それ以上は聞かないでくれと思っています。</p>
+            <p>1枚だと難しい天気図も、約3時間おきの図を続けてめくると、低気圧が日本海をぐいぐい進んでくるのが見えます。てんきずめくりは、その時刻の実際の天気を表した気象庁の「実況天気図」を約3日ぶん取ってきます。つまみか再生ボタンでめくります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/weather-map-app/1.webp" width="440" height="956" alt="日付を選んで天気図をめくる画面" loading="lazy"></div>
+            <h2>24時間後と48時間後の予想図も、続けて見られる</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5a/80/06/5a80069a-4b1e-5d1b-4a35-f49020c9f35a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">てんきずめくり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835221222" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>実況図の先に、24時間後と48時間後の予想図が続きます。「あさっての朝、前線がどのあたりにいるか」を自分の目で見られます。アジア全体の図に切りかえると、台風や大陸の高気圧も追えます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/weather-map-app/4.webp" width="440" height="956" alt="24時間後の予想図" loading="lazy"></div>
+            <p>前に取った予想図と、実際の天気図を重ねて見ることもできます。予想した時刻の図が出てから見くらべるので、使えるのは始めて1〜2日してからです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/weather-map-app/3.webp" width="440" height="956" alt="予想図と実況図を重ねて見くらべる画面" loading="lazy"></div>
+            <h2>前線や等圧線の見方も、図と文で確かめられる</h2>
+            <p>青い三角の線が寒冷前線、赤い半円の線が温暖前線。低気圧が西から近づく時は、ふつう温暖前線が先、寒冷前線があとに通ります。気圧の等しい所を結んだ等圧線は、間がせまいほど風が強い。学校で習ったはずなのに、いざ子どもに聞かれると自信がない。そんな時は、記号の読み方のページで見直せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/weather-map-app/6.webp" width="440" height="956" alt="寒冷前線や温暖前線の記号の説明" loading="lazy"></div>
+            <p>めずらしい天気の日は、図に名前とメモを付けて残せます。A4のPDFにして印刷すれば、自由研究の紙にも貼れます。さかのぼって取れるのは約3日ぶんなので、使う日の図は早めに残してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/weather-map-app/2.webp" width="440" height="956" alt="名前を付けて残した天気図" loading="lazy"></div>
+            <h2>雨雲レーダーや警報はない。身の安全は最新の情報で</h2>
+            <p>「1時間後に雨が降るか」「うちの市の予報」は分かりません。天気の大きな流れを見るためのアプリです。</p>
+            <p>登山や海、台風の時は、天気図だけで決めないでください。警報、注意報、避難の情報は、気象庁や自治体の最新の物を確かめてください。てんきずめくりは気象庁の公式アプリではなく、公開されている図を出典つきで表示しています。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>何日前の天気図まで見られますか？</dt><dd>取りに行けるのは約3日ぶんです。一度取った図は、図の時刻から7日残り、自分で残した図はその後も消えません。去年の天気図などは見られません。</dd>
+                <dt>山の中でも見られますか？</dt><dd>電波のある所で取っておいた図なら、圏外でも開けます。新しい図は取れないので、時刻を確かめて見てください。</dd>
+                <dt>天気図は何時間ごとに新しくなりますか？</dt><dd>日本の実況図は、おおむね3時間ごとです。裏で取ることもありますが、時刻は決められません。すぐ見たい時は［新しい図を取る］を押してください。</dd>
+                <dt>気象庁のホームページで見るのと何がちがいますか？</dt><dd>図は気象庁が公開している物と同じです。時刻の順に再生する、ためた図を圏外で開く、前の予想図と実況図を重ねる、といった見方ができます。</dd>
+                <dt>天気図アプリ「てんきずめくり」は無料ですか？</dt><dd>有料です。250円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>てんきずめくりはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは昨日の朝から今までをめくってみてください。いま窓の外にある空が、どこから来たのか見えてきます🌀</p>
+            <div class="guide-notes">てんきずめくりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Tenkizu Mekuri (Weather Chart on an English iPhone) plays the Japan Meteorological Agency&#x27;s surface charts in order. It has charts for Japan and Asia plus 24 and 48 hour forecasts, and keeps them for seven days to view offline. Text on the Japan charts is in Japanese. There&#x27;s no rain radar, local forecast or warnings. It&#x27;s a one-time 250 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tenkizu Mekuri.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Flip through Japan&#x27;s official weather charts and watch lows move</h2>
+            <p>Someone shows you a weather chart and says &quot;high in the west, low in the east.&quot; You nod. Everyone nods. Nobody wants a follow-up question.</p>
+            <p>One chart is hard to read, but flip through a series drawn about three hours apart and you can see a low pushing across the Sea of Japan. The app loads about three days of the Japan Meteorological Agency&#x27;s charts of actual conditions. Drag the slider or press play.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/weather-map-app/1.webp" width="440" height="956" alt="Flipping through charts by date" loading="lazy"></div>
+            <h2>Forecast charts for 24 and 48 hours ahead</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5a/80/06/5a80069a-4b1e-5d1b-4a35-f49020c9f35a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tenkizu Mekuri</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835221222" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>After the current charts come forecasts for 24 and 48 hours ahead, so you can see where a front should be the day after tomorrow. Switch to the Asia chart to follow typhoons and continental highs.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/weather-map-app/4.webp" width="440" height="956" alt="A 24 hour forecast chart" loading="lazy"></div>
+            <p>You can also overlay an earlier forecast on what actually happened. You compare them once the chart for that time is out, so this works a day or two after you start.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/weather-map-app/3.webp" width="440" height="956" alt="Comparing a forecast with the actual chart" loading="lazy"></div>
+            <h2>A guide to fronts, isobars and other symbols</h2>
+            <p>Blue triangles mean a cold front, red half circles a warm one. As a low approaches from the west, the warm front usually passes first. Isobars join places with equal pressure, and the closer they are, the stronger the wind. If it&#x27;s been a while since school, the symbol guide covers these, typhoons and more.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/weather-map-app/6.webp" width="440" height="956" alt="Symbols for cold, warm and other fronts" loading="lazy"></div>
+            <p>On an unusual day, save the charts with a name and note. Turn one into an A4 PDF and print it for a school project. You can only go back about three days, so save the ones you need early.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/weather-map-app/2.webp" width="440" height="956" alt="Saved charts with names" loading="lazy"></div>
+            <h2>No radar or warnings, so check official sources</h2>
+            <p>It can&#x27;t tell you whether it&#x27;ll rain in an hour or give a forecast for your town. It&#x27;s for seeing the big picture.</p>
+            <p>For mountains, the sea or a typhoon, don&#x27;t decide from a chart alone. Check the latest warnings and evacuation notices from the agency and local authorities. This isn&#x27;t an official app of the agency; it shows its public charts with the source.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How far back can I go?</dt><dd>You can load about three days. Loaded charts stay until seven days after the time on the chart, and saved ones stay longer. It can&#x27;t fetch charts from last year.</dd>
+                <dt>Can I use it in the mountains?</dt><dd>Charts you loaded earlier open without a signal. New ones won&#x27;t load, so check the time on the chart.</dd>
+                <dt>How often are new charts published?</dt><dd>Charts of Japan come out about every three hours. It may update in the background, but not on a set schedule. Tap Get New Charts to load them now.</dd>
+                <dt>How is this different from the agency&#x27;s website?</dt><dd>The charts are the same. The app plays them in order, keeps them to open offline, and overlays earlier forecasts on the actual charts.</dd>
+                <dt>Is Tenkizu Mekuri free?</dt><dd>No. It&#x27;s a one-time purchase of 250 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Flip from yesterday morning to now. You&#x27;ll see where the sky outside your window came from 🌀</p>
+            <div class="guide-notes">Features of Tenkizu Mekuri were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

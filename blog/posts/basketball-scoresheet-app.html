@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/basketball-scoresheet-app.json から作る。直すのは JSON のほう -->
+    <title>バスケのスコアシートアプリ「あかくろ」ファウルも数える - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="バスケのスコアシートアプリ「あかくろ」は、人と点を押すだけで、得点とファウル、出場を1枚のシートにまとめ、PDFにできます。ミニバスの出場の決まりにも。時計やスタッツはありません。300円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Basketball Scoresheet App: Akakuro, with Foul Counts - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Akakuro is a basketball scoresheet app. Tap a player and the points to log scoring, fouls and time-outs, then export a PDF sheet. Based on Japan&#x27;s table official manual. No game clock or stats. 300 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/basketball-scoresheet-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="バスケのスコアシートアプリ「あかくろ」ファウルも数える">
+    <meta property="og:description" content="バスケのスコアシートアプリ「あかくろ」は、人と点を押すだけで、得点とファウル、出場を1枚のシートにまとめ、PDFにできます。ミニバスの出場の決まりにも。時計やスタッツはありません。300円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/basketball-scoresheet-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/basketball-scoresheet-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/basketball-scoresheet-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "バスケのスコアシートアプリ「あかくろ」ファウルも数える",
+      "description": "バスケのスコアシートアプリ「あかくろ」は、人と点を押すだけで、得点とファウル、出場を1枚のシートにまとめ、PDFにできます。ミニバスの出場の決まりにも。時計やスタッツはありません。300円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/basketball-scoresheet-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/basketball-scoresheet-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "あかくろ",
+          "url": "https://apps.apple.com/jp/app/id6835220880",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "あかくろ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220880",
+      "offers": {
+        "@type": "Offer",
+        "price": "300",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "TOをしたことがなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "両チームの背番号を5人ぶん以上入れたら、あとは点とファウルを押すだけです。記号の意味は［このアプリについて］で読めます。大会の前に、書き方の説明もひと通り見ておいてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "前の試合のメンバーを使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。前のチームを写して始められます。1チーム15人までです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ミニバス以外の試合でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。一般の試合は、FIBAの2026年の規則変更に合わせた記号も選べます。使い始める時期は大会ごとにちがうので、先に確かめてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2人で同時に記録できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。1台で1試合を記録します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "バスケのスコアシートアプリ「あかくろ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "あかくろはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "バスケのスコアシートアプリ「あかくろ」ファウルも数える",
+          "item": "https://tsuzukit.com/blog/posts/basketball-scoresheet-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">バスケのスコアシートアプリ「あかくろ」ファウルも数える</span><span class="i18n-en">Basketball Scoresheet App: Akakuro, with Foul Counts</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/basketball-scoresheet-app.webp" width="1200" height="800" alt="バスケットボールを持つキャラクター" data-en-alt="The character holding a basketball" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>あかくろは、バスケの試合のスコアシートをつけるアプリです。人を押して点を押すと、ランニングスコア、ファウル、タイムアウトがそろいます。試合のあとはA4のPDFで送れます。時計、リバウンドなどのスタッツはありません。公式の用紙の代わりにできるかは大会の決まりによります。300円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。あかくろの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>人を押して点を押すだけ。スコアシートがそろう</h2>
+            <p>速攻が2本続いて、笛が鳴って、フリースロー。そのあいだ、紙の上では赤いペンが迷子になっています。</p>
+            <p>あかくろは、両チームの背番号を入れておけば、点を入れた人を押して、1点、2点、3点のどれかを押すだけです。交代で入った人も、名前を押して［途中から入る］で残せます。合計は自動で進み、直前の記録が画面に出るので、口に出して確かめながらつけられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/basketball-scoresheet-app/2.webp" width="440" height="956" alt="ミニバスの試合で、人ごとの点を見る画面" loading="lazy"></div>
+            <p>打ちまちがえても、［戻す］か記録の一覧から直せます。修正テープを探す必要はありません。アプリを閉じても、試合の続きは残ります。</p>
+            <h2>ファウルは5個目で知らせる。チームファウルも</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ee/bc/5b/eebc5bcb-1c69-1f99-0334-f4855f1ac7e8/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">あかくろ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220880" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>ファウルの種類とフリースローの本数を選ぶと、個人とチームの数を足していきます。5個目や、決まりで失格になる組み合わせは、その場で知らせます。タイムアウトの残りも出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/basketball-scoresheet-app/4.webp" width="440" height="956" alt="ファウルの種類と、フリースローの本数を選ぶ画面" loading="lazy"></div>
+            <h2>ミニバスの出場の決まりを、選手選びで確かめる</h2>
+            <p>ミニバスには、第3クォーターまでに何人が出るか、同じ子が続けて出てよいかの決まりがあります。たとえば10人以上のチームなら、10人以上が1〜2クォーター出ます。だれがまだ出ていないかを、ベンチの前で指を折って数えるのは、大人でも大変です。</p>
+            <p>あかくろは、次の5人を選ぶ画面で、名前の横に「1Q出た」「まだ出ていない」のように出します。大会によってちがうことがあるので、最後はコーチといっしょに確かめてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/basketball-scoresheet-app/3.webp" width="440" height="956" alt="第3クォーターに出る5人を選ぶ画面" loading="lazy"></div>
+            <h2>赤と黒のPDFで送れる。時計とスタッツはありません</h2>
+            <p>第1と第3クォーターは赤、第2と第4は濃い色。斜線や丸の付け方も、日本のTO（テーブルオフィシャルズ。記録や時計の係）の書き方にそろえています。試合のあとは、A4のPDFにして監督やほかの親に送れます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/basketball-scoresheet-app/1.webp" width="440" height="956" alt="赤と黒で書かれたスコアシート" loading="lazy"></div>
+            <p>ゲームの時計や24秒、リバウンドやアシストは数えません。様式は日本バスケットボール協会の公認の用紙ではないので、公式の試合で使う時は、先に大会へ聞いてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>TOをしたことがなくても使えますか？</dt><dd>両チームの背番号を5人ぶん以上入れたら、あとは点とファウルを押すだけです。記号の意味は［このアプリについて］で読めます。大会の前に、書き方の説明もひと通り見ておいてください。</dd>
+                <dt>前の試合のメンバーを使えますか？</dt><dd>使えます。前のチームを写して始められます。1チーム15人までです。</dd>
+                <dt>ミニバス以外の試合でも使えますか？</dt><dd>使えます。一般の試合は、FIBAの2026年の規則変更に合わせた記号も選べます。使い始める時期は大会ごとにちがうので、先に確かめてください。</dd>
+                <dt>2人で同時に記録できますか？</dt><dd>できません。1台で1試合を記録します。</dd>
+                <dt>バスケのスコアシートアプリ「あかくろ」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>あかくろはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>本番の前に、チームと背番号を入れて、テレビの試合で1クォーターだけ練習を。当日は、充電も忘れずに🏀</p>
+            <div class="guide-notes">あかくろの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Akakuro (Scorebook on an English iPhone) keeps a basketball scoresheet. Tap a player, then the points, and the running score, fouls and time-outs fill in. Send an A4 PDF after the game. It follows Japan&#x27;s table official manual and has no game clock or stats such as rebounds. Whether it can replace an official form depends on your competition. It&#x27;s a one-time 300 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Akakuro.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Tap a player, tap the points, and the sheet fills in</h2>
+            <p>Two fast breaks, a whistle, free throws. Meanwhile, on the paper sheet, the red pen is lost.</p>
+            <p>Enter both teams&#x27; numbers first. Then tap the scorer and 1, 2 or 3 points. When someone comes off the bench, tap the player, then Sub in. The total moves on its own, and the last entry stays on screen so you can read it back out loud.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/basketball-scoresheet-app/2.webp" width="440" height="956" alt="A youth game with points by player" loading="lazy"></div>
+            <p>Made a mistake? Undo it, or fix it later in the log. No correction tape needed. Close the app and the game is still there.</p>
+            <h2>It counts fouls and tells you at five</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ee/bc/5b/eebc5bcb-1c69-1f99-0334-f4855f1ac7e8/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Akakuro</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220880" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Choose the type of foul and the free throws, and it adds to the player and team counts. It tells you at the fifth foul or when the rules call for a disqualification. Time-outs left are shown too.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/basketball-scoresheet-app/4.webp" width="440" height="956" alt="Choosing a foul and free throws" loading="lazy"></div>
+            <h2>Check Japanese U12 playing rules as you pick five</h2>
+            <p>Japanese U12 games have rules on how many children must play by the end of the third quarter. With ten or more on the team, for example, at least ten must play one or two quarters. Counting on your fingers in front of the bench is hard even for adults.</p>
+            <p>As you choose the next five, Akakuro shows beside each name whether they&#x27;ve played yet. Competitions can differ, so do a final check with the coach.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/basketball-scoresheet-app/3.webp" width="440" height="956" alt="Choosing five for the third quarter" loading="lazy"></div>
+            <h2>Send a red-and-black PDF. No clock or stats</h2>
+            <p>Quarters one and three are red, two and four dark, with slashes and circles as in Japan&#x27;s manual for table officials, the people who keep score and time. After the game, send an A4 PDF to the coach or parents.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/basketball-scoresheet-app/1.webp" width="440" height="956" alt="The scoresheet in red and black" loading="lazy"></div>
+            <p>It doesn&#x27;t run a game clock or 24-second clock, or count rebounds and assists. The sheet isn&#x27;t an official JBA form, so ask the organizer before using it in an official game.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can a beginner use it?</dt><dd>Enter at least five numbers per team, and after that it&#x27;s just points and fouls. The About screen explains the symbols. Read the official rules before a competition too.</dd>
+                <dt>Can I reuse a team?</dt><dd>Yes. Copy a previous team, up to 15 players.</dd>
+                <dt>Can I use it for games other than Japanese U12?</dt><dd>Yes. For general games, you can also choose marks based on the 2026 FIBA rule changes. Competitions switch at different times, so check yours first.</dd>
+                <dt>Can two people score together?</dt><dd>No. One device records one game.</dd>
+                <dt>Is Akakuro free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Before the real game, enter the teams and numbers and practice on one quarter of a TV game. On the day, charge your device 🏀</p>
+            <div class="guide-notes">Features of Akakuro were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

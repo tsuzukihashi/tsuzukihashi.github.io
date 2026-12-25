@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/starting-lineup-video-app.json から作る。直すのは JSON のほう -->
+    <title>野球やサッカーのスタメン発表動画を作るアプリ「名乗り幕」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="野球、サッカー、バスケ、バレーのスタメン発表の動画をiPhoneで作るアプリ「名乗り幕」。名前を入れて見た目を選ぶだけ。名前の読み上げはありません。200円の買い切り、広告なし、iPad対応。">
+    <meta name="title-en" content="Starting Lineup Video Maker for iPhone: Nanorimaku - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Nanorimaku is a starting lineup video maker for iPhone and iPad. Introduce your baseball, soccer, basketball or volleyball team. No voice announcer. 200 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/starting-lineup-video-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="野球やサッカーのスタメン発表動画を作るアプリ「名乗り幕」">
+    <meta property="og:description" content="野球、サッカー、バスケ、バレーのスタメン発表の動画をiPhoneで作るアプリ「名乗り幕」。名前を入れて見た目を選ぶだけ。名前の読み上げはありません。200円の買い切り、広告なし、iPad対応。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/starting-lineup-video-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/starting-lineup-video-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/starting-lineup-video-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "野球やサッカーのスタメン発表動画を作るアプリ「名乗り幕」",
+      "description": "野球、サッカー、バスケ、バレーのスタメン発表の動画をiPhoneで作るアプリ「名乗り幕」。名前を入れて見た目を選ぶだけ。名前の読み上げはありません。200円の買い切り、広告なし、iPad対応。",
+      "image": "https://tsuzukit.com/assets/images/posts/starting-lineup-video-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/starting-lineup-video-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "名乗り幕",
+          "url": "https://apps.apple.com/jp/app/id6848487327",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "名乗り幕",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6848487327",
+      "offers": {
+        "@type": "Offer",
+        "price": "200",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "書き出す前に動画を確かめられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "確かめられます。動きと音を、その場で再生して見られます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "写真はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。動画も端末の中で作ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "はじめてでも作れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "大丈夫です。見本のチームで、書き出す前の確認まで練習できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "文化祭や会社の発表でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "スポーツのスタメン発表用に作っています。守備や先発の表示が入ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スタメン発表の動画作成アプリ「名乗り幕」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。200円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "名乗り幕はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "野球やサッカーのスタメン発表動画を作るアプリ「名乗り幕」",
+          "item": "https://tsuzukit.com/blog/posts/starting-lineup-video-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">野球やサッカーのスタメン発表動画を作るアプリ「名乗り幕」</span><span class="i18n-en">Starting Lineup Video Maker for iPhone: Nanorimaku</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/starting-lineup-video-app.webp" width="1200" height="800" alt="大きな太鼓を持つキャラクター" data-en-alt="The character holding a big drum" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>名乗り幕は、チームの先発メンバーを1人ずつ紹介する、スタメン発表の動画を作るアプリです。野球・ソフトボール、サッカー、バスケ、バレーに対応し、名前を入れて見た目を選ぶだけで、縦、正方形、横の動画になります。写真と、太鼓の音や自分の曲も入れられます。名前の読み上げはありません。200円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。名乗り幕の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>スタメン発表の動画の作り方は、名前を入れて見た目を選ぶだけ</h2>
+            <p>プロの試合の前、照明が落ちて、選手が1人ずつ大きな画面に映る。あれを、うちのチームでもやりたい。グラウンドの照明は、夕日ですが。</p>
+            <p>名乗り幕は、先発メンバーを紹介する動画を作るアプリです。選手を入れて、見た目と音を選び、動きを確かめてから書き出します。見出しから始まって、先発の選手が1人ずつ出て、先発の一覧が並びます。控えの選手がいれば、最後に控えの一覧も出ます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/7b/9c/a57b9c4c-2080-5e53-97b2-7156641bef68/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">名乗り幕</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6848487327" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/starting-lineup-video-app/1.webp" width="440" height="956" alt="選手を1人ずつ紹介する画面" loading="lazy"></div>
+            <h2>選手は1行に1人。背番号と守備もまとめて</h2>
+            <p>「10 山田 太郎 SS」のように、1行に1人ずつ書いて入れると、背番号と守備も読み取ります。SSはショートのことで、守備はこうした英字の記号で書きます。使える記号は、入力する欄の下に出ます。メモにある名簿を、まとめて貼れます。先発と控えを分けたり、紹介する順を入れかえたりもできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/starting-lineup-video-app/3.webp" width="440" height="956" alt="選手をまとめて入れる画面" loading="lazy"></div>
+            <p>野球とソフトボールは打順つき。サッカー、バスケットボール、バレーボールも、守備の呼び名が競技ごとに変わります。写真を入れると、大きさや位置を見たまま直せます。写真の無い選手は、背番号が大きく出ます。これはこれで、かなり強そうです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/starting-lineup-video-app/4.webp" width="440" height="956" alt="写真の切り取りを直す画面" loading="lazy"></div>
+            <h2>見た目は3つ。太鼓の音や自分の曲も入れられる</h2>
+            <p>見た目は電光掲示板ふう、中継ふう、ポスターふうの3つ、チームの色は8色です。縦はスマホ、横はテレビ、正方形はSNSに、と使い分けられます。1人を映す長さも3段階で変えられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/starting-lineup-video-app/5.webp" width="440" height="956" alt="横の動画と見た目を選ぶ画面" loading="lazy"></div>
+            <p>音は、アプリが作る太鼓の音か、「ファイル」に入っている自分の曲です。Apple Musicなどの配信の曲は使えません。動画を公開する時は、使ってよい曲を選んでください。確かめる時に音が聞こえなければ、マナーモードを切ってみてください。</p>
+            <h2>先発の一覧は、1枚の画像でも送れる</h2>
+            <p>できた動画は、保存したり、チームのみんなに送ったりできます。形式はよく使われるmp4です。アプリの中には残らないので、書き出したらその場で保存してください。先発だけをさっと伝えたい時は、一覧の画像を1枚送れます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/starting-lineup-video-app/2.webp" width="440" height="956" alt="先発の一覧が1枚になった画面" loading="lazy"></div>
+            <p>次の試合は、チーム名、選手、写真、見た目を引き継いで作れます。自分の曲、大会名、相手の名前だけは、入れ直してください。</p>
+            <h2>名前の読み上げは無い。公開の前に了解を</h2>
+            <p>名前を声で読み上げる機能はありません。あの長く伸ばす呼び方は、ベンチでお願いします。動画の細かい動きや文字の形を、自分で作り変えることもできません。</p>
+            <p>選手の名前や写真が入った動画をSNSなどに出す時は、本人と、子どもなら保護者の了解をもらってください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>書き出す前に動画を確かめられますか？</dt><dd>確かめられます。動きと音を、その場で再生して見られます。</dd>
+                <dt>写真はどこかへ送られますか？</dt><dd>送られません。動画も端末の中で作ります。</dd>
+                <dt>はじめてでも作れますか？</dt><dd>大丈夫です。見本のチームで、書き出す前の確認まで練習できます。</dd>
+                <dt>文化祭や会社の発表でも使えますか？</dt><dd>スポーツのスタメン発表用に作っています。守備や先発の表示が入ります。</dd>
+                <dt>スタメン発表の動画作成アプリ「名乗り幕」は無料ですか？</dt><dd>有料です。200円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>名乗り幕はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは3人だけ入れて、再生してみてください。太鼓が鳴ると、いつものメンバーが今日の主役に見えてきます🥁</p>
+            <div class="guide-notes">名乗り幕の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Nanorimaku (Nanorimaku - Lineup Videos on the English App Store) is a starting lineup video maker app that introduces your players one by one. It works for baseball, softball, soccer, basketball and volleyball. Enter names, choose a look and export a vertical, square or wide video, with photos and drums or your own music. It doesn&#x27;t read names aloud. 200 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Nanorimaku.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to make a starting lineup video: add names, pick a look</h2>
+            <p>Before a pro game, the lights go down and each player fills the big screen. You&#x27;d love that for your team, even if your stadium lighting is the sunset.</p>
+            <p>Nanorimaku makes that video. Add your players, choose a look and sound, preview it, then export. It opens with a title, brings on each starter one by one and shows the full lineup. If you&#x27;ve added bench players, they&#x27;re listed at the end.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/7b/9c/a57b9c4c-2080-5e53-97b2-7156641bef68/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Nanorimaku</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6848487327" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/starting-lineup-video-app/1.webp" width="440" height="956" alt="Introducing a player" loading="lazy"></div>
+            <h2>One player per line, with number and position</h2>
+            <p>Type one player per line, such as &quot;10 Alex Smith SS,&quot; and it picks up the number and position. Positions use short codes, so SS means shortstop. The codes are listed under the box. You can paste a whole roster at once, then set starters and bench and change the order.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/starting-lineup-video-app/3.webp" width="440" height="956" alt="Adding players" loading="lazy"></div>
+            <p>Baseball and softball include the batting order, and soccer, basketball and volleyball each have their own positions. Add photos and adjust the crop exactly as it will appear. Players without a photo get a giant number instead, which looks rather intimidating.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/starting-lineup-video-app/4.webp" width="440" height="956" alt="Adjusting a photo" loading="lazy"></div>
+            <h2>Three looks, with drums or your own music</h2>
+            <p>Choose a scoreboard, broadcast or poster look and one of eight team colors. Go vertical for phones, wide for a TV or square for social media, and choose how long each player stays on screen.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/starting-lineup-video-app/5.webp" width="440" height="956" alt="A wide video and its look" loading="lazy"></div>
+            <p>For sound, use the built-in drums or your own audio file. Songs from streaming services such as Apple Music won&#x27;t work. If you post the video, choose music you&#x27;re allowed to use. No sound in the preview? Try turning off silent mode.</p>
+            <h2>Share the lineup as a single image too</h2>
+            <p>Save the video or send it to the team as a standard MP4 file. The app doesn&#x27;t keep a copy, so save it right after exporting. When you just want to share the starters quickly, send the lineup as a single image.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/starting-lineup-video-app/2.webp" width="440" height="956" alt="The lineup on one page" loading="lazy"></div>
+            <p>For the next game, your team, players, photos and look carry over. Add your own music, the event name and the opponent again.</p>
+            <h2>No announcer voice, and ask before you post</h2>
+            <p>It doesn&#x27;t read the names aloud, so the big announcer voice is up to you. You also can&#x27;t design your own animations or fonts.</p>
+            <p>Before posting a video with players&#x27; names or photos, get their permission, and a parent&#x27;s for children.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I preview the video before exporting?</dt><dd>Yes. You can check both the motion and the sound first.</dd>
+                <dt>Are photos uploaded?</dt><dd>No. Videos are made on your device too.</dd>
+                <dt>Is it hard to learn?</dt><dd>No. You can practice with a sample team first.</dd>
+                <dt>Can I use it for other events?</dt><dd>It&#x27;s designed for sports, so positions and starters are part of the layout.</dd>
+                <dt>Is Nanorimaku free?</dt><dd>No. It&#x27;s a one-time purchase of 200 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Add three players and press play. Once the drums start, your usual team looks like the stars of the day 🥁</p>
+            <div class="guide-notes">Features of Nanorimaku were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

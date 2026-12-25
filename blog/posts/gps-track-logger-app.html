@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/gps-track-logger-app.json から作る。直すのは JSON のほう -->
+    <title>歩いた道を写真と記録するGPSロガーアプリ「あゆみ糸」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="歩いた道をGPSで記録し、撮った写真を地図の道に並べるiPhoneのGPSロガーアプリ「あゆみ糸」。GPXの書き出しも。道案内はありません。300円の買い切り、広告なし、iPad対応。">
+    <meta name="title-en" content="GPS Track Logger for iPhone: Ayumiito, With Photos - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Ayumiito is a GPS track logger for iPhone and iPad. Record your walk, place photos along the path and export it as GPX. It doesn&#x27;t give directions. 300 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/gps-track-logger-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="歩いた道を写真と記録するGPSロガーアプリ「あゆみ糸」">
+    <meta property="og:description" content="歩いた道をGPSで記録し、撮った写真を地図の道に並べるiPhoneのGPSロガーアプリ「あゆみ糸」。GPXの書き出しも。道案内はありません。300円の買い切り、広告なし、iPad対応。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/gps-track-logger-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/gps-track-logger-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/gps-track-logger-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "歩いた道を写真と記録するGPSロガーアプリ「あゆみ糸」",
+      "description": "歩いた道をGPSで記録し、撮った写真を地図の道に並べるiPhoneのGPSロガーアプリ「あゆみ糸」。GPXの書き出しも。道案内はありません。300円の買い切り、広告なし、iPad対応。",
+      "image": "https://tsuzukit.com/assets/images/posts/gps-track-logger-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/gps-track-logger-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "あゆみ糸",
+          "url": "https://apps.apple.com/jp/app/id6848545165",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "あゆみ糸",
+      "operatingSystem": "iOS",
+      "applicationCategory": "TravelApplication",
+      "url": "https://apps.apple.com/jp/app/id6848545165",
+      "offers": {
+        "@type": "Offer",
+        "price": "300",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "読みこんだ写真に、場所の情報は残りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "残りません。写真に付いた情報は、外してからアプリに保存します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "写真はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。位置も写真も端末の中だけです。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "休憩の間は止められますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "止められます。休んだあと、続きから記録できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "車や自転車でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。走っている間は、画面を触らないでください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "GPSロガーのアプリ「あゆみ糸」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "あゆみ糸はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "歩いた道を写真と記録するGPSロガーアプリ「あゆみ糸」",
+          "item": "https://tsuzukit.com/blog/posts/gps-track-logger-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">歩いた道を写真と記録するGPSロガーアプリ「あゆみ糸」</span><span class="i18n-en">GPS Track Logger for iPhone: Ayumiito, With Photos</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/gps-track-logger-app.webp" width="1200" height="800" alt="大きな毛糸玉を持つキャラクター" data-en-alt="The character holding a big ball of yarn" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>あゆみ糸は、歩いた道や走った道をGPSで記録し、撮った写真を道の上に並べられるGPSロガーのアプリです。画面を消しても記録は続き、位置が届かなくなると通知で知らせます。道が伸びていく短い動画や、GPXの書き出しと読みこみもできます。道案内と、オフラインの地図はありません。300円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。あゆみ糸の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>歩いた道が、地図の上に1本の線で残る</h2>
+            <p>旅先の写真に、すてきな路地が写っています。もう一度行きたい。でも、駅を出て、右に曲がって、ねこについて行った先です。住所が分かりません。</p>
+            <p>あゆみ糸は、歩いた道をGPSで記録するアプリです。こういう道具をGPSロガーと呼びます。始める時に押しておくだけ。曲がった角も、寄り道も、ねこについて行ったぶんも、1本の糸になって残ります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3c/ac/4e/3cac4eb4-f5bf-48b4-dcd0-fa82cb51b028/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">あゆみ糸</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6848545165" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/gps-track-logger-app/3.webp" width="440" height="956" alt="高さで色分けした道の画面" loading="lazy"></div>
+            <p>見返す時は、道の色を速さや高さで変えられます。距離、時間、上り、平均の速さ、高さのグラフも出ます。道はGPXという地図用のファイルで書き出せて、ほかの機械で記録したGPXを読みこんで見返すこともできます。GPXには場所と時刻が入るので、送る相手に気をつけてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/gps-track-logger-app/5.webp" width="440" height="956" alt="高さのグラフとGPXの書き出しの画面" loading="lazy"></div>
+            <h2>撮った写真が、撮った場所に並ぶ</h2>
+            <p>記録を終えてから、その日の写真を選ぶと、撮った時刻に歩いていた所へ置かれます。1回に選べるのは30枚までです。時刻が合わない時は、写真についている場所が道の近くなら、そこに置きます。どちらも合わない写真は置けません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/gps-track-logger-app/1.webp" width="440" height="956" alt="写真が道の上に並ぶ画面" loading="lazy"></div>
+            <p>食べた物の写真ばかりが並ぶと、その日の旅の目的がよく分かります。</p>
+            <h2>道をなぞる、8・15・30秒の動画</h2>
+            <p>歩いた道がするすると伸びて、写真の所に来ると写真が出る、縦の動画を作れます。地図の絵は入りませんが、名前、日付と時刻、距離、高さは出ます。音は付きません。好きな曲は、送る先のアプリで付けてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/gps-track-logger-app/2.webp" width="440" height="956" alt="道をなぞる動画を作る画面" loading="lazy"></div>
+            <p>道の形で、よく行く場所が分かることもあります。自宅の近くから始まる道を公開する時は、気をつけてください。</p>
+            <h2>画面を消しても記録は続く。位置が途切れたら通知</h2>
+            <p>ポケットに入れたままで大丈夫です。位置が届かなくなったら、3分、5分、10分のどれかで通知します。最初は5分です。位置と通知の、両方を許可しておいてください。家に帰ってから「途中で切れてた」と知る、あのくやしさをへらせます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/gps-track-logger-app/4.webp" width="440" height="956" alt="止まった時の知らせの設定の画面" loading="lazy"></div>
+            <p>アプリを上に払って終わらせると、記録は止まります。次に開いた時に、続きから記録するか、そこまでを残すかを選べますが、間の道は残りません。GPSを使いつづけるので、電池は早く減ります。長い日は「電池を節約」や、予備の電源をどうぞ。</p>
+            <h2>道案内とオフラインの地図は無い。山では紙の地図も</h2>
+            <p>行き先までの道や、歩く予定の線を出す機能はありません。地図を前もって端末に入れておくこともできません。地図の絵はAppleのマップなので、電波の無い所では出ないことがあります。記録そのものは続きます。</p>
+            <p>道はGPSの目安で、ビルの間や深い谷ではずれます。山へ行く時は、紙の地図とコンパスも持ってください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>読みこんだ写真に、場所の情報は残りますか？</dt><dd>残りません。写真に付いた情報は、外してからアプリに保存します。</dd>
+                <dt>写真はどこかへ送られますか？</dt><dd>送られません。位置も写真も端末の中だけです。登録も要りません。</dd>
+                <dt>休憩の間は止められますか？</dt><dd>止められます。休んだあと、続きから記録できます。</dd>
+                <dt>車や自転車でも使えますか？</dt><dd>使えます。走っている間は、画面を触らないでください。</dd>
+                <dt>GPSロガーのアプリ「あゆみ糸」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>あゆみ糸はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは近所をひと回り。帰って地図を開くと、いつもの散歩が小さな旅に見えます🧵</p>
+            <div class="guide-notes">あゆみ糸の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Ayumiito (Ayumiito - GPS Track Logger on the English App Store) is a GPS track logger app that records where you walk or run and places your photos along the path. It keeps recording with the screen off and notifies you if your location stops coming in. You can also make a short video of the path and import or export GPX files. It has no directions or offline maps. 300 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Ayumiito.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Your walk becomes a line on the map</h2>
+            <p>There&#x27;s a lovely alley in your travel photos. You&#x27;d go back in a heartbeat. But you turned right at the station and then followed a cat, so you don&#x27;t have the address.</p>
+            <p>Ayumiito records your path with GPS, which is what &quot;GPS track logger&quot; means. Press start and walk. Every corner, detour and cat becomes part of one thread.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3c/ac/4e/3cac4eb4-f5bf-48b4-dcd0-fa82cb51b028/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Ayumiito</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6848545165" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/gps-track-logger-app/3.webp" width="440" height="956" alt="The path colored by height" loading="lazy"></div>
+            <p>Later, color the line by speed or height, and see distance, time, climb, average speed and a graph of the height. Export the path as a GPX file for other map apps, or import GPX tracks recorded elsewhere. GPX files contain places and times, so be careful who gets them.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/gps-track-logger-app/5.webp" width="440" height="956" alt="The height graph and export" loading="lazy"></div>
+            <h2>Photos land where you took them</h2>
+            <p>After you finish, choose photos from that walk, up to 30 at a time, and each is placed where you were when you took it. If the time doesn&#x27;t match, it uses the photo&#x27;s own location when that&#x27;s close to the path. Photos that match neither are skipped.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/gps-track-logger-app/1.webp" width="440" height="956" alt="Photos along the path" loading="lazy"></div>
+            <p>When every photo turns out to be food, you learn what the trip was really about.</p>
+            <h2>An 8, 15 or 30 second video of your path</h2>
+            <p>Make a vertical video where the line grows and photos pop up as it passes. There&#x27;s no map, but it shows the track&#x27;s name, date, time, distance and height. It has no sound. Add music in whatever app you post it with.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/gps-track-logger-app/2.webp" width="440" height="956" alt="Making the video" loading="lazy"></div>
+            <p>A path can still reveal places you visit. Think before you post one that starts near your home.</p>
+            <h2>Records with the screen off, and alerts you if GPS drops out</h2>
+            <p>Leave it in your pocket. If the location stops coming in, it notifies you after 3, 5 or 10 minutes (5 at first), as long as you&#x27;ve allowed location and notifications. That way you don&#x27;t get home and discover the line ended at lunch.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/gps-track-logger-app/4.webp" width="440" height="956" alt="Settings for the warning" loading="lazy"></div>
+            <p>Don&#x27;t swipe the app away while recording, or it stops. When you open it again you can continue or keep what you have, but the gap isn&#x27;t filled in. GPS uses a lot of battery, so try the battery saver setting or bring a power bank on long days.</p>
+            <h2>No directions or offline maps, so carry a paper map in the mountains</h2>
+            <p>It doesn&#x27;t navigate or show a planned route, and you can&#x27;t download maps in advance. The map picture comes from Apple Maps and may not appear without a signal, though recording continues.</p>
+            <p>The line is a GPS estimate and can drift among buildings or in deep valleys. In the mountains, carry a paper map and compass too.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does the app keep the location data inside my photos?</dt><dd>No. Information attached to a photo is removed from the copy the app keeps.</dd>
+                <dt>Are my photos and location uploaded?</dt><dd>No. They stay on your device, and there&#x27;s no account.</dd>
+                <dt>Can I pause it?</dt><dd>Yes. Pause and continue whenever you like.</dd>
+                <dt>Does it work for cycling or driving?</dt><dd>Yes. Don&#x27;t touch the screen while you&#x27;re moving.</dd>
+                <dt>Is Ayumiito free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with a walk around the block. Open the map at home and even that looks like a small journey 🧵</p>
+            <div class="guide-notes">Features of Ayumiito were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

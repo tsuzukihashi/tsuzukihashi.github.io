@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/goshuin-app.json から作る。直すのは JSON のほう -->
+    <title>御朱印アプリ「朱印帖」写真と場所を1冊に記録 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="御朱印アプリ「朱印帖」は、神社やお寺でいただいた御朱印を、写真、場所、日付、メモといっしょに残します。場所を入れた参拝は地図のピンで見返せます。記録は端末の中だけ。150円の買い切り、広告なしです。">
+    <meta name="title-en" content="Shuincho: A Goshuin App to Record Shrines and Temples - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Shuincho is a goshuin app for the stamps you receive at Japanese shrines and temples. Save photos, places, dates and notes, and see visits on a map. Records stay on your device. 150 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/goshuin-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="御朱印アプリ「朱印帖」写真と場所を1冊に記録">
+    <meta property="og:description" content="御朱印アプリ「朱印帖」は、神社やお寺でいただいた御朱印を、写真、場所、日付、メモといっしょに残します。場所を入れた参拝は地図のピンで見返せます。記録は端末の中だけ。150円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/goshuin-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/goshuin-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/goshuin-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "御朱印アプリ「朱印帖」写真と場所を1冊に記録",
+      "description": "御朱印アプリ「朱印帖」は、神社やお寺でいただいた御朱印を、写真、場所、日付、メモといっしょに残します。場所を入れた参拝は地図のピンで見返せます。記録は端末の中だけ。150円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/goshuin-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/goshuin-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "朱印帖",
+          "url": "https://apps.apple.com/jp/app/id6845178762",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "朱印帖",
+      "operatingSystem": "iOS",
+      "applicationCategory": "TravelApplication",
+      "url": "https://apps.apple.com/jp/app/id6845178762",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "御朱印アプリ「朱印帖」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。150円の買い切りで、記録の数で追加料金がかかることはなく、広告もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "昔いただいた御朱印も入れられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入れられます。日付を選べるので、手元の御朱印帳を1ページずつ撮って、古い順に残していけます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "オフラインでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "写真、日付、メモの記録は通信なしでできます。地図の表示、場所の検索、現在地から住所を入れる時は通信が必要です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "神社とお寺を分けられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分けられます。記録する時に、神社、お寺、その他から選びます。お気に入りだけを見ることもできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録は別の端末に移せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリに、記録を書き出す機能や同期はありません。記録と写真は端末の中だけにあり、アプリを消すと消えます。御朱印の写真は、写真Appにも残しておくと安心です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "朱印帖はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "御朱印アプリ「朱印帖」写真と場所を1冊に記録",
+          "item": "https://tsuzukit.com/blog/posts/goshuin-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">御朱印アプリ「朱印帖」写真と場所を1冊に記録</span><span class="i18n-en">Shuincho: A Goshuin App to Record Shrines and Temples</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/goshuin-app.webp" width="1200" height="800" alt="赤い本を持つキャラクター" data-en-alt="The character holding a red book" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>朱印帖は、いただいた御朱印を写真、場所、日付、メモで残すアプリです。名前やメモで探せて、場所を入れた参拝は地図にピンで並びます。写真から寺社の名前を読み取る機能や、受付時間の案内はありません。同期はなく、アプリを消すと記録も消えます。150円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。朱印帖の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>どこの御朱印か忘れる前に、場所と日付を残す</h2>
+            <p>御朱印は、神社やお寺にお参りした時にいただける、朱色の印と墨の文字です。並んで待って、目の前で書いていただく時間もいいものです。</p>
+            <p>ただ、筆の文字はうますぎて読めないことがあります。家に帰って「これは、山の上の。いや、うどんがおいしかったほうの」と家族会議になる前に、朱印帖に書いておきましょう。写真に場所と日付、ひとことを添えて残せます。</p>
+            <h2>御朱印の写真を、場所と日付つきで残す</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e5/64/48/e56448db-66dc-e449-1aee-82864ec5c5db/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">朱印帖</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845178762" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>いただいた日に、その場で1ページ作れます。［現在地を使う］で住所を入れて名前を確かめるか、神社やお寺の名前で探します。電波の弱い山の上なら、名前を自分で打つだけでも残せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/goshuin-app/4.webp" width="440" height="956" alt="場所、日付、写真、メモを入れる新しい参拝の画面" loading="lazy"></div>
+            <p>メモには、石段の数でも、境内にいた猫でも、好きなことを。何年かたって読み返すと、その日の天気まで思い出すかもしれません。</p>
+            <p>写真を付けていない参拝は、和紙の札のような絵で並びます。書いていただけなかった日や、写真を撮り忘れた日の記録も、空っぽには見えません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/goshuin-app/1.webp" width="440" height="956" alt="写真を付けていない参拝の1ページ。札の絵と場所、日付が並ぶ" loading="lazy"></div>
+            <p>地図を開くと、現在地や検索で場所を入れた参拝にピンが立っています。名前を打っただけの記録は出ません。ピンが京都に固まっているのを見て、次は北へ行こうかと考えるのも楽しい時間です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/goshuin-app/2.webp" width="440" height="956" alt="訪れた神社とお寺が日本地図にピンで並んだ画面" loading="lazy"></div>
+            <p>まとめの画面には、神社とお寺それぞれの参拝の数や、年ごとの数が出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/goshuin-app/3.webp" width="440" height="956" alt="12件の参拝と、年ごとの数が出たまとめ" loading="lazy"></div>
+            <h2>受付時間や限定の御朱印は調べられません</h2>
+            <p>受付の時間、初穂料やお布施の額、限定の御朱印のお知らせは入っていません。出かける前に、神社やお寺の案内を見てください。</p>
+            <p>写真を撮れない場所もあります。境内や書いていただいている手元を撮る前に、ひとこと確かめてくださいね。</p>
+            <p>アプリに残るのは写真と記録です。墨のにおいや紙の手ざわりは、やっぱり本物の御朱印帳にしかありません。両方を大事にしてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>御朱印アプリ「朱印帖」は無料ですか？</dt><dd>有料です。150円の買い切りで、記録の数で追加料金がかかることはなく、広告もありません。</dd>
+                <dt>昔いただいた御朱印も入れられますか？</dt><dd>入れられます。日付を選べるので、手元の御朱印帳を1ページずつ撮って、古い順に残していけます。</dd>
+                <dt>オフラインでも使えますか？</dt><dd>写真、日付、メモの記録は通信なしでできます。地図の表示、場所の検索、現在地から住所を入れる時は通信が必要です。</dd>
+                <dt>神社とお寺を分けられますか？</dt><dd>分けられます。記録する時に、神社、お寺、その他から選びます。お気に入りだけを見ることもできます。</dd>
+                <dt>記録は別の端末に移せますか？</dt><dd>アプリに、記録を書き出す機能や同期はありません。記録と写真は端末の中だけにあり、アプリを消すと消えます。御朱印の写真は、写真Appにも残しておくと安心です。</dd>
+                <dt>朱印帖はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次のお参りがすいていたら、文字の読み方を聞いてみてください。それもメモに書けば、もう家族会議は要りません⛩️</p>
+            <div class="guide-notes">朱印帖の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Shuincho is a journal for goshuin, the stamps and calligraphy you receive at Japanese shrines and temples. Save photos, the place, the date and notes, and see visits with a location as pins on a map. It can&#x27;t read a temple&#x27;s name from a photo and doesn&#x27;t list opening hours. There&#x27;s no sync, and records go if you delete the app. 150 yen once, no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Shuincho.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Note the place and date before you forget</h2>
+            <p>A goshuin is a red stamp with ink calligraphy that you can receive when you visit a shrine or temple in Japan. Watching someone write it in front of you is part of the pleasure.</p>
+            <p>The trouble is that the brushwork can be too good to read. Back home it becomes a family debate: was this the one on the mountain, or the one with the great udon? Spare them the debate. Shuincho keeps a photo together with the place, the date and a line of your own.</p>
+            <h2>Save each goshuin with its place and date</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e5/64/48/e56448db-66dc-e449-1aee-82864ec5c5db/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Shuincho</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845178762" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>You can make a page on the spot. Tap Use my current location to fill in the address and check the name, or search by name. On a mountain with no signal, just type it in.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/goshuin-app/4.webp" width="440" height="956" alt="A new visit with place, date, photo and notes" loading="lazy"></div>
+            <p>Write whatever you like in the notes: the number of steps, the cat in the grounds. Years later, a line like that can bring back even the weather.</p>
+            <p>Visits without a photo appear as a washi-paper card, so a day when you forgot to take a picture doesn&#x27;t look empty.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/goshuin-app/1.webp" width="440" height="956" alt="A visit without a photo, with a paper card, place and date" loading="lazy"></div>
+            <p>Open the map to see a pin for each visit you added by location or search. Visits with only a typed name don&#x27;t appear. If the pins are all bunched up around Kyoto, maybe it&#x27;s time to head north.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/goshuin-app/2.webp" width="440" height="956" alt="Visited shrines and temples pinned on a map of Japan" loading="lazy"></div>
+            <p>The summary counts your visits to shrines and to temples, and your visits each year.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/goshuin-app/3.webp" width="440" height="956" alt="A summary of 12 visits with a count for each year" loading="lazy"></div>
+            <h2>It doesn&#x27;t list opening hours or limited goshuin</h2>
+            <p>It doesn&#x27;t list opening hours, offerings or limited editions, so check with the shrine or temple before you go.</p>
+            <p>Some places don&#x27;t allow photos. Ask before you take pictures of the grounds or of someone writing.</p>
+            <p>What the app keeps is a photo and a record. The smell of ink and the feel of the paper live only in the real book, so take good care of both.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Shuincho free?</dt><dd>No. It&#x27;s a one-time purchase of 150 yen in Japan, and your App Store shows the local price. No ads, and no fee for more records.</dd>
+                <dt>Can I add goshuin from years ago?</dt><dd>Yes. You choose the date, so you can photograph an old book page by page.</dd>
+                <dt>Does it work offline?</dt><dd>You can save photos, dates and notes offline. The map, place search and filling in an address need a connection.</dd>
+                <dt>Can I separate shrines and temples?</dt><dd>Yes. Choose shrine, temple or other for each visit. You can also show only your favorites.</dd>
+                <dt>Can I move my records to another device?</dt><dd>The app has no export or sync. Records and photos stay on your device and are gone if you delete the app, so keep the pictures in Photos too.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>On your next visit, if it isn&#x27;t busy, ask how to read what they wrote for you, and put that in the notes. No more family debates ⛩️</p>
+            <div class="guide-notes">Features of Shuincho were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

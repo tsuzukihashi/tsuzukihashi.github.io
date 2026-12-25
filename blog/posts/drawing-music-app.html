@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/drawing-music-app.json から作る。直すのは JSON のほう -->
+    <title>絵を描くと音楽になるアプリ「うたがみ」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="絵を描く感覚で音楽を作れるアプリ「うたがみ」。線が5つの楽器で鳴り、音階に合うので音がはずれません。動画にして送れます。録音や楽譜の書き出しはなし。300円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Draw Music App: Tonepaper Plays the Lines You Draw - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Tonepaper is a draw music app for iPhone and iPad. Lines you draw play as five instruments, always in key. Share it as a video. No recording or sheet music. 300 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/drawing-music-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="絵を描くと音楽になるアプリ「うたがみ」">
+    <meta property="og:description" content="絵を描く感覚で音楽を作れるアプリ「うたがみ」。線が5つの楽器で鳴り、音階に合うので音がはずれません。動画にして送れます。録音や楽譜の書き出しはなし。300円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/drawing-music-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/drawing-music-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/drawing-music-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "絵を描くと音楽になるアプリ「うたがみ」",
+      "description": "絵を描く感覚で音楽を作れるアプリ「うたがみ」。線が5つの楽器で鳴り、音階に合うので音がはずれません。動画にして送れます。録音や楽譜の書き出しはなし。300円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/drawing-music-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/drawing-music-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "うたがみ",
+          "url": "https://apps.apple.com/jp/app/id6846478731",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "うたがみ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "MusicApplication",
+      "url": "https://apps.apple.com/jp/app/id6846478731",
+      "offers": {
+        "@type": "Offer",
+        "price": "300",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "マナーモードでも音は出ますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "出ます。電車の中では、上のスピーカーのボタンで消してください。消しても、動画には音が入ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "失敗した線は消せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "消せます。消しゴムは、触った線を1本まるごと消します。元に戻すボタンは、その紙を開いている間だけ使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "描いた紙はどこに残りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "端末の中です。消した紙は戻せず、アプリを消しても無くなるので、残したい曲は動画にしておいてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットがなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。アカウント登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "描くと音楽になるアプリ「うたがみ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "うたがみはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "絵を描くと音楽になるアプリ「うたがみ」",
+          "item": "https://tsuzukit.com/blog/posts/drawing-music-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">絵を描くと音楽になるアプリ「うたがみ」</span><span class="i18n-en">Draw Music App: Tonepaper Plays the Lines You Draw</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/drawing-music-app.webp" width="1200" height="800" alt="大きなパレットを持つキャラクター" data-en-alt="The character holding a big paint palette" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>うたがみは、紙に線を描くと、その線が音楽になるアプリです。上に描くほど高い音、太いほど強い音、色は5つの楽器。選んだ音階の音に吸い付くので、どう描いても音がはずれません。何人かで続きを描いて、動画にして送れます。声の録音や、楽譜、音だけのファイルの書き出しはできません。300円の買い切り、広告なし。iOS 26.1以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。うたがみの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>線を描くだけの、簡単な作曲アプリ</h2>
+            <p>五線紙を前にすると、手が止まります。おたまじゃくしの向きが、右だったか左だったか。でも、線を1本引くだけなら、だれでもできます。</p>
+            <p>うたがみは、横に流れる紙に指で線を引くと、それが演奏になるアプリです。上へ行くほど高い音、下へ行くほど低い音。山を描けば、メロディも山を越えます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/26/7d/06/267d064c-0cf6-60fe-31e1-cb06693f841e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">うたがみ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6846478731" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>線は、選んだ音階の音に吸い付きます。音階は、曲に使う音の組み合わせのこと。だから、どう描いても音がはずれません。くしゃみのひょうしに引いた線まで、ちゃんとメロディになります。</p>
+            <h2>色は楽器、太さは音の強さ</h2>
+            <p>色は5つ。ベル、マリンバ、フルート、パッド、ベースに分かれています。パッドは、長くのびるやわらかい音です。太さは3段で、太いほど強く鳴ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/drawing-music-app/1.webp" width="440" height="956" alt="色の線が重なった紙の画面" loading="lazy"></div>
+            <p>重ねて描くと、いくつもの音がいっしょに鳴ります。すっと縦に引くと、下から順にぽろろん。</p>
+            <h2>音階とテンポで、曲の気分を変える</h2>
+            <p>同じ線でも、音階を変えると別の曲に聞こえます。明るいメジャー、しっとりしたマイナー、和風など、6種類。速さは1分に60から160拍で、くり返し再生もできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/drawing-music-app/3.webp" width="440" height="956" alt="音階とテンポを選ぶ画面" loading="lazy"></div>
+            <p>「和風」にすると、さっきの絵から、急に温泉旅館のロビーみたいな曲が流れてきます。</p>
+            <h2>1枚の紙を、何人でも。動画にして送る</h2>
+            <p>「次の人」を押して名前を入れると、紙の続きがのびます。端末を順番に手渡して、家族や友だちで1曲に。紙は16枚までつなげます。のばした紙は、あとから減らせません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/drawing-music-app/2.webp" width="440" height="956" alt="次の人が続きを描いた紙の画面" loading="lazy"></div>
+            <p>できあがったら、紙が流れていく動画を音つきで作れます。横長、正方形、縦長から選んで、送ったり写真に保存したりできます。できあがるまで、アプリは開いたままにしてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/drawing-music-app/4.webp" width="440" height="956" alt="動画にして送る画面" loading="lazy"></div>
+            <h2>録音や楽譜の書き出し、離れた人との合作はできない</h2>
+            <p>声や楽器を録音して入れることはできません。楽譜や、音だけのファイルにも書き出せないので、本格的な曲作りの道具とは少し違います。</p>
+            <p>みんなで描く時は、1台を手渡しで回します。離れた場所から一緒に描くことはできません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>マナーモードでも音は出ますか？</dt><dd>出ます。電車の中では、上のスピーカーのボタンで消してください。消しても、動画には音が入ります。</dd>
+                <dt>失敗した線は消せますか？</dt><dd>消せます。消しゴムは、触った線を1本まるごと消します。元に戻すボタンは、その紙を開いている間だけ使えます。</dd>
+                <dt>描いた紙はどこに残りますか？</dt><dd>端末の中です。消した紙は戻せず、アプリを消しても無くなるので、残したい曲は動画にしておいてください。</dd>
+                <dt>ネットがなくても使えますか？</dt><dd>使えます。アカウント登録も要りません。</dd>
+                <dt>描くと音楽になるアプリ「うたがみ」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>うたがみはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは波を1本。どんな曲か聞かれたら、「海です」で大丈夫です🎵</p>
+            <div class="guide-notes">うたがみの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Tonepaper (Tonepaper: Draw Music Maker on the English App Store) is a draw music app: draw a line on paper and it becomes a tune. Higher is higher in pitch, thicker is louder and each of five colors is an instrument. Lines snap to a scale, so nothing sounds out of key. Pass it around to add more, then share a video. You can&#x27;t record your voice or export sheet music or audio alone. 300 yen once, no ads, for iPhone and iPad on iOS 26.1 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tonepaper.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Draw to make music: one line becomes a tune</h2>
+            <p>Put sheet music in front of most of us and the pen stops. Which way do the tails go again? A plain line, though, anyone can draw.</p>
+            <p>In Tonepaper you draw on a sheet that scrolls sideways, and your line is played. Up means higher, down means lower. Draw a hill and the tune climbs over it.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/26/7d/06/267d064c-0cf6-60fe-31e1-cb06693f841e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tonepaper</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6846478731" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Every line snaps to the scale you chose, which is the set of notes the tune uses, so nothing sounds out of key. Even the line you drew while sneezing turns into a melody.</p>
+            <h2>Color is the instrument, thickness is the volume</h2>
+            <p>Five colors are five instruments: bell, marimba, flute, pad (a long, soft sound) and bass. There are three thicknesses, and thicker plays louder.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/drawing-music-app/1.webp" width="440" height="956" alt="Lines in different colors" loading="lazy"></div>
+            <p>Overlap lines and the notes sound together. Draw straight up and they ripple from low to high.</p>
+            <h2>Change the mood with scale and tempo</h2>
+            <p>The same line sounds like another song in another scale. There are six, from bright major to gentle minor and a Japanese one. Tempo runs from 60 to 160 beats a minute, and you can loop it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/drawing-music-app/3.webp" width="440" height="956" alt="Scale and tempo" loading="lazy"></div>
+            <p>Switch to the Japanese scale and your drawing suddenly sounds like the lobby of a quiet Japanese inn.</p>
+            <h2>Pass the paper around, then share a video</h2>
+            <p>Press Next person, type a name and the paper gets longer. Hand the phone around and make one song together, up to 16 sheets. You can&#x27;t shorten it later.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/drawing-music-app/2.webp" width="440" height="956" alt="The next person&#x27;s turn" loading="lazy"></div>
+            <p>Then make a video of the paper rolling by, with sound. Choose landscape, square or portrait, and share it or save it to Photos. Keep the app open until it&#x27;s done.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/drawing-music-app/4.webp" width="440" height="956" alt="Making a video" loading="lazy"></div>
+            <h2>No recording, no sheet music, no drawing together online</h2>
+            <p>You can&#x27;t record a voice or instrument into it, and it doesn&#x27;t export sheet music or audio on its own. It isn&#x27;t a full music studio.</p>
+            <p>Playing together means passing one device around. You can&#x27;t draw together from different places.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it make sound in silent mode?</dt><dd>Yes. Tap the speaker button at the top to mute it. Videos still have sound.</dd>
+                <dt>Can I undo a line?</dt><dd>Yes. The eraser removes a whole line at a time, and undo works while the paper is open.</dd>
+                <dt>Where is my paper kept?</dt><dd>On your device. A deleted paper can&#x27;t be brought back, and it goes if you delete the app, so make a video of the ones you love.</dd>
+                <dt>Does it work offline?</dt><dd>Yes, and there&#x27;s no account.</dd>
+                <dt>Is Tonepaper free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Draw one wave. If anyone asks what the song is about, say &quot;the sea&quot; 🎵</p>
+            <div class="guide-notes">Features of Tonepaper were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

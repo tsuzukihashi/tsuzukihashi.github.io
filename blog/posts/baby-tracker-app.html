@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/baby-tracker-app.json から作る。直すのは JSON のほう -->
+    <title>赤ちゃんの授乳記録アプリ「Tinytick」夜中もワンタップ - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="赤ちゃんの授乳記録アプリ「Tinytick」は、授乳とねんねの計測を1回押して始め、前回の授乳からの時間を大きく出します。おむつも記録。家族との自動の共有はありません。150円の買い切り、広告なし。">
+    <meta name="title-en" content="Baby Tracker App: Tinytick for Feeds, Sleep and Diapers - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Tinytick is a baby tracker app for iPhone and iPad. Start a feed or sleep timer or log a diaper with one tap, and see the time since the last feed. It doesn&#x27;t sync with a partner&#x27;s phone. 150 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/baby-tracker-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="赤ちゃんの授乳記録アプリ「Tinytick」夜中もワンタップ">
+    <meta property="og:description" content="赤ちゃんの授乳記録アプリ「Tinytick」は、授乳とねんねの計測を1回押して始め、前回の授乳からの時間を大きく出します。おむつも記録。家族との自動の共有はありません。150円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/baby-tracker-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/baby-tracker-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/baby-tracker-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "赤ちゃんの授乳記録アプリ「Tinytick」夜中もワンタップ",
+      "description": "赤ちゃんの授乳記録アプリ「Tinytick」は、授乳とねんねの計測を1回押して始め、前回の授乳からの時間を大きく出します。おむつも記録。家族との自動の共有はありません。150円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/baby-tracker-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/baby-tracker-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Tinytick",
+          "url": "https://apps.apple.com/jp/app/id6845252353",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Tinytick",
+      "operatingSystem": "iOS",
+      "applicationCategory": "HealthApplication",
+      "url": "https://apps.apple.com/jp/app/id6845252353",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "搾乳や離乳食、体温、身長も記録できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "専用の項目はありません。授乳（左、右、ミルク）とねんね、おむつに絞っています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "過去の記録をあとから足せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "足せます。まとめの画面から、時刻を選んで入れてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "夜でもまぶしくない画面にできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。iPhoneをダークモードにすると、暗い画面になります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットがなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。アカウント登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "赤ちゃんの授乳記録アプリ「Tinytick」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。150円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "TinytickはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "赤ちゃんの授乳記録アプリ「Tinytick」夜中もワンタップ",
+          "item": "https://tsuzukit.com/blog/posts/baby-tracker-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">赤ちゃんの授乳記録アプリ「Tinytick」夜中もワンタップ</span><span class="i18n-en">Baby Tracker App: Tinytick for Feeds, Sleep and Diapers</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/baby-tracker-app.webp" width="1200" height="800" alt="大きな哺乳びんを持つキャラクター" data-en-alt="The character holding a big baby bottle" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Tinytickは、授乳とねんね、おむつを残す赤ちゃんの記録アプリです。計測は1回押せば始まり、おむつは1回で記録できます。前回の授乳からの時間も大きく出ます。記録は端末の中だけで、パートナーのスマホと自動では共有できませんが、CSVで書き出せます。医療の助言はしません。150円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Tinytickの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>授乳とねんねは1回押して開始、おむつは1回で記録</h2>
+            <p>夜中の3時です。赤ちゃんは起きています。あなたも、いちおう起きています。前に飲んだのは1時だったか、2時だったか。時計を見ても、いまの時刻しか書いてありません。</p>
+            <p>Tinytickを開くと、前回の授乳からの時間が、いちばん上に大きく出ています。授乳は左、右、ミルクのどれかを押すだけで計測が始まり、終わったら止めて保存します。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/baby-tracker-app/2.webp" width="440" height="956" alt="前回の授乳からの時間が大きく出る画面" loading="lazy"></div>
+            <p>ミルクの量は、次の時も同じ数字から始まります。おむつは、おしっこ、うんち、両方から1回。押しまちがえても、4秒のあいだ取り消せます。眠い時の指は、だいたい隣を押します。授乳とねんねは、記録を開いて直すか消せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/baby-tracker-app/1.webp" width="440" height="956" alt="授乳を計測している画面" loading="lazy"></div>
+            <h2>ロック画面やウィジェットからも計測できる</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a7/5d/74/a75d74c7-672e-ca2b-5f8d-6c076412a1d8/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Tinytick</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845252353" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>授乳やねんねの計測中は、ロック画面に時間が出て、そのまま止められます。ホーム画面のウィジェットからは、始めることもできます。ロック画面のウィジェットは、前回からの時間を見るだけです。片手が赤ちゃんでふさがっていても、親指が1本あれば足ります。</p>
+            <p>ねんねの開始を押し忘れた時は、あとから始まりの時刻を直せます。左右を分けて残したい時は、片方を止めて保存してから、もう片方を始めてください。ミルクをロック画面で止めると、前回と同じ量で残ります。</p>
+            <h2>1日の流れと、1週間のグラフで振り返る</h2>
+            <p>授乳、ねんね、おむつが、24時間の帯に並びます。1週間分は、授乳とおむつの回数、寝た時間のグラフに。ミルクの量は、1日の合計で見られます。健診で「1日に何回くらい飲みますか」と聞かれた時に、指を折らなくてすみます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/baby-tracker-app/3.webp" width="440" height="956" alt="24時間の帯と1日のまとめ" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/baby-tracker-app/4.webp" width="440" height="956" alt="1週間のグラフ" loading="lazy"></div>
+            <p>きょうだいや双子は、名前を押して切りかえます。計測も別々に動きます。</p>
+            <h2>家族での自動の共有はない。医療の助言もしない</h2>
+            <p>記録は1台の端末の中だけです。パートナーのスマホには出ないので、2人で同時に書きこみたい時には向きません。記録をCSVという表のファイルに書き出して渡せますが、相手のTinytickには読みこめません。CSVの時刻は世界標準時で、日本の時刻より9時間早く出ます。</p>
+            <p>授乳の間かくや量が合っているかは、アプリには分かりません。飲む量が減った、元気がないなど、気になることがあれば、記録がそろっていなくても、早めに小児科などに相談してください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>搾乳や離乳食、体温、身長も記録できますか？</dt><dd>専用の項目はありません。授乳（左、右、ミルク）とねんね、おむつに絞っています。</dd>
+                <dt>過去の記録をあとから足せますか？</dt><dd>足せます。まとめの画面から、時刻を選んで入れてください。</dd>
+                <dt>夜でもまぶしくない画面にできますか？</dt><dd>できます。iPhoneをダークモードにすると、暗い画面になります。</dd>
+                <dt>ネットがなくても使えますか？</dt><dd>使えます。アカウント登録も要りません。</dd>
+                <dt>赤ちゃんの授乳記録アプリ「Tinytick」は無料ですか？</dt><dd>有料です。150円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>TinytickはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次の授乳で、1回だけ押してみてください。覚えておく仕事が、ひとつ減ります🍼</p>
+            <div class="guide-notes">Tinytickの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Tinytick (Tinytick: Baby Feeding Tracker on the English App Store) is a baby tracker app you can use half asleep. One tap starts a feed or sleep timer or logs a diaper, and the time since the last feed sits at the top. Records stay on one device and don&#x27;t sync between parents, but you can export a CSV. It gives no medical advice. It&#x27;s a one-time 150 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tinytick.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>One tap starts a feed or sleep, or logs a diaper</h2>
+            <p>It&#x27;s 3 a.m. The baby is awake. You are, technically, awake. Was the last feed at one or at two? You look at the clock. It only knows what time it is now.</p>
+            <p>Open Tinytick and the time since the last feed is at the top, in big numbers. Tap left, right or bottle to start a feed, then stop and save.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/baby-tracker-app/2.webp" width="440" height="956" alt="Time since the last feed" loading="lazy"></div>
+            <p>Bottle amounts start from last time&#x27;s. For diapers it&#x27;s pee, poop or both, one tap. Wrong diaper button? You have four seconds to undo. Fingers miss at 3 a.m. Feeds and sleep can be edited or deleted from the log.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/baby-tracker-app/1.webp" width="440" height="956" alt="A feed in progress" loading="lazy"></div>
+            <h2>Use the Lock Screen and widgets</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a7/5d/74/a75d74c7-672e-ca2b-5f8d-6c076412a1d8/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tinytick</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845252353" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>While a feed or nap is running, the time shows on the Lock Screen and you can stop it there. You can start one from a Home Screen widget too; the Lock Screen widget only shows the time since the last feed. One arm is holding the baby. A thumb is enough.</p>
+            <p>Forgot to start the sleep timer? Move the start time back afterwards. To log both sides, stop and save one before starting the other. A bottle stopped from the Lock Screen is saved with last time&#x27;s amount.</p>
+            <h2>See the day as a strip and the week as graphs</h2>
+            <p>Feeds, sleep and diapers line up on a 24-hour strip. Bottle amounts are added up for each day. A week turns into graphs of feeds, diapers and hours slept, ready for when someone at a checkup asks how many times a day.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/baby-tracker-app/3.webp" width="440" height="956" alt="The 24-hour strip" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/baby-tracker-app/4.webp" width="440" height="956" alt="A week in graphs" loading="lazy"></div>
+            <p>Siblings and twins switch with a tap on their names, and each has their own timers.</p>
+            <h2>No syncing between caregivers, no medical advice</h2>
+            <p>Records live on one device and don&#x27;t appear on your partner&#x27;s phone, so it isn&#x27;t for logging together. You can export a CSV file (a simple table) to pass on, but Tinytick can&#x27;t read it back in, and its times are in UTC, not your local time.</p>
+            <p>The app can&#x27;t tell whether the timing or amounts are right for your baby. If your baby is feeding less or seems unwell, or you&#x27;re worried at all, call your pediatrician soon, even if your log has gaps.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I log pumping, solids, temperature or growth?</dt><dd>There&#x27;s no entry for those. It sticks to feeds (left, right or bottle), sleep and diapers.</dd>
+                <dt>Can I add a record later?</dt><dd>Yes. Add it from the summary screen and choose the time.</dd>
+                <dt>Is there a dark mode?</dt><dd>Yes. It follows your iPhone&#x27;s dark mode.</dd>
+                <dt>Does it work offline?</dt><dd>Yes, and there&#x27;s no account.</dd>
+                <dt>Is Tinytick free?</dt><dd>No. It&#x27;s a one-time purchase of 150 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Tap once at the next feed. That&#x27;s one less thing to remember tonight 🍼</p>
+            <div class="guide-notes">Features of Tinytick were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

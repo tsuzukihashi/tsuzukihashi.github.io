@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/chicken-egg-log-app.json から作る。直すのは JSON のほう -->
+    <title>庭先養鶏の卵を1羽ずつ記録するアプリ「Dozenwise」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="庭先の養鶏で、卵を1羽ずつ記録するアプリ「Dozenwise」。古い順に使えて、1個の値段も分かります。家族との共有や病気の診断はできません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Chicken Egg Tracker App: Dozenwise Logs Eggs by Hen - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Dozenwise is a chicken egg tracker app for iPhone and iPad. Log eggs for each hen, use the oldest first and see what a dozen really costs. No syncing between devices or health diagnosis. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/chicken-egg-log-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="庭先養鶏の卵を1羽ずつ記録するアプリ「Dozenwise」">
+    <meta property="og:description" content="庭先の養鶏で、卵を1羽ずつ記録するアプリ「Dozenwise」。古い順に使えて、1個の値段も分かります。家族との共有や病気の診断はできません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/chicken-egg-log-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/chicken-egg-log-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/chicken-egg-log-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "庭先養鶏の卵を1羽ずつ記録するアプリ「Dozenwise」",
+      "description": "庭先の養鶏で、卵を1羽ずつ記録するアプリ「Dozenwise」。古い順に使えて、1個の値段も分かります。家族との共有や病気の診断はできません。500円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/chicken-egg-log-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/chicken-egg-log-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Dozenwise",
+          "url": "https://apps.apple.com/jp/app/id6849589834",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Dozenwise",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6849589834",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "アヒルやウズラにも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "鶏のために作ったアプリです。品種は自由に書けますが、画面の言葉は鶏に合わせてあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "鶏がいなくなっても、卵の記録は残せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "残せます。「引退させる」なら記録はそのままで、群れにも戻せます。「消す」を選ぶと、卵の数は残りますが、だれの卵かは分からなくなります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "毎日の記録を忘れないように、通知は出ますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "通知はありません。巣箱を見に行く時に、いっしょに開いてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "養鶏場でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "庭で飼う鶏のために作ったアプリです。1羽ずつ巣箱を押して数えるので、たくさんの鶏をまとめて管理する使い方には向きません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "卵の記録アプリ「Dozenwise」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DozenwiseはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "庭先養鶏の卵を1羽ずつ記録するアプリ「Dozenwise」",
+          "item": "https://tsuzukit.com/blog/posts/chicken-egg-log-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">庭先養鶏の卵を1羽ずつ記録するアプリ「Dozenwise」</span><span class="i18n-en">Chicken Egg Tracker App: Dozenwise Logs Eggs by Hen</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/chicken-egg-log-app.webp" width="1200" height="800" alt="大きな卵を持つキャラクター" data-en-alt="The character holding a big egg" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Dozenwiseは、庭先で養鶏をする人が、卵を1羽ずつタップで記録するアプリです。産んだ日の順に並んで、次に使う卵が分かります。産まない日が続く鶏の印や、えさなどの出費から出した卵1個の値段も見られます。家族の端末との共有はできず、病気の診断や、卵が食べられるかの判定もしません。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Dozenwiseの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>鶏の卵を、1羽ずつタップで記録する</h2>
+            <p>朝の巣箱に、卵が3つ。鶏は5羽。全員、何も知らないという顔で歩いています。茶色い卵はたぶんクローバー。青い卵はミント。そこまでは、分かるのですが。</p>
+            <p>Dozenwiseは、庭先で養鶏をする人が、鶏ごとの巣箱を押して卵を数えるアプリです。押すと、その鶏の卵の色で、画面の卵パックに1つ入ります。押しすぎた時は「−」で戻せます。だれの卵か分からない時は、「だれのか分からない」で大丈夫です。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/01/97/50/0197502d-a31f-943a-8e0f-f8123adf7072/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Dozenwise</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849589834" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/chicken-egg-log-app/0.webp" width="440" height="956" alt="巣箱を押して卵を数える画面" loading="lazy"></div>
+            <p>昨日の分を忘れていたら、前の日に戻って入れられます。</p>
+            <h2>産んだ日の順に並べて、古い卵から使う</h2>
+            <p>「卵ラック」では、はじめに手元の卵の数を入れます。古い方から12個が並び、次に使う卵が大きく出るので、取ったら「取りました」を押してください。まちがえても1個ずつ戻せます。日付は記録した日なので、いつの卵か分からない物は混ぜないように。冷蔵庫の奥で、忘れられたまま静かに待っている卵を減らせます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/chicken-egg-log-app/1.webp" width="440" height="956" alt="古い順に卵が並ぶ卵ラックの画面" loading="lazy"></div>
+            <p>同じ形のらせんの卵ラックを、3Dプリンターで作るデータも付いています。造形面が220ミリ以上のプリンターが要ります。実際に印刷しては確かめていないデータなので、はじめは、ゆで卵で試してください。</p>
+            <h2>産まない日が続く鶏に、印が付く</h2>
+            <p>鶏ごとに、直近7日と30日の数が見られます。7日間卵が無い鶏には印が付き、日数は設定で変えられます。「だれのか分からない」の卵は入らないので、産んでいても付くことがあります。羽が生え替わる時期や、卵を温めたがる時期には、産まなくなることもよくあります。寒くて日の短い季節も、ひと休みする鶏が多いです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/chicken-egg-log-app/4.webp" width="440" height="956" alt="1日の卵の数と鶏ごとの数の画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/chicken-egg-log-app/3.webp" width="440" height="956" alt="1羽の鶏の記録の画面" loading="lazy"></div>
+            <p>印は、病気の判定ではありません。元気が無い、食べない、おなかがふくれているなど、いつもと違う様子があれば、日数を待たずに、鶏をみられる獣医さんへ相談してください。</p>
+            <h2>えさ代から、卵1個と1ダースの値段が出る</h2>
+            <p>えさ、敷きわら、そのほかの出費を入れると、記録した卵の数で割って、1個と12個の値段が出ます。最初は直近90日の計算です。えさを大きな袋で買った時は、「全期間」で見ると落ち着いた数字になります。設定でお店の値段を入れれば、どちらが得かも分かります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/chicken-egg-log-app/5.webp" width="440" height="956" alt="1ダースの値段の画面" loading="lazy"></div>
+            <p>お店のほうが安い月もあります。でも、お店の卵には、朝の庭で出迎えてくれる鶏が付いてきません。</p>
+            <h2>卵の安全の判定と、家族との共有は無い</h2>
+            <p>食べられる卵かどうかの判定はしません。ひびの入った卵や、いつ産んだか分からない卵は、食べないでください。ほかの卵も生では食べず、中までよく火を通してください。卵や鶏に触ったあとは、手を洗いましょう。</p>
+            <p>記録は1台の中だけに残り、登録も要りません。家族の端末と、同じ一覧は見られません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>アヒルやウズラにも使えますか？</dt><dd>鶏のために作ったアプリです。品種は自由に書けますが、画面の言葉は鶏に合わせてあります。</dd>
+                <dt>鶏がいなくなっても、卵の記録は残せますか？</dt><dd>残せます。「引退させる」なら記録はそのままで、群れにも戻せます。「消す」を選ぶと、卵の数は残りますが、だれの卵かは分からなくなります。</dd>
+                <dt>毎日の記録を忘れないように、通知は出ますか？</dt><dd>通知はありません。巣箱を見に行く時に、いっしょに開いてください。</dd>
+                <dt>養鶏場でも使えますか？</dt><dd>庭で飼う鶏のために作ったアプリです。1羽ずつ巣箱を押して数えるので、たくさんの鶏をまとめて管理する使い方には向きません。</dd>
+                <dt>卵の記録アプリ「Dozenwise」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>DozenwiseはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは1羽、名前を入れてみてください。最初に顔が浮かんだ子からどうぞ🥚</p>
+            <div class="guide-notes">Dozenwiseの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Dozenwise (Dozenwise: Chicken Egg Log on the English App Store) is a chicken egg tracker app for backyard flocks. Tap a hen&#x27;s nest to log an egg, see which egg to use next, spot hens that have stopped laying and work out what each dozen costs you. It doesn&#x27;t sync between devices, diagnose illness or tell you if an egg is safe. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Dozenwise.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Tap a nest to log each hen&#x27;s eggs</h2>
+            <p>Three eggs in the nest box this morning. Five hens, all strolling about as if this has nothing to do with them. The blue one is Mint&#x27;s. The brown ones could be anybody&#x27;s.</p>
+            <p>In Dozenwise, each hen has her own nest box. Tap it and an egg in her shell color drops into the carton on screen. Tap minus to take one back. Not sure who laid it? There&#x27;s a button for that too.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/01/97/50/0197502d-a31f-943a-8e0f-f8123adf7072/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Dozenwise</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849589834" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/chicken-egg-log-app/0.webp" width="440" height="956" alt="Today&#x27;s eggs" loading="lazy"></div>
+            <p>Forgot yesterday? Step back a day and add them.</p>
+            <h2>Use the oldest egg first</h2>
+            <p>The Rack starts by asking how many eggs you have. It lines up the oldest 12 and shows which to take next. Tap when you&#x27;ve used it, and put one back if you tap by mistake. Dates come from the day you log, so leave out eggs you can&#x27;t date. Fewer forgotten eggs sitting very quietly at the back of the fridge.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/chicken-egg-log-app/1.webp" width="440" height="956" alt="The egg rack" loading="lazy"></div>
+            <p>It comes with 3D files for a real spiral rack, for printers with a bed of 220 mm or more. The design hasn&#x27;t been test printed, so try it with hard-boiled eggs first.</p>
+            <h2>Notice when a hen stops laying</h2>
+            <p>See each hen&#x27;s eggs for the last 7 and 30 days. A hen with none for 7 days gets a mark, and you can change that number in Settings. Eggs logged as &quot;Not sure whose&quot; don&#x27;t count, so a laying hen can still get one. A pause is often normal: hens stop while they grow new feathers, when they want to sit on eggs, and when winter days are short.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/chicken-egg-log-app/4.webp" width="440" height="956" alt="Eggs over time" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/chicken-egg-log-app/3.webp" width="440" height="956" alt="One hen" loading="lazy"></div>
+            <p>The mark isn&#x27;t a diagnosis. If a hen seems weak, won&#x27;t eat or has a swollen belly, don&#x27;t wait for the app. Call a vet who treats chickens.</p>
+            <h2>What does a homegrown dozen really cost?</h2>
+            <p>Add what you spend on feed, bedding and the rest, and it divides that by your eggs to give the cost of one and of a dozen. It uses the last 90 days at first; if you buy feed in big bags, All time gives a steadier number. Enter the store price in Settings to compare.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/chicken-egg-log-app/5.webp" width="440" height="956" alt="Cost per dozen" loading="lazy"></div>
+            <p>Some months the store wins. But store eggs don&#x27;t come with hens to greet you in the morning.</p>
+            <h2>No egg safety checks and no sharing</h2>
+            <p>It can&#x27;t tell you if an egg is safe to eat. Don&#x27;t eat cracked eggs or ones you can&#x27;t date. Cook the rest all the way through rather than eating them raw, and wash your hands after handling eggs or hens.</p>
+            <p>Everything stays on one device, with no account, so family members can&#x27;t share the same log.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I use it for ducks or quail?</dt><dd>It&#x27;s made for chickens. You can type any breed, but the wording is all about hens.</dd>
+                <dt>Can I keep the eggs of a hen I no longer have?</dt><dd>Yes. Retire her and everything stays, and she can come back. If you delete her, the eggs remain but no longer have her name.</dd>
+                <dt>Does it send reminders?</dt><dd>No. Open it when you go to check the nests.</dd>
+                <dt>Is it suitable for a commercial egg farm?</dt><dd>It&#x27;s made for backyard flocks. You tap a nest box for each hen, so it isn&#x27;t a good fit for large numbers of birds.</dd>
+                <dt>Is Dozenwise free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start by adding one hen&#x27;s name. Go with whoever came to mind first 🥚</p>
+            <div class="guide-notes">Features of Dozenwise were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

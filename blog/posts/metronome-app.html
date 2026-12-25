@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/metronome-app.json から作る。直すのは JSON のほう -->
+    <title>メトロノームアプリ「きざみ」途中で音を消してテンポ感を鍛える - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="メトロノームアプリ「きざみ」は、変拍子や3連に対応。途中で音を消す練習と、少しずつ速くする練習ができます。画面を消しても鳴ります。Apple Watchには非対応です。400円の買い切り、広告なし。">
+    <meta name="title-en" content="Kizami: A Metronome App That Goes Silent on Purpose - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Kizami is a metronome app with tap tempo and odd meters. Mute some bars to test your timing, or speed up bit by bit. Plays with the screen off. No Apple Watch app. 400 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/metronome-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="メトロノームアプリ「きざみ」途中で音を消してテンポ感を鍛える">
+    <meta property="og:description" content="メトロノームアプリ「きざみ」は、変拍子や3連に対応。途中で音を消す練習と、少しずつ速くする練習ができます。画面を消しても鳴ります。Apple Watchには非対応です。400円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/metronome-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/metronome-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/metronome-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "メトロノームアプリ「きざみ」途中で音を消してテンポ感を鍛える",
+      "description": "メトロノームアプリ「きざみ」は、変拍子や3連に対応。途中で音を消す練習と、少しずつ速くする練習ができます。画面を消しても鳴ります。Apple Watchには非対応です。400円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/metronome-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/metronome-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "きざみ",
+          "url": "https://apps.apple.com/jp/app/id6843051323",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "きざみ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "MusicApplication",
+      "url": "https://apps.apple.com/jp/app/id6843051323",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "メトロノームアプリ「きざみ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリは400円の買い切りです。広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ほかのアプリで音楽を流しながら使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "重ねては鳴らせません。きざみを鳴らすと、ほかのアプリの音楽は止まります。楽譜のアプリを開いたまま鳴らすことはできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3拍子や変拍子にできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。7拍子なら、拍の数を7にして、1、3、5拍目を強くすると2+2+3になります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "クリックの音は変えられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "クリック、ウッド、ビープ、ハットの4種類です。拍に合わせて画面も光り、これは切ることもできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "保存した曲の設定を別の端末に移せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "バックアップをファイルに書き出して、別の端末のきざみで読みこめます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "きざみはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "メトロノームアプリ「きざみ」途中で音を消してテンポ感を鍛える",
+          "item": "https://tsuzukit.com/blog/posts/metronome-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">メトロノームアプリ「きざみ」途中で音を消してテンポ感を鍛える</span><span class="i18n-en">Kizami: A Metronome App That Goes Silent on Purpose</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/metronome-app.webp" width="1200" height="800" alt="太鼓をたたくキャラクター" data-en-alt="The character tapping a red drum" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>きざみは、楽器の練習のためのメトロノームです。何小節かクリックを消して自分でテンポを保つ練習と、決めた小節ごとに速くする練習ができます。曲ごとの設定も保存できます。画面を消しても鳴り、通信は使いません。Apple Watchには対応していません。400円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。きざみの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>クリックに合わせられても、一人だと速くなる</h2>
+            <p>メトロノームに合わせて弾けた。よし、もう大丈夫。そう思って切って弾くと、サビに着くころには曲が別の生き物になっています。気持ちが前に出て、指も前に出て、もし伴奏の人がいたら、とっくに置いてきています。</p>
+            <p>クリックを聞いて合わせるのと、自分の中で拍を数え続けるのは、別の練習です。きざみは、鳴らすだけでなく、わざと黙ることができるメトロノームです。</p>
+            <h2>拍を抜く、だんだん速く。2つの練習</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b2/46/5a/b2465a75-32aa-1068-d22d-c5b927beaf83/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">きざみ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843051323" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>テンポは20から300まで。数字の下のつまみを回すか、−5から+5のボタンで決めます。原曲のテンポが分からなければ、きざみを止めたまま、曲を聞きながら［タップ］を何回かたたけば、その速さになります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/metronome-app/0.webp" width="440" height="956" alt="テンポ112で鳴らしている画面。つまみとタップのボタン" loading="lazy"></div>
+            <p>「拍を抜く」をオンにすると、たとえば3小節鳴らして、1小節だけ音が消えます。静かな1小節を自分で数えて、次のクリックとぴったり合えば成功です。合わなかった時の、あの気まずさ。だれも見ていないのに、せき払いをしたくなります。そんな時は、テンポを少し下げてもう一度どうぞ。</p>
+            <p>苦手な所には「だんだん速く」を。4小節ごとに4ずつ、140まで、のように決めておくと、弾いている間に少しずつ上がります。手を止めて数字を直さなくていいので、ゆっくりから慣らせます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/metronome-app/1.webp" width="440" height="956" alt="「だんだん速く」と「拍を抜く」を設定した画面" loading="lazy"></div>
+            <p>拍の数は1から16までで、1拍ずつ、強い、ふつう、休みを切りかえられます。8分、3連、16分に分けることもできます。設定は曲として保存できるので、練習のたびに「この曲、いくつだっけ」と楽譜の余白を探さなくてもすみます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/metronome-app/2.webp" width="440" height="956" alt="テンポと拍を曲ごとに保存した一覧" loading="lazy"></div>
+            <h2>画面を消しても鳴る。Apple Watchには非対応</h2>
+            <p>画面を消しても、楽譜のアプリを開いても、クリックは続きます。そのかわり、マナーモードでも鳴ります。静かな所で始める時は、先に音量を見てください。電車の中で急に4拍子が始まると、かなり目立ちます。</p>
+            <p>Apple Watchで振動させることはできません。演奏が合っていたかを聞き取って採点する機能もないので、ずれは自分の耳で確かめてください。録音して聞き返すと、よく分かります。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>メトロノームアプリ「きざみ」は無料ですか？</dt><dd>アプリは400円の買い切りです。広告も月額料金もありません。</dd>
+                <dt>ほかのアプリで音楽を流しながら使えますか？</dt><dd>重ねては鳴らせません。きざみを鳴らすと、ほかのアプリの音楽は止まります。楽譜のアプリを開いたまま鳴らすことはできます。</dd>
+                <dt>3拍子や変拍子にできますか？</dt><dd>できます。7拍子なら、拍の数を7にして、1、3、5拍目を強くすると2+2+3になります。</dd>
+                <dt>クリックの音は変えられますか？</dt><dd>クリック、ウッド、ビープ、ハットの4種類です。拍に合わせて画面も光り、これは切ることもできます。</dd>
+                <dt>保存した曲の設定を別の端末に移せますか？</dt><dd>バックアップをファイルに書き出して、別の端末のきざみで読みこめます。</dd>
+                <dt>きざみはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次の練習で、1小節だけ音を消してみてください。戻ってきたクリックと合った時、けっこううれしいです🎶</p>
+            <div class="guide-notes">きざみの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Kizami is a metronome for practicing an instrument. It can mute a few bars so you hold the tempo yourself, or speed up every few bars. Save settings for each song. It plays with the screen off and works offline. There&#x27;s no Apple Watch app. 400 yen once, no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kizami.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>You can follow a click, but alone you rush</h2>
+            <p>You played it with the metronome, start to finish. Great. Then you switch it off, and by the chorus the song has become a different animal. Your heart runs ahead, your fingers follow, and any accompanist would be a verse behind.</p>
+            <p>Following a click and carrying the beat inside you are two different skills. Kizami is a metronome that can click, and can also go quiet on purpose.</p>
+            <h2>Two ways to practice: mute bars, or speed up</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b2/46/5a/b2465a75-32aa-1068-d22d-c5b927beaf83/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kizami</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843051323" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Tempo runs from 20 to 300. Turn the dial under the number, or use the buttons from -5 to +5. If you don&#x27;t know a song&#x27;s tempo, keep Kizami stopped, play the song and press the Tap button in time with it. The number follows.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/metronome-app/0.webp" width="440" height="956" alt="Playing at 112, with the dial and the Tap button" loading="lazy"></div>
+            <p>Turn on Drop-out beats and it might play three bars, then go silent for one. Count that quiet bar yourself, and if you land right on the next click, you&#x27;ve got it. If you don&#x27;t, you may find yourself coughing politely, even with nobody there. Lower the tempo a little and try again.</p>
+            <p>For a tricky passage, use Gradual speed-up. Set it to add 4 every 4 bars up to 140, say, and it climbs while you play. You can start slow and never have to stop to change the number.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/metronome-app/1.webp" width="440" height="956" alt="Settings for Gradual speed-up and Drop-out beats" loading="lazy"></div>
+            <p>You can have 1 to 16 beats, and set each one to accent, normal or rest. Beats can be split into eighths, triplets or sixteenths. Save it all as a song, and you won&#x27;t have to search the margins of your sheet music for a tempo you scribbled last week.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/metronome-app/2.webp" width="440" height="956" alt="A list of songs with their tempo and beats" loading="lazy"></div>
+            <h2>It plays with the screen off, but not on Apple Watch</h2>
+            <p>The click goes on with the screen off or while you read sheet music in another app. It also plays in silent mode, so check the volume before you start it somewhere quiet. A sudden 4/4 on the train may start a small parade.</p>
+            <p>It can&#x27;t tap your wrist through an Apple Watch. It also doesn&#x27;t listen to you and score your timing. Trust your ears, or record yourself and listen back.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Kizami free?</dt><dd>No. It&#x27;s a one-time purchase of 400 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Can I play music from another app at the same time?</dt><dd>No. Starting Kizami stops music from other apps. It does keep clicking while you read sheet music in another app.</dd>
+                <dt>Can it do 3/4 or odd meters?</dt><dd>Yes. For 7/8, set 7 beats and accent 1, 3 and 5 to get 2+2+3.</dd>
+                <dt>Can I change the sound?</dt><dd>There are four: click, wood, beep and hat. The screen also flashes on each beat, and you can turn that off.</dd>
+                <dt>Can I move my songs to another device?</dt><dd>Yes. Export a backup file and import it in Kizami on the other device.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Next time you practice, mute just one bar. Landing back on the click feels better than you&#x27;d expect 🎶</p>
+            <div class="guide-notes">Features of Kizami were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

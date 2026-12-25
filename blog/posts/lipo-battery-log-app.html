@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/lipo-battery-log-app.json から作る。直すのは JSON のほう -->
+    <title>リポバッテリーを1本ずつ管理するアプリ「Chargebay」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="リポバッテリーを1本ずつ管理するアプリ「Chargebay」。使ったあとの電圧と充電で戻した容量を入れると、サイクル数、次に使う1本、保管電圧が分かります。充電器とはつながりません。500円の買い切り。">
+    <meta name="title-en" content="LiPo Battery App: Chargebay Tracks Every Pack - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Chargebay is a LiPo battery app for drone and RC packs. Log voltage and the charge you put back to see cycles, health, storage voltage and which pack to use next. It doesn&#x27;t connect to chargers. 500 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/lipo-battery-log-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="リポバッテリーを1本ずつ管理するアプリ「Chargebay」">
+    <meta property="og:description" content="リポバッテリーを1本ずつ管理するアプリ「Chargebay」。使ったあとの電圧と充電で戻した容量を入れると、サイクル数、次に使う1本、保管電圧が分かります。充電器とはつながりません。500円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/lipo-battery-log-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/lipo-battery-log-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/lipo-battery-log-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "リポバッテリーを1本ずつ管理するアプリ「Chargebay」",
+      "description": "リポバッテリーを1本ずつ管理するアプリ「Chargebay」。使ったあとの電圧と充電で戻した容量を入れると、サイクル数、次に使う1本、保管電圧が分かります。充電器とはつながりません。500円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/lipo-battery-log-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/lipo-battery-log-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Chargebay",
+          "url": "https://apps.apple.com/jp/app/id6850059525",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Chargebay",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6850059525",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "充電器や電圧計とつながりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "つながりません。電圧や容量は、自分で見て入れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "保管の時期になったら通知は届きますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "通知は届きません。棚を開くと、保管の時期の電池に印が付いています。充電器の保管用のモードで電圧を合わせたら、「保管電圧にした」を押してください。満充電のまま置いておくと、電池が傷みやすくなります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "リポバッテリーの保管電圧は何Vですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1セルあたり3.80から3.85Vが目安です。3セルなら11.40から11.55V、4セルなら15.20から15.40Vになります。電池のラベルや説明書に違う数字があれば、そちらに合わせてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。端末の中だけに残ります。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "リポバッテリーの管理アプリ「Chargebay」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ChargebayはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "リポバッテリーを1本ずつ管理するアプリ「Chargebay」",
+          "item": "https://tsuzukit.com/blog/posts/lipo-battery-log-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">リポバッテリーを1本ずつ管理するアプリ「Chargebay」</span><span class="i18n-en">LiPo Battery App: Chargebay Tracks Every Pack</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/lipo-battery-log-app.webp" width="1200" height="800" alt="大きなオレンジ色の電池を持つキャラクター" data-en-alt="The character holding a big orange battery" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Chargebayは、ドローンやラジコンのリポバッテリーを1本ずつ管理するアプリです。使ったあとの電圧と、充電で戻した容量を入れると、サイクル数と健康度の目安、次に使う電池、保管電圧にする時期が分かります。充電器とはつながらず、通知もありません。電圧は目安です。膨らんだ電池や熱い電池は充電しないでください。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Chargebayの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>リポバッテリーの管理方法。1本ずつ棚の枠に分ける</h2>
+            <p>同じ形、同じ色の電池が6本。充電したのは、たしか左の3本。そう思って並べておいた電池は、かばんの中で、きれいに混ざっています。</p>
+            <p>Chargebayは、リポバッテリーを1本ずつ棚の枠に入れて、使える、要充電、保管の時期、引退を見分けるアプリです。電池にテープで名前を書いて、同じ名前で登録すると、迷わなくなります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/ce/d9/c6ced9da-3b82-9077-412d-b8085b94df33/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Chargebay</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850059525" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/lipo-battery-log-app/0.webp" width="440" height="956" alt="電池を棚に並べた画面" loading="lazy"></div>
+            <p>いちばん上には「次に使う」電池が出ます。充電して、いちばん長く待っている1本です。</p>
+            <h2>電圧は自分で測って記録する。充電器とはつながらない</h2>
+            <p>飛ばしたあとは、電池を少し休ませてから電圧を測り、画面の電池の絵を同じ数字まで動かします。合わせるのは、電池1本ぶんの合計の電圧です。1セルあたりの電圧も下に出て、良好、残りが少ない、低すぎが色で分かります。色の区切りはLiPo向けの数字なので、LiHVやLi-ionは早見表とラベルを見てください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/lipo-battery-log-app/2.webp" width="440" height="956" alt="電池の絵を動かして電圧を決める画面" loading="lazy"></div>
+            <p>充電した時に戻った容量も、同じ画面で入れます。記録はあとから直せないので、充電が終わってからまとめて残すのがおすすめです。分かれば内部抵抗も入れられます。内部抵抗は、電池がくたびれてくると上がる数字です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/lipo-battery-log-app/3.webp" width="440" height="956" alt="使った記録が並ぶ画面" loading="lazy"></div>
+            <h2>サイクル数と健康度で、弱った電池に気づく</h2>
+            <p>戻した容量からサイクル数を計算し、使い方と合わせて健康度の目安を出します。容量を入れないと、サイクル数は増えません。同じくらい飛ばしているのに電圧の線が前より下がってきたら、そろそろ引退の時期かもしれません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/lipo-battery-log-app/1.webp" width="440" height="956" alt="1本の電池の健康度と電圧の線の画面" loading="lazy"></div>
+            <p>いちばん古い電池ほど、なぜか名前がいちばん凝っています。引退の印は「膨らんだ・傷んだ電池を報告」から付けます。取り消せないので、押す前に名前をもう一度見てあげてください。</p>
+            <h2>保管電圧の早見表つき。膨らんだら使わない</h2>
+            <p>早見表には、LiPo、LiHV、Li-ionの満充電、保管、着陸の目安の電圧が、1セルあたりで並びます。たとえばLiPoの保管は3.80から3.85Vです。電池のラベルと説明書に違う数字があれば、そちらに合わせてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/lipo-battery-log-app/4.webp" width="440" height="956" alt="1セルあたりの電圧の早見表の画面" loading="lazy"></div>
+            <p>膨らんだ電池や、傷やへこみのある電池は、火が出るおそれがあります。充電も使用もせず、燃える物から離して、お店や自治体に捨て方を聞いてください。飛ばした直後で温かい電池は、冷めるまで充電しないでください。使っていないのに熱い電池や、充電中に熱くなった電池は、もう使わないでください。充電は燃えない台の上で、終わるまでその場を離れずに。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>充電器や電圧計とつながりますか？</dt><dd>つながりません。電圧や容量は、自分で見て入れます。</dd>
+                <dt>保管の時期になったら通知は届きますか？</dt><dd>通知は届きません。棚を開くと、保管の時期の電池に印が付いています。充電器の保管用のモードで電圧を合わせたら、「保管電圧にした」を押してください。満充電のまま置いておくと、電池が傷みやすくなります。</dd>
+                <dt>リポバッテリーの保管電圧は何Vですか？</dt><dd>1セルあたり3.80から3.85Vが目安です。3セルなら11.40から11.55V、4セルなら15.20から15.40Vになります。電池のラベルや説明書に違う数字があれば、そちらに合わせてください。</dd>
+                <dt>記録はどこかへ送られますか？</dt><dd>送られません。端末の中だけに残ります。登録も要りません。</dd>
+                <dt>リポバッテリーの管理アプリ「Chargebay」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ChargebayはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは、いちばんよく使う1本に名前を付けて、棚に入れてみてください。「どれだっけ」の時間が、飛ばす時間に変わります🔋</p>
+            <div class="guide-notes">Chargebayの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Chargebay (Chargebay: LiPo Battery Log on the English App Store) is a LiPo battery app for drone and RC packs. Enter the resting voltage after use and the charge you put back, and it tracks cycles, health, which pack to use next and which need storage voltage. It doesn&#x27;t connect to chargers or send alerts. Never charge a swollen or hot pack. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Chargebay.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Keep track of every LiPo battery in its own slot</h2>
+            <p>Six identical packs. You charged the three on the left. Then they rode in the same bag, and now there is no left.</p>
+            <p>Chargebay puts each pack in a slot on a shelf and shows if it&#x27;s ready, needs charging, is due for storage or is retired. Put a bit of tape with a name on each battery and use the same name in the app.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/ce/d9/c6ced9da-3b82-9077-412d-b8085b94df33/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Chargebay</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850059525" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/lipo-battery-log-app/0.webp" width="440" height="956" alt="The shelf" loading="lazy"></div>
+            <p>At the top is the pack to use next: the charged one that has waited longest.</p>
+            <h2>Log the voltage yourself; it doesn&#x27;t connect to chargers</h2>
+            <p>After a flight, let the pack rest, check its voltage and drag the battery on screen to match. Use the total for the whole pack. The voltage per cell appears underneath, and colored zones show good, getting low or too low. The zones use LiPo figures, so for LiHV or Li-ion go by the chart and your label.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/lipo-battery-log-app/2.webp" width="440" height="956" alt="Setting the voltage" loading="lazy"></div>
+            <p>Add how much the charger put back on the same screen. You can&#x27;t edit an entry later, so it&#x27;s easiest to log the use after charging. You can also add the internal resistance if you know it. That&#x27;s a number that rises as a pack wears out.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/lipo-battery-log-app/3.webp" width="440" height="956" alt="The log" loading="lazy"></div>
+            <h2>Spot a tired pack by its cycles and health</h2>
+            <p>It works out cycles from the charge you put back and gives each pack a health score. Without the charge, the cycle count doesn&#x27;t move. If the voltage line keeps sinking after similar flights, that pack may be ready to retire.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/lipo-battery-log-app/1.webp" width="440" height="956" alt="One pack over time" loading="lazy"></div>
+            <p>The oldest pack always has the best name. To retire a pack, use &quot;Report a damaged pack.&quot; You can&#x27;t undo it, so check the name first.</p>
+            <h2>A storage voltage chart, and when to stop</h2>
+            <p>The chart lists full, storage and landing voltages per cell for LiPo, LiHV and Li-ion. LiPo storage, for example, is 3.80 to 3.85 V. If your battery&#x27;s label or manual says something else, follow that.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/lipo-battery-log-app/4.webp" width="440" height="956" alt="Voltage chart" loading="lazy"></div>
+            <p>A swollen, dented or damaged pack can catch fire. Don&#x27;t charge or fly it. Keep it away from anything that burns and ask your hobby shop or local waste service how to dispose of it. If a pack is just warm from a flight, let it cool before charging. If it gets hot while charging or when it isn&#x27;t in use, stop using it. Charge on a fireproof surface and stay until it&#x27;s done.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it connect to my charger?</dt><dd>No. You read the voltage and capacity and enter them.</dd>
+                <dt>Will it alert me when a pack needs storage charge?</dt><dd>No. Open the shelf and those packs are flagged. If your charger has a storage mode, use it, then mark the pack as done in the app. Leaving packs fully charged wears them out faster.</dd>
+                <dt>What is the storage voltage for a LiPo battery?</dt><dd>About 3.80 to 3.85 V per cell. That&#x27;s 11.40 to 11.55 V for a 3S pack and 15.20 to 15.40 V for a 4S. If your battery&#x27;s label or manual says something else, follow that.</dd>
+                <dt>Is my data uploaded?</dt><dd>No. It stays on your device, with no account.</dd>
+                <dt>Is Chargebay free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start by naming the pack you use most and giving it a slot. Less time squinting at identical batteries, more time flying 🔋</p>
+            <div class="guide-notes">Features of Chargebay were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

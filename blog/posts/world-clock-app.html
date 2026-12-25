@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/world-clock-app.json から作る。直すのは JSON のほう -->
+    <title>時差アプリ「時合わせ」海外との会議や通話の時間を探す - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="時差アプリ「時合わせ」は、都市を並べて、勤務中、起きている、就寝中を色で見ながら、全員に合う時間を探します。サマータイムの切り替えも知らせます。世界時計のウィジェットはありません。300円の買い切り。">
+    <meta name="title-en" content="Tokiawase: A Time Zone Meeting Planner for iPhone - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Tokiawase is a time zone meeting planner. Line up cities, see who is working, awake or asleep, and find an hour that suits everyone. Warns of clock changes. 300 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/world-clock-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="時差アプリ「時合わせ」海外との会議や通話の時間を探す">
+    <meta property="og:description" content="時差アプリ「時合わせ」は、都市を並べて、勤務中、起きている、就寝中を色で見ながら、全員に合う時間を探します。サマータイムの切り替えも知らせます。世界時計のウィジェットはありません。300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/world-clock-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/world-clock-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/world-clock-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "時差アプリ「時合わせ」海外との会議や通話の時間を探す",
+      "description": "時差アプリ「時合わせ」は、都市を並べて、勤務中、起きている、就寝中を色で見ながら、全員に合う時間を探します。サマータイムの切り替えも知らせます。世界時計のウィジェットはありません。300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/world-clock-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/world-clock-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "時合わせ",
+          "url": "https://apps.apple.com/jp/app/id6845072175",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "時合わせ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "ProductivityApplication",
+      "url": "https://apps.apple.com/jp/app/id6845072175",
+      "offers": {
+        "@type": "Offer",
+        "price": "300",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "サマータイムも計算に入りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入ります。会議の日付に合わせて、各都市の時刻を出します。インドのように30分ずれた地域にも対応しています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "全員に合う時間がない時は、どうなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "「この日は全員に合う時間がありません」と出ます。都市ごとの勤務時間や、起きている時間帯を少し広げてみてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "オフラインでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。都市の時刻も候補も端末の中で計算し、入れた都市や会議は外へ送りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "会議ごとに分けて残せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "残せます。「家族の通話」「定例ミーティング」のように、ボードを分けて作れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "時差アプリ「時合わせ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "時合わせはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "時差アプリ「時合わせ」海外との会議や通話の時間を探す",
+          "item": "https://tsuzukit.com/blog/posts/world-clock-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">時差アプリ「時合わせ」海外との会議や通話の時間を探す</span><span class="i18n-en">Tokiawase: A Time Zone Meeting Planner for iPhone</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/world-clock-app.webp" width="1200" height="800" alt="地球を抱えるキャラクター" data-en-alt="The character hugging a globe" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>時合わせは、海外の人との会議や通話の時間を決めるアプリです。都市を時間軸に並べ、15分きざみで動かしながら、全員が働いている時間や起きている時間を探せます。サマータイムの切り替えも前後1週間ぶん知らせ、各都市の時刻入りの文面を作ります。300円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。時合わせの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>東京とニューヨークとロンドン。全員が起きている時間は？</h2>
+            <p>時差の足し算は、2か所ならなんとかなります。3か所になると、指が足りません。しかも1か所は日付が前の日で、別の1か所は来週からサマータイム。計算が合ったころには、会議をする気力がなくなっています。</p>
+            <p>時合わせは、都市ごとの1日を帯にして縦に並べます。働いている時間は緑、起きている時間は黄色、寝ている時間は紺色。たとえば12月16日なら、東京の21時から23時が、ニューヨークの朝7時から9時、ロンドンの昼12時から14時です。この2時間なら、7時起き、23時就寝の人が全員起きています。</p>
+            <h2>全員に合う会議の時間を、動かすか候補から選ぶ</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f1/ff/fe/f1fffe7e-f3a4-05d0-1f70-a7b219cea07b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">時合わせ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845072175" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>［都市を追加］で、相手のいる都市を足します。いちばん上が基準の都市です。帯の下のつまみを動かすと、15分きざみで全部の都市の時計がいっしょに進みます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/world-clock-app/1.webp" width="440" height="956" alt="東京と母のいる都市、オークランドを並べた、家族の通話の画面" loading="lazy"></div>
+            <p>都市には名前を付けられます。「ホノルル」より「母」のほうが、夜中に電話してはいけない感じが出ます。勤務時間と、起きる時間、寝る時間も都市ごとに変えられるので、朝5時から元気な人にも合わせられます。</p>
+            <p>自分で探すのが面倒なら、下の［みんなが使える時間］を見てください。全員が働いている時間を並べ、なければ全員が起きている時間を出します。会議の長さは15分から2時間まで選べます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/world-clock-app/2.webp" width="440" height="956" alt="シンガポール、ベルリン、デリーの全員が働いている時間が出た画面" loading="lazy"></div>
+            <p>決まったら、共有の画面へ。都市ごとの日付と時刻が入った文面ができるので、コピーして送るか、カレンダーに追加します。「それは、そちらの時間ですか？」という返信が1往復減ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/world-clock-app/4.webp" width="440" height="956" alt="3都市の日付と時刻が入った文面と、カレンダーに追加のボタン" loading="lazy"></div>
+            <h2>サマータイムは知らせる。土日と予定表は見ない</h2>
+            <p>春と秋は要注意です。国によってサマータイムの始まりと終わりの日がちがうので、先月と同じ時差のつもりで約束すると、だれかが1時間早く来たり、遅れて来たりします。会議の前後1週間に切り替えがあると、画面に注意が出て、基準の都市との時差がどう変わるかを表示します。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/world-clock-app/3.webp" width="440" height="956" alt="ニューヨークのサマータイムの切り替えを知らせる画面" loading="lazy"></div>
+            <p>ホーム画面に置く世界時計のウィジェットはありません。相手の予定表を見に行くこともしません。色分けは、自分で決めた時間帯がもとです。土日や祝日は見分けないので、日付も見てください。相手の昼休みまでは分からないので、最後はひとこと聞いてあげてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>サマータイムも計算に入りますか？</dt><dd>入ります。会議の日付に合わせて、各都市の時刻を出します。インドのように30分ずれた地域にも対応しています。</dd>
+                <dt>全員に合う時間がない時は、どうなりますか？</dt><dd>「この日は全員に合う時間がありません」と出ます。都市ごとの勤務時間や、起きている時間帯を少し広げてみてください。</dd>
+                <dt>オフラインでも使えますか？</dt><dd>使えます。都市の時刻も候補も端末の中で計算し、入れた都市や会議は外へ送りません。</dd>
+                <dt>会議ごとに分けて残せますか？</dt><dd>残せます。「家族の通話」「定例ミーティング」のように、ボードを分けて作れます。</dd>
+                <dt>時差アプリ「時合わせ」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>時合わせはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>遠くの人と話す時間が決まると、その日が少し楽しみになります。お互い、寝ぐせは直しておきましょう🌏</p>
+            <div class="guide-notes">時合わせの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Tokiawase helps you set a time with people in other countries. Cities sit on one timeline, and you slide the meeting in 15-minute steps to see who is working, awake or asleep. It warns when clocks change within a week and writes a message with each local time. It&#x27;s a one-time 300 yen purchase with no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tokiawase.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Tokyo, New York and London: when is everyone awake?</h2>
+            <p>Two time zones you can do in your head. With three, you run out of fingers. One of them is still on yesterday&#x27;s date and another switches to daylight saving next week. By the time the sums work out, you no longer feel like having the meeting.</p>
+            <p>Tokiawase stacks each city&#x27;s day as a colored bar. Green is working, yellow is awake, navy is asleep. On December 16, for example, 9 to 11 p.m. in Tokyo is 7 to 9 a.m. in New York and noon to 2 p.m. in London. If everyone gets up at 7 and goes to bed at 11, those two hours work.</p>
+            <h2>Slide the meeting, or pick a time that suits everyone</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f1/ff/fe/f1fffe7e-f3a4-05d0-1f70-a7b219cea07b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tokiawase</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845072175" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Tap Add a city for each place people live. The top one is your base. Move the slider and every city&#x27;s clock changes together, 15 minutes at a time.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/world-clock-app/1.webp" width="440" height="956" alt="A family call with Tokyo, Mom&#x27;s city and Auckland" loading="lazy"></div>
+            <p>You can rename a city. &quot;Mom&quot; makes a much stronger case against calling at midnight than &quot;Honolulu&quot; does. Work hours, wake time and bedtime can be set for each city, so there&#x27;s room for the friend who is cheerful at 5 a.m.</p>
+            <p>If you&#x27;d rather not hunt, look at Times that work for everyone. It lists when everyone is working, or, failing that, when everyone is awake. Meetings can be 15 minutes to 2 hours long.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/world-clock-app/2.webp" width="440" height="956" alt="A shared work window for Singapore, Berlin and Delhi" loading="lazy"></div>
+            <p>Once it&#x27;s settled, open the share screen. It writes a message with the date and time in every city, ready to copy, send or add to your calendar. That&#x27;s one fewer round of &quot;Is that your time or mine?&quot;</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/world-clock-app/4.webp" width="440" height="956" alt="A message with three local times and an Add to Calendar button" loading="lazy"></div>
+            <h2>It warns of clock changes, but not weekends</h2>
+            <p>Spring and fall are the tricky seasons. Countries start and end daylight saving on different dates, so if you assume last month&#x27;s difference, somebody turns up an hour early or an hour late. If a change falls within a week of your meeting, a notice on the screen shows how the gap with your base city moves, such as from 14 hours to 13.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/world-clock-app/3.webp" width="440" height="956" alt="A notice about New York&#x27;s clock change" loading="lazy"></div>
+            <p>There&#x27;s no world clock widget for your home screen, and it doesn&#x27;t look at anyone&#x27;s calendar. The colors come from the hours you set, and it doesn&#x27;t know weekends or holidays, so check the date too. It can&#x27;t know when they have lunch, so ask before you book.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it account for daylight saving time?</dt><dd>Yes. Each city&#x27;s time is worked out for the date of the meeting. Half-hour zones such as India work too.</dd>
+                <dt>What if no time suits everyone?</dt><dd>It says no time on that day fits all cities. Try widening the work or waking hours for one of them.</dd>
+                <dt>Does it work offline?</dt><dd>Yes. Times and suggestions are worked out on your device, and the cities and meetings you add aren&#x27;t sent anywhere.</dd>
+                <dt>Can I keep separate groups of cities?</dt><dd>Yes. Make a board for each, such as &quot;Family call&quot; and &quot;Weekly meeting&quot;.</dd>
+                <dt>Is Tokiawase free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Once the time is set, you have something to look forward to. Both of you can sort out your hair first 🌏</p>
+            <div class="guide-notes">Features of Tokiawase were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

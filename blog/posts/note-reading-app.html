@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/note-reading-app.json から作る。直すのは JSON のほう -->
+    <title>譜読みアプリ「譜読みカード」線を数えずに楽譜を読む練習 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="譜読みアプリ「譜読みカード」は、五線の音を毎日少しずつ練習するアプリです。ト音記号もヘ音記号も。音の名前で答える練習と、鍵盤で高さまで答える練習があります。曲の楽譜は入っていません。700円の買い切り、広告なし。">
+    <meta name="title-en" content="Note Reading: A Piano Note Reading App, Treble and Bass - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="A note reading app for piano students. Practice treble and bass clef a little every day, by note name or on an 88-key keyboard. It has no sheet music for songs. 700 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/note-reading-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="譜読みアプリ「譜読みカード」線を数えずに楽譜を読む練習">
+    <meta property="og:description" content="譜読みアプリ「譜読みカード」は、五線の音を毎日少しずつ練習するアプリです。ト音記号もヘ音記号も。音の名前で答える練習と、鍵盤で高さまで答える練習があります。曲の楽譜は入っていません。700円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/note-reading-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/note-reading-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/note-reading-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "譜読みアプリ「譜読みカード」線を数えずに楽譜を読む練習",
+      "description": "譜読みアプリ「譜読みカード」は、五線の音を毎日少しずつ練習するアプリです。ト音記号もヘ音記号も。音の名前で答える練習と、鍵盤で高さまで答える練習があります。曲の楽譜は入っていません。700円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/note-reading-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/note-reading-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "譜読みカード",
+          "url": "https://apps.apple.com/jp/app/id6835219753",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "譜読みカード",
+      "operatingSystem": "iOS",
+      "applicationCategory": "MusicApplication",
+      "url": "https://apps.apple.com/jp/app/id6835219753",
+      "offers": {
+        "@type": "Offer",
+        "price": "700",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "子どもでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えますが、文字を読んで進める作りで、キャラクターやごほうびの遊びはありません。最初は、おとなの人がいっしょに設定してあげてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手持ちの電子ピアノで答えられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MIDIに対応した電子ピアノやキーボードなら、USBかBluetoothでつないで、弾いた鍵で答えられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ドレミ以外の音の名前にできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。ドレミ、CDE、ドイツ音名、ハニホから選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "音符がほとんど読めなくても始められますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "始められます。はじめての音は、五線の真ん中から順に出ます。答えたあとは毎回、正しい答えを五線と鍵盤と音で見せます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "譜読みアプリ「譜読みカード」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。700円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "譜読みカードはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで700円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "譜読みアプリ「譜読みカード」線を数えずに楽譜を読む練習",
+          "item": "https://tsuzukit.com/blog/posts/note-reading-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">譜読みアプリ「譜読みカード」線を数えずに楽譜を読む練習</span><span class="i18n-en">Note Reading: A Piano Note Reading App, Treble and Bass</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/note-reading-app.webp" width="1200" height="800" alt="赤いピアノを抱えるキャラクター" data-en-alt="The character holding a small red piano" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>譜読みカードは、楽譜の音をすぐ読めるようにする練習アプリです。音の名前で答える練習と、88鍵の鍵盤で、どの高さの音かまで答える練習があります。まちがえた音は次の回にまた出ます。曲の楽譜や、弾き方を教える機能はありません。700円の買い切り、広告なし。iOS 26.0以降、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。譜読みカードの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>楽譜の音を、線を数えずに読めるようにする</h2>
+            <p>下から順に、ド、レ、ミ、ファ。あ、ソだ。1つの音を読むのに5秒かかると、4小節の曲が、とても長い旅になります。</p>
+            <p>譜読みカードは、五線の音を1枚ずつ見て答える練習アプリです。見た瞬間に「ソ」と出てくるまで、毎日少しずつくり返します。</p>
+            <h2>鍵盤のオクターブまで答えて、ピアノの前で困らない</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7e/15/ca/7e15cab0-5109-e627-e72e-94904330842e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">譜読みカード</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835219753" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.notereading" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>答え方は、音の名前を選ぶだけではありません。画面の88鍵から、その音の鍵を押す練習もあります。同じラでも、高さがちがえば不正解です。きびしいようですが、本物のピアノも同じことを言います。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/note-reading-app/1.webp" width="440" height="956" alt="押した鍵と正しい鍵を、色で見せる画面" loading="lazy"></div>
+            <p>まちがえると、押した鍵と正しい鍵が色で出て、音も鳴ります。音は、1つの鍵ごとに録音した本物のピアノです。</p>
+            <h2>ヘ音記号も。まちがえた音は、次の回にもう一度</h2>
+            <p>ト音記号、ヘ音記号、ピアノの楽譜のように2段を合わせた形（大譜表）が選べます。出す音の範囲も、五線の中だけか、上や下にはみ出した音も入れるかを決められます。左手で止まる人は、練習ごとにヘ音記号だけにもできます。「今日の1回」は10問、20問、30問から選べます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/note-reading-app/5.webp" width="440" height="956" alt="出す記号と、音の範囲を選ぶ画面" loading="lazy"></div>
+            <p>まちがえた音は次の回にまた出て、覚えた音も忘れかけたころに出ます。まちがえた音や時間がかかった音は、記録の鍵盤に赤く残ります。自分のにがてが地図になると、少しだけ戦う気になります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/note-reading-app/7.webp" width="440" height="956" alt="14日の正解率と、苦手な音が赤く出た鍵盤" loading="lazy"></div>
+            <h2>曲の楽譜はありません。和音や聴音の練習もあります</h2>
+            <p>好きな曲の楽譜を見ることや、指の動かし方を習うことはできません。ここで音を読む練習をして、曲はいつもの楽譜でどうぞ。</p>
+            <p>練習は13種類あります。はじめての人は「音符を読む」だけで十分です。慣れてきたら、音符の長さや和音、音を聞いて答える練習にも進めます。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>子どもでも使えますか？</dt><dd>使えますが、文字を読んで進める作りで、キャラクターやごほうびの遊びはありません。最初は、おとなの人がいっしょに設定してあげてください。</dd>
+                <dt>手持ちの電子ピアノで答えられますか？</dt><dd>MIDIに対応した電子ピアノやキーボードなら、USBかBluetoothでつないで、弾いた鍵で答えられます。</dd>
+                <dt>ドレミ以外の音の名前にできますか？</dt><dd>できます。ドレミ、CDE、ドイツ音名、ハニホから選べます。</dd>
+                <dt>音符がほとんど読めなくても始められますか？</dt><dd>始められます。はじめての音は、五線の真ん中から順に出ます。答えたあとは毎回、正しい答えを五線と鍵盤と音で見せます。</dd>
+                <dt>譜読みアプリ「譜読みカード」は無料ですか？</dt><dd>有料です。700円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>譜読みカードはAndroidでも使えますか？</dt><dd>使えます。Google Playで700円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>今日は10問だけ。明日も10問だけ。ある日、線を数えていない自分に気づきます🎹</p>
+            <div class="guide-notes">譜読みカードの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Note Reading is a note reading app for piano students. Answer by note name, or on an 88-key keyboard in the right octave. Notes you miss come back in the next round. It doesn&#x27;t include sheet music for songs or teach you how to play. It&#x27;s a one-time 700 yen purchase with no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Note Reading.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Learn to read notes without counting lines</h2>
+            <p>Count up from the bottom: E, G, B, D. Ah, it&#x27;s a D. At five seconds a note, a four-bar tune becomes a long journey.</p>
+            <p>This app shows you one note at a time and asks what it is. You practice a little every day until the name comes to you at a glance.</p>
+            <h2>Answer in the right octave, just like at the piano</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7e/15/ca/7e15cab0-5109-e627-e72e-94904330842e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Note Reading</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835219753" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.notereading" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>You don&#x27;t only pick the note&#x27;s name. In one drill you press the right key out of all 88. The right letter in the wrong octave doesn&#x27;t count. That may sound strict, but so is a real piano.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/note-reading-app/1.webp" width="440" height="956" alt="The key you pressed and the right one, shown in color" loading="lazy"></div>
+            <p>When you miss, you see your key and the right one in color, and hear the note. The sound is a real piano, recorded key by key.</p>
+            <h2>Bass clef too, with missed notes coming back</h2>
+            <p>Choose treble clef, bass clef, or both together as in piano music (the grand staff). Stay inside the five lines or add the notes above and below. If your left hand is the slow one, set a drill to bass clef alone. A daily round is 10, 20 or 30 questions.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/note-reading-app/5.webp" width="440" height="956" alt="Choosing the clef and range of notes" loading="lazy"></div>
+            <p>Missed notes come back in your next round, and ones you know return as you&#x27;re about to forget them. Notes you missed or were slow on show in red on a keyboard in the records. It&#x27;s easier to fight them once they&#x27;re on a map.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/note-reading-app/7.webp" width="440" height="956" alt="Fourteen days of results and weak notes in red" loading="lazy"></div>
+            <h2>No songs, but chords and ear training are included</h2>
+            <p>You can&#x27;t open sheet music for songs or learn fingering here. Practice reading in the app, then play from your usual music.</p>
+            <p>There are 13 drills. If you&#x27;re just starting, &quot;Read notes&quot; is plenty. Later you can move on to note lengths, chords and ear training.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is it suitable for children?</dt><dd>Yes, but it relies on reading and has no characters or reward games. An adult should help with the settings at first.</dd>
+                <dt>Can I answer on my digital piano?</dt><dd>If it supports MIDI, connect it by USB or Bluetooth and the key you play becomes your answer.</dd>
+                <dt>Can I use Do, Re, Mi instead of C, D, E?</dt><dd>Yes. Choose from C D E, Do Re Mi and German names.</dd>
+                <dt>Can I start if I can barely read notes?</dt><dd>Yes. New notes start from the middle of the staff, and after every question you see the right answer on the staff and keyboard and hear it.</dd>
+                <dt>Is the app free?</dt><dd>No. It&#x27;s a one-time purchase of 700 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 700 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>Ten questions today, ten tomorrow. One day you&#x27;ll notice you&#x27;ve stopped counting lines 🎹</p>
+            <div class="guide-notes">Features of Note Reading were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

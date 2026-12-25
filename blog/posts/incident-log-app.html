@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/incident-log-app.json から作る。直すのは JSON のほう -->
+    <title>騒音やパワハラの記録を残すアプリ「ファクトログ」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="騒音やパワハラを、いつ・どこで・何があったかで記録するアプリ「ファクトログ」。相談先に渡すA4の経過表も作れます。音の測定や録音はできず、法律の助言もしません。500円の買い切り。">
+    <meta name="title-en" content="Incident Log App: Factlog Keeps a Record of the Facts - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Factlog is an incident log app for noise, workplace or landlord problems. Keep a noise complaint log with dates and times, and make a PDF to hand over. It doesn&#x27;t record sound or give legal advice. 500 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/incident-log-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="騒音やパワハラの記録を残すアプリ「ファクトログ」">
+    <meta property="og:description" content="騒音やパワハラを、いつ・どこで・何があったかで記録するアプリ「ファクトログ」。相談先に渡すA4の経過表も作れます。音の測定や録音はできず、法律の助言もしません。500円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/incident-log-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/incident-log-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/incident-log-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "騒音やパワハラの記録を残すアプリ「ファクトログ」",
+      "description": "騒音やパワハラを、いつ・どこで・何があったかで記録するアプリ「ファクトログ」。相談先に渡すA4の経過表も作れます。音の測定や録音はできず、法律の助言もしません。500円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/incident-log-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/incident-log-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ファクトログ",
+          "url": "https://apps.apple.com/jp/app/id6850075125",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ファクトログ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "ProductivityApplication",
+      "url": "https://apps.apple.com/jp/app/id6850075125",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "この記録は、裁判で使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えるかどうかは、アプリでは分かりません。弁護士や法テラスに、記録を見せて相談してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "前にあったことも、あとから入れられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入れられます。細かい所まで思い出せなくても大丈夫です。覚えていない所は「覚えていない」と、そのまま書いてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "相手や会社に、記録していることが伝わりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリから知らせることも、記録をどこかへ送ることもありません。登録も要りません。会社のスマホに入れると、会社に見られることがあるので、自分の端末を使ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "騒音やパワハラの記録には、何を書けばいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "騒音なら、日時、場所、聞こえた音、続いた時間。パワハラなら、日時、場所、相手、言われた言葉やされたこと、居合わせた人です。早いうちに書いておくと、細かい所まで残せます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "困りごとの記録アプリ「ファクトログ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ファクトログはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "騒音やパワハラの記録を残すアプリ「ファクトログ」",
+          "item": "https://tsuzukit.com/blog/posts/incident-log-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">騒音やパワハラの記録を残すアプリ「ファクトログ」</span><span class="i18n-en">Incident Log App: Factlog Keeps a Record of the Facts</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/incident-log-app.webp" width="1200" height="800" alt="大きな紺色のノートを持つキャラクター" data-en-alt="The character holding a big navy notebook" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ファクトログは、騒音やパワハラなど、長引く困りごとを1件ずつ記録するアプリです。日時、場所、相手、あったことを残し、回数の集計とA4の経過表を作れます。音を測ったり録音したりする機能は無く、写真や録音は手元にあるという印を付けるだけです。記録が証拠として認められるとは限らず、法律の助言もしません。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ファクトログの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>騒音や職場の困りごとを、1件ずつ記録する</h2>
+            <p>がまんして、がまんして、やっと相談に行った日。「いつからですか」「何回くらいですか」と聞かれて、言葉につまる。つらかったことは確かなのに、日付は出てこないものです。</p>
+            <p>ファクトログは、そういう時のための記録帳です。いつ、どこで、だれが、何をしたか、どれくらい続いたか。1件ずつ、短い文で残します。続いた時間は最初から15分が入っているので、必ず直してください。分からない時は、本文に「時間は不明」と書いておきます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/10/4b/e2/104be28c-dcf1-96d9-a5b7-106c4a6b038e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ファクトログ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850075125" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/incident-log-app/0.webp" width="440" height="956" alt="出来事を1件ずつ残す画面" loading="lazy"></div>
+            <p>困りごとごとにケースを分けられます。上の階の音と、直してもらえない給湯器が、同じページに並ばなくてすみます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/incident-log-app/4.webp" width="440" height="956" alt="困りごとごとのケースの画面" loading="lazy"></div>
+            <h2>騒音やパワハラの記録の取り方。あったことを書く</h2>
+            <p>「いつもわざとうるさい」より、「23時10分から0時40分まで、壁ごしに音楽が聞こえた」。あったことだけを書いたほうが、初めて聞く人にも伝わります。意見に聞こえる文にはヒントが出て、言いかえの例も見られます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/incident-log-app/3.webp" width="440" height="956" alt="意見と事実の書き方の例の画面" loading="lazy"></div>
+            <p>腹が立つのも、つらくなるのも、当たり前です。「音で2時に目が覚めて、朝まで眠れなかった」のように、困ったことも、あったこととして書いて大丈夫です。眠れない日が続くなら、記録とは別に、お医者さんにも話してみてください。</p>
+            <h2>回数の集計と、相談先に渡すA4の経過表を作る</h2>
+            <p>集計では、直近30日とその前の30日、曜日、時間帯ごとの回数が見られます。写真、録音、目撃した人、メッセージなど、手元にある物には印を付けておけます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/incident-log-app/1.webp" width="440" height="956" alt="回数と時間帯の集計の画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/incident-log-app/2.webp" width="440" height="956" alt="渡すための経過表を作る画面" loading="lazy"></div>
+            <p>経過表はPDFです。短い記録なら12件ほどで1枚、それより多いとページが増えます。そのケースの記録が全部載り、期間は選べません。管理会社や会社の相談窓口に渡せます。話すのが苦手でも、紙が先に順番どおり話してくれます。</p>
+            <h2>音の測定も録音もできない。急ぐ時は、記録より相談を</h2>
+            <p>騒音の大きさを測る機能や、録音、写真を入れておく機能はありません。印を付けた写真や録音は、別の場所にも写しを取って残してください。記録はあとから直せますが、いつ書いたか、いつ直したかは残りません。自分の申告なので、証拠として認められるかどうかは、相手や場面で変わります。</p>
+            <p>経過表には、相手の名前や、あなたの暮らしのことが入ります。渡す前に、要らない事が入っていないか見直して、ネットには載せないでください。アプリに鍵をかける機能は無いので、スマホのロックも忘れずに。</p>
+            <p>身の危険を感じる時は、記録より先に110番へ。迷った時は、警察の相談電話「#9110」もあります。上の階の音は、相手の部屋へ直接言いに行く前に、管理会社や大家さんに相談してください。職場のことは労働局などの総合労働相談コーナー、法律のことは法テラスに相談できます。記録がそろっていなくても、相談して大丈夫です。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>この記録は、裁判で使えますか？</dt><dd>使えるかどうかは、アプリでは分かりません。弁護士や法テラスに、記録を見せて相談してください。</dd>
+                <dt>前にあったことも、あとから入れられますか？</dt><dd>入れられます。細かい所まで思い出せなくても大丈夫です。覚えていない所は「覚えていない」と、そのまま書いてください。</dd>
+                <dt>相手や会社に、記録していることが伝わりますか？</dt><dd>アプリから知らせることも、記録をどこかへ送ることもありません。登録も要りません。会社のスマホに入れると、会社に見られることがあるので、自分の端末を使ってください。</dd>
+                <dt>騒音やパワハラの記録には、何を書けばいいですか？</dt><dd>騒音なら、日時、場所、聞こえた音、続いた時間。パワハラなら、日時、場所、相手、言われた言葉やされたこと、居合わせた人です。早いうちに書いておくと、細かい所まで残せます。</dd>
+                <dt>困りごとの記録アプリ「ファクトログ」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ファクトログはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは、いちばん最近のことを1件だけ書いてみてください。頭の中で何度も思い出す役目を、少しだけアプリに預けられます📒</p>
+            <div class="guide-notes">ファクトログの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Factlog (Factlog: Incident Log on the English App Store) is an incident log app for ongoing problems such as noise or trouble at work. Note the date, place, who and what, count incidents and make an A4 PDF. It doesn&#x27;t measure or record sound; you only mark what evidence you have. Your log may not be accepted as proof, and the app gives no legal advice. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Factlog.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Log each incident as it happens</h2>
+            <p>You put up with it for months, and finally you go and talk to someone. When did it start? How often? You know exactly how it felt. The dates are another matter.</p>
+            <p>Factlog is a notebook for that moment. When, where, who, what happened and how long it lasted, one short entry at a time. The length starts at 15 minutes, so change it, or write &quot;length unknown&quot; in the entry.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/10/4b/e2/104be28c-dcf1-96d9-a5b7-106c4a6b038e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Factlog</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850075125" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/incident-log-app/0.webp" width="440" height="956" alt="The entries" loading="lazy"></div>
+            <p>Keep a separate case for each problem, so the upstairs neighbor and the broken heater don&#x27;t share a page.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/incident-log-app/4.webp" width="440" height="956" alt="Separate cases" loading="lazy"></div>
+            <h2>How to write a noise complaint log: stick to the facts</h2>
+            <p>&quot;He&#x27;s loud on purpose&quot; is hard to act on. &quot;Music through the wall from 11:10 p.m. to 12:40 a.m.&quot; isn&#x27;t. When a line sounds like an opinion, a hint appears, and you can browse examples of how to put it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/incident-log-app/3.webp" width="440" height="956" alt="Opinion and fact" loading="lazy"></div>
+            <p>Being angry or worn out is completely reasonable. How it affects you is a fact too: &quot;The noise woke me at 2 a.m. and I couldn&#x27;t get back to sleep.&quot; If you keep losing sleep, please talk to a doctor as well.</p>
+            <h2>Count the incidents and make a PDF to hand over</h2>
+            <p>The summary compares the last 30 days with the 30 before and counts incidents by weekday and time of day. Mark what you have for each one: a photo, a recording, a witness, a message or a document.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/incident-log-app/1.webp" width="440" height="956" alt="The summary" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/incident-log-app/2.webp" width="440" height="956" alt="The record to hand over" loading="lazy"></div>
+            <p>The record is an A4 PDF for a property manager, HR or an advice line. About 12 short entries fit on one page, and longer logs run to more. It includes every entry in the case, with no date range to pick. If talking about it is hard, the page can go first.</p>
+            <h2>It can&#x27;t measure or record noise, and safety comes first</h2>
+            <p>It doesn&#x27;t measure decibels, record audio or store photos. Keep the originals safe and make copies. You can edit entries, but the app doesn&#x27;t keep when you wrote or changed them. They&#x27;re your own account, so how much weight they carry depends on who&#x27;s reading.</p>
+            <p>The PDF may include names and private details. Read it through before you hand it over, and don&#x27;t post it online. The app has no lock of its own, so keep your phone locked.</p>
+            <p>If you&#x27;re in danger, call emergency services before you write anything down. For noise from a neighbor, talk to your property manager or landlord before you knock on the door yourself. For work or housing problems, a union, tenant group or legal aid office can tell you what helps. You don&#x27;t need a perfect record before you ask.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Will it hold up in court?</dt><dd>The app can&#x27;t promise that. Show your record to a lawyer or legal aid office and ask.</dd>
+                <dt>Can I add things that happened earlier?</dt><dd>Yes, and it&#x27;s fine if you can&#x27;t recall every detail. If you don&#x27;t remember something, just write that.</dd>
+                <dt>Will the other person know I&#x27;m keeping a log?</dt><dd>The app doesn&#x27;t tell anyone or upload your log, and there&#x27;s no account. Use your own device rather than a work phone, which your employer may be able to see.</dd>
+                <dt>What should I write in a noise complaint log?</dt><dd>The date, place, what you heard, and when it started and stopped. For a problem at work, note who was involved, what was said or done and who saw it. Write it down soon after, while the details are fresh.</dd>
+                <dt>Is Factlog free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with just the most recent one. Once it&#x27;s written down, you don&#x27;t have to keep it all in your head 📒</p>
+            <div class="guide-notes">Features of Factlog were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

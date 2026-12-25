@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/cosmetic-expiry-app.json から作る。直すのは JSON のほう -->
+    <title>コスメの使用期限を管理するアプリ「ふたあけコスメ帳」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="開けた日からコスメの使用期限を数え、先に使う物を教えるアプリ「ふたあけコスメ帳」。バーコードは読めません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Makeup Expiry Date App: Openlid Remembers the Day - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Openlid is a makeup expiry date app for iPhone and iPad. Save the day you opened each product and see what to use first. No barcode scanning. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/cosmetic-expiry-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="コスメの使用期限を管理するアプリ「ふたあけコスメ帳」">
+    <meta property="og:description" content="開けた日からコスメの使用期限を数え、先に使う物を教えるアプリ「ふたあけコスメ帳」。バーコードは読めません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/cosmetic-expiry-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/cosmetic-expiry-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/cosmetic-expiry-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "コスメの使用期限を管理するアプリ「ふたあけコスメ帳」",
+      "description": "開けた日からコスメの使用期限を数え、先に使う物を教えるアプリ「ふたあけコスメ帳」。バーコードは読めません。500円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/cosmetic-expiry-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/cosmetic-expiry-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ふたあけコスメ帳",
+          "url": "https://apps.apple.com/jp/app/id6849529238",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ふたあけコスメ帳",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6849529238",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "開けた日を忘れた物はどうすればいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分かる範囲で、いちばん早そうな日を入れてください。まったく分からない物は、これを機に手放すのもひとつです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "化粧水や日焼け止めも入れられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "美容液、保湿クリーム、洗顔料、日焼け止めの種類があります。ほかは近い物を選び、月数を直してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "まちがえて「使い切った」を押したら？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "5秒のあいだは「元に戻す」が出ます。過ぎても、「使い終わり」からポーチに戻せます。記録ごと削除した物は戻りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "入れた物はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。端末の中だけに残ります。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "コスメの期限のアプリ「ふたあけコスメ帳」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ふたあけコスメ帳はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "コスメの使用期限を管理するアプリ「ふたあけコスメ帳」",
+          "item": "https://tsuzukit.com/blog/posts/cosmetic-expiry-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">コスメの使用期限を管理するアプリ「ふたあけコスメ帳」</span><span class="i18n-en">Makeup Expiry Date App: Openlid Remembers the Day</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/cosmetic-expiry-app.webp" width="1200" height="800" alt="大きなクリームの瓶を持つキャラクター" data-en-alt="The character holding a big cream jar" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ふたあけコスメ帳は、コスメの封を切った日を残して、使用期限までの日数を数えるアプリです。パッケージの12Mのようなマークを選ぶか、13種類の目安から月数を入れます。期限の近い物が上に出て、色でも分かります。月数はよく言われる目安で、安全を約束する物ではありません。バーコードの読み取りはできません。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ふたあけコスメ帳の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>コスメは、開けた日から使用期限が動きだす</h2>
+            <p>ポーチの底から、見おぼえのあるマスカラが出てきました。まだ半分あります。いつ開けたかは、思い出せません。桜が咲いていたような。どの年の桜かは、分かりません。</p>
+            <p>ふたあけコスメ帳は、封を切った日を覚えておくアプリです。開けた物を足すと、小さな瓶になってポーチに並びます。瓶の中身は、残りの日数です。期限が近づくと減って、残り30日で黄色、7日でオレンジ、過ぎると赤になります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/72/d7/19/72d719a4-5081-aa52-e4fe-ffdefb228530/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ふたあけコスメ帳</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849529238" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cosmetic-expiry-app/0.webp" width="440" height="956" alt="ポーチに瓶が並ぶ画面" loading="lazy"></div>
+            <p>いちばん上には「まず使い切りたい物」が出ます。同じ日なら、目もとの物が先です。朝の迷いごとが、1つ減ります。期限を過ぎた物があると、それが先に出ます。手放すと、次の物に替わります。</p>
+            <h2>化粧品の使用期限マーク「12M」は、開けてから12か月の意味</h2>
+            <p>パッケージの裏に、ふたの開いた瓶と「12M」のような印があったら、開けてから12か月が目安という意味です。3、6、9、12、18、24、36か月から、その数字を選べば終わり。同じ数字が無い時は、短いほうにしてください。印が見つからない時は、マスカラやファンデーションなど、13種類のふつうの目安がはじめから入っています。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cosmetic-expiry-app/3.webp" width="440" height="956" alt="種類と月数を選ぶ画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cosmetic-expiry-app/5.webp" width="440" height="956" alt="瓶のマークの読み方を練習する画面" loading="lazy"></div>
+            <p>箱に年月日の期限が印字されていれば、それも入れてください。早いほうに合わせて数えます。</p>
+            <h2>使い切った物も残る。買い直したら今日から数え直し</h2>
+            <p>「使い切った」か「手放す」を押すと、ポーチから「使い終わり」へ移ります。使い切れた数が増えると、ちょっと誇らしい気持ちになります。口紅を1本使い切るのは、なかなかの偉業です。手放す日があっても、もちろん大丈夫。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cosmetic-expiry-app/4.webp" width="440" height="956" alt="使い切った数の画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cosmetic-expiry-app/2.webp" width="440" height="956" alt="1つの物の期限と操作の画面" loading="lazy"></div>
+            <p>同じ物を買い直した時は、「使い終わり」からその物を開いて「新しいのをきょう開けた」を押すと、今日からまた数えます。箱に期限の印字があれば、入れ直してください。</p>
+            <h2>期限の1か月前と当日に、通知で知らせる</h2>
+            <p>通知は最初はオフです。設定で入れておくと、期限の1か月前と当日の朝9時に通知が来ます。使う前に、通知の許可が要ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cosmetic-expiry-app/1.webp" width="440" height="956" alt="期限を過ぎた物が赤く出る画面" loading="lazy"></div>
+            <h2>月数は目安。バーコードの読み取りや在庫の管理はできない</h2>
+            <p>月数はよく言われる目安です。におい、色、感触が変わったら、期限の前でも使わないでください。肌や目にかゆみや痛みが出た時は使うのをやめて、続くようなら皮膚科や眼科へ。</p>
+            <p>バーコードから名前を入れる機能や、値段と在庫を数える機能はありません。開けていないストックは、開けた日に足してください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>開けた日を忘れた物はどうすればいいですか？</dt><dd>分かる範囲で、いちばん早そうな日を入れてください。まったく分からない物は、これを機に手放すのもひとつです。</dd>
+                <dt>化粧水や日焼け止めも入れられますか？</dt><dd>美容液、保湿クリーム、洗顔料、日焼け止めの種類があります。ほかは近い物を選び、月数を直してください。</dd>
+                <dt>まちがえて「使い切った」を押したら？</dt><dd>5秒のあいだは「元に戻す」が出ます。過ぎても、「使い終わり」からポーチに戻せます。記録ごと削除した物は戻りません。</dd>
+                <dt>入れた物はどこかへ送られますか？</dt><dd>送られません。端末の中だけに残ります。登録も要りません。</dd>
+                <dt>コスメの期限のアプリ「ふたあけコスメ帳」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ふたあけコスメ帳はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次に何か開けたら、ふたを閉める前に1回どうぞ。来年の桜のころ、ちゃんと思い出せます💄</p>
+            <div class="guide-notes">ふたあけコスメ帳の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Openlid (Openlid: Makeup Expiry Date on the English App Store) is a makeup expiry date app. Save the day you opened a product and pick the number from the open-jar mark, such as 12M, or use the usual months for its kind. What&#x27;s closest to its date comes first. The months are rules of thumb, not a safety guarantee, and it can&#x27;t scan barcodes. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Openlid.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Your makeup&#x27;s expiry date starts the day you open it</h2>
+            <p>From the bottom of your makeup bag comes a familiar mascara, still half full. When did you open it? You remember cherry blossoms. You don&#x27;t remember which year&#x27;s.</p>
+            <p>Openlid remembers that day for you. Add a product and it becomes a little jar in your pouch. The level shows the time left, not how much product is left. As the date gets closer it drops, turning amber at 30 days, orange at 7, and red once it&#x27;s past.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/72/d7/19/72d719a4-5081-aa52-e4fe-ffdefb228530/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Openlid</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849529238" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cosmetic-expiry-app/0.webp" width="440" height="956" alt="Jars in the pouch" loading="lazy"></div>
+            <p>What to use first is always at the top. If two share a date, the eye product wins. That&#x27;s one less decision in the morning. Anything past its date shows up there first; let it go and the next one takes its place.</p>
+            <h2>What the 12M makeup expiration mark means</h2>
+            <p>If the package shows an open jar with something like 12M, it&#x27;s meant to be used within 12 months of opening. Pick that number and you&#x27;re done. The choices are 3, 6, 9, 12, 18, 24 and 36 months; if yours isn&#x27;t there, use the shorter one. No mark? Thirteen kinds, from mascara to foundation, already have the usual months filled in.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cosmetic-expiry-app/3.webp" width="440" height="956" alt="Choosing the kind and months" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cosmetic-expiry-app/5.webp" width="440" height="956" alt="Learning to read the mark" loading="lazy"></div>
+            <p>If there&#x27;s a printed date too, enter it. The earlier one counts.</p>
+            <h2>See what you&#x27;ve finished, and restart the count on a rebuy</h2>
+            <p>Tap Used up or Let it go and the jar moves to your finished list. Watching the used-up count grow is oddly satisfying. Finishing an entire lipstick deserves a parade. Letting something go is fine too.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cosmetic-expiry-app/4.webp" width="440" height="956" alt="The finished list" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cosmetic-expiry-app/2.webp" width="440" height="956" alt="One product" loading="lazy"></div>
+            <p>Bought the same one again? Open it from your Finished list and tap &quot;Opened a new one today&quot; to start the count over. If the new box has a printed date, enter that again.</p>
+            <h2>Reminders a month before and on the day</h2>
+            <p>They&#x27;re off at first. Turn them on in Settings and you&#x27;ll hear at 9:00 a month before and on the day itself. You&#x27;ll need to allow notifications.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cosmetic-expiry-app/1.webp" width="440" height="956" alt="Products past their date" loading="lazy"></div>
+            <h2>The months are a guide, and there&#x27;s no barcode scanning or stock count</h2>
+            <p>The months are common rules of thumb. If a product smells, looks or feels different, stop using it, even before its date. If your skin or eyes itch or hurt, stop, and see a doctor if it continues.</p>
+            <p>It can&#x27;t scan barcodes, and it doesn&#x27;t track prices or spare stock. Add an unopened product on the day you open it.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What if I don&#x27;t remember when I opened it?</dt><dd>Enter the earliest date that seems likely. If you have no idea at all, it may be time to let it go.</dd>
+                <dt>Can I add skincare and sunscreen?</dt><dd>Yes. There are kinds for serum, moisturizer, cleanser and sunscreen. For others, choose the closest and adjust the months.</dd>
+                <dt>What if I tap Used up by mistake?</dt><dd>Undo appears for five seconds. After that, you can still put it back from your Finished list. A deleted record can&#x27;t be restored.</dd>
+                <dt>Is my list uploaded?</dt><dd>No. It stays on your device, with no account.</dd>
+                <dt>Is Openlid free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Next time you open something new, add it before you close the lid. Future you will know exactly which spring it was 💄</p>
+            <div class="guide-notes">Features of Openlid were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/group-email-app.json から作る。直すのは JSON のほう -->
+    <title>一斉メールとSMS一斉送信のアプリ「むれおくり」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="一斉メールのアプリ「むれおくり」は、iPhoneの連絡先のグループ全員を宛先に入れて、標準のメールやメッセージを開きます。1人ずつの個別送信、自動送信、LINEへの送信はできません。500円の買い切り、広告なし、iPad対応。">
+    <meta name="title-en" content="Group Text App for iPhone: Mureokuri, Email Too - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Mureokuri is a group text app for iPhone and iPad. It fills in everyone from a contact group, then opens Apple&#x27;s Messages or Mail. Email starts as BCC. No automatic or individual sending. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/group-email-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="一斉メールとSMS一斉送信のアプリ「むれおくり」">
+    <meta property="og:description" content="一斉メールのアプリ「むれおくり」は、iPhoneの連絡先のグループ全員を宛先に入れて、標準のメールやメッセージを開きます。1人ずつの個別送信、自動送信、LINEへの送信はできません。500円の買い切り、広告なし、iPad対応。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/group-email-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/group-email-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/group-email-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "一斉メールとSMS一斉送信のアプリ「むれおくり」",
+      "description": "一斉メールのアプリ「むれおくり」は、iPhoneの連絡先のグループ全員を宛先に入れて、標準のメールやメッセージを開きます。1人ずつの個別送信、自動送信、LINEへの送信はできません。500円の買い切り、広告なし、iPad対応。",
+      "image": "https://tsuzukit.com/assets/images/posts/group-email-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/group-email-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "むれおくり",
+          "url": "https://apps.apple.com/jp/app/id6843045082",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "むれおくり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6843045082",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "一度に何人まで送れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリの側に人数の決まりはありませんが、メールの会社や携帯会社ごとに上限があります。人数が多い時は、送る人の印を外して、何回かに分けてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Androidの人にも、SMSで一斉送信できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "標準のメッセージに全員の宛先を入れて開くので、Androidの人にも送れます。SMSで届くか、iMessageで届くかは、相手とiPhoneの設定しだいです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gmailのアプリで送れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ふつうは標準のメールが開きます。そこにGmailのアカウントを足してあれば、そこから送れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "連絡先を外に送りませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。通信をしないアプリです。連絡先の控え（バックアップ）をファイルにすることもできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "一斉メールのアプリ「むれおくり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "むれおくりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "一斉メールとSMS一斉送信のアプリ「むれおくり」",
+          "item": "https://tsuzukit.com/blog/posts/group-email-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">一斉メールとSMS一斉送信のアプリ「むれおくり」</span><span class="i18n-en">Group Text App for iPhone: Mureokuri, Email Too</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/group-email-app.webp" width="1200" height="800" alt="封筒を持つキャラクター" data-en-alt="The character holding an envelope" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>むれおくりは、連絡先のグループに、メールやメッセージをまとめて送るためのアプリです。宛先の入った標準のメールやメッセージが開くので、中身を見て自分で送信します。メールは、おたがいのアドレスが見えないBCCから始まります。LINEには送れません。1人ずつ別々に送る機能や、時刻を決めた送信もありません。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。むれおくりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>連絡先のグループを選んで、一斉メールを作る</h2>
+            <p>「幹事、お願いね」と言われた時、その言葉には「34人の宛先を1人ずつ入れてね」がふくまれています。言ってはくれません。</p>
+            <p>むれおくりは、iPhoneの連絡先のグループを使って、宛先をまとめて入れます。町内会、テニスサークル、同窓会の幹事。グループを開いて、一斉メールか一斉メッセージを押します。グループがまだなければ、先にこのアプリで連絡先から選んで作ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/group-email-app/1.webp" width="440" height="956" alt="送る人に印が付いた、町内会のグループ" loading="lazy"></div>
+            <p>今回だけ送らない人は、タップで外せます。サプライズの主役を外し忘れると大変なので、ここは一度ゆっくり見てください。</p>
+            <h2>メールはBCCから。おたがいのアドレスは見えない</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d2/4c/c4/d24cc433-fecc-7799-f659-3186b08c3704/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">むれおくり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843045082" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>BCCは、受け取った人に、ほかの人のアドレスが見えない送り方です。はじめからBCCになっていて、必要な時だけ宛先やCCに変えられます。変えると次もそのままなので、送る前に確かめてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/group-email-app/2.webp" width="440" height="956" alt="BCCと、送れない人のお知らせ" loading="lazy"></div>
+            <p>メールアドレスのない人がいると、送る前に名前が出ます。むれおくりで書いた件名と本文はグループごとに覚えておくので、来月の掃除当番の連絡は、日付を直すところから始められます。</p>
+            <p>一斉メッセージのほうにはBCCがありません。グループの会話になると、番号がほかの人にも見えることがあります。知らない人どうしなら、メールを使ってください。</p>
+            <h2>グループは、連絡先からまとめて選んで作る</h2>
+            <p>連絡先から何人も選んで、いちどに足せます。検索もできます。作ったグループはiPhoneの連絡先に入るので、むれおくりを消しても残ります。グループを消しても、中の人の連絡先は消えません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/group-email-app/3.webp" width="440" height="956" alt="連絡先から、メンバーをまとめて足す画面" loading="lazy"></div>
+            <h2>自動では送らない。最後に送信を押すのは自分</h2>
+            <p>むれおくりがするのは、宛先と文を入れて標準のアプリを開くところまで。送信は、中身を見てから自分で押します。1人ずつ別々に送る機能と、時刻を決めた送信はありません。</p>
+            <p>LINEには送れません。会社のアカウントの連絡先では、グループを変えられないことがあり、その時は画面で知らせます。メッセージの料金は、契約している携帯会社の決まりどおりにかかります。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>一度に何人まで送れますか？</dt><dd>アプリの側に人数の決まりはありませんが、メールの会社や携帯会社ごとに上限があります。人数が多い時は、送る人の印を外して、何回かに分けてください。</dd>
+                <dt>Androidの人にも、SMSで一斉送信できますか？</dt><dd>標準のメッセージに全員の宛先を入れて開くので、Androidの人にも送れます。SMSで届くか、iMessageで届くかは、相手とiPhoneの設定しだいです。</dd>
+                <dt>Gmailのアプリで送れますか？</dt><dd>ふつうは標準のメールが開きます。そこにGmailのアカウントを足してあれば、そこから送れます。</dd>
+                <dt>連絡先を外に送りませんか？</dt><dd>送りません。通信をしないアプリです。連絡先の控え（バックアップ）をファイルにすることもできます。</dd>
+                <dt>一斉メールのアプリ「むれおくり」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>むれおくりはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは家族のグループで1通。幹事を頼まれる前に、練習しておきましょう✉️</p>
+            <div class="guide-notes">むれおくりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Mureokuri (Group Text on an English iPhone) sends one message to a whole contact group. It opens Apple&#x27;s Mail or Messages with everyone filled in, and you press send. Email starts as BCC so addresses stay hidden. It doesn&#x27;t work with other chat apps, and it can&#x27;t text each person separately or schedule. It&#x27;s a one-time 500 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Mureokuri.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Pick a contact group and start a message</h2>
+            <p>When someone says &quot;you&#x27;ll organize it, right?&quot; they mean &quot;you&#x27;ll type in 34 addresses.&quot; They never mention that part.</p>
+            <p>Mureokuri fills in the recipients from a group in your iPhone&#x27;s contacts: neighbors, the tennis club, the reunion committee. Open the group and tap group email or group message. If you don&#x27;t have a group yet, build one from your contacts in the app first.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/group-email-app/1.webp" width="440" height="956" alt="Choosing recipients in a group" loading="lazy"></div>
+            <p>Tap anyone you want to leave out this time. If it&#x27;s about a surprise party, check this screen twice.</p>
+            <h2>Email starts as BCC, so addresses stay hidden</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d2/4c/c4/d24cc433-fecc-7799-f659-3186b08c3704/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Mureokuri</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843045082" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>With BCC, nobody who gets the email can see the other addresses. That&#x27;s the default, and you can switch to To or CC. Your choice is kept for next time, so check it before sending.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/group-email-app/2.webp" width="440" height="956" alt="BCC, with a note about who can&#x27;t be reached" loading="lazy"></div>
+            <p>It names anyone without an email address before you send. The subject and text you write in Mureokuri are remembered for each group, so next month&#x27;s notice starts from this one.</p>
+            <p>Messages has no BCC. In a group conversation, people may see each other&#x27;s numbers, so use email for people who don&#x27;t know one another.</p>
+            <h2>Build groups from your contacts</h2>
+            <p>Select several contacts and add them together. Groups live in your iPhone&#x27;s contacts, so they stay even if you delete the app, and deleting a group doesn&#x27;t delete the people in it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/group-email-app/3.webp" width="440" height="956" alt="Adding several members at once" loading="lazy"></div>
+            <h2>Nothing is sent until you press send</h2>
+            <p>Mureokuri fills in the recipients and text and opens Apple&#x27;s app. You read it over and press send. It can&#x27;t text each person separately or schedule a message.</p>
+            <p>It doesn&#x27;t work with other chat apps. Groups in a work account may not be editable, and it tells you if so. Your carrier&#x27;s usual message charges apply.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How many people can I send to?</dt><dd>The app sets no limit, but mail services and carriers have their own. For a large group, untick some people and send in a few rounds.</dd>
+                <dt>Can I send a group text (SMS) to people on Android?</dt><dd>Yes, it opens Apple&#x27;s Messages with everyone added, whatever phone they use. How it arrives depends on their phones and your settings.</dd>
+                <dt>Can I send with the Gmail app?</dt><dd>It normally opens Apple&#x27;s Mail. If your Gmail account is set up there, you can send from it.</dd>
+                <dt>Does it upload my contacts?</dt><dd>No. The app never uses the network. You can also export your contacts as a backup file.</dd>
+                <dt>Is Mureokuri free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Try it on a family group first. Someone is about to ask you to organize something ✉️</p>
+            <div class="guide-notes">Features of Mureokuri were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/mahjong-point-calculator-app.json から作る。直すのは JSON のほう -->
+    <title>麻雀の点数計算と役の早見表アプリ「点棒帳」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="麻雀の点数計算アプリ「点棒帳」は、翻と符を選ぶと支払いが出て、役の早見表で翻数も調べられます。翻と符は自分で数え、牌の写真は読めません。150円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Riichi Mahjong Score Calculator: Tenbo, with a Yaku List - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Tenbo is a riichi mahjong score calculator for iPhone and iPad. Choose han and fu to see who pays what, and look up yaku by name. It can&#x27;t read tiles or count fu for you. 150 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/mahjong-point-calculator-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="麻雀の点数計算と役の早見表アプリ「点棒帳」">
+    <meta property="og:description" content="麻雀の点数計算アプリ「点棒帳」は、翻と符を選ぶと支払いが出て、役の早見表で翻数も調べられます。翻と符は自分で数え、牌の写真は読めません。150円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/mahjong-point-calculator-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/mahjong-point-calculator-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/mahjong-point-calculator-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "麻雀の点数計算と役の早見表アプリ「点棒帳」",
+      "description": "麻雀の点数計算アプリ「点棒帳」は、翻と符を選ぶと支払いが出て、役の早見表で翻数も調べられます。翻と符は自分で数え、牌の写真は読めません。150円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/mahjong-point-calculator-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/mahjong-point-calculator-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "点棒帳",
+          "url": "https://apps.apple.com/jp/app/id6845148454",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "点棒帳",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6845148454",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "点数計算の練習になりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "答え合わせに使えます。問題を出す機能はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "最初の持ち点は変えられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "変えられます。対局を始める時に決めます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ウマやオカも計算できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。ウマとオカを入れた順位や成績を残したい時は、僕のもう1つのアプリ「てんうつし」が向いています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットがなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。アカウント登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "麻雀の点数計算アプリ「点棒帳」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。150円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "点棒帳はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "麻雀の点数計算と役の早見表アプリ「点棒帳」",
+          "item": "https://tsuzukit.com/blog/posts/mahjong-point-calculator-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">麻雀の点数計算と役の早見表アプリ「点棒帳」</span><span class="i18n-en">Riichi Mahjong Score Calculator: Tenbo, with a Yaku List</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/mahjong-point-calculator-app.webp" width="1200" height="800" alt="大きな麻雀牌を持つキャラクター" data-en-alt="The character holding a big mahjong tile" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>点棒帳は、麻雀の点数計算と、対局中の持ち点の記録ができるアプリです。翻と符、親か子、ロンかツモを選ぶと支払いが出ます。役の早見表もあり、対局の記録は4人でも3人でも使えます。翻と符は自分で数えます。カメラで牌は読めず、あがりの形かも判定しません。150円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。点棒帳の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>翻と符が分かれば、支払いまで出る点数計算</h2>
+            <p>「ロン。えっと、3翻の、30符」。そこで卓が静かになります。4人いて、だれも次を言いません。</p>
+            <p>点棒帳なら、3翻と30符を押すと、子のロンで3,900点と出ます。親かツモに変えれば、だれがいくら払うかも変わります。翻は役の大きさ、符は牌の組み合わせで決まる細かい点です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/mahjong-point-calculator-app/3.webp" width="440" height="956" alt="3翻30符の点数計算" loading="lazy"></div>
+            <p>親が続いて増える本場の分や、場に出たままのリーチ棒、つまり供託の分も足してくれます。この画面は4人打ちの計算です。満貫や跳満になる時は、名前も出ます。声に出して言うと、ちょっと強そうに聞こえます。</p>
+            <h2>役の早見表で、鳴いた時の翻数も調べる</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/65/fc/e9/65fce916-a64a-cfb4-1906-8007b35be308/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">点棒帳</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845148454" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>「これ、鳴いたら何翻？」も、よく止まる所です。早見表には、よく使う役と役満が並び、鳴かない時と鳴いた時の翻数が出ます。名前で探すこともできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/mahjong-point-calculator-app/4.webp" width="440" height="956" alt="役の早見表" loading="lazy"></div>
+            <p>役の名前は、アプリの言語に合わせて日本語、英語、中国語、韓国語のどれかで出ます。「Riichi」のようなローマ字でも探せるので、海外の友だちと打つ時にも使えます。</p>
+            <h2>持ち点と本場を、一局ごとに記録する</h2>
+            <p>名前を入れて対局を始めると、4人または3人の持ち点が大きく並びます。リーチを押せば1,000点引かれます。だれかがあがった時や、だれもあがらず流局した時に入れると、持ち点と親、本場が進みます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/mahjong-point-calculator-app/1.webp" width="440" height="956" alt="対局中の持ち点" loading="lazy"></div>
+            <p>まちがえた時は、新しい記録から1つずつ取り消せます。点棒の箱をひっくり返した時は、こうはいきません。対局を終えるか新しく始めると、前の点数は見られなくなるので、先に書き留めてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/mahjong-point-calculator-app/2.webp" width="440" height="956" alt="あがった人と振り込んだ人を選ぶ画面" loading="lazy"></div>
+            <h2>符計算と、牌の読み取りはできない</h2>
+            <p>翻と符は、自分で数えて入れます。牌を写真で読むことも、あがりの形かを調べることもできません。符の数え方も教えていないので、慣れるまでは、同じ卓の人といっしょに数えてください。</p>
+            <p>30符4翻と60符3翻を満貫にする切り上げ満貫は、設定で選べます。店や仲間の決まりは卓ごとに違うので、始める前に決めておくと平和です。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>点数計算の練習になりますか？</dt><dd>答え合わせに使えます。問題を出す機能はありません。</dd>
+                <dt>最初の持ち点は変えられますか？</dt><dd>変えられます。対局を始める時に決めます。</dd>
+                <dt>ウマやオカも計算できますか？</dt><dd>できません。ウマとオカを入れた順位や成績を残したい時は、僕のもう1つのアプリ「てんうつし」が向いています。</dd>
+                <dt>ネットがなくても使えますか？</dt><dd>使えます。アカウント登録も要りません。</dd>
+                <dt>麻雀の点数計算アプリ「点棒帳」は無料ですか？</dt><dd>有料です。150円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>点棒帳はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは3翻30符の点を見て、親に変えてみてください。次に卓が静かになったら、答えるのはあなたです🀄</p>
+            <div class="guide-notes">点棒帳の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Tenbo (Tenbo: Mahjong Score Keeper on the English App Store) is a riichi mahjong score calculator that also keeps a whole game&#x27;s points. Choose han, fu, dealer or not, ron or tsumo, and see each payment. There&#x27;s a searchable yaku list, and games can have four or three players. You count han and fu yourself; it doesn&#x27;t read tiles or check a hand. It&#x27;s a one-time 150 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tenbo.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Know the han and fu, and see the payment</h2>
+            <p>&quot;Ron! That&#x27;s, um, three han, thirty fu.&quot; The table goes quiet. Four people, and nobody says the number.</p>
+            <p>In Tenbo, tap 3 and 30 and it says 3,900 for a non-dealer&#x27;s ron. Switch to dealer or tsumo and it shows who pays how much. Han is the value of your hand; fu is the fine print from how the tiles are grouped.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/mahjong-point-calculator-app/3.webp" width="440" height="956" alt="Three han, thirty fu" loading="lazy"></div>
+            <p>It adds honba (repeat counters) and riichi sticks left on the table. This screen assumes four players. When a hand reaches mangan, haneman or more, the name appears. Say it out loud. It feels good.</p>
+            <h2>Look up yaku, open or closed</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/65/fc/e9/65fce916-a64a-cfb4-1906-8007b35be308/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tenbo</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845148454" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>&quot;Is it still worth two if I called?&quot; is another place games stop. The yaku list covers the common hands and yakuman, with han for closed and open. Search it by name.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/mahjong-point-calculator-app/4.webp" width="440" height="956" alt="The yaku list" loading="lazy"></div>
+            <p>Names appear in your app&#x27;s language: English, Japanese, Chinese or Korean. Romanized names work in search too.</p>
+            <h2>Keep points and counters for the whole game</h2>
+            <p>Enter names and start a game, and each player&#x27;s points sit there in large numbers. Press riichi and 1,000 comes off. Record a win or a draw and the points, dealer and counters move on. In a three-player game, a tsumo win simply loses the missing player&#x27;s share.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/mahjong-point-calculator-app/1.webp" width="440" height="956" alt="Points during a game" loading="lazy"></div>
+            <p>Made a mistake? Undo steps back one record at a time. That&#x27;s more than you can say for a spilled box of scoring sticks. Once you end a game or start a new one, the old scores can&#x27;t be opened again, so write them down first.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/mahjong-point-calculator-app/2.webp" width="440" height="956" alt="Recording a win" loading="lazy"></div>
+            <h2>It doesn&#x27;t count fu or read tiles</h2>
+            <p>You count han and fu and enter them. It won&#x27;t read tiles from a photo or check that a hand is complete. It doesn&#x27;t teach you how to count fu, so until you&#x27;re used to it, count that part together at the table.</p>
+            <p>Rounding 30 fu 4 han and 60 fu 3 han up to mangan is a setting. House rules differ, so agree before the first deal.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I use it to learn scoring?</dt><dd>You can check your answers with it. It doesn&#x27;t set you questions.</dd>
+                <dt>Can we start with a different number of points?</dt><dd>Yes. Set the starting points when you begin a game.</dd>
+                <dt>Does it work out uma and oka?</dt><dd>No. If you want those, or stats for each player, my other app Tenutsushi keeps them.</dd>
+                <dt>Does it work offline?</dt><dd>Yes, and there&#x27;s no account.</dd>
+                <dt>Is Tenbo free?</dt><dd>No. It&#x27;s a one-time purchase of 150 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Look at three han, thirty fu, then switch to dealer. Next time the table goes quiet, you&#x27;ll have the number 🀄</p>
+            <div class="guide-notes">Features of Tenbo were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

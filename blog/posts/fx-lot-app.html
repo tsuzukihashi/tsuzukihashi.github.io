@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/fx-lot-app.json から作る。直すのは JSON のほう -->
+    <title>FXのロット計算アプリ「まもりロット」pipsと証拠金も - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="FXのロット計算アプリ「まもりロット」は、損切りの値段と負けてよい額から、ロット数、pips、証拠金を出します。手数料も計算に入ります。注文や相場の予想、助言はしません。400円の買い切り、広告なし。">
+    <meta name="title-en" content="Lot Size Calculator App for Forex: Mamori Lot - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Mamori Lot is a lot size calculator app for forex. Enter your stop and the amount you&#x27;re willing to lose to get lots, pips and margin, with commission. It doesn&#x27;t trade, predict or advise. 400 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/fx-lot-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="FXのロット計算アプリ「まもりロット」pipsと証拠金も">
+    <meta property="og:description" content="FXのロット計算アプリ「まもりロット」は、損切りの値段と負けてよい額から、ロット数、pips、証拠金を出します。手数料も計算に入ります。注文や相場の予想、助言はしません。400円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/fx-lot-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/fx-lot-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/fx-lot-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "FXのロット計算アプリ「まもりロット」pipsと証拠金も",
+      "description": "FXのロット計算アプリ「まもりロット」は、損切りの値段と負けてよい額から、ロット数、pips、証拠金を出します。手数料も計算に入ります。注文や相場の予想、助言はしません。400円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/fx-lot-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/fx-lot-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "まもりロット",
+          "url": "https://apps.apple.com/jp/app/id6835220748",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "まもりロット",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FinanceApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220748",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "円の口座でなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。口座の通貨は、円、米ドル、ユーロ、英ポンド、豪ドルから選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MT4やMT5とつながりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "つながりません。出たロット数を見て、自分で注文に入れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "仮想通貨や株にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えません。計算できるのは、24の組で、為替と金（XAU/USD）です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "計算を残せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ペア、値段、ロット、損、メモを残せます。計算に戻したり、CSVにしたりもできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "FXのロット計算アプリ「まもりロット」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。400円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "まもりロットはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで400円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "FXのロット計算アプリ「まもりロット」pipsと証拠金も",
+          "item": "https://tsuzukit.com/blog/posts/fx-lot-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">FXのロット計算アプリ「まもりロット」pipsと証拠金も</span><span class="i18n-en">Lot Size Calculator App for Forex: Mamori Lot</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/fx-lot-app.webp" width="1200" height="800" alt="盾を持つキャラクター" data-en-alt="The character holding a shield" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>まもりロットは、FXの注文の前に、ロット数を計算するアプリです。残高、負けてよい割合、入る値段と損切りの値段を入れると、その額に収まるロットが出ます。スプレッド、スワップ、値段のずれは入らないので、実際の損は計算より大きくなることがあります。注文や助言はしません。400円の買い切り、広告なし。iOS 26.0以降、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。まもりロットの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>損切りの値段と負けてよい額から、ロット数を計算</h2>
+            <p>まもりロットは、「損切りに当たった時の損を、この額までにしたい。では何ロット？」を計算する道具です。損切りは、決めた値段で取引を終えて損を止めること。ロットは、取引する量の単位です。たとえば残高300万円で、負けてよい割合を1%と決めたら3万円。ポンド円で損切りが35pips、1ロットが1万通貨なら、1ロットの損は3,500円です。3万円を割って、0.1きざみで切り捨てると8.5ロット。損は29,750円になります。</p>
+            <p>ロットは、業者のきざみに合わせて切り捨てます。いちばん小さいロットでも額を超える時は、その時の損を出して知らせます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fx-lot-app/2.webp" width="440" height="956" alt="損切りを35pipsにして、ロットと損を出した画面" loading="lazy"></div>
+            <h2>損切りは値段でもpipsでも。買いと売りの逆も知らせる</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/d7/6f/f5d76ff0-507e-fa96-e0ae-5e2a59e16d08/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">まもりロット</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220748" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.lotcalc" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>値段で入れればpipsが、pipsで入れれば値段が並んで出ます。金は値段だけで入れます。買いなのに損切りが上にある、というような打ち間違いも知らせます。急いでいる時ほど、桁を1つ間違えるものです。</p>
+            <p>利確の値段も入れておくと、届いた時の損益も出ます。ただし、そこまで動くかどうかは、このアプリには分かりません。</p>
+            <h2>円でないペアや金（ゴールド）、手数料も計算に入れる</h2>
+            <p>ユーロドルのように円が入らないペアは、ドル円のレートを1つ入れて換算します。レートは自分で入れてください。最後に入れた値を覚えていますが、1日より前の値だと注意が出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fx-lot-app/1.webp" width="440" height="956" alt="豪ドル米ドルを、ドル円のレートで換算した画面" loading="lazy"></div>
+            <p>1ロットの通貨量は、業者によってちがいます。1万通貨の所も、10万通貨の所もあるので、口座ごとに、業者の説明を見て入れてください。1ロットの往復の手数料を入れると、損の中に足して計算します。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fx-lot-app/5.webp" width="440" height="956" alt="口座ごとの1ロットの通貨量やきざみの設定" loading="lazy"></div>
+            <h2>実際の損は、計算より大きくなることがあります</h2>
+            <p>相場が急に動くと、決めた値段で損切りできないことがあります。スプレッド、スワップ、そうしたずれは計算に入っていません。計算より大きくなっても困らないように、負けてよい額は低めに決めてください。</p>
+            <p>必要な証拠金は、口座に入れたレバレッジで計算します。初めの値は25倍ですが、これは日本の個人の口座の上限で、おすすめの倍率ではありません。自分の口座に合わせて直してください。このアプリは売買をすすめるものではありません。取引するかどうかは、自分で決めてくださいね。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>円の口座でなくても使えますか？</dt><dd>使えます。口座の通貨は、円、米ドル、ユーロ、英ポンド、豪ドルから選べます。</dd>
+                <dt>MT4やMT5とつながりますか？</dt><dd>つながりません。出たロット数を見て、自分で注文に入れます。</dd>
+                <dt>仮想通貨や株にも使えますか？</dt><dd>使えません。計算できるのは、24の組で、為替と金（XAU/USD）です。</dd>
+                <dt>計算を残せますか？</dt><dd>ペア、値段、ロット、損、メモを残せます。計算に戻したり、CSVにしたりもできます。</dd>
+                <dt>FXのロット計算アプリ「まもりロット」は無料ですか？</dt><dd>有料です。400円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>まもりロットはAndroidでも使えますか？</dt><dd>使えます。Google Playで400円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>まずは口座の1ロットの通貨量を、業者の説明で確かめるところから。注文は、そのあとでも間に合います🛡️</p>
+            <div class="guide-notes">まもりロットの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Mamori Lot (Lot Guard on the English App Store) works out your position size before you trade. Enter your balance, risk, entry and stop, and it gives the lots that fit. Real losses can be larger, since spread, swap and slippage aren&#x27;t included. It doesn&#x27;t place orders or give advice. It&#x27;s a one-time 400 yen purchase with no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Mamori Lot.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Lot size from your stop and the loss you accept</h2>
+            <p>Mamori Lot answers one question. If my stop is hit and I want to lose no more than this, how many lots? A stop closes your trade at a set price to limit the loss, and a lot is the unit of trade size. Say you have 3,000,000 yen and decide to risk 1%, or 30,000 yen. On GBP/JPY with a 35 pip stop and 10,000 units per lot, one lot loses 3,500 yen. Divide, round down to the 0.1 step, and you get 8.5 lots with a loss of 29,750 yen.</p>
+            <p>Lots are rounded down to your broker&#x27;s step. If even the smallest size goes over your limit, it tells you and shows the loss.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fx-lot-app/2.webp" width="440" height="956" alt="Lots and loss with a 35 pip stop" loading="lazy"></div>
+            <h2>Enter the stop as a price or in pips</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/d7/6f/f5d76ff0-507e-fa96-e0ae-5e2a59e16d08/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Mamori Lot</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220748" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.lotcalc" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Enter a price and you see the pips, or enter pips and you see the price. For gold, enter the stop as a price. If the stop is on the wrong side of your entry, it lets you know. Mistakes like that are easy to make in a hurry.</p>
+            <p>Add a target price to see the profit if it&#x27;s reached. Whether it gets there is something the app can&#x27;t tell you.</p>
+            <h2>Handles non-yen pairs, gold and commission</h2>
+            <p>For pairs that don&#x27;t include your account currency, enter one conversion rate, such as USD/JPY. It remembers the last one and warns you when it&#x27;s more than a day old. Rates aren&#x27;t fetched for you.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fx-lot-app/1.webp" width="440" height="956" alt="AUD/USD converted with a USD/JPY rate" loading="lazy"></div>
+            <p>One lot may be 10,000 or 100,000 units depending on the broker, so set it for each account from your broker&#x27;s information. Add a round-trip commission per lot and it counts toward the loss.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fx-lot-app/5.webp" width="440" height="956" alt="Lot size and step settings for an account" loading="lazy"></div>
+            <h2>Real losses can be larger than calculated</h2>
+            <p>When the market moves fast, your stop may not fill at the price you set. Spread, swap and slippage aren&#x27;t in the calculation, so set your limit lower than the most you can afford to lose.</p>
+            <p>Required margin is worked out from the leverage you set for the account. The preset value isn&#x27;t a recommendation, so change it to match yours. For individual accounts in Japan, the legal limit is 25. The app doesn&#x27;t recommend any trade. Whether to trade is your own decision.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I use it with a US dollar account?</dt><dd>Yes. The account currency can be USD, EUR, GBP, AUD or JPY.</dd>
+                <dt>Does it connect to MT4 or MT5?</dt><dd>No. You read the result and enter it in your order yourself.</dd>
+                <dt>Can I use it for crypto or stocks?</dt><dd>No. It covers 24 pairs, which are currencies and gold (XAU/USD).</dd>
+                <dt>Can I save a calculation?</dt><dd>Yes, with the pair, prices, lots, loss and a note. You can load it again or export a CSV.</dd>
+                <dt>Is Mamori Lot free?</dt><dd>No. It&#x27;s a one-time purchase of 400 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 400 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>Start by checking your broker&#x27;s lot size. The order can wait until after that 🛡️</p>
+            <div class="guide-notes">Features of Mamori Lot were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

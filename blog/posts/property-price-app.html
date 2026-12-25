@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/property-price-app.json から作る。直すのは JSON のほう -->
+    <title>坪単価の計算アプリ「坪単価ノート」物件を並べて比べる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="坪単価の計算アプリ「坪単価ノート」は、不動産の価格と広さから坪単価と平米単価、諸費用を出し、4件まで比べます。住宅ローンの返済額や相場は出ません。480円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Home Price Comparison App by m² or Tsubo: Tsubotanka Note - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Tsubotanka Note is a home price comparison app for Japan, Korea, Taiwan and China. Get price per m² or tsubo, monthly costs and fees, and compare four homes. No square feet, no US dollars, no valuations. 480 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/property-price-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="坪単価の計算アプリ「坪単価ノート」物件を並べて比べる">
+    <meta property="og:description" content="坪単価の計算アプリ「坪単価ノート」は、不動産の価格と広さから坪単価と平米単価、諸費用を出し、4件まで比べます。住宅ローンの返済額や相場は出ません。480円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/property-price-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/property-price-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/property-price-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "坪単価の計算アプリ「坪単価ノート」物件を並べて比べる",
+      "description": "坪単価の計算アプリ「坪単価ノート」は、不動産の価格と広さから坪単価と平米単価、諸費用を出し、4件まで比べます。住宅ローンの返済額や相場は出ません。480円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/property-price-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/property-price-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "坪単価ノート",
+          "url": "https://apps.apple.com/jp/app/id6835221154",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "坪単価ノート",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FinanceApplication",
+      "url": "https://apps.apple.com/jp/app/id6835221154",
+      "offers": {
+        "@type": "Offer",
+        "price": "480",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "不動産サイトの物件を取りこめますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。価格や広さは自分で入れます。どこで見た物件でも書けます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "坪単価から価格を逆算できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。換算の画面で、広さと単価を入れてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "夫婦で同じノートを見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "同時に使うことはできません。CSVで書き出して、表計算で見てもらえます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "入れた物件の情報は外に送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。端末の中だけに保存します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "坪単価の計算アプリ「坪単価ノート」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。480円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "坪単価ノートはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "坪単価の計算アプリ「坪単価ノート」物件を並べて比べる",
+          "item": "https://tsuzukit.com/blog/posts/property-price-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">坪単価の計算アプリ「坪単価ノート」物件を並べて比べる</span><span class="i18n-en">Home Price Comparison App by m² or Tsubo: Tsubotanka Note</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/property-price-app.webp" width="1200" height="800" alt="家の模型を持つキャラクター" data-en-alt="The character holding a model house" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>坪単価ノートは、見た物件の価格と広さを入れると、坪単価と平米単価が出る電卓つきのノートです。管理費などの月の費用や諸費用も入れて、2〜4件を並べられます。住宅ローンの返済額は計算しません。不動産サイトからの取りこみや、適正価格の判定もありません。480円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。坪単価ノートの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>価格と広さを入れると、坪単価と平米単価が出る</h2>
+            <p>3,580万円で65.5平米。こちらは4,890万円で72.73平米。どちらが広さのわりに高いのか、不動産屋さんの前で割り算を始めると、だいたい笑顔が固まります。</p>
+            <p>坪単価は、価格を坪数で割った数字です。坪数は、平米に0.3025をかけると出ます。65.5平米なら約19.8坪なので、さっきの1軒目は坪およそ181万円。坪単価ノートなら価格と広さを入れるだけで、2軒目の222万円もすぐ出ます。見たあとの感想や写真1枚も、いっしょに残せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/property-price-app/1.webp" width="440" height="956" alt="65.5平米の部屋の、坪単価と月の費用" loading="lazy"></div>
+            <h2>気になる物件を4件まで並べて、差を数字で見る</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ca/b3/4b/cab34bce-0bea-8223-d7e3-1c76f1405636/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">坪単価ノート</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835221154" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>2〜4件を選ぶと、価格、坪単価、月の総額が表に並びます。いちばん低い数字には印、ほかには先頭の物件との差が出ます。「なんとなく1軒目がよかった」と思った時に、値段と広さではどうだったのかを見直せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/property-price-app/2.webp" width="440" height="956" alt="3件の価格と坪単価を並べた表" loading="lazy"></div>
+            <p>駐車場や私道の分を除いた単価も出せます。土地、戸建て、賃貸も同じノートに書けます。売買と賃貸を混ぜて並べた時は、金額の印と差は出ません。</p>
+            <h2>仲介手数料の目安と諸費用、ローン以外の月の費用まで</h2>
+            <p>買う時は、マンションの管理費と、将来の修理のために積み立てる修繕積立金を足した月の額が出ます。不動産会社に払う仲介手数料も、上限の目安が分かります。800万円以下の空き家などの特例は入りません。名義を登録する登記の費用や、ローンの手数料を自分で書き足せば、購入の総額になります。賃貸は、敷金、礼金、仲介手数料の月数から初めのお金を出します。前家賃は入らないので、明細に足してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/property-price-app/3.webp" width="440" height="956" alt="管理費や修繕積立金を入れる画面" loading="lazy"></div>
+            <p>住宅ローンの月々の返済額は計算しません。月の総額には入らないので、返済の分は別に足して考えてください。</p>
+            <h2>平米、坪、畳を換算する。相場の判定はしません</h2>
+            <p>広さの換算だけでも使えます。畳は1枚の広さを1.62平米や1.55平米から選べます。同じ6畳でも、広さがちがうことがあるからです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/property-price-app/4.webp" width="440" height="956" alt="65.5平米を坪と畳に直した画面" loading="lazy"></div>
+            <p>その物件が割安か、買ってよいかは答えません。坪は契約や証明には使えない単位なので、最後は契約書の平米の数字を見てください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>不動産サイトの物件を取りこめますか？</dt><dd>できません。価格や広さは自分で入れます。どこで見た物件でも書けます。</dd>
+                <dt>坪単価から価格を逆算できますか？</dt><dd>できます。換算の画面で、広さと単価を入れてください。</dd>
+                <dt>夫婦で同じノートを見られますか？</dt><dd>同時に使うことはできません。CSVで書き出して、表計算で見てもらえます。</dd>
+                <dt>入れた物件の情報は外に送られますか？</dt><dd>送りません。端末の中だけに保存します。</dd>
+                <dt>坪単価の計算アプリ「坪単価ノート」は無料ですか？</dt><dd>有料です。480円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>坪単価ノートはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは、いま住んでいる部屋の数字を入れてみてください。比べる時の、いちばんの物差しになります🏠</p>
+            <div class="guide-notes">坪単価ノートの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Tsubotanka Note (Home Compare on an English iPhone) turns a price and floor area into a price per m² or tsubo, about 3.3 m². Add monthly costs and fees and line up two to four homes. It uses yen, won, Taiwan dollars or yuan, not US dollars or square feet. No mortgage payments, listing imports or valuations. It&#x27;s a one-time 480 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tsubotanka Note.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Enter price and area, get the price per m² or tsubo</h2>
+            <p>One is 35.8 million yen for 65.5 m², the other 48.9 million for 72.73 m². Which costs more for its size? Doing long division in front of the agent tends to freeze your smile.</p>
+            <p>A tsubo is about 3.3 m², and prices in Japan are often quoted per tsubo. Multiply m² by 0.3025: 65.5 m² is about 19.8 tsubo, so the first home is about 1.81 million yen per tsubo. Enter the price and area and the app does this for you, including 2.22 million for the second. You can save notes and a photo with each home.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/property-price-app/1.webp" width="440" height="956" alt="Price per tsubo and monthly costs for a 65.5 m² flat" loading="lazy"></div>
+            <h2>Line up to four homes and see the difference</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ca/b3/4b/cab34bce-0bea-8223-d7e3-1c76f1405636/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tsubotanka Note</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835221154" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Choose two to four homes and see price, price per area and monthly costs in a table. The lowest figure is marked, and the others show the gap from the first home. If you just had a good feeling about the first one, you can see how it compares on price and size.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/property-price-app/2.webp" width="440" height="956" alt="Three homes compared in a table" loading="lazy"></div>
+            <p>You can also take out parking or private road area. Land, houses and rentals go in the same notebook, though price marks and gaps don&#x27;t appear if you mix sales with rentals.</p>
+            <h2>Agent fees, closing costs and monthly costs before the mortgage</h2>
+            <p>For a purchase, it adds up the monthly management fee and the repair reserve, money set aside for future building work. It also estimates the usual maximum agent fee in Japan, without the special rules for low-priced homes. Add registration and loan fees yourself for the full cost. For a rental, it works from the months of deposit, key money and agent fee, so add the first month&#x27;s rent yourself.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/property-price-app/3.webp" width="440" height="956" alt="Entering management and repair fees" loading="lazy"></div>
+            <p>It doesn&#x27;t calculate mortgage payments, and they aren&#x27;t in the monthly total, so add those separately.</p>
+            <h2>Convert m², tsubo and tatami, with no valuations</h2>
+            <p>You can use it just to convert areas. Choose the size of a tatami mat, such as 1.62 or 1.55 m², because six mats aren&#x27;t always the same size.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/property-price-app/4.webp" width="440" height="956" alt="Converting 65.5 m² to tsubo and tatami" loading="lazy"></div>
+            <p>It won&#x27;t say whether a home is a bargain or worth buying. Tsubo can&#x27;t be used in contracts in Japan, so go by the square meters in your documents.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I import listings from a website?</dt><dd>No. You type in the price and area, so it works with homes from anywhere.</dd>
+                <dt>Can I work out the total price from a price per m²?</dt><dd>Yes. Enter the area and the price per m² or tsubo on the conversion screen.</dd>
+                <dt>Can two of us share a notebook?</dt><dd>Not live. You can export a CSV for the other person to open in a spreadsheet.</dd>
+                <dt>Is my data sent anywhere?</dt><dd>No. It stays on your device.</dd>
+                <dt>Is Tsubotanka Note free?</dt><dd>No. It&#x27;s a one-time purchase of 480 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with the place you live in now. It makes the best yardstick 🏠</p>
+            <div class="guide-notes">Features of Tsubotanka Note were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/day-planner-circle-app.json から作る。直すのは JSON のほう -->
+    <title>1日のスケジュールを円グラフで作るアプリ「ひのわ」計画表にも - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="1日のスケジュールを24時間の円グラフで組むアプリ「ひのわ」。印刷して夏休みの計画表にも。カレンダーとはつながりません。200円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Circular Day Planner App: Hourwheel, a 24-Hour Clock - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Hourwheel is a circular day planner app for iPhone and iPad. Trace a 24-hour wheel to plan your day, then print it. It doesn&#x27;t connect to your calendar. 200 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/day-planner-circle-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="1日のスケジュールを円グラフで作るアプリ「ひのわ」計画表にも">
+    <meta property="og:description" content="1日のスケジュールを24時間の円グラフで組むアプリ「ひのわ」。印刷して夏休みの計画表にも。カレンダーとはつながりません。200円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/day-planner-circle-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/day-planner-circle-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/day-planner-circle-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "1日のスケジュールを円グラフで作るアプリ「ひのわ」計画表にも",
+      "description": "1日のスケジュールを24時間の円グラフで組むアプリ「ひのわ」。印刷して夏休みの計画表にも。カレンダーとはつながりません。200円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/day-planner-circle-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/day-planner-circle-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ひのわ",
+          "url": "https://apps.apple.com/jp/app/id6849478714",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ひのわ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "ProductivityApplication",
+      "url": "https://apps.apple.com/jp/app/id6849478714",
+      "offers": {
+        "@type": "Offer",
+        "price": "200",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "夜中の0時をまたぐ予定も作れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "作れます。円なので、睡眠も切れずにつながります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "左利きでも使いやすいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "iPadなどの広い画面では、操作の列を左に置けます。ふつうのiPhoneでは変わりません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "家族と予定を共有できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "画像にして送れます。同じ型をいっしょに直すことはできません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "予定はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。端末の中だけで、登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "円グラフのスケジュールアプリ「ひのわ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。200円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ひのわはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "1日のスケジュールを円グラフで作るアプリ「ひのわ」計画表にも",
+          "item": "https://tsuzukit.com/blog/posts/day-planner-circle-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">1日のスケジュールを円グラフで作るアプリ「ひのわ」計画表にも</span><span class="i18n-en">Circular Day Planner App: Hourwheel, a 24-Hour Clock</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/day-planner-circle-app.webp" width="1200" height="800" alt="大きな円グラフを持つキャラクター" data-en-alt="The character holding a big pie chart" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ひのわは、1日のスケジュールを24時間の円グラフで組むアプリです。円のふちを指でなぞると予定ができ、平日や休日などの型を曜日に付けられます。円の上を太陽が進み、いまと次の予定が分かります。印刷すれば夏休みの計画表にもなります。日付ごとの用事は入れられず、ほかのカレンダーともつながりません。200円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ひのわの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>1日のスケジュールを、24時間の円グラフで見る</h2>
+            <p>小学生の夏休み、画用紙に大きな丸を描いて、「6時 起きる」と書きました。色えんぴつでていねいに塗りました。8月に入るころ、だれも6時には起きていません。でも、あの丸はよくできていました。1日の形が、ひと目で分かったのです。</p>
+            <p>ひのわは、その円グラフをiPhoneで作るアプリです。いまの時刻の所に、昼は太陽、夜は月がいて、「いま」の予定と終わりまでの時間、「つぎ」の予定を教えてくれます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7e/92/3e/7e923eb2-bf3c-3407-157e-cb0bf4680e54/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ひのわ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849478714" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/day-planner-circle-app/0.webp" width="440" height="956" alt="いまの予定が出る円グラフの画面" loading="lazy"></div>
+            <h2>円のふちをなぞるだけで、予定ができる</h2>
+            <p>円のふちを時計まわりになぞると、そのぶんの時間が予定になります。時間は最初は15分ずつそろい、はしの丸をつまんで直せます。設定で5、10、30分にも変えられます。予定どうしは重なりません。よくばって2つ入れようとしても、円のほうで止めてくれます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/day-planner-circle-app/1.webp" width="440" height="956" alt="円のふちをなぞって予定を作る画面" loading="lazy"></div>
+            <p>睡眠、ごはん、勉強、仕事、おふろ。札を押せば、名前と色と記号がまとめて入ります。白紙から作るのが大変なら、小学生の夏休み、会社員の平日、受験生など、6つのひな形からどうぞ。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/day-planner-circle-app/3.webp" width="440" height="956" alt="予定の名前と色と時間を直す画面" loading="lazy"></div>
+            <h2>平日、休日、テスト前。型を曜日に付ける</h2>
+            <p>「平日」「休日」のような1日ぶんの円を、「型」と呼びます。型はいくつでも作れて、曜日に1つずつ付けると、その日のホームに出ます。祝日や用事のある日は、「今日だけ別の型」にできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/day-planner-circle-app/2.webp" width="440" height="956" alt="今日の型を選ぶ画面" loading="lazy"></div>
+            <p>予定の始まりに通知で知らせることもできます。最初はオフなので、使う時に設定で入れてください。予定ごとに止めることもできます。届くのは曜日に付けた型の分で、「今日だけ別の型」にした日も、いつもの曜日の通知のままです。</p>
+            <h2>印刷すれば、夏休みの計画表になる</h2>
+            <p>型は1枚の画像にして、送ったり印刷したりできます。冷蔵庫に貼る家族の予定にも、夏休みや冬休みの計画表の宿題にも使えます。手で描く決まりの宿題なら、下書きにどうぞ。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/day-planner-circle-app/5.webp" width="440" height="956" alt="印刷用の計画表の画像" loading="lazy"></div>
+            <h2>日付ごとの用事は入らない。カレンダーではない</h2>
+            <p>「15日に歯医者」のような、日付の付いた用事を入れるアプリではありません。ほかのカレンダーとつなげることもできません。決まった1日の流れを、形にするための物です。</p>
+            <p>できたかどうかを数えたり、点数を付けたりもしません。6時に起きられない日が続いたら、予定のはしをつまんで、7時に動かせば大丈夫です。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>夜中の0時をまたぐ予定も作れますか？</dt><dd>作れます。円なので、睡眠も切れずにつながります。</dd>
+                <dt>左利きでも使いやすいですか？</dt><dd>iPadなどの広い画面では、操作の列を左に置けます。ふつうのiPhoneでは変わりません。</dd>
+                <dt>家族と予定を共有できますか？</dt><dd>画像にして送れます。同じ型をいっしょに直すことはできません。</dd>
+                <dt>予定はどこかへ送られますか？</dt><dd>送られません。端末の中だけで、登録も要りません。</dd>
+                <dt>円グラフのスケジュールアプリ「ひのわ」は無料ですか？</dt><dd>有料です。200円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ひのわはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは「睡眠」だけ、なぞってみてください。残りは、空いたままでもかまいません🌞</p>
+            <div class="guide-notes">ひのわの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Hourwheel (Hourwheel: Visual Day Planner on the English App Store) is a circular day planner app. Trace the edge of a 24-hour wheel to add blocks, and assign a plan to each day of the week. A small sun shows what&#x27;s now and next. Print it as a summer break schedule. It isn&#x27;t a calendar for dated events and doesn&#x27;t connect to one. 200 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hourwheel.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>See your whole day as a 24-hour circle</h2>
+            <p>In Japan, children draw a big circle before summer vacation and divide it into sleep, study and play. &quot;6:00, wake up,&quot; it says, beautifully colored. By August nobody is up at six. Still, that circle was a clever idea: you could see the shape of a whole day.</p>
+            <p>Hourwheel makes that circle on your iPhone. A sun by day and a moon by night sit at the current time, showing what you&#x27;re doing now, how long is left and what comes next.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7e/92/3e/7e923eb2-bf3c-3407-157e-cb0bf4680e54/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hourwheel</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849478714" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/day-planner-circle-app/0.webp" width="440" height="956" alt="Now and next on the wheel" loading="lazy"></div>
+            <h2>Trace the edge to add a block of time</h2>
+            <p>Run a finger clockwise along the edge and that stretch becomes a block. Times snap to 15 minutes at first, or 5, 10 or 30 if you change it in Settings, and you can drag the ends to adjust. Blocks can&#x27;t overlap, so if you try to squeeze in two things at once, the circle stops you.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/day-planner-circle-app/1.webp" width="440" height="956" alt="Tracing the edge" loading="lazy"></div>
+            <p>Tap a tag such as sleep, meals, study, work or bath to fill in the name, color and icon at once. If a blank circle feels like too much, start from one of six templates, such as a child&#x27;s summer break or an office workday.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/day-planner-circle-app/3.webp" width="440" height="956" alt="Editing a block" loading="lazy"></div>
+            <h2>Plans for weekdays, days off and exam week</h2>
+            <p>Each circle is a plan, such as &quot;weekday&quot; or &quot;day off.&quot; Make as many as you like and give each day of the week one. On a holiday or an unusual day, switch to another plan just for today.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/day-planner-circle-app/2.webp" width="440" height="956" alt="Choosing today&#x27;s plan" loading="lazy"></div>
+            <p>It can notify you when a block starts. That&#x27;s off at first, so turn it on in Settings if you want it, and mute any block you like. Notifications follow the plan for that day of the week, even if you switch plans just for today.</p>
+            <h2>Print it as a summer break schedule</h2>
+            <p>Turn a plan into a single image to share or print. Put the family&#x27;s day on the fridge, or use it for summer or winter break. If the homework has to be drawn by hand, use it as a draft.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/day-planner-circle-app/5.webp" width="440" height="956" alt="A printable schedule" loading="lazy"></div>
+            <h2>It isn&#x27;t a calendar for dated events</h2>
+            <p>It isn&#x27;t the place for &quot;dentist on the 15th,&quot; and it doesn&#x27;t connect to other calendars. It&#x27;s for giving your usual day a shape.</p>
+            <p>It doesn&#x27;t score you or count what you finished. If six o&#x27;clock keeps not happening, just drag the end of the block to seven.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can a block cross midnight?</dt><dd>Yes. It&#x27;s a circle, so sleep stays in one piece.</dd>
+                <dt>Is there a left-handed layout?</dt><dd>On iPad and other large screens, you can move the controls to the left. It doesn&#x27;t change a regular iPhone.</dd>
+                <dt>Can my family share a schedule?</dt><dd>You can send it as an image, but you can&#x27;t edit one together.</dd>
+                <dt>Is my schedule uploaded?</dt><dd>No. It stays on your device, with no account.</dd>
+                <dt>Is Hourwheel free?</dt><dd>No. It&#x27;s a one-time purchase of 200 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start by tracing only your sleep. The rest can stay empty for now 🌞</p>
+            <div class="guide-notes">Features of Hourwheel were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

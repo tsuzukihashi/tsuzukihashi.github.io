@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/soundboard-app.json から作る。直すのは JSON のほう -->
+    <title>効果音のポン出しアプリ「ぽんだし」iPhoneで舞台と配信に - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ポン出しのアプリ「ぽんだし」は、効果音やBGMを16枚の札に入れて、押すだけで鳴らします。順番モードと、札の中身が変わらない鍵つき。配信サービスの曲は入れられません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Soundboard App for iPhone: Pondashi, for Shows and Streams - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Pondashi is a soundboard app for iPhone and iPad. Put sound effects and music on 16 pads, fire them in order, and lock your setup for the show. No streaming service songs. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/soundboard-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="効果音のポン出しアプリ「ぽんだし」iPhoneで舞台と配信に">
+    <meta property="og:description" content="ポン出しのアプリ「ぽんだし」は、効果音やBGMを16枚の札に入れて、押すだけで鳴らします。順番モードと、札の中身が変わらない鍵つき。配信サービスの曲は入れられません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/soundboard-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/soundboard-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/soundboard-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "効果音のポン出しアプリ「ぽんだし」iPhoneで舞台と配信に",
+      "description": "ポン出しのアプリ「ぽんだし」は、効果音やBGMを16枚の札に入れて、押すだけで鳴らします。順番モードと、札の中身が変わらない鍵つき。配信サービスの曲は入れられません。500円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/soundboard-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/soundboard-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ぽんだし",
+          "url": "https://apps.apple.com/jp/app/id6843114542",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ぽんだし",
+      "operatingSystem": "iOS",
+      "applicationCategory": "MusicApplication",
+      "url": "https://apps.apple.com/jp/app/id6843114542",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "同時にいくつも鳴らせますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "鳴らせます。BGMの上に効果音を重ねられます。重ねたくない音は、札の設定で同じ「組」にすると1つだけが鳴ります。はじめから入っているドラムロールとBGMは同じ組なので、重ねる時は組を外してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スピーカーにつなげますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "iPhoneやiPadの音が出るスピーカーなら使えます。Bluetoothは音が少し遅れるので、間合いが大事な時はケーブルが安心です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "配信のソフトに音を直接送れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "その機能はありません。iPhoneやiPadから出た音を、ケーブルやマイクで配信の機材に入れて使います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ほかのアプリを開いても鳴り続けますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "鳴り続けます。台本のアプリを見ながら使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ポン出しのアプリ「ぽんだし」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ぽんだしはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "効果音のポン出しアプリ「ぽんだし」iPhoneで舞台と配信に",
+          "item": "https://tsuzukit.com/blog/posts/soundboard-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">効果音のポン出しアプリ「ぽんだし」iPhoneで舞台と配信に</span><span class="i18n-en">Soundboard App for iPhone: Pondashi, for Shows and Streams</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/soundboard-app.webp" width="1200" height="800" alt="赤いボタンを持つキャラクター" data-en-alt="The character holding a red button" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ぽんだしは、効果音やBGMを札に入れて、押した瞬間に出すアプリです。チャイムや正解、拍手などの音は、はじめから入っています。札は1面に16枚、8面まで。ファイル、動画の音、その場の録音も入れられます。次の札が光る順番モードと、中身が変わらない鍵が本番用です。配信サービスの曲は入りません。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ぽんだしの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>効果音とBGMを札に入れて、押すだけで鳴らす</h2>
+            <p>文化祭の劇で、音の係になった。音楽アプリの一覧から「ドアの音」を探しているあいだに、主人公はもう部屋に入っています。</p>
+            <p>ぽんだしは、音を1枚ずつ札に入れておき、押したらすぐ鳴らすアプリです。舞台や配信で「ポン出し」と呼ばれるやり方です。札は1面に16枚、面は8つまで。1幕と2幕で面を分けられます。</p>
+            <p>はじめから、チャイム、正解、はずれ、ドラムロール、拍手などが入っています。買った日に、家族のクイズ大会くらいは開けます。</p>
+            <h2>音はファイル、動画、録音から。鳴らし方も札ごとに</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/de/95/18/de951814-6a2e-65d1-a756-e1b633fe77fa/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ぽんだし</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843114542" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>手持ちの音のファイルのほか、動画から音だけを取り出したり、その場で録って入れたりもできます。鳴らし方は、1回、くり返し、押しているあいだの3つ。BGMはくり返し、ドアの音は1回、のように決めておきます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/soundboard-app/2.webp" width="440" height="956" alt="くり返しと、だんだん小さくを決める画面" loading="lazy"></div>
+            <p>鳴らし始めはだんだん大きく、くり返しの札をもう一度押して止める時はだんだん小さくできます。長さは0秒から5秒です。せりふが始まるところで曲がすっと引くと、急に本物の舞台らしくなります。</p>
+            <h2>本番は順番モードと鍵。次に出す札が光る</h2>
+            <p>順番モードにすると、次に出す札が光り、大きなボタンで順に出せます。暗い舞台袖で、名前を読まなくても進められます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/soundboard-app/1.webp" width="440" height="956" alt="次の札が光る順番モード" loading="lazy"></div>
+            <p>鍵をかけると、触っても札の中身が変わりません。ただ、札を押せば音は鳴ります。緊張した指は、いちばん押してほしくない札を押します。その時は「全部止める」のボタンへ。アプリを開いているあいだは、画面が自動で消えることもありません。</p>
+            <h2>配信サービスの曲は入らない。消音モードでも鳴る</h2>
+            <p>音楽の配信サービスで聴いている曲は、札に入れられません。使う音に、上演や配信で流してよい許可があるかも、先に確かめてください。</p>
+            <p>消音モードにしていても音が出ます。客席の近くで中身を試す時は、音量を下げてからどうぞ。電話や通知の音がじゃまをしないよう、本番の前にはiPhoneの集中モードも入れておくと安心です。通信はしないので、電波の入らない会場でも使えます。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>同時にいくつも鳴らせますか？</dt><dd>鳴らせます。BGMの上に効果音を重ねられます。重ねたくない音は、札の設定で同じ「組」にすると1つだけが鳴ります。はじめから入っているドラムロールとBGMは同じ組なので、重ねる時は組を外してください。</dd>
+                <dt>スピーカーにつなげますか？</dt><dd>iPhoneやiPadの音が出るスピーカーなら使えます。Bluetoothは音が少し遅れるので、間合いが大事な時はケーブルが安心です。</dd>
+                <dt>配信のソフトに音を直接送れますか？</dt><dd>その機能はありません。iPhoneやiPadから出た音を、ケーブルやマイクで配信の機材に入れて使います。</dd>
+                <dt>ほかのアプリを開いても鳴り続けますか？</dt><dd>鳴り続けます。台本のアプリを見ながら使えます。</dd>
+                <dt>ポン出しのアプリ「ぽんだし」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ぽんだしはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは拍手の札を1枚。皿洗いのあとに鳴らすと、なかなかいい気分です👏</p>
+            <div class="guide-notes">ぽんだしの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Pondashi plays sound effects and music the moment you tap a pad. A chime, buzzer, applause and more are built in, and you can add files, video audio or a quick recording. There are 16 pads per page, up to eight pages. Cue mode lights the next pad and a lock protects your setup. Streaming service songs can&#x27;t be added. It&#x27;s a one-time 500 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Pondashi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Put sounds on pads and tap to play</h2>
+            <p>You&#x27;re on sound for the school play. While you scroll through a music app for &quot;door,&quot; the hero has already walked in.</p>
+            <p>Pondashi puts each sound on its own pad, ready to fire. Each page has 16 pads, with up to eight pages, so act one and act two can have their own.</p>
+            <p>A chime, a correct answer, a buzzer, a drum roll and applause are already there. You could run a family quiz tonight.</p>
+            <h2>Add sounds from files, videos or a recording, and set each pad</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/de/95/18/de951814-6a2e-65d1-a756-e1b633fe77fa/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Pondashi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843114542" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Use audio files, take the sound from a video, or record one on the spot. Each pad can play once, loop, or sound only while you hold it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/soundboard-app/2.webp" width="440" height="956" alt="Setting loop and fades for a pad" loading="lazy"></div>
+            <p>Fade in at the start, and fade out when you tap a looping pad again to stop it, over zero to five seconds. Music that slips away under the first line makes any stage feel real.</p>
+            <h2>Cue mode lights the next pad, and a lock guards your setup</h2>
+            <p>In cue mode the next pad lights up and one big button fires them in order, so you don&#x27;t have to read labels in the dark backstage.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/soundboard-app/1.webp" width="440" height="956" alt="Cue mode with the next pad lit" loading="lazy"></div>
+            <p>With the lock on, a stray touch can&#x27;t change your pads. Tapping one still plays its sound, though, and nervous fingers have a talent for finding the wrong pad. That&#x27;s what the stop-all button is for. The screen also stays on while the app is open.</p>
+            <h2>No streaming songs, and it plays in silent mode</h2>
+            <p>Songs from music streaming services can&#x27;t be put on pads. Check, too, that you&#x27;re allowed to use a sound in a performance or stream.</p>
+            <p>It makes sound even when the device is on silent, so turn the volume down before testing near the audience. Turn on a Focus before the show to keep calls and notifications quiet. It never uses the network, so a venue with no signal is fine.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can several sounds play at once?</dt><dd>Yes, so an effect can play over music. Pads in the same group play one at a time. The built-in drum roll and music share one, so remove it to layer them.</dd>
+                <dt>Can I connect a speaker?</dt><dd>Yes, any speaker your device can use. Bluetooth adds a slight delay, so use a cable when timing matters.</dd>
+                <dt>Can it send audio straight into streaming software?</dt><dd>No. Feed the sound from your device into your streaming setup with a cable or mic.</dd>
+                <dt>Does it keep playing if I open another app?</dt><dd>Yes, so you can read your script in another app.</dd>
+                <dt>Is Pondashi free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with the applause pad. Play it after doing the dishes. You&#x27;ve earned it 👏</p>
+            <div class="guide-notes">Features of Pondashi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

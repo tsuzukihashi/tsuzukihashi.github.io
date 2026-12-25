@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/fog-map-app.json から作る。直すのは JSON のほう -->
+    <title>歩くと霧が晴れる地図「ふみはれ」市区町村の塗りつぶしも - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="通った所の霧が晴れ、行った市区町村が自動で塗りつぶされる地図アプリ「ふみはれ」。塗りつぶしは日本だけで、電池は早く減ります。1,500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Fog of War Map App: Fumihare Clears as You Walk - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Fumihare is a fog of war map app for iPhone and iPad. Fog clears where you go, and towns you enter are colored in, in Japan only. GPS use drains the battery faster. 1,500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/fog-map-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="歩くと霧が晴れる地図「ふみはれ」市区町村の塗りつぶしも">
+    <meta property="og:description" content="通った所の霧が晴れ、行った市区町村が自動で塗りつぶされる地図アプリ「ふみはれ」。塗りつぶしは日本だけで、電池は早く減ります。1,500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/fog-map-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/fog-map-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/fog-map-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "歩くと霧が晴れる地図「ふみはれ」市区町村の塗りつぶしも",
+      "description": "通った所の霧が晴れ、行った市区町村が自動で塗りつぶされる地図アプリ「ふみはれ」。塗りつぶしは日本だけで、電池は早く減ります。1,500円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/fog-map-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/fog-map-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ふみはれ",
+          "url": "https://apps.apple.com/jp/app/id6848594336",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ふみはれ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "TravelApplication",
+      "url": "https://apps.apple.com/jp/app/id6848594336",
+      "offers": {
+        "@type": "Offer",
+        "price": "1500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "車や電車でも霧は晴れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "晴れます。通った所が道として残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "市区町村の境は新しい物ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2025年1月1日時点の、国土交通省の国土数値情報を元にしています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "練習はできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。見本の道で、霧が晴れる所を試せます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットがなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "記録はできます。地図の絵を出すには、通信が要ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "地図の霧を晴らすアプリ「ふみはれ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。1,500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ふみはれはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "歩くと霧が晴れる地図「ふみはれ」市区町村の塗りつぶしも",
+          "item": "https://tsuzukit.com/blog/posts/fog-map-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">歩くと霧が晴れる地図「ふみはれ」市区町村の塗りつぶしも</span><span class="i18n-en">Fog of War Map App: Fumihare Clears as You Walk</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/fog-map-app.webp" width="1200" height="800" alt="大きな雲を持つキャラクター" data-en-alt="The character holding a big cloud" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ふみはれは、通った所だけ地図の霧が晴れていくアプリです。記録を始めて出かけると、道が残り、入った市区町村が自動で塗られます。昔行った町は自分で塗れます。塗りつぶしは日本の1,741の市区町村だけで、霧は海外でも晴れます。位置を使いつづけるので電池は早く減ります。1,500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ふみはれの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>通った所だけ、地図の霧が晴れていく</h2>
+            <p>ゲームの地図は、最初はまっ暗です。歩いた所だけ明るくなるので、つい、すみっこまで行きたくなります。では、自分の町の地図はどうでしょう。</p>
+            <p>ふみはれは、本物の地図に霧をかけたアプリです。記録を始めて出かけると、通った所の霧が、およそ60メートルのますで晴れていきます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6d/27/6e/6d276ea7-6e77-5db3-f18d-4c94c2969c18/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ふみはれ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6848594336" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fog-map-app/2.webp" width="440" height="956" alt="旅した道の霧が晴れた画面" loading="lazy"></div>
+            <p>毎日の通勤路は、くっきり一本。そのとなりの道は、5年住んでいてもまっ白、なんてこともあります。いつもの角を、ひとつ先で曲がりたくなります。</p>
+            <h2>全国1,741の市区町村が、入ると塗られる</h2>
+            <p>記録中に市区町村に入ると、日本地図の上で自動で塗られます。電車で通っただけでも塗られます。都道府県ごとに、いくつ行ったか、面積の何％を晴らしたかも出ます。0.29％、なんて出ることもあります。まだ行っていない所が、たっぷり残っています。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fog-map-app/1.webp" width="440" height="956" alt="塗られていく日本地図の画面" loading="lazy"></div>
+            <p>アプリを入れる前に行った町は、「行ったにする」で薄い色に塗れます。塗った地図は絵にして送れます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fog-map-app/3.webp" width="440" height="956" alt="県の中の市区町村の一覧の画面" loading="lazy"></div>
+            <h2>日ごとに晴らした広さと道のりが残る</h2>
+            <p>その日に晴らした面積と道のりが、日ごとに並びます。新しい道を歩いた日ほど、棒が高くなります。毎日同じ道だと、晴らした広さはほとんど増えません。それでも、散歩は散歩です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fog-map-app/4.webp" width="440" height="956" alt="日ごとの記録の画面" loading="lazy"></div>
+            <p>ほかのアプリで残したGPXという道のファイルを読みこむと、昔の道の霧も晴らせます。</p>
+            <h2>画面を消しても記録は続く。そのぶん電池は早く減る</h2>
+            <p>記録は、始めるボタンを押してからです。画面を消しても続きます。位置の許可では「正確な位置情報」をオンのままにしてください。オフだと道が残りません。細かさは3段階で、長い日は「電池を節約」がおすすめです。位置を使いつづけるので、電池は早く減ります。</p>
+            <p>位置の利用を「常に」にしておくと、アプリが閉じられても、大きく移動した時に記録を再開できます。それでも、閉じていた間の道は残らないことがあります。通知を許可しておくと、アプリが閉じられた時や、位置の利用がオフになった時に知らせます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fog-map-app/5.webp" width="440" height="956" alt="記録の細かさとバックアップの画面" loading="lazy"></div>
+            <p>記録した日は、バックアップを自動で作ります。置き場はアプリの中なので、アプリを消すと一緒に消えます。「ファイル」アプリから外へ送っておくと、新しい端末で、設定の「控えを足し戻す」から戻せます。</p>
+            <h2>塗りつぶしは日本だけ。ひとりで楽しむ地図</h2>
+            <p>市区町村の塗りつぶしは日本だけです。海外では、霧は晴れますが、町は塗られません。友だちとの競争や順位表もなく、記録は端末の中だけに残ります。</p>
+            <p>霧を晴らすために、入ってはいけない所や危ない所へは行かないでください。歩きながらの画面も、ほどほどに。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>車や電車でも霧は晴れますか？</dt><dd>晴れます。通った所が道として残ります。</dd>
+                <dt>市区町村の境は新しい物ですか？</dt><dd>2025年1月1日時点の、国土交通省の国土数値情報を元にしています。</dd>
+                <dt>練習はできますか？</dt><dd>できます。見本の道で、霧が晴れる所を試せます。</dd>
+                <dt>ネットがなくても使えますか？</dt><dd>記録はできます。地図の絵を出すには、通信が要ります。</dd>
+                <dt>地図の霧を晴らすアプリ「ふみはれ」は無料ですか？</dt><dd>有料です。1,500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ふみはれはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは家のまわりをひと回り。いつもの町にも、まだ霧の中の道があります🌫️</p>
+            <div class="guide-notes">ふみはれの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Fumihare (Fumihare - Fog Map of Japan on the English App Store) is a fog of war map app that clears the fog wherever you go. Start recording, and your path stays on the map. Japan&#x27;s 1,741 municipalities are colored in as you enter them, or you can mark past visits yourself. Coloring is for Japan only, with names in Japanese. GPS use drains the battery faster. 1,500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Fumihare.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>The fog clears only where you&#x27;ve been</h2>
+            <p>In games, the map starts dark and lights up as you explore, so you end up checking every corner. What would your own town look like?</p>
+            <p>Fumihare puts fog on a real map. Start recording and head out, and the fog lifts in squares about 60 meters wide.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6d/27/6e/6d276ea7-6e77-5db3-f18d-4c94c2969c18/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Fumihare</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6848594336" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fog-map-app/2.webp" width="440" height="956" alt="Fog cleared along a trip" loading="lazy"></div>
+            <p>Your commute shows up as one crisp line. The next street over might still be white, even after five years in the neighborhood. Suddenly you want to turn one corner later than usual.</p>
+            <h2>Color in Japan&#x27;s 1,741 municipalities</h2>
+            <p>While you&#x27;re recording, any city, town or village you enter in Japan is colored in, even from a train. Town names appear in Japanese; prefectures are in English. Each prefecture shows how many you&#x27;ve visited and how much of its area you&#x27;ve cleared. It may say 0.29 percent. That leaves plenty still to explore.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fog-map-app/1.webp" width="440" height="956" alt="Japan, colored in" loading="lazy"></div>
+            <p>For places you visited before getting the app, mark them yourself and they&#x27;re filled in a lighter color. You can share the map as an image.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fog-map-app/3.webp" width="440" height="956" alt="Municipalities in one prefecture" loading="lazy"></div>
+            <h2>See the area you cleared, day by day</h2>
+            <p>Each day shows the area you cleared and how far you went. New streets make taller bars. The same old route adds almost nothing, but a walk is still a walk.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fog-map-app/4.webp" width="440" height="956" alt="Day by day" loading="lazy"></div>
+            <p>Import GPX files, a common format for recorded routes, to clear the fog from past trips too.</p>
+            <h2>It records with the screen off, but uses more battery</h2>
+            <p>Recording begins when you press start and continues with the screen off. Keep Precise Location on, or your path can&#x27;t be recorded. There are three levels of detail; use the battery saver on long days. GPS all day drains the battery faster.</p>
+            <p>With location set to Always, recording can resume after you&#x27;ve moved a fair distance, even if the app was closed. The path in between may be missing. If you allow notifications, it tells you when the app is closed or location access is turned off.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fog-map-app/5.webp" width="440" height="956" alt="Detail and backups" loading="lazy"></div>
+            <p>It makes a backup automatically on days you record. Backups are kept inside the app and are deleted along with it, so send a copy elsewhere from the Files app. On a new phone, use &quot;Merge a backup&quot; in Settings.</p>
+            <h2>Coloring is for Japan only, and it&#x27;s a map for one</h2>
+            <p>Only Japan&#x27;s municipalities are colored in. Abroad, the fog still clears, but towns aren&#x27;t filled. There&#x27;s no ranking or competing with friends, and records stay on your device.</p>
+            <p>Don&#x27;t enter private or dangerous places to clear the fog, and don&#x27;t watch the screen while you walk.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it clear when I travel by car or train?</dt><dd>Yes. Wherever you pass is recorded.</dd>
+                <dt>How current are the municipal borders?</dt><dd>They&#x27;re based on Japanese government data as of January 1, 2025.</dd>
+                <dt>Is there a tutorial?</dt><dd>Yes. You can try clearing fog on a sample path.</dd>
+                <dt>Does it work offline?</dt><dd>Recording does. The map picture needs a connection.</dd>
+                <dt>Is Fumihare free?</dt><dd>No. It&#x27;s a one-time purchase of 1,500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with a loop around your home. Even your own town has streets still in the fog 🌫️</p>
+            <div class="guide-notes">Features of Fumihare were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

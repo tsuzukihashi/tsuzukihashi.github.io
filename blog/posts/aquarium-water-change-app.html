@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/aquarium-water-change-app.json から作る。直すのは JSON のほう -->
+    <title>水槽の水質を管理するアプリ「みずかえ」水換えの量も - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="硝酸塩などの試験紙の数値から、水換えの量の目安が分かる水槽の水質管理アプリ「みずかえ」。淡水用の目安で、海水には向きません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Aquarium Water Change Calculator: Mizukae Logs Tests - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Mizukae is an aquarium water change calculator and aquarium log app for iPhone and iPad. Enter nitrate and other test results to see how much to change. Freshwater only. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/aquarium-water-change-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="水槽の水質を管理するアプリ「みずかえ」水換えの量も">
+    <meta property="og:description" content="硝酸塩などの試験紙の数値から、水換えの量の目安が分かる水槽の水質管理アプリ「みずかえ」。淡水用の目安で、海水には向きません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/aquarium-water-change-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/aquarium-water-change-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/aquarium-water-change-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "水槽の水質を管理するアプリ「みずかえ」水換えの量も",
+      "description": "硝酸塩などの試験紙の数値から、水換えの量の目安が分かる水槽の水質管理アプリ「みずかえ」。淡水用の目安で、海水には向きません。500円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/aquarium-water-change-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/aquarium-water-change-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "みずかえ",
+          "url": "https://apps.apple.com/jp/app/id6849492901",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "みずかえ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6849492901",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "始めたばかりの水槽にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。はじめのうちはアンモニアと亜硝酸が上がりやすいので、こまめに測って入れてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "硝酸塩がいくつになったら水換えですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "このアプリの目安では、熱帯魚や金魚で20、エビで10を超えたころです。数値を入れると、換える量も出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ガロンや華氏にも変えられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "変えられます。設定で選んでください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。端末の中だけに残ります。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "水槽の水質管理アプリ「みずかえ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "みずかえはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "水槽の水質を管理するアプリ「みずかえ」水換えの量も",
+          "item": "https://tsuzukit.com/blog/posts/aquarium-water-change-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">水槽の水質を管理するアプリ「みずかえ」水換えの量も</span><span class="i18n-en">Aquarium Water Change Calculator: Mizukae Logs Tests</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/aquarium-water-change-app.webp" width="1200" height="800" alt="大きな金魚鉢を持つキャラクター" data-en-alt="The character holding a big fishbowl" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>みずかえは、水質テストの数値を入れると、水槽の水の状態を緑、黄、赤で知らせ、換える水の量とカルキ抜きの量まで計算するアプリです。水換えの記録やグラフも残り、水槽は何本でも登録できます。淡水の水槽の一般的な目安で、海水用ではなく、試験紙の色を写真で読み取る機能もありません。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。みずかえの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>水質テストの数値を入れると、色で分かる</h2>
+            <p>試験紙を水につけて、待つこと1分。色見本とならべて、「これは20かな、40かな」と光に透かします。で、40だとして、どうすればいいのでしょう。金魚はすいすい泳いでいるだけで、教えてくれません。</p>
+            <p>みずかえは、そこから先を手伝うアプリです。アンモニア、亜硝酸、硝酸塩、pH、水温のうち、測った物だけ、色に合う数字を押します。安全、様子見、今すぐ対処が、緑、黄、赤の帯で出ます。フンやえさの残りからはアンモニアが出て、水の中で亜硝酸、硝酸塩へと変わっていきます。はじめの2つは少しでも魚の負担になり、硝酸塩はじわじわたまる物です。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c8/ae/e3/c8aee335-ac62-db41-2246-71ea4689d615/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">みずかえ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849492901" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/aquarium-water-change-app/1.webp" width="440" height="956" alt="試験紙の色に合う数値を選ぶ画面" loading="lazy"></div>
+            <p>安全な範囲は、熱帯魚、金魚とメダカ、エビで変わります。水槽の大きさといっしょに、最初に選んでおいてください。水槽は何本でも登録できて、記録も水槽ごとに分かれます。</p>
+            <h2>硝酸塩から、水換えの量の目安とカルキ抜きの量を計算</h2>
+            <p>水換えが要る時は、割合とリットルで出ます。60リットルの熱帯魚の水槽で硝酸塩が40なら、「50％、30リットル」。安全な線の20まで下げる量です。1回にすすめるのは50％までなので、もっと高い時は、測り直しながら何度かに分けます。水道水にも硝酸塩がふくまれていると、計算ほど下がりません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/aquarium-water-change-app/0.webp" width="440" height="956" alt="換える水の量が出た画面" loading="lazy"></div>
+            <p>カルキ抜きは、水道水の塩素を消すための薬です。その量も出ますが、最初は10リットルに1ミリリットルの仮の数なので、先に設定でボトルに書かれた量に直してください。バケツを運ぶところだけは、どうしても人の仕事です。</p>
+            <h2>水換えを記録すると、次の日と測り直しも分かる</h2>
+            <p>水換えをすすめられた時に出る「水を換えた」を押すと、1日あけて測り直す案内が出ます。測り直して問題が無ければ、次の定期の水換えまでの日数が出ます。最初は7日ごとで、設定で変えられます。通知は来ないので、時々開いて見てください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/aquarium-water-change-app/4.webp" width="440" height="956" alt="水を換えたあとの画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/aquarium-water-change-app/3.webp" width="440" height="956" alt="数値のグラフと記録の画面" loading="lazy"></div>
+            <p>グラフには水換えの日の印も付きます。換えるたびにすとんと下がる線は、バケツを運んだ腕への、ささやかなごほうびです。</p>
+            <h2>海水には使えない。魚の様子がいちばん先</h2>
+            <p>数字は、淡水の水槽の一般的な目安です。海水やサンゴの水槽には向きません。試験紙や試薬は別に用意してください。カメラで色を読み取る機能はなく、水温を自動で測ることもありません。</p>
+            <p>魚が水面で口をぱくぱくさせている、底でじっとしているなど、いつもとちがう時は、数字が緑でも様子を優先してください。試薬の説明書も合わせて読み、心配な時は、くわしいお店や魚を診られる獣医さんに相談を。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>始めたばかりの水槽にも使えますか？</dt><dd>使えます。はじめのうちはアンモニアと亜硝酸が上がりやすいので、こまめに測って入れてください。</dd>
+                <dt>硝酸塩がいくつになったら水換えですか？</dt><dd>このアプリの目安では、熱帯魚や金魚で20、エビで10を超えたころです。数値を入れると、換える量も出ます。</dd>
+                <dt>ガロンや華氏にも変えられますか？</dt><dd>変えられます。設定で選んでください。</dd>
+                <dt>記録はどこかへ送られますか？</dt><dd>送られません。端末の中だけに残ります。登録も要りません。</dd>
+                <dt>水槽の水質管理アプリ「みずかえ」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>みずかえはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは水槽の大きさを入れるところから。次の水換えは、バケツ何杯か先に分かります🐠</p>
+            <div class="guide-notes">みずかえの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Mizukae (Mizukae: Aquarium Water Log on the English App Store) is an aquarium water change calculator and log. Enter test results to see each one in green, yellow or red, plus how much water to change and conditioner to add. It keeps a history with graphs for any number of tanks. It&#x27;s general guidance for freshwater, not saltwater, and doesn&#x27;t read test strips by camera. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Mizukae.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Enter your test results and see them in color</h2>
+            <p>You dip the strip, wait a minute and hold it against the color chart. Is that 20 or 40? And if it&#x27;s 40, now what? The goldfish just swims by and offers no advice.</p>
+            <p>Mizukae helps from there. Tap the number that matches your strip for ammonia, nitrite, nitrate, pH or temperature, skipping anything you didn&#x27;t test. Each one lands on a green, yellow or red band: safe, watch, or act now. Fish waste and leftover food give off ammonia, which turns into nitrite and then nitrate. The first two harm fish even in small amounts, while nitrate builds up slowly.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c8/ae/e3/c8aee335-ac62-db41-2246-71ea4689d615/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Mizukae</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849492901" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/aquarium-water-change-app/1.webp" width="440" height="956" alt="Choosing the matching values" loading="lazy"></div>
+            <p>Safe ranges depend on whether you keep tropical fish, goldfish and medaka, or shrimp. Choose that and your tank size first. Add as many tanks as you like, each with its own history.</p>
+            <h2>Use nitrate to work out the water change and conditioner</h2>
+            <p>When a change is needed, it shows a percentage and an amount, such as 50 percent, 30 liters, for a 60-liter tropical tank with a nitrate of 40. That brings it back to the safe line of 20. It never suggests more than 50 percent at once, so higher readings take several changes. If your tap water contains nitrate, the drop will be smaller.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/aquarium-water-change-app/0.webp" width="440" height="956" alt="How much water to change" loading="lazy"></div>
+            <p>It also works out the conditioner, the liquid that removes chlorine from tap water. It starts at a placeholder of 1 mL per 10 liters, so set the dose from your bottle in Settings first. Carrying the buckets, sadly, is still a job for humans.</p>
+            <h2>Log a change and know when to test again</h2>
+            <p>When a change is suggested, tap once after you&#x27;ve done it, and it tells you to test again in a day. If that test looks fine, it counts down to your next regular change, every 7 days unless you adjust it in Settings. There are no notifications, so open it now and then.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/aquarium-water-change-app/4.webp" width="440" height="956" alt="After a water change" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/aquarium-water-change-app/3.webp" width="440" height="956" alt="Graphs and history" loading="lazy"></div>
+            <p>Water changes are marked on the graph. Watching the line drop each time is a small thank-you for all that carrying.</p>
+            <h2>Not for saltwater, and always watch your fish</h2>
+            <p>The numbers are general guidance for freshwater tanks, not for saltwater or reef tanks. You&#x27;ll need your own test kit. It doesn&#x27;t read colors with the camera or measure the temperature by itself.</p>
+            <p>If your fish are gasping at the surface, lying still or acting strangely, trust that over a green result. Follow your test kit&#x27;s instructions, and ask a knowledgeable shop or a vet who treats fish if you&#x27;re worried.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I use it for a new tank?</dt><dd>Yes. Ammonia and nitrite tend to rise in a new tank, so test often.</dd>
+                <dt>At what nitrate level should I change the water?</dt><dd>This app&#x27;s guide is above 20 for tropical fish and goldfish, and above 10 for shrimp. Enter your reading to see how much to change.</dd>
+                <dt>Does it support gallons and Fahrenheit?</dt><dd>Yes. Change them in Settings.</dd>
+                <dt>Is my data uploaded?</dt><dd>No. It stays on your device, with no account.</dd>
+                <dt>Is Mizukae free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with the size of your tank. Next time, you&#x27;ll know how many buckets before you begin 🐠</p>
+            <div class="guide-notes">Features of Mizukae were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

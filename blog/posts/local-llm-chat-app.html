@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/local-llm-chat-app.json から作る。直すのは JSON のほう -->
+    <title>Ollama・ローカルLLM用のiPhoneアプリ「Jikka」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="自宅のOllamaやLM StudioのローカルLLMとiPhoneから話す、個人開発のアプリ「Jikka」。iPhoneの中でAIは動かず、サーバーかAPIキーが必要です。600円の買い切り、広告なし。">
+    <meta name="title-en" content="iOS App for Ollama and LM Studio: Jikka, Independent - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Jikka is an independent iPhone and iPad app for chatting with Ollama, LM Studio and other local LLM servers, or a cloud API key. No AI is included or runs on your iPhone. 600 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/local-llm-chat-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="Ollama・ローカルLLM用のiPhoneアプリ「Jikka」">
+    <meta property="og:description" content="自宅のOllamaやLM StudioのローカルLLMとiPhoneから話す、個人開発のアプリ「Jikka」。iPhoneの中でAIは動かず、サーバーかAPIキーが必要です。600円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/local-llm-chat-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/local-llm-chat-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/local-llm-chat-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Ollama・ローカルLLM用のiPhoneアプリ「Jikka」",
+      "description": "自宅のOllamaやLM StudioのローカルLLMとiPhoneから話す、個人開発のアプリ「Jikka」。iPhoneの中でAIは動かず、サーバーかAPIキーが必要です。600円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/local-llm-chat-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/local-llm-chat-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Jikka",
+          "url": "https://apps.apple.com/jp/app/id6846609235",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Jikka",
+      "operatingSystem": "iOS",
+      "applicationCategory": "ProductivityApplication",
+      "url": "https://apps.apple.com/jp/app/id6846609235",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "会話はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "質問は、自分で設定した送り先にだけ届きます。クラウドのAPIキーを使う時は、そのサービスに届きます。会話の記録は端末の中に残り、僕には届きません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "APIキーはどこに保存されますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "端末のキーチェーンに置きます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "iPhoneとiPadで会話は同期しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "しません。それぞれの端末に残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ollamaの公式アプリですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ちがいます。僕が個人で作っているアプリです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ローカルLLMのチャットアプリ「Jikka」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。600円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "JikkaはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Ollama・ローカルLLM用のiPhoneアプリ「Jikka」",
+          "item": "https://tsuzukit.com/blog/posts/local-llm-chat-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">Ollama・ローカルLLM用のiPhoneアプリ「Jikka」</span><span class="i18n-en">iOS App for Ollama and LM Studio: Jikka, Independent</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/local-llm-chat-app.webp" width="1200" height="800" alt="家を持つキャラクター" data-en-alt="The character holding a little house" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Jikkaは、パソコンで動かしているOllamaやLM StudioなどのローカルLLMと、iPhoneから話すチャットアプリです。iPhoneの中でAIは動かないので、サーバーか、クラウドのAIのAPIキーが必要です。クラウドの利用料は別にかかります。個人開発で、各社の公式アプリではありません。600円の買い切り、広告なし。iOS 26.1以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Jikkaの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>自宅のOllamaやLM Studioに、iPhoneから話しかける</h2>
+            <p>パソコンに自分のAIを入れました。だれにも見られず、月額もなし。そして話しかけるたびに、パソコンの前まで歩いています。</p>
+            <p>Jikkaは、その歩く分を減らすチャットアプリです。OllamaやLM Studio、llama.cppのほか、OpenAIのAPIと同じ形式でやりとりする「OpenAI互換」のサーバーにもつながります。ソファからでも布団からでも、うちのAIに聞けます。名前は「実家」から取りました。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ed/68/a5/ed68a53b-790a-fa25-ef5b-287e0b3c8bf6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Jikka</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6846609235" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>答えは、書かれたそばから出てきます。長くなりそうなら途中で止められますし、「もう一度」で別の答えも聞けます。前の答えとは入れかわるので、気に入っていたら先にコピーを。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/local-llm-chat-app/4.webp" width="440" height="956" alt="つなぐ相手を選ぶ最初の画面" loading="lazy"></div>
+            <h2>つながらない時は、どこで止まったかが分かる</h2>
+            <p>サーバーの種類を選び、パソコンのアドレスを入れます。「つなぐ確認」を押すと、アドレスに届くか、モデルの一覧が読めるか、答えが返ってくるかを順番に試して、止まった所と次に試すことを教えてくれます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/local-llm-chat-app/2.webp" width="440" height="956" alt="サーバーを足して確認する画面" loading="lazy"></div>
+            <p>Ollamaは、初めの設定だと同じパソコンの中からしか話せません。iPhoneからつなぐ時は、パソコン側で環境変数OLLAMA_HOSTを0.0.0.0にして、Ollamaを起動し直します。LM Studioは「ローカルネットワークで提供」をオンに。同じネットワークの機器から使えるようになるので、家のWi-Fiなど信頼できる所でどうぞ。iPhoneにローカルネットワークの許可を聞かれたら、許可してください。</p>
+            <h2>コードはコピーでき、会話は探せる</h2>
+            <p>コードは専用の枠に入り、ボタンひとつでコピーできます。モデルは会話ごとに選べます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/local-llm-chat-app/1.webp" width="440" height="956" alt="コードが枠に入った会話の画面" loading="lazy"></div>
+            <p>会話には名前を付けて、ピンで留めて、探せます。「あのコマンド何だっけ」と、昨日と同じことを聞かずにすみます。聞いても、AIは嫌な顔をしませんが。会話の削除は確認なしですぐ消えるので、そこだけ気をつけてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/local-llm-chat-app/3.webp" width="440" height="956" alt="会話の一覧の画面" loading="lazy"></div>
+            <p>ほかのアプリで選んだ文章を、共有から要約や翻訳に回すこともできます。ホーム画面のウィジェットと、ショートカットにも対応しています。送れるのは文字だけで、写真やファイルは渡せません。</p>
+            <h2>iPhoneの中でAIは動かない。サーバーかAPIキーが必要</h2>
+            <p>Jikkaは話すための窓口なので、入れただけでは答えは返ってきません。iPhoneの中でAIを動かすアプリでもありません。パソコンで動かしているサーバーか、OpenAIなどのAPIキーを用意してください。</p>
+            <p>APIキーを使う時は、そのサービスの利用料がかかります。僕への支払いとは別です。まだ用意がない人は、見本の答えで画面を試せます。あとで本物のサーバーを足したら、「サーバー」の画面で「使う」を押してください。押さないと、見本が答え続けます。</p>
+            <p>外から自宅のサーバーにつなぐには、VPNなどの用意が別に要ります。AIの答えはまちがうこともあるので、大事なことは確かめてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>会話はどこかへ送られますか？</dt><dd>質問は、自分で設定した送り先にだけ届きます。クラウドのAPIキーを使う時は、そのサービスに届きます。会話の記録は端末の中に残り、僕には届きません。</dd>
+                <dt>APIキーはどこに保存されますか？</dt><dd>端末のキーチェーンに置きます。</dd>
+                <dt>iPhoneとiPadで会話は同期しますか？</dt><dd>しません。それぞれの端末に残ります。</dd>
+                <dt>Ollamaの公式アプリですか？</dt><dd>ちがいます。僕が個人で作っているアプリです。</dd>
+                <dt>ローカルLLMのチャットアプリ「Jikka」は無料ですか？</dt><dd>有料です。600円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>JikkaはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは家のWi-Fiで、うちのAIに「ただいま」とひとこと。返事が来たら、つながっています🏠</p>
+            <div class="guide-notes">Jikkaの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Jikka (Jikka: Local LLM Chat on the English App Store) is an independent iOS app for Ollama, LM Studio, llama.cpp and other OpenAI-compatible servers. Chat from your phone with models running on your own computer, or use a cloud API key. No AI is included and none runs on your iPhone. Cloud services charge separately. 600 yen once, no ads, for iPhone and iPad on iOS 26.1 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Jikka.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Talk to Ollama or LM Studio from your iPhone</h2>
+            <p>You set up your own AI at home. It&#x27;s private, with no monthly fee. And every time you want to ask it something, you walk to the computer.</p>
+            <p>Jikka saves you the walk. It connects to Ollama, LM Studio, llama.cpp and other servers that use the same API format as OpenAI, so you can ask from the sofa. Jikka is Japanese for the home you grew up in.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ed/68/a5/ed68a53b-790a-fa25-ef5b-287e0b3c8bf6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Jikka</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6846609235" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Answers appear as they&#x27;re written. Stop one partway, or tap Try again. That replaces the last answer, so copy it first if you liked it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/local-llm-chat-app/4.webp" width="440" height="956" alt="Choosing what to connect" loading="lazy"></div>
+            <h2>When it won&#x27;t connect, see where it stopped</h2>
+            <p>Choose the type of server and enter your computer&#x27;s address. The connection test goes step by step: can it reach the address, can it read the list of models, does an answer come back. If it stops, it tells you where and what to try.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/local-llm-chat-app/2.webp" width="440" height="956" alt="Adding a server" loading="lazy"></div>
+            <p>By default, Ollama only answers the computer it runs on. To use it from an iPhone, set the environment variable OLLAMA_HOST to 0.0.0.0 on your computer and restart Ollama. In LM Studio, turn on Serve on Local Network. Other devices on the same network can then reach it, so do this only on a network you trust. Allow local network access when your iPhone asks.</p>
+            <h2>Copy code and find old chats</h2>
+            <p>Code sits in its own box with a copy button, and you can pick a model for each chat.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/local-llm-chat-app/1.webp" width="440" height="956" alt="Code in a chat" loading="lazy"></div>
+            <p>Name chats, pin them and search them, so you don&#x27;t have to ask yesterday&#x27;s question again. Not that your AI would mind. Deleting a chat happens at once and can&#x27;t be undone.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/local-llm-chat-app/3.webp" width="440" height="956" alt="The list of chats" loading="lazy"></div>
+            <p>Select text in another app and share it to Jikka to explain, summarize or translate. There are Home Screen widgets and Shortcuts too. It&#x27;s text only, with no photos or files.</p>
+            <h2>No AI runs on your iPhone; bring a server or an API key</h2>
+            <p>Jikka is the window, not the AI. It doesn&#x27;t run a model on your iPhone either. You need a server running on a computer, or an API key from a service such as OpenAI.</p>
+            <p>With an API key, that service charges you for use, separately from the price of this app. If you don&#x27;t have either yet, you can try the screens with sample answers. When you add a real server later, tap Use on the Servers screen, or the sample keeps answering.</p>
+            <p>To reach home from outside, you&#x27;ll need something like a VPN. AI answers can be wrong, so check anything important.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Where do my chats go?</dt><dd>Only to the address you set. If you use a cloud API key, that means the cloud service. Chats are stored on your device and never reach me.</dd>
+                <dt>Where is my API key kept?</dt><dd>In your device&#x27;s Keychain.</dd>
+                <dt>Do chats sync between iPhone and iPad?</dt><dd>No. Each device keeps its own.</dd>
+                <dt>Is this an official Ollama app?</dt><dd>No. It&#x27;s an independent app.</dd>
+                <dt>Is Jikka free?</dt><dd>No. It&#x27;s a one-time purchase of 600 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>On your home Wi-Fi, just say hello. If it answers, you&#x27;re connected 🏠</p>
+            <div class="guide-notes">Features of Jikka were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

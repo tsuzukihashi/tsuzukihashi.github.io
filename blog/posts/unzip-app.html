@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/unzip-app.json から作る。直すのは JSON のほう -->
+    <title>圧縮・解凍アプリ「ほどきばこ」iPhoneでZIPや7zを開く - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="圧縮・解凍アプリ「ほどきばこ」は、iPhoneでZIPや7zの中身を見て、いる物だけ解凍できます。文字化けしたファイル名も、多くは直せます。RARとAES暗号のZIPは開けません。400円の買い切り、広告なしです。">
+    <meta name="title-en" content="Hodokibako: An iPhone Unzip App for ZIP and 7z Files - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Hodokibako is an unzip app for iPhone. Look inside a ZIP or 7z and extract only what you need, or make a ZIP. It can&#x27;t open RAR or AES-encrypted ZIPs. 400 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/unzip-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="圧縮・解凍アプリ「ほどきばこ」iPhoneでZIPや7zを開く">
+    <meta property="og:description" content="圧縮・解凍アプリ「ほどきばこ」は、iPhoneでZIPや7zの中身を見て、いる物だけ解凍できます。文字化けしたファイル名も、多くは直せます。RARとAES暗号のZIPは開けません。400円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/unzip-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/unzip-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/unzip-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "圧縮・解凍アプリ「ほどきばこ」iPhoneでZIPや7zを開く",
+      "description": "圧縮・解凍アプリ「ほどきばこ」は、iPhoneでZIPや7zの中身を見て、いる物だけ解凍できます。文字化けしたファイル名も、多くは直せます。RARとAES暗号のZIPは開けません。400円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/unzip-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/unzip-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ほどきばこ",
+          "url": "https://apps.apple.com/jp/app/id6843030568",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ほどきばこ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6843030568",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "圧縮・解凍アプリ「ほどきばこ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリは400円の買い切りです。広告も登録もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "iPhoneで7zファイルを開けますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "開けます。ただし、パスワードつきの7zは開けません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "パスワードつきのZIPは開けますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ZIPの標準の暗号なら、パスワードを入れて開けます。AES暗号という別の方式だと開けないので、その時は送り主に「AESではないZIPで」と頼んでください。忘れたパスワードを調べる機能はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "解凍したファイルはどこにありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリの一覧と、ファイルAppの「ほどきばこ」フォルダに入ります。同じ名前のファイルがあっても上書きせず、番号を付けます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ファイルはどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。解凍も圧縮も端末の中で行い、通信しません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ほどきばこはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "圧縮・解凍アプリ「ほどきばこ」iPhoneでZIPや7zを開く",
+          "item": "https://tsuzukit.com/blog/posts/unzip-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">圧縮・解凍アプリ「ほどきばこ」iPhoneでZIPや7zを開く</span><span class="i18n-en">Hodokibako: An iPhone Unzip App for ZIP and 7z Files</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/unzip-app.webp" width="1200" height="800" alt="開いた箱の横に立つキャラクター" data-en-alt="The character beside an open box" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ほどきばこは、iPhoneとiPadで圧縮ファイルを解凍し、ZIPも作れるアプリです。ZIP、7z、TAR、GZipなどに対応し、解凍前に中の画像や文章を見られます。Windowsで作られたZIPの文字化けも、多くは直せます。RAR、AES暗号のZIP、パスワードつきの7zは開けません。400円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ほどきばこの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>欲しいのは1枚なのに、全部出てくる</h2>
+            <p>取引先からZIPが届きます。見たいのは地図1枚。iPhoneのファイルAppで押すと、フォルダがぽんとできて、写真80枚と「最新」と「最新_本当」と「最新_本当2」が並びます。地図はどこでしょう。</p>
+            <p>ふつうのZIPなら、iPhoneだけでも開けます。ほどきばこが役に立つのは、中を見てから選びたい時、7zが届いた時、ファイル名が文字化けした時です。</p>
+            <h2>共有から開いて、解凍する前に中を見る</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/86/c3/be/86c3be3d-927e-5019-d390-11fbc338e484/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ほどきばこ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843030568" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>メールやファイルAppで、届いたZIPや7zを長押しして、［共有］からほどきばこを選びます。取りこんだファイルは、一覧に並びます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/unzip-app/0.webp" width="440" height="956" alt="ZIPや7zが並んだ、ほどきばこの一覧" loading="lazy"></div>
+            <p>開くと、まだ解凍していないのに中のフォルダをたどれます。名前で探す、大きい順に並べる、画像をめくって見る、文章を読む。必要な物に印を付ければ、それだけを解凍できます。80枚の写真には、箱の中で待っていてもらいましょう。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/unzip-app/1.webp" width="440" height="956" alt="解凍する前に、ZIPの中のフォルダとファイルを見ている画面" loading="lazy"></div>
+            <p>Windowsで作られたZIPのファイル名が、呪文のようになっていることがあります。画面の上で［Shift_JIS（Windows）］に切りかえると、元の日本語に戻ることが多いです。呪文がするっと「見積書」に戻ると、ちょっとした謎解きの気分です。</p>
+            <p>ZIPを作る側にもなれます。アプリに取りこんだファイルや、解凍したフォルダを選んで名前を付け、必要ならパスワードも付けられます。古いWindowsを使っている相手に送るなら、ファイル名をShift_JISにしておくと文字化けしにくくなります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/unzip-app/3.webp" width="440" height="956" alt="ファイルを選び、名前とパスワードを付けてZIPを作る画面" loading="lazy"></div>
+            <h2>RARは開けません。パスワードは強い暗号ではない</h2>
+            <p>RARには対応していません。AES暗号のZIPと、パスワードつきの7zも開けません。その3つが届いたら、ふつうのZIPで送り直してもらうのが早いです。</p>
+            <p>ZIPを作る時のパスワードは、標準の方式です。MacやWindowsでも開けるかわりに、強い暗号ではありません。人に見られて困る書類は、会社などで決まっている安全な送り方で渡してください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>圧縮・解凍アプリ「ほどきばこ」は無料ですか？</dt><dd>アプリは400円の買い切りです。広告も登録もありません。</dd>
+                <dt>iPhoneで7zファイルを開けますか？</dt><dd>開けます。ただし、パスワードつきの7zは開けません。</dd>
+                <dt>パスワードつきのZIPは開けますか？</dt><dd>ZIPの標準の暗号なら、パスワードを入れて開けます。AES暗号という別の方式だと開けないので、その時は送り主に「AESではないZIPで」と頼んでください。忘れたパスワードを調べる機能はありません。</dd>
+                <dt>解凍したファイルはどこにありますか？</dt><dd>アプリの一覧と、ファイルAppの「ほどきばこ」フォルダに入ります。同じ名前のファイルがあっても上書きせず、番号を付けます。</dd>
+                <dt>ファイルはどこかに送られますか？</dt><dd>送りません。解凍も圧縮も端末の中で行い、通信しません。</dd>
+                <dt>ほどきばこはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>アプリには、見本の書庫で練習できる画面もあります。本番のZIPが届く前に、一度ほどいてみてください📦</p>
+            <div class="guide-notes">ほどきばこの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Hodokibako opens archives and makes ZIPs on iPhone and iPad. It handles ZIP, 7z, TAR, GZip and more, and shows images and text before you extract. It can often fix garbled Japanese file names. RAR, AES-encrypted ZIPs and password-protected 7z files can&#x27;t be opened. 400 yen once, no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hodokibako.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>You wanted one file and got all of them</h2>
+            <p>A client sends you a ZIP. You need one map. Tap it in the Files app and out comes a folder with 80 photos, &quot;final&quot;, &quot;final_really&quot; and &quot;final_really2&quot;. Now, where&#x27;s that map?</p>
+            <p>iPhone can open an ordinary ZIP by itself. Hodokibako helps when you want to look before you extract, when someone sends a 7z, or when Japanese file names from a Windows PC come out as nonsense.</p>
+            <h2>Open it from Share and look inside first</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/86/c3/be/86c3be3d-927e-5019-d390-11fbc338e484/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hodokibako</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843030568" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Touch and hold a ZIP or 7z in Mail or Files and choose Hodokibako from Share (on an English iPhone it&#x27;s labeled Unzip). The ones you import line up in a list.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/unzip-app/0.webp" width="440" height="956" alt="The list of imported ZIP and 7z files" loading="lazy"></div>
+            <p>Open one and you can move through its folders without extracting anything. Search by name, sort by size, flip through images, read text files. Select what you need and extract only that. The 80 photos can stay in the box.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/unzip-app/1.webp" width="440" height="956" alt="Looking at folders and files inside a ZIP before extracting" loading="lazy"></div>
+            <p>File names in a Japanese ZIP made on Windows sometimes turn into gibberish. Switch to Shift_JIS (Windows) at the top of the screen and they usually come back as readable Japanese. It&#x27;s a bit like solving a tiny mystery.</p>
+            <p>You can also make a ZIP. Pick files you&#x27;ve imported or folders you&#x27;ve extracted, name it and add a password if you like. For someone on an older Japanese Windows PC, Shift_JIS file names are less likely to break.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/unzip-app/3.webp" width="440" height="956" alt="Making a ZIP with a name and an optional password" loading="lazy"></div>
+            <h2>No RAR, and the ZIP password isn&#x27;t strong</h2>
+            <p>It doesn&#x27;t open RAR. ZIPs with AES encryption and password-protected 7z files won&#x27;t open either. If one of those arrives, the quickest fix is to ask for a plain ZIP.</p>
+            <p>The password you set on a ZIP uses the standard method. It opens on Mac and Windows, but it isn&#x27;t strong encryption, so send anything secret by a safer route, such as the one your workplace uses.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Hodokibako free?</dt><dd>No. It&#x27;s a one-time purchase of 400 yen in Japan, and your App Store shows the local price. No ads or sign-up.</dd>
+                <dt>Can I open a 7z file on iPhone?</dt><dd>Yes, unless the 7z has a password.</dd>
+                <dt>Can it open a password-protected ZIP?</dt><dd>Yes, if it uses standard ZIP encryption and you know the password. ZIPs with AES encryption won&#x27;t open, so ask the sender for one without AES. It can&#x27;t recover a forgotten password.</dd>
+                <dt>Where do extracted files go?</dt><dd>In the app&#x27;s list, and in the app&#x27;s folder in the Files app, shown as Unzip in English. If a name is already taken, a number is added and nothing is overwritten.</dd>
+                <dt>Are my files uploaded?</dt><dd>No. Everything happens on your device, with no network use.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>There&#x27;s a sample archive to practice on. Untie that one before the real ZIP arrives 📦</p>
+            <div class="guide-notes">Features of Hodokibako were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

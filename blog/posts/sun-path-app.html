@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/sun-path-app.json から作る。直すのは JSON のほう -->
+    <title>日当たりを確認するアプリ「ひどおり」太陽の軌道をARで - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="日当たりを確認するアプリ「ひどおり」は、カメラの映像に太陽の軌道を重ね、窓の向きから直接日が当たる時間の目安も出します。となりの建物や天気は計算に入りません。600円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Sun Path App for iPhone: Hidoori, with a Camera View - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Hidoori is a sun path app for iPhone and iPad. See the sun&#x27;s path by season over your camera view and estimate a window&#x27;s hours of direct sun. Buildings and weather aren&#x27;t included. 600 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/sun-path-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="日当たりを確認するアプリ「ひどおり」太陽の軌道をARで">
+    <meta property="og:description" content="日当たりを確認するアプリ「ひどおり」は、カメラの映像に太陽の軌道を重ね、窓の向きから直接日が当たる時間の目安も出します。となりの建物や天気は計算に入りません。600円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/sun-path-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/sun-path-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/sun-path-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "日当たりを確認するアプリ「ひどおり」太陽の軌道をARで",
+      "description": "日当たりを確認するアプリ「ひどおり」は、カメラの映像に太陽の軌道を重ね、窓の向きから直接日が当たる時間の目安も出します。となりの建物や天気は計算に入りません。600円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/sun-path-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/sun-path-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ひどおり",
+          "url": "https://apps.apple.com/jp/app/id6843095840",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ひどおり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6843095840",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "曇りの日や夜でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。太陽の位置は計算で出すので、見えていなくても道が出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "行ったことのない場所の日当たりも見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "国内の8都市か、緯度経度で見られます。緯度経度の時刻は、直前に選んでいた場所の時間帯で出るので、時差のある国では合いません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "庭や畑の日当たりにも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "植える場所に立って、カメラで通り道を見てください。木や塀にかかる時間の見当がつきます。日付を動かせば、育てる季節の道も見られます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電波のない所でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "太陽と月の計算は端末の中でするので使えます。地図だけは通信が要ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "日当たりを確認するアプリ「ひどおり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。600円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ひどおりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "日当たりを確認するアプリ「ひどおり」太陽の軌道をARで",
+          "item": "https://tsuzukit.com/blog/posts/sun-path-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">日当たりを確認するアプリ「ひどおり」太陽の軌道をARで</span><span class="i18n-en">Sun Path App for iPhone: Hidoori, with a Camera View</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/sun-path-app.webp" width="1200" height="800" alt="太陽の形のクッションを持つキャラクター" data-en-alt="The character holding a sun cushion" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ひどおりは、カメラの映像に太陽と月の通り道を重ねて見るアプリです。日付を動かすと、別の季節の太陽がどこを通るかも分かります。窓の向きから、直接日が当たる時間の目安も出ます。建物、地形、天気は計算に入らないので、さえぎられる角度は自分で入れます。600円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ひどおりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>カメラを空に向けて、太陽の軌道を重ねて見る</h2>
+            <p>内見に行くのは、だいたい晴れた昼です。部屋は明るく、担当の人もにこにこしている。冬の夕方にこの部屋がどうなるかは、だれも言いません。</p>
+            <p>ひどおりは、カメラを空に向けると、今日の太陽の通り道を映像に重ねます。1時間ごとに印がつきます。夏至と冬至の道もいっしょに出るので、冬の太陽がとなりの屋根のどのあたりを通るのか、その場で見られます。はじめは東京になっているので、先に場所の画面で［いまいる場所を使う］を選んでください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sun-path-app/1.webp" width="440" height="956" alt="夏至と冬至の道を見くらべる空の図" loading="lazy"></div>
+            <p>太陽は、短い時間でも直接見ないでください。道は画面に出ているので、画面だけを見て使えます。</p>
+            <h2>窓の向きから日当たりの時間を出す。建物は自分で入れる</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a0/3f/fd/a03ffdfd-a096-02e7-abb5-7e80a8b5231c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ひどおり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843095840" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>［日当たり］では、窓の向きと、建物や木で空がさえぎられる高さを入れます。メートルではなく、見上げる角度です。すると、夏至、春分と秋分、冬至に、直接日が当たる時間の目安が出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sun-path-app/2.webp" width="440" height="956" alt="窓の向きと、季節ごとの日当たりの時間" loading="lazy"></div>
+            <p>となりの建物を自動で見つけることはできません。天気や雲も入っていません。部屋を決める時は、別の時間にもう一度行って、自分の目でも見てください。</p>
+            <h2>ゴールデンアワーと月の出も、撮影の下見に</h2>
+            <p>日の出と日の入り、空が金色になるゴールデンアワー、青く沈むブルーアワーの時刻も出ます。月の出と入り、満ち欠けも分かります。地図では、日の出、日の入り、いまの太陽の方角を線で見られます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sun-path-app/3.webp" width="440" height="956" alt="撮影に向く時間と、月の出入りの一覧" loading="lazy"></div>
+            <p>日付と場所を変えられるので、来月行く国内の旅行先の夕日も、家で調べられます。早起きが要るかどうかも先に分かります。だいたい、要ります。</p>
+            <h2>コンパスのずれは「太陽に合わせる」で直す</h2>
+            <p>iPhoneのコンパスは、近くの金属や磁石でずれます。道が本物の太陽と合わない時は、時刻を［いま］に戻して［太陽に合わせる］を押します。出てきた印を、画面だけを見ながら太陽に向けて［合わせる］を押すと、ずれが小さくなります。磁石つきのケースは、外してから試すのがおすすめです。</p>
+            <p>日の出と日の入りの時刻は、数分ずれることがあります。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>曇りの日や夜でも使えますか？</dt><dd>使えます。太陽の位置は計算で出すので、見えていなくても道が出ます。</dd>
+                <dt>行ったことのない場所の日当たりも見られますか？</dt><dd>国内の8都市か、緯度経度で見られます。緯度経度の時刻は、直前に選んでいた場所の時間帯で出るので、時差のある国では合いません。</dd>
+                <dt>庭や畑の日当たりにも使えますか？</dt><dd>植える場所に立って、カメラで通り道を見てください。木や塀にかかる時間の見当がつきます。日付を動かせば、育てる季節の道も見られます。</dd>
+                <dt>電波のない所でも使えますか？</dt><dd>太陽と月の計算は端末の中でするので使えます。地図だけは通信が要ります。</dd>
+                <dt>日当たりを確認するアプリ「ひどおり」は無料ですか？</dt><dd>有料です。600円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ひどおりはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは、いまの部屋の窓から。冬の日がどこまで入るか、知っているようで意外と知らないものです☀️</p>
+            <div class="guide-notes">ひどおりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Hidoori draws the paths of the sun and moon over your camera view. Move the date to see where the sun goes in another season, or enter a window&#x27;s direction to estimate hours of direct sun. It doesn&#x27;t know about buildings, hills or weather, so you enter the angle that&#x27;s blocked. It&#x27;s a one-time 600 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hidoori.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>See the sun&#x27;s path over your camera view</h2>
+            <p>You usually view a home on a bright afternoon. The room glows and the agent smiles. Nobody mentions what it&#x27;s like on a winter evening.</p>
+            <p>Point your camera at the sky and Hidoori draws today&#x27;s sun path over the view, marked every hour. The midsummer and midwinter paths are there too, so you can see where the winter sun runs against the roof next door. It starts set to Tokyo, so choose your current location on the place screen first.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sun-path-app/1.webp" width="440" height="956" alt="Sky chart with midsummer and midwinter paths" loading="lazy"></div>
+            <p>Don&#x27;t look directly at the sun, even briefly. The path is on the screen, and that&#x27;s all you need to watch.</p>
+            <h2>Estimate a window&#x27;s direct sun; you enter what blocks it</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a0/3f/fd/a03ffdfd-a096-02e7-abb5-7e80a8b5231c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hidoori</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843095840" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>On the sunlight screen, enter which way the window faces and how high buildings or trees block the sky, as an angle in degrees. It estimates the hours of direct sun at midsummer, the equinoxes and midwinter.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sun-path-app/2.webp" width="440" height="956" alt="Window direction and hours of sun by season" loading="lazy"></div>
+            <p>It can&#x27;t detect the building next door, and clouds aren&#x27;t included. Before you decide on a place, visit again at another time and see for yourself.</p>
+            <h2>Golden hour and moonrise for photo scouting</h2>
+            <p>It lists sunrise, sunset, golden hour and blue hour, along with moonrise, moonset and the moon&#x27;s phase. The map draws lines toward sunrise, sunset and the sun right now.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sun-path-app/3.webp" width="440" height="956" alt="Good times for photos and moonrise" loading="lazy"></div>
+            <p>Change the date and place to check next month&#x27;s sunset somewhere else in Japan from home. You&#x27;ll also learn whether you need to get up early. You usually do.</p>
+            <h2>If the compass is off, line it up with the sun</h2>
+            <p>A phone&#x27;s compass drifts near metal and magnets. If the path doesn&#x27;t match the real sun, set the time back to now and tap the button to align with the sun. A marker appears. Watching only the screen, aim it at the sun and confirm. Take off a magnetic case first.</p>
+            <p>Sunrise and sunset can be off by a few minutes.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it work at night or on cloudy days?</dt><dd>Yes. The position is calculated, so the path appears even when you can&#x27;t see the sun.</dd>
+                <dt>Can I check a place I&#x27;m not at?</dt><dd>Choose one of eight Japanese cities or enter coordinates. Times for coordinates use the time zone of the place you had selected before, so they&#x27;ll be off in another time zone.</dd>
+                <dt>Can I use it as a sun path app for gardening?</dt><dd>Stand where you&#x27;ll plant and look at the path. You can see roughly when a tree or fence gets in the way. Move the date to check your growing season.</dd>
+                <dt>Does it work offline?</dt><dd>Yes, the sun and moon are calculated on your device. Only the map needs a connection.</dd>
+                <dt>Is Hidoori free?</dt><dd>No. It&#x27;s a one-time purchase of 600 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Try it from your own window first. You may not know your winter sun as well as you think ☀️</p>
+            <div class="guide-notes">Features of Hidoori were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

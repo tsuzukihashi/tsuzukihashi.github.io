@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/digital-signage-app.json から作る。直すのは JSON のほう -->
+    <title>iPadがデジタルサイネージになるアプリ「めぐらせ」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="iPadをデジタルサイネージにするアプリ「めぐらせ」は、写真と動画を全画面でくり返し、お知らせの文字も流せます。離れた所からの差しかえや、アプリの自動起動はできません。500円の買い切りで月額なし、広告なし。iPhoneでも使えます。">
+    <meta name="title-en" content="Digital Signage App for iPad: Megurase, Works Offline - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Megurase is a digital signage app for iPad and iPhone. Loop photos and videos full screen with scrolling text and opening hours. No remote updates or automatic launch. 500 yen once, no ads or monthly fee.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/digital-signage-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="iPadがデジタルサイネージになるアプリ「めぐらせ」">
+    <meta property="og:description" content="iPadをデジタルサイネージにするアプリ「めぐらせ」は、写真と動画を全画面でくり返し、お知らせの文字も流せます。離れた所からの差しかえや、アプリの自動起動はできません。500円の買い切りで月額なし、広告なし。iPhoneでも使えます。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/digital-signage-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/digital-signage-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/digital-signage-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "iPadがデジタルサイネージになるアプリ「めぐらせ」",
+      "description": "iPadをデジタルサイネージにするアプリ「めぐらせ」は、写真と動画を全画面でくり返し、お知らせの文字も流せます。離れた所からの差しかえや、アプリの自動起動はできません。500円の買い切りで月額なし、広告なし。iPhoneでも使えます。",
+      "image": "https://tsuzukit.com/assets/images/posts/digital-signage-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/digital-signage-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "めぐらせ",
+          "url": "https://apps.apple.com/jp/app/id6843106766",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "めぐらせ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://apps.apple.com/jp/app/id6843106766",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "テレビに映せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AirPlayかケーブルで、iPadの画面をテレビに映せば使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "縦置きでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "縦でも横でも使えます。写真は画面いっぱいに広がるので、向きが合わないと端が切れます。メニューは、置く向きに合わせた写真を選んでください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "動画の音も出せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "出せます。いらない時は切れます。鳴らない時は、消音モードを確かめてください。お店で流す曲や動画の権利は、使う前に確かめてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "古いiPadでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "iPadOS 26.0以降が入っていれば使えます。「設定」の「一般」にある「情報」でバージョンを見て、26より小さい時は、上げられる機種か確かめてから買ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "デジタルサイネージのアプリ「めぐらせ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "めぐらせはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "iPadがデジタルサイネージになるアプリ「めぐらせ」",
+          "item": "https://tsuzukit.com/blog/posts/digital-signage-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">iPadがデジタルサイネージになるアプリ「めぐらせ」</span><span class="i18n-en">Digital Signage App for iPad: Megurase, Works Offline</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/digital-signage-app.webp" width="1200" height="800" alt="タブレットを持つキャラクター" data-en-alt="The character holding a tablet" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>めぐらせは、写真と動画を全画面でくり返し流す、デジタルサイネージ（電子看板）のアプリです。お店のiPadにメニューを出しっぱなしにできます。流す曜日と時間を決められ、画面は流しているあいだ消えません。インターネット越しの差しかえや、決めた時刻にアプリを起動することはできません。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。めぐらせの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>お店のiPadで、写真と動画を流しっぱなしにする</h2>
+            <p>写真アプリのスライドショーで済ませていたら、お客さんが画面を触った。次に見た時、レジの横には社員旅行の写真が出ていました。</p>
+            <p>めぐらせは、選んだ写真と動画だけを、並べた順かばらばらに、ずっとくり返します。画面は消えません。触っても止まりません。終わる時は、左上の角を3秒押して指を離します。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/digital-signage-app/2.webp" width="440" height="956" alt="流す写真を並べた画面" loading="lazy"></div>
+            <p>ただ、ホーム画面に戻る操作までは防げません。お客さんの手が届く所では、iPadを1つのアプリに固定する「アクセスガイド」もいっしょに使ってください。設定のしかたは、アプリの中に案内があります。</p>
+            <h2>お知らせの文字を流す。写真の秒数も1枚ずつ</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5d/b7/cb/5db7cb90-e57b-bdd6-7e9a-57cdcb5c420f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">めぐらせ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843106766" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>画面の下に「本日のおすすめ」のような文字を流せます。流さずに固定もできて、大きさと速さも選べます。写真1枚の秒数は、まとめても、1枚ずつでも決められます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/digital-signage-app/1.webp" width="440" height="956" alt="写真の下にお知らせを流した画面" loading="lazy"></div>
+            <p>メニューの写真は、読み終わる前に切りかわると、お客さんがiPadの前で次の一周を待つことになります。文字の多い写真は長めにどうぞ。</p>
+            <h2>営業時間だけ流す。アプリは開いたままにしておく</h2>
+            <p>曜日と、始まりと終わりの時刻を決めておくと、時間外は画面を暗くして待ちます。夜をまたぐお店でも使えます。同じ絵を長く出した時の焼きつきを防ぐため、文字や時計は少しずつ動きます。23時から朝5時は、営業中でも画面が暗めになります。明るいままにするなら［焼きつきを防ぐ］を切ってください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/digital-signage-app/3.webp" width="440" height="956" alt="秒数、文字、営業時間を決める画面" loading="lazy"></div>
+            <p>閉店後も、流す画面を開いたまま、電源につないでおいてください。次の営業時間になると、また流れはじめます。アプリを閉じてしまうと、時刻になっても始まりません。</p>
+            <h2>離れた所からの差しかえはできない。通信もしない</h2>
+            <p>本部から何店舗もの画面をまとめて変えるような機能はありません。写真を差しかえる時は、そのiPadで直接選び直します。そのかわり通信をしないので、Wi-Fiのない場所や催しの会場でも流せます。月額料金もありません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>テレビに映せますか？</dt><dd>AirPlayかケーブルで、iPadの画面をテレビに映せば使えます。</dd>
+                <dt>縦置きでも使えますか？</dt><dd>縦でも横でも使えます。写真は画面いっぱいに広がるので、向きが合わないと端が切れます。メニューは、置く向きに合わせた写真を選んでください。</dd>
+                <dt>動画の音も出せますか？</dt><dd>出せます。いらない時は切れます。鳴らない時は、消音モードを確かめてください。お店で流す曲や動画の権利は、使う前に確かめてください。</dd>
+                <dt>古いiPadでも使えますか？</dt><dd>iPadOS 26.0以降が入っていれば使えます。「設定」の「一般」にある「情報」でバージョンを見て、26より小さい時は、上げられる機種か確かめてから買ってください。</dd>
+                <dt>デジタルサイネージのアプリ「めぐらせ」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>めぐらせはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは写真3枚で一周。社員旅行の写真が入っていないかだけ、開店前に見ておきましょう🖼️</p>
+            <div class="guide-notes">めぐらせの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Megurase is a digital signage app that loops photos and videos full screen, so the iPad in your shop can show a menu or notices all day. Set the days and hours, and the screen stays on while it plays. You can&#x27;t update it over the internet, and it can&#x27;t launch itself at a set time. It&#x27;s a one-time 500 yen purchase with no ads or monthly fee, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Megurase.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Loop photos and videos on your shop&#x27;s iPad</h2>
+            <p>You were using the Photos slideshow, and then a customer touched the screen. When you looked again, the staff trip was on display by the register.</p>
+            <p>Megurase plays only what you chose, in order or shuffled, over and over. The screen stays on. Touching it doesn&#x27;t stop the show. To end it, hold the top left corner for three seconds and let go.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/digital-signage-app/2.webp" width="440" height="956" alt="Photos lined up to play" loading="lazy"></div>
+            <p>It can&#x27;t block the swipe back to the Home Screen, though. If customers can reach the iPad, also turn on Guided Access, the feature that locks it to one app. Megurase shows you how.</p>
+            <h2>Add scrolling text and set seconds per photo</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5d/b7/cb/5db7cb90-e57b-bdd6-7e9a-57cdcb5c420f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Megurase</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843106766" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Run a line of text such as today&#x27;s special along the bottom, or keep it still. Choose its size and speed. Set the seconds per photo for all of them or one by one.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/digital-signage-app/1.webp" width="440" height="956" alt="A photo with a scrolling notice" loading="lazy"></div>
+            <p>If a menu changes too soon, customers end up waiting for it to come round again. Give photos with text a little longer.</p>
+            <h2>Play only during opening hours, with the app left open</h2>
+            <p>Set the days and times, and it waits with a dark screen outside them. Hours past midnight work too. Text and the clock drift slowly to help prevent burn-in. From 11 pm to 5 am the screen also dims, even while you&#x27;re open; turn off burn-in prevention to keep it bright.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/digital-signage-app/3.webp" width="440" height="956" alt="Settings for timing, text and hours" loading="lazy"></div>
+            <p>After closing, leave the playing screen open and the iPad plugged in, and it starts again at the next opening time. If you close the app, it can&#x27;t launch itself.</p>
+            <h2>No remote updates and no network needed</h2>
+            <p>You can&#x27;t change screens in several shops from one place. To swap a photo, do it on that iPad. In return it needs no Wi-Fi, so it works at an event or a market stall, with no monthly fee.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I show it on a TV?</dt><dd>Yes, mirror the screen with AirPlay or a cable.</dd>
+                <dt>Does it work in portrait?</dt><dd>Yes, either way. Photos fill the screen, so the edges are cropped if the shape doesn&#x27;t match. Use a menu photo made for that orientation.</dd>
+                <dt>Can videos play with sound?</dt><dd>Yes, or turn it off. If it&#x27;s silent, check silent mode. Also check that you have the rights to play the music or video in public.</dd>
+                <dt>Will it run on an old iPad?</dt><dd>It needs iPadOS 26.0 or later. Look in Settings, General, About. If yours is lower, make sure it can be updated before you buy.</dd>
+                <dt>Is Megurase free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with three photos and let them loop. Just check the staff trip isn&#x27;t one of them 🖼️</p>
+            <div class="guide-notes">Features of Megurase were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

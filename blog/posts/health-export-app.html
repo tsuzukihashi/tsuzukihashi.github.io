@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/health-export-app.json から作る。直すのは JSON のほう -->
+    <title>iPhoneのヘルスケアをCSVに書き出すアプリ「とりだし」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ヘルスケアのデータをCSVやJSONに書き出すアプリ「とりだし」。歩数、体重、心拍、睡眠を、項目と期間を選んで表にします。グラフや健康の判断、書きこみはできません。480円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Apple Health Export to CSV: Toridashi, by Item and Date - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Toridashi exports Apple Health data to CSV or JSON. Pick steps, weight, heart rate or sleep and a date range, and get a clean table. It only reads, with no charts or medical advice. 480 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/health-export-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="iPhoneのヘルスケアをCSVに書き出すアプリ「とりだし」">
+    <meta property="og:description" content="ヘルスケアのデータをCSVやJSONに書き出すアプリ「とりだし」。歩数、体重、心拍、睡眠を、項目と期間を選んで表にします。グラフや健康の判断、書きこみはできません。480円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/health-export-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/health-export-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/health-export-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "iPhoneのヘルスケアをCSVに書き出すアプリ「とりだし」",
+      "description": "ヘルスケアのデータをCSVやJSONに書き出すアプリ「とりだし」。歩数、体重、心拍、睡眠を、項目と期間を選んで表にします。グラフや健康の判断、書きこみはできません。480円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/health-export-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/health-export-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "とりだし",
+          "url": "https://apps.apple.com/jp/app/id6835221214",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "とりだし",
+      "operatingSystem": "iOS",
+      "applicationCategory": "HealthApplication",
+      "url": "https://apps.apple.com/jp/app/id6835221214",
+      "offers": {
+        "@type": "Offer",
+        "price": "480",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ヘルスケアの標準の書き出しと何がちがいますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "標準の書き出しは、全部の記録が1つのXMLになります。とりだしは、選んだ項目と期間だけをCSVかJSONにします。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apple Watchの記録も出せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ヘルスケアに入っている記録なら出せます。日ごとの歩数は、iPhoneとの重なりを除いて数えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "書き出したCSVはどこに保存されますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "共有の画面で、自分で送り先を選びます。アプリの中には残らず、書き出しの画面を閉じると一時ファイルは消えるので、先に保存か送信を済ませてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Excelで文字化けしませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "文字化けしにくいように、Excelが文字の種類を見分けるための印を付けて書き出します。小数点にコンマを使う地域向けに、区切りを「;」にもできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ヘルスケアのデータをCSVにするアプリ「とりだし」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。480円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "とりだしはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "iPhoneのヘルスケアをCSVに書き出すアプリ「とりだし」",
+          "item": "https://tsuzukit.com/blog/posts/health-export-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">iPhoneのヘルスケアをCSVに書き出すアプリ「とりだし」</span><span class="i18n-en">Apple Health Export to CSV: Toridashi, by Item and Date</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/health-export-app.webp" width="1200" height="800" alt="ハートを持つキャラクター" data-en-alt="The character holding a heart" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>とりだしは、iPhoneのヘルスケアにたまった記録を、CSVかJSONのファイルにするアプリです。項目と期間を選び、1日1行の表や1件ずつの記録にできます。グラフは作れないので、表計算アプリで作ります。読むだけで、ヘルスケアへの書きこみや診断はしません。480円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。とりだしの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>ヘルスケアの歩数や体重を、項目と期間を選んでCSVに</h2>
+            <p>体重の変化をグラフにしたいだけだった。なのに、iPhoneから全部の記録を書き出すと、何年分もの心拍と歩数が入った巨大なファイルが出てきます。XMLという、そのままでは表として読みにくい形です。体重は、そのどこかにいます。</p>
+            <p>とりだしは、必要な物だけを抜き出します。歩数、距離、体重、体脂肪率、心拍、血圧、睡眠、ワークアウトなどから選び、期間を決めると、ExcelやNumbersなどの表計算アプリで開ける、CSVという表のファイルになります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/health-export-app/3.webp" width="440" height="956" alt="項目ごとに、30日の記録の数が見える画面" loading="lazy"></div>
+            <h2>1日1行の表なら、表計算アプリでグラフにしやすい</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d1/26/9d/d1269d8f-3b60-6117-b539-07da7ac5358c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">とりだし</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835221214" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>まとめ方は3つあります。迷ったら「1日1行の表」を選んでください。1行が1日で、体重や歩数が横に並ぶので、グラフにしやすい形です。ほかに、項目ごとに合計や平均を出す「日ごと」と、時刻と値を全部並べる「1件ずつ」があります。睡眠は目が覚めた日の分に数え、眠りの段階は「1件ずつ」で出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/health-export-app/1.webp" width="440" height="956" alt="まとめ方と区切りの記号を選ぶ画面" loading="lazy"></div>
+            <p>共有する前に、行の数と初めの何行かを見られます。10年分のつもりが10日分だった、と表計算を開いてから気づく悲しみが減ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/health-export-app/2.webp" width="440" height="956" alt="共有する前に、行の数と中身を見る画面" loading="lazy"></div>
+            <h2>同じ書き出しは、組み合わせで保存しておける</h2>
+            <p>くり返し出すなら、項目と「今日まで30日」のような期間の組み合わせに名前を付けておけます。次からは選んで書き出すだけです。ショートカットからも動かせますが、iPhoneのロックを外している時だけです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/health-export-app/4.webp" width="440" height="956" alt="「毎日の歩数と心拍」などの組み合わせ" loading="lazy"></div>
+            <h2>ヘルスケアは読むだけ。0件の時は許可を確かめて</h2>
+            <p>アプリがヘルスケアに書きこむことはなく、健康のデータを僕のサーバーやiCloudに送ることもありません。書き出したファイルの送り先は、共有の画面で自分で選びます。体の記録なので、送る相手だけは指さし確認でお願いします。</p>
+            <p>0件と出た時は、記録がないか、読む許可が出ていないかのどちらかです。アプリからは見分けられないので、案内にそってヘルスケアの許可を見てください。数字の良し悪しは判断しません。気になる時は、病院で相談してください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ヘルスケアの標準の書き出しと何がちがいますか？</dt><dd>標準の書き出しは、全部の記録が1つのXMLになります。とりだしは、選んだ項目と期間だけをCSVかJSONにします。</dd>
+                <dt>Apple Watchの記録も出せますか？</dt><dd>ヘルスケアに入っている記録なら出せます。日ごとの歩数は、iPhoneとの重なりを除いて数えます。</dd>
+                <dt>書き出したCSVはどこに保存されますか？</dt><dd>共有の画面で、自分で送り先を選びます。アプリの中には残らず、書き出しの画面を閉じると一時ファイルは消えるので、先に保存か送信を済ませてください。</dd>
+                <dt>Excelで文字化けしませんか？</dt><dd>文字化けしにくいように、Excelが文字の種類を見分けるための印を付けて書き出します。小数点にコンマを使う地域向けに、区切りを「;」にもできます。</dd>
+                <dt>ヘルスケアのデータをCSVにするアプリ「とりだし」は無料ですか？</dt><dd>有料です。480円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>とりだしはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは歩数を30日分だけ。よく歩いた日を見つけると、何をした日だったか思い出せて楽しいですよ👟</p>
+            <div class="guide-notes">とりだしの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Toridashi turns records in the Health app on your iPhone into CSV or JSON files. Choose the items and dates, then one row per day or every record. It doesn&#x27;t draw charts; you make those in a spreadsheet app. It only reads, never writes to Health, and gives no medical advice. It&#x27;s a one-time 480 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Toridashi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Export Apple Health data to CSV by item and date</h2>
+            <p>You just wanted to chart your weight. But export everything from the iPhone and you get a huge file with years of heartbeats and steps, in a format called XML that&#x27;s hard to read as a table. Your weight is in there somewhere.</p>
+            <p>Toridashi takes out only what you need. Choose from steps, distance, weight, body fat, heart rate, blood pressure, sleep, workouts and more, set the dates, and you get a CSV, a simple table file that opens in apps such as Excel or Numbers.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/health-export-app/3.webp" width="440" height="956" alt="Items with the number of records in 30 days" loading="lazy"></div>
+            <h2>One row per day is easy to chart in a spreadsheet</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d1/26/9d/d1269d8f-3b60-6117-b539-07da7ac5358c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Toridashi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835221214" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>There are three layouts. If you&#x27;re not sure, choose one row per day: weight, steps and so on sit side by side, which is easy to chart. The others are a daily summary, with totals or averages for each item, and every record with its time. Sleep counts toward the day you woke up, and sleep stages appear only in every record.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/health-export-app/1.webp" width="440" height="956" alt="Choosing the layout and separator" loading="lazy"></div>
+            <p>Before you share it, you see the row count and the first few lines. Better than finding out in the spreadsheet that ten years was ten days.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/health-export-app/2.webp" width="440" height="956" alt="Checking the row count and first lines" loading="lazy"></div>
+            <h2>Save a preset for exports you repeat</h2>
+            <p>If you repeat an export, save the items and a range such as the last 30 days as a preset. It also works from Shortcuts, but only while your iPhone is unlocked.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/health-export-app/4.webp" width="440" height="956" alt="Presets such as daily steps and heart rate" loading="lazy"></div>
+            <h2>Read-only. If you see zero, check permissions</h2>
+            <p>The app never writes to Health or sends your data to a server of mine or to iCloud. You choose where the file goes from the share sheet. It&#x27;s about your body, so double-check the recipient.</p>
+            <p>Zero means either no records or no permission. Apps can&#x27;t tell which, so follow the guide to check access in Health. It doesn&#x27;t judge the numbers. If something worries you, ask a doctor.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How is this different from exporting in the Health app?</dt><dd>The Health app exports everything as XML. Toridashi exports only the items and dates you choose, as CSV or JSON.</dd>
+                <dt>Does it include Apple Watch data?</dt><dd>Yes, if it&#x27;s in Health. Daily step totals leave out overlaps with your iPhone.</dd>
+                <dt>Where is the exported CSV saved?</dt><dd>You choose from the share sheet. The app doesn&#x27;t keep a copy, and the temporary file is deleted when you close the export screen, so save or send it first.</dd>
+                <dt>Will it open properly in Excel?</dt><dd>The file includes a marker that helps Excel read the characters correctly. You can also use semicolons for regions that write decimals with a comma.</dd>
+                <dt>Is Toridashi free?</dt><dd>No. It&#x27;s a one-time purchase of 480 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Try thirty days of steps first. Spot the big day and see if you can remember where you went 👟</p>
+            <div class="guide-notes">Features of Toridashi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

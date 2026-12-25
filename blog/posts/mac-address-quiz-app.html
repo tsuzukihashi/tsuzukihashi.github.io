@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/mac-address-quiz-app.json から作る。直すのは JSON のほう -->
+    <title>MACアドレスの先頭6桁からメーカーを当てるクイズアプリ - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="MACアドレスの先頭6桁を見て、メーカーを4つから当てるクイズ「MacAddressQuiz」。10問1回、広告も通信もなし。手元の機器を調べる検索機能はありません。100円の買い切り。">
+    <meta name="title-en" content="MAC Address Vendor Quiz: Name the Maker From Six Digits - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="MacAddressQuiz is a MAC address vendor quiz for iPhone and iPad. Read the first six digits and pick the maker from four. It isn&#x27;t a lookup tool for your own devices. 100 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/mac-address-quiz-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="MACアドレスの先頭6桁からメーカーを当てるクイズアプリ">
+    <meta property="og:description" content="MACアドレスの先頭6桁を見て、メーカーを4つから当てるクイズ「MacAddressQuiz」。10問1回、広告も通信もなし。手元の機器を調べる検索機能はありません。100円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/mac-address-quiz-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/mac-address-quiz-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/mac-address-quiz-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "MACアドレスの先頭6桁からメーカーを当てるクイズアプリ",
+      "description": "MACアドレスの先頭6桁を見て、メーカーを4つから当てるクイズ「MacAddressQuiz」。10問1回、広告も通信もなし。手元の機器を調べる検索機能はありません。100円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/mac-address-quiz-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/mac-address-quiz-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "MacAddressQuiz",
+          "url": "https://apps.apple.com/jp/app/id1372561966",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "MacAddressQuiz",
+      "operatingSystem": "iOS",
+      "applicationCategory": "GameApplication",
+      "url": "https://apps.apple.com/jp/app/id1372561966",
+      "offers": {
+        "@type": "Offer",
+        "price": "100",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ネットワークに詳しくなくても遊べますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "遊べます。4択なので、知っている会社の名前から選ぶだけでも進めます。最初に1問、練習もあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "試験の勉強になりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先頭6桁がメーカーを表す、という仕組みを覚えるきっかけにはなります。どの番号がどの会社かを覚えるための、試験対策のアプリではありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MACアドレスを入力してメーカーを調べられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "調べられません。出てきた番号のメーカーを当てるクイズです。会社の名前は英語で出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電車の中でも遊べますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "遊べます。通信をせず、音は消音モードで鳴りません。設定でも切れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "メーカー当てのクイズ「MacAddressQuiz」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。100円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MacAddressQuizはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "MACアドレスの先頭6桁からメーカーを当てるクイズアプリ",
+          "item": "https://tsuzukit.com/blog/posts/mac-address-quiz-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">MACアドレスの先頭6桁からメーカーを当てるクイズアプリ</span><span class="i18n-en">MAC Address Vendor Quiz: Name the Maker From Six Digits</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/mac-address-quiz-app.webp" width="1200" height="800" alt="大きな白い箱を持つキャラクター" data-en-alt="The character holding a big white box" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>MacAddressQuizは、MACアドレスの先頭6桁から、機器を作ったメーカーを4択で当てるクイズです。19,800以上の番号から10問ずつ出て、正解数と秒数が残ります。間違えた問題は見返せます。番号を打って調べる検索はできず、表は以前の版と同じ物なので、今の割り当てと違うことがあります。100円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。MacAddressQuizの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>MACアドレスの先頭6桁は、メーカーを表す番号</h2>
+            <p>MACアドレスの先頭6桁は、機器やその部品を作った会社に割り当てられた番号で、OUIと呼ばれます。MACアドレスは、ネットにつながる機器に付いている12桁の番号。スマホやルーターの設定を開くと、00-1A-2B-3C-4D-5Eのような並びが見つかります。</p>
+            <p>つまり、この6桁は名字みたいなものです。名字だけ見せられて「どちらのお宅でしょう」と聞かれる。それが、このクイズです。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/46/a2/45/46a245c1-817e-0483-b112-c86e2d975a4f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">MacAddressQuiz</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 1件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id1372561966" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/mac-address-quiz-app/0.webp" width="440" height="956" alt="先頭6桁からメーカーを選ぶクイズの画面" loading="lazy"></div>
+            <h2>4つから選んで10問。考えた秒数も出る</h2>
+            <p>番号が出たら、4つの会社から1つ選びます。すぐに、正解なら大きな○、外れなら×。外れた時は、正解の会社が緑になります。はじめは、ほぼ勘です。勘なのに当たると、急に自分が詳しい人に思えてきます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/mac-address-quiz-app/1.webp" width="440" height="956" alt="正解の○が出た画面" loading="lazy"></div>
+            <p>秒数に入るのは、答えを考えている間だけ。10問終わると、正解数と時間、それに点数に合わせたひとことが出ます。ひとことは11段階あります。全部見たくなった時は、わざと間違えるのも立派な研究です。</p>
+            <h2>間違えた番号は、正解と並べて見返せる</h2>
+            <p>結果の下に、間違えた問題の番号、正解、自分の答えが並びます。ネットワークの勉強で通信の記録を見る人なら、そこに出てくる番号に、ちょっと見覚えが生まれるかもしれません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/mac-address-quiz-app/2.webp" width="440" height="956" alt="間違えた問題を見返す結果の画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/mac-address-quiz-app/4.webp" width="440" height="956" alt="自己ベストが残る最初の画面" loading="lazy"></div>
+            <p>残るのは、いちばん良かった回の正解数と秒数です。途中でやめた回は残りません。1回ごとの成績が全部たまるわけではないので、見返したい問題はその場でどうぞ。</p>
+            <h2>手元の機器のメーカーを調べるアプリではない</h2>
+            <p>番号を打ってメーカーを検索する機能はありません。同じWi-Fiにいる機器を探すこともできません。問題の表は以前の版から変わっていないので、会社の名前や割り当てが今と違う番号もあります。</p>
+            <p>仕事で機器を特定する時は、IEEEが公開している最新の一覧で確かめてください。それに、最近のスマホはWi-Fiごとに仮のMACアドレスを使うことがあり、その番号の先頭はメーカーを表しません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ネットワークに詳しくなくても遊べますか？</dt><dd>遊べます。4択なので、知っている会社の名前から選ぶだけでも進めます。最初に1問、練習もあります。</dd>
+                <dt>試験の勉強になりますか？</dt><dd>先頭6桁がメーカーを表す、という仕組みを覚えるきっかけにはなります。どの番号がどの会社かを覚えるための、試験対策のアプリではありません。</dd>
+                <dt>MACアドレスを入力してメーカーを調べられますか？</dt><dd>調べられません。出てきた番号のメーカーを当てるクイズです。会社の名前は英語で出ます。</dd>
+                <dt>電車の中でも遊べますか？</dt><dd>遊べます。通信をせず、音は消音モードで鳴りません。設定でも切れます。</dd>
+                <dt>メーカー当てのクイズ「MacAddressQuiz」は無料ですか？</dt><dd>有料です。100円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>MacAddressQuizはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは10問。1問も当たらなくても、世の中にはこんなに機器を作る会社があるのか、と分かれば十分な収穫です🔌</p>
+            <div class="guide-notes">MacAddressQuizの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>MacAddressQuiz is a MAC address vendor quiz: see the first six digits and choose the maker from four names. Rounds are 10 questions drawn from more than 19,800 prefixes, with your score, your time and a review of misses. You can&#x27;t look up your own device, and the table is an older one, so some entries differ from current assignments. 100 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made MacAddressQuiz.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>The first six digits of a MAC address show the vendor</h2>
+            <p>The first six digits of a MAC address, called the OUI, are assigned to the company that made the device or its network part. The full address has 12 digits. Open the network settings on a phone or router and you may find one, like 00-1A-2B-3C-4D-5E.</p>
+            <p>So those six digits are a bit like a family name. This quiz shows you only the name and asks which house it belongs to.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/46/a2/45/46a245c1-817e-0483-b112-c86e2d975a4f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">MacAddressQuiz</h3>
+                    <p class="guide-app-meta">TsuzuKit · 1 App Store rating</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id1372561966" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/mac-address-quiz-app/0.webp" width="440" height="956" alt="Which maker is it?" loading="lazy"></div>
+            <h2>Ten questions, four choices, and a clock</h2>
+            <p>Tap one of four makers and the result appears at once: a big circle if you&#x27;re right, an X if you&#x27;re not. If you miss, the right answer turns green. At first it&#x27;s mostly guessing. Guess right twice, though, and you&#x27;ll feel like a network engineer.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/mac-address-quiz-app/1.webp" width="440" height="956" alt="Correct" loading="lazy"></div>
+            <p>The clock runs only while you&#x27;re thinking. After ten questions you get your score, your time and one of 11 remarks. Seeing all 11 means getting some wrong on purpose, which counts as research.</p>
+            <h2>Review every prefix you missed</h2>
+            <p>Below the score you&#x27;ll find each miss with its prefix, the right answer and yours. If you look at network logs as you study, a few of the prefixes may start to look familiar.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/mac-address-quiz-app/2.webp" width="440" height="956" alt="Your misses" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/mac-address-quiz-app/4.webp" width="440" height="956" alt="Your best so far" loading="lazy"></div>
+            <p>It keeps your best round, not a history of every one, and a round you quit partway isn&#x27;t saved. Look over your misses before you start again.</p>
+            <h2>It&#x27;s a quiz, not a vendor lookup</h2>
+            <p>You can&#x27;t type in an address and search, and it doesn&#x27;t scan your network. The table hasn&#x27;t changed since the earlier version, so some company names and assignments are out of date.</p>
+            <p>If you need to identify a device for work, check the current public list from the IEEE. Phones also often use a private, random address on Wi-Fi, and those first six digits don&#x27;t name a maker at all.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I play without knowing networks?</dt><dd>Yes. It&#x27;s multiple choice, and there&#x27;s a sample question to start with.</dd>
+                <dt>Will it help with networking exams?</dt><dd>It can help you remember that the first six digits point to a maker. It isn&#x27;t an exam prep app.</dd>
+                <dt>Can I look up a vendor by MAC address?</dt><dd>No. It&#x27;s a quiz that shows you a prefix and asks for the maker.</dd>
+                <dt>Can I play on the train?</dt><dd>Yes. It works offline, and silent mode mutes the sound.</dd>
+                <dt>Is MacAddressQuiz free?</dt><dd>No. It&#x27;s a one-time purchase of 100 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Try one round of ten. Even if you miss them all, you&#x27;ll have met a lot of companies you never knew made things 🔌</p>
+            <div class="guide-notes">Features of MacAddressQuiz were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

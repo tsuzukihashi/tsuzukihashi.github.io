@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/board-game-score-app.json から作る。直すのは JSON のほう -->
+    <title>ボードゲームの記録アプリ「あそびのきろく」得点と勝率 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ボードゲームの記録アプリ「あそびのきろく」は、得点と勝ち負けを残し、人ごとの勝率や連勝、対戦成績を出します。ラウンドごとの得点表にも。点を大きく見せる得点板や、ゲームの説明書はありません。480円の買い切り、広告なし。">
+    <meta name="title-en" content="Board Game Score Tracker App: Asobi no Kiroku - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Asobi no Kiroku is a board game score app. Log scores by round or total and see win rates, streaks and head-to-head records. Not a big-number scoreboard, and no built-in rules. 480 yen once, no ads, works offline.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/board-game-score-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ボードゲームの記録アプリ「あそびのきろく」得点と勝率">
+    <meta property="og:description" content="ボードゲームの記録アプリ「あそびのきろく」は、得点と勝ち負けを残し、人ごとの勝率や連勝、対戦成績を出します。ラウンドごとの得点表にも。点を大きく見せる得点板や、ゲームの説明書はありません。480円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/board-game-score-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/board-game-score-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/board-game-score-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ボードゲームの記録アプリ「あそびのきろく」得点と勝率",
+      "description": "ボードゲームの記録アプリ「あそびのきろく」は、得点と勝ち負けを残し、人ごとの勝率や連勝、対戦成績を出します。ラウンドごとの得点表にも。点を大きく見せる得点板や、ゲームの説明書はありません。480円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/board-game-score-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/board-game-score-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "あそびのきろく",
+          "url": "https://apps.apple.com/jp/app/id6835220709",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "あそびのきろく",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220709",
+      "offers": {
+        "@type": "Offer",
+        "price": "480",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1人用や協力ゲームも記録できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "全員で協力するゲームは、1人からでも残せます。点は付きません。点を競うゲームは2人からです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "トランプや麻雀でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。点を入れて勝ち負けを決めるゲームなら、名前を付けて足せます。役から点を計算する機能はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "友だちと記録を共有できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1回の結果やふりかえりを、文章にして送れます。同じ記録を何人かのスマホで同時に使うことはできません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "機種変更しても残りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ファイルに書き出して、新しい端末で読みこめます。自動では移らないので、変える前に書き出してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ボードゲームの記録アプリ「あそびのきろく」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。480円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "あそびのきろくはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで480円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ボードゲームの記録アプリ「あそびのきろく」得点と勝率",
+          "item": "https://tsuzukit.com/blog/posts/board-game-score-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ボードゲームの記録アプリ「あそびのきろく」得点と勝率</span><span class="i18n-en">Board Game Score Tracker App: Asobi no Kiroku</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/board-game-score-app.webp" width="1200" height="800" alt="トロフィーを持つキャラクター" data-en-alt="The character holding a trophy" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>あそびのきろくは、ボードゲームやカードゲームの得点と勝ち負けを残すアプリです。合計の点でも、1ラウンドずつでも入れられます。人ごとの勝率、連勝、2人どうしの成績が出ます。ゲームの名前や点の付け方は自分で決めます。記録は端末の中だけで、友だちのスマホと同時に使うことはできません。480円の買い切り、広告なし。iOS 26.0以降、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。あそびのきろくの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>ボードゲームの得点と勝ち負けを、1回ずつ残す</h2>
+            <p>「いつも私が勝ってるよね」「いや、先月はぼくだった」。だれも記録していないので、声の大きいほうが勝ちます。</p>
+            <p>あそびのきろくは、その話に決着をつける記録帳です。遊んだゲーム、だれがいたか、点と勝ち負けを、1回ずつ残します。前と同じ顔ぶれなら、名前はまとめて入ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/board-game-score-app/6.webp" width="440" height="956" alt="今月遊んだ回数や、よく勝った人のふりかえり" loading="lazy"></div>
+            <h2>得点表の代わりに、1ラウンドずつ点を入れる</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/56/0a/6b/560a6b9e-0240-bc60-dcac-97606298d650/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">あそびのきろく</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220709" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.boardgamescore" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>［ラウンドごとに入れる］をオンにすると、紙の得点表のように使えます。合計とその時の1位がすぐ出るので、足し算の係はもういりません。資源、建物、ボーナスのように、自分で決めた列で点を付けることもできます。列を作ったゲームでは、1ラウンドずつの入力は使えません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/board-game-score-app/1.webp" width="440" height="956" alt="3ラウンドの点と合計、いまの1位" loading="lazy"></div>
+            <p>終わったあとは、点の動きがグラフで残ります。最後のラウンドでひっくり返された所も、しっかり残ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/board-game-score-app/2.webp" width="440" height="956" alt="ラウンドごとの点と、合計の動きのグラフ" loading="lazy"></div>
+            <h2>人ごとの勝率、連勝、2人どうしの対戦成績</h2>
+            <p>回数がたまると、人ごとの勝率や連勝、ゲームごとの平均点と自己ベストが出ます。2人どうしで何勝何敗かも分かります。家の中に、静かなライバル関係が生まれます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/board-game-score-app/4.webp" width="440" height="956" alt="人ごとの勝率と、月ごとの遊んだ回数" loading="lazy"></div>
+            <p>勝率が出るのは、3回遊んでからです。それまでは「あと1回」のように、残りの回数が出ます。1回勝っただけで、勝率100%は名乗れません。いちばん良い点が並んだら、引き分けです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/board-game-score-app/5.webp" width="440" height="956" alt="ある人の勝率と、2人どうしの成績" loading="lazy"></div>
+            <h2>ゲームの名前は自分で足す。説明書や絵はありません</h2>
+            <p>特定のゲームの名前や得点の決まり、箱の絵は入っていません。初めてのゲームは、名前と、点の高い人が勝ち、低い人が勝ち、全員で協力、のどれかを選んでから使います。チーム戦も選べます。</p>
+            <p>テーブルの真ん中で点を大きく見せる画面はありません。みんなに見せながら数えたい時は、僕の「めくり得点板」のほうが合っています。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>1人用や協力ゲームも記録できますか？</dt><dd>全員で協力するゲームは、1人からでも残せます。点は付きません。点を競うゲームは2人からです。</dd>
+                <dt>トランプや麻雀でも使えますか？</dt><dd>使えます。点を入れて勝ち負けを決めるゲームなら、名前を付けて足せます。役から点を計算する機能はありません。</dd>
+                <dt>友だちと記録を共有できますか？</dt><dd>1回の結果やふりかえりを、文章にして送れます。同じ記録を何人かのスマホで同時に使うことはできません。</dd>
+                <dt>機種変更しても残りますか？</dt><dd>ファイルに書き出して、新しい端末で読みこめます。自動では移らないので、変える前に書き出してください。</dd>
+                <dt>ボードゲームの記録アプリ「あそびのきろく」は無料ですか？</dt><dd>有料です。480円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>あそびのきろくはAndroidでも使えますか？</dt><dd>使えます。Google Playで480円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>次に遊ぶ日から1回ずつ。負けた日も、忘れずに書くこと。そこが平等のいい所です🎲</p>
+            <div class="guide-notes">あそびのきろくの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Asobi no Kiroku keeps scores and results for board and card games. Enter totals or go round by round, then see win rates, streaks and how two players compare. You add your own games and scoring. Records stay on your device, so friends can&#x27;t update them from their own phones. It&#x27;s a one-time 480 yen purchase with no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Asobi no Kiroku.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Keep the score and winner of every game</h2>
+            <p>&quot;I always win this one.&quot; &quot;No, I won last month.&quot; Nobody wrote it down, so the louder voice wins.</p>
+            <p>This is the notebook that settles it. Record the game, who played, the scores and the winner. If it&#x27;s the same group as last time, everyone goes in at once.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/board-game-score-app/6.webp" width="440" height="956" alt="This month&#x27;s games and top winner" loading="lazy"></div>
+            <h2>Use it as a score sheet, round by round</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/56/0a/6b/560a6b9e-0240-bc60-dcac-97606298d650/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Asobi no Kiroku</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220709" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.boardgamescore" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Turn on round-by-round entry and it works like a paper score sheet. Totals and the current leader appear right away, so nobody has to be the one who adds. You can also set up your own columns, such as resources, buildings and bonus. Round-by-round entry is only for games without columns.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/board-game-score-app/1.webp" width="440" height="956" alt="Scores for three rounds, totals and the leader" loading="lazy"></div>
+            <p>Afterward, a graph shows how the scores moved, including the final round where it all turned around.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/board-game-score-app/2.webp" width="440" height="956" alt="Round scores and how the totals moved" loading="lazy"></div>
+            <h2>Win rates, streaks and head-to-head records</h2>
+            <p>As games add up, you get win rates, streaks, average scores and personal bests. You can also see how two people stand against each other. Quiet rivalries may follow.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/board-game-score-app/4.webp" width="440" height="956" alt="Win rates by player and games per month" loading="lazy"></div>
+            <p>A win rate appears after three plays; until then it shows how many are left. Nobody gets to win once and claim 100%. A tied best score counts as a draw.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/board-game-score-app/5.webp" width="440" height="956" alt="One player&#x27;s record against the others" loading="lazy"></div>
+            <h2>Add your own games. No rules or artwork included</h2>
+            <p>No game titles, scoring rules or box art are included. For a new game, enter its name and choose whether the highest score wins, the lowest score wins, or it&#x27;s cooperative. Team games work too.</p>
+            <p>It doesn&#x27;t show scores in big numbers for the whole table. For that, my scoreboard app Mekuri is a better fit.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I log solo or co-op games?</dt><dd>Cooperative games can be logged with one player or more, without scores. Games with scores need at least two players.</dd>
+                <dt>Can I use it for card games or mahjong?</dt><dd>Yes. Any game decided by scores can be added. It doesn&#x27;t calculate points from hands.</dd>
+                <dt>Can I share results with friends?</dt><dd>You can send one game or a recap as text. Several phones can&#x27;t use the same records together.</dd>
+                <dt>Can I move records to a new phone?</dt><dd>Export a file and open it on the new device. It isn&#x27;t automatic, so export before you switch.</dd>
+                <dt>Is Asobi no Kiroku free?</dt><dd>No. It&#x27;s a one-time purchase of 480 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 480 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>Start with your next game night, and write down the losses too. Fair&#x27;s fair 🎲</p>
+            <div class="guide-notes">Features of Asobi no Kiroku were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

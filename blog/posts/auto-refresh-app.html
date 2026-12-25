@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/auto-refresh-app.json から作る。直すのは JSON のほう -->
+    <title>iPhoneの自動リロードアプリ「かわったら」サイト更新を通知 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="iPhoneの自動リロードアプリ「かわったら」は、ページを10秒から10分ごとに読み直し、変わったら音と通知で知らせます。アプリを開いているあいだだけ動きます。自動で購入や申し込みはしません。280円の買い切り、広告なし。">
+    <meta name="title-en" content="Auto Refresh App for iPhone: Kawattara Watches Web Pages - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Kawattara is an auto refresh app for iPhone and iPad. It reloads a web page every 10 seconds to 10 minutes and alerts you when it changes. Works only while the app is open, and never taps or buys. 280 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/auto-refresh-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="iPhoneの自動リロードアプリ「かわったら」サイト更新を通知">
+    <meta property="og:description" content="iPhoneの自動リロードアプリ「かわったら」は、ページを10秒から10分ごとに読み直し、変わったら音と通知で知らせます。アプリを開いているあいだだけ動きます。自動で購入や申し込みはしません。280円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/auto-refresh-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/auto-refresh-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/auto-refresh-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "iPhoneの自動リロードアプリ「かわったら」サイト更新を通知",
+      "description": "iPhoneの自動リロードアプリ「かわったら」は、ページを10秒から10分ごとに読み直し、変わったら音と通知で知らせます。アプリを開いているあいだだけ動きます。自動で購入や申し込みはしません。280円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/auto-refresh-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/auto-refresh-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "かわったら",
+          "url": "https://apps.apple.com/jp/app/id6835221238",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "かわったら",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6835221238",
+      "offers": {
+        "@type": "Offer",
+        "price": "280",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Safariで開いているページも自動で更新できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。かわったらの中のブラウザで開いたページだけです。URLを貼って登録してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ログインが必要なページも見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリの中のブラウザでログインすれば見られることが多いです。時間がたってログアウトされるサイトでは、入り直しが要ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "LINEやメールにも通知できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。見張っている端末だけに届きます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "読みこめなかった時はどうなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "くらべずに、間隔をあけてもう一度読みます。5回続けて失敗したら、通知を許可していれば知らせます。文字があとから出るページでは、読みこんでから待つ時間を選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "自動リロードアプリ「かわったら」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。280円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "かわったらはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "iPhoneの自動リロードアプリ「かわったら」サイト更新を通知",
+          "item": "https://tsuzukit.com/blog/posts/auto-refresh-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">iPhoneの自動リロードアプリ「かわったら」サイト更新を通知</span><span class="i18n-en">Auto Refresh App for iPhone: Kawattara Watches Web Pages</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/auto-refresh-app.webp" width="1200" height="800" alt="ベルを持つキャラクター" data-en-alt="The character holding a bell" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>かわったらは、Webページを自動で読み直して、変わった時に知らせるアプリです。ページの見たい所だけを選べて、「受付中」のような言葉が出た時や消えた時にも鳴らせます。動くのはアプリを画面に出しているあいだだけで、裏では止まります。280円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。かわったらの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>サイトを自動リロードして、変わったら知らせる</h2>
+            <p>図書館の予約が「準備中」のまま、朝から何度も開き直している。そろそろ親指に、有給をあげたいところです。</p>
+            <p>かわったらは、アプリの中のブラウザでページを読み直すアプリです。間隔は10秒から10分まで選べます。変わった時、決めた言葉が出た時、消えた時に、音と通知で知らせます。通知は許可した時だけです。動くのは、このアプリを画面に出しているあいだだけです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/auto-refresh-app/1.webp" width="440" height="956" alt="図書館の予約のページを読み直している画面" loading="lazy"></div>
+            <h2>見たい所だけを選ぶ。広告や時計では鳴らない</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7a/4f/60/7a4f6049-fa0c-d85e-a950-9cd60e428af3/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">かわったら</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835221238" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>はじめに、見張りたいページのURLを貼って登録します。ページ全体を見張ると、広告が入れかわっただけで鳴ってしまいます。そこで、ページの上で「お知らせ」の欄だけを押して選べるようにしました。くらべるのは、選んだ所の文字だけです。閲覧数や日付のような数字の変化を、見ないことにもできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/auto-refresh-app/2.webp" width="440" height="956" alt="お知らせの欄だけを選んだ画面" loading="lazy"></div>
+            <p>保存の前に［いま読んで試す］を押すと、ページが読めるか、言葉があるかを確かめられます。言葉を1文字まちがえたまま、半日待たずに済みます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/auto-refresh-app/5.webp" width="440" height="956" alt="「お取り置き中」が出たら知らせる設定" loading="lazy"></div>
+            <h2>何が変わったかを、前と後の文字で残す</h2>
+            <p>見つけた時刻と、変わった所の前と後の文字が残ります。見つけた時に画面に出ていた部分の画像もあるので、消えたお知らせの手がかりになります。2ページ以上を順番に見張ることもできます。初めの設定では、1つ見つけると読み直しが止まります。続けて見張る時は［見つけたら止める］をオフにしてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/auto-refresh-app/4.webp" width="440" height="956" alt="お知らせが変わった時刻と、前と後の文字" loading="lazy"></div>
+            <h2>アプリを開いたまま使う。裏に回すと止まります</h2>
+            <p>iPhoneでは、アプリを裏に回すと読み直しが止まります。ロックしても同じです。見張るあいだは画面がついたままになるので、充電しながら机に置いて、別の事をするのが向いています。消音モードでは、音が聞こえないことがあります。</p>
+            <p>ボタンを押したり、購入や申し込みを代わりにしたりはしません。チケットや抽選、販売のページなど、自動の読みこみを禁じているサイトでは使わないでください。短すぎる間隔は相手のサイトの負担にもなるので、ふだんは数分おきで十分です。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>Safariで開いているページも自動で更新できますか？</dt><dd>できません。かわったらの中のブラウザで開いたページだけです。URLを貼って登録してください。</dd>
+                <dt>ログインが必要なページも見られますか？</dt><dd>アプリの中のブラウザでログインすれば見られることが多いです。時間がたってログアウトされるサイトでは、入り直しが要ります。</dd>
+                <dt>LINEやメールにも通知できますか？</dt><dd>できません。見張っている端末だけに届きます。</dd>
+                <dt>読みこめなかった時はどうなりますか？</dt><dd>くらべずに、間隔をあけてもう一度読みます。5回続けて失敗したら、通知を許可していれば知らせます。文字があとから出るページでは、読みこんでから待つ時間を選べます。</dd>
+                <dt>自動リロードアプリ「かわったら」は無料ですか？</dt><dd>有料です。280円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>かわったらはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは、いつも開き直している図書館や役所のお知らせを1つ、数分おきで試してみてください👍</p>
+            <div class="guide-notes">かわったらの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Kawattara (Auto Refresh on an English iPhone) reloads a web page for you and alerts you when it changes. Watch just part of a page, or wait for a word to appear or disappear. It runs only while the app is on screen and stops in the background. It&#x27;s a one-time 280 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kawattara.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Auto refresh a web page and get told when it changes</h2>
+            <p>Your library hold has said &quot;in transit&quot; since morning, and you keep reloading the page. Your thumb would like a day off.</p>
+            <p>Kawattara reloads the page in its own browser, every 10 seconds to 10 minutes. It plays a sound and, with your permission, sends a notification when something changes, or when a word you chose appears or disappears. It works only while the app is on screen.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/auto-refresh-app/1.webp" width="440" height="956" alt="Watching a library page" loading="lazy"></div>
+            <h2>Pick one part, so ads and clocks don&#x27;t set it off</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7a/4f/60/7a4f6049-fa0c-d85e-a950-9cd60e428af3/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kawattara</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835221238" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>First, paste the URL of the page. Watch a whole page and a new ad would set it off. So you can tap just the news box, and only the text in it is compared. You can also ignore changes in numbers, such as view counts and dates.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/auto-refresh-app/2.webp" width="440" height="956" alt="Selecting only the news section" loading="lazy"></div>
+            <p>Before saving, run a test to see whether the page loads and the word is there. It beats waiting half a day on a typo.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/auto-refresh-app/5.webp" width="440" height="956" alt="An alert for when a word appears" loading="lazy"></div>
+            <h2>See what changed, before and after</h2>
+            <p>It keeps the time and the text around the change, plus an image of the part of the page on screen, which helps when a notice vanishes. It can take turns watching two or more pages. By default it stops after the first find; turn that off to keep watching.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/auto-refresh-app/4.webp" width="440" height="956" alt="When the notice changed, with old and new text" loading="lazy"></div>
+            <h2>Keep it open. It stops in the background</h2>
+            <p>On iPhone, reloading stops when you leave the app or lock the screen. The display stays on while it watches, so plug it in, set it on the desk and do something else. You may not hear the sound in silent mode.</p>
+            <p>It won&#x27;t tap buttons, buy or apply for you. Don&#x27;t use it on sites that ban automatic loading, which many ticket, lottery and shopping pages do. Very short intervals also burden the site, so every few minutes is usually plenty.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can it refresh a page open in Safari?</dt><dd>No. It works with pages opened in its own browser. Paste the URL to add one.</dd>
+                <dt>Does it work with pages that need a login?</dt><dd>Often, if you log in with the built-in browser. Sites that log you out after a while need you to sign in again.</dd>
+                <dt>Can it notify me by email or a messaging app?</dt><dd>No. Alerts go only to the device that&#x27;s watching.</dd>
+                <dt>What if the page fails to load?</dt><dd>It skips that check, waits longer and tries again. After five failures in a row, it tells you if notifications are on. For pages whose text appears late, you can choose how long to wait.</dd>
+                <dt>Is Kawattara free?</dt><dd>No. It&#x27;s a one-time purchase of 280 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with one library or city hall page you keep reloading, and check it every few minutes 👍</p>
+            <div class="guide-notes">Features of Kawattara were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

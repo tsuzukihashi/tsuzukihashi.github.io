@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/solid-geometry-net-app.json から作る。直すのは JSON のほう -->
+    <title>展開図と立体の切断アプリ「きりくち」立方体は11通り - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="展開図と立体の切断のアプリ「きりくち」は、立方体など9種の立体を広げて切り、切り口の形と面積を見られます。小学生の展開図にも。解き方の解説はありません。150円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Geometry Nets and Cube Cross Section App: Kirikuchi - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Kirikuchi is a geometry nets app for iPhone and iPad. Unfold nine solids, slice them and see each cross section&#x27;s true shape. It isn&#x27;t a workbook and won&#x27;t explain solutions. 150 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/solid-geometry-net-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="展開図と立体の切断アプリ「きりくち」立方体は11通り">
+    <meta property="og:description" content="展開図と立体の切断のアプリ「きりくち」は、立方体など9種の立体を広げて切り、切り口の形と面積を見られます。小学生の展開図にも。解き方の解説はありません。150円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/solid-geometry-net-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/solid-geometry-net-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/solid-geometry-net-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "展開図と立体の切断アプリ「きりくち」立方体は11通り",
+      "description": "展開図と立体の切断のアプリ「きりくち」は、立方体など9種の立体を広げて切り、切り口の形と面積を見られます。小学生の展開図にも。解き方の解説はありません。150円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/solid-geometry-net-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/solid-geometry-net-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "きりくち",
+          "url": "https://apps.apple.com/jp/app/id6845307761",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "きりくち",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://apps.apple.com/jp/app/id6845307761",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "小学生でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "展開図は小学校の勉強から使えます。切断は中学受験でも、三面図は中学や高校の勉強でも使えます。つまみを動かすだけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "立体の大きさを変えられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "変えられます。2cmから12cmまで、1cmずつ選べます。表面積と体積、面や辺、頂点の数も出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "問題集と同じ切り方を再現できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "頂点や辺の真ん中を通る切り方なら、ぴったり合わせられます。問題の写真は読みこめません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットがなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。アカウント登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "展開図と切断のアプリ「きりくち」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。150円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "きりくちはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "展開図と立体の切断アプリ「きりくち」立方体は11通り",
+          "item": "https://tsuzukit.com/blog/posts/solid-geometry-net-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">展開図と立体の切断アプリ「きりくち」立方体は11通り</span><span class="i18n-en">Geometry Nets and Cube Cross Section App: Kirikuchi</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/solid-geometry-net-app.webp" width="1200" height="800" alt="大きな立方体を持つキャラクター" data-en-alt="The character holding a colorful cube" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>きりくちは、立体の展開図と切断を指で動かして確かめるアプリです。立方体なら11通りの展開図が、折りたたまれて立体になる様子を見られます。平面で切れば、切り口の形と辺の長さ、面積も出ます。三面図つき。立体は9種で、円柱や球はありません。問題集や解き方の解説もありません。150円の買い切り、広告なし。iOS 26.1以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。きりくちの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>展開図が折りたたまれて、立体になる</h2>
+            <p>「頭の中で組み立ててみて」と言われます。面を1枚立てて、2枚目を立てて、3枚目を立てたころには、1枚目が倒れています。頭の中には、セロハンテープがありません。</p>
+            <p>きりくちは、立体を選んでつまみを動かすと、展開図が面ごとに起き上がって立体になるアプリです。面の色は展開図でも立体でも同じなので、どの面がどこへ行くか目で追えます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ed/9a/6b/ed9a6ba5-198f-c58d-7388-2ecf82009e84/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">きりくち</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845307761" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>立方体なら11通りの展開図が全部出て、押すだけで切りかわります。直方体や六角柱のように形が多い立体は、24通りまでです。</p>
+            <h2>立方体などの立体を切断して、切り口の本当の形を見る</h2>
+            <p>切る平面は、向き、傾き、位置の3つのつまみで動かします。頂点や辺の真ん中に吸いつくので、教科書に出てくる切り方をぴったり作れます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/solid-geometry-net-app/1.webp" width="440" height="956" alt="立方体を切って正六角形の切り口が出た画面" loading="lazy"></div>
+            <p>切り口は、ななめからではなく正面から見た形で出ます。三角形、ひし形、台形、正六角形などの名前と、辺の長さ、面積つきです。2つの体積の比も出て、つまみで引き離すこともできます。包丁は使いません。</p>
+            <h2>課題は12問。「正四面体から正方形」に挑戦</h2>
+            <p>「正四面体を切って正方形を作ろう」のような課題が12問あります。形が合うと正解になります。ヒントはないので、つまみを動かして探してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/solid-geometry-net-app/2.webp" width="440" height="956" alt="正八面体から正六角形を作る課題" loading="lazy"></div>
+            <p>気に入った切り口は、ノートに残せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/solid-geometry-net-app/4.webp" width="440" height="956" alt="保存した切り口が並ぶノート" loading="lazy"></div>
+            <h2>三面図も出る。円柱や球、解き方の解説はない</h2>
+            <p>三面図は、立体を正面、真上、横から見た3つの図です。順に立面図、平面図、側面図といい、見える辺は実線、かくれた辺は点線でかかれます。「回す」のつまみを動かすと、3つとも一緒に変わります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/solid-geometry-net-app/3.webp" width="440" height="956" alt="四角すいの三面図" loading="lazy"></div>
+            <p>立体は、立方体、直方体、三角柱、六角柱、四角すい、角が直角の三角すい、正四面体、正八面体、四角すい台の9種です。円柱や円すい、球はありません。問題の解き方を教えるアプリでもないので、教科書や問題集のとなりに置いて使ってください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>小学生でも使えますか？</dt><dd>展開図は小学校の勉強から使えます。切断は中学受験でも、三面図は中学や高校の勉強でも使えます。つまみを動かすだけです。</dd>
+                <dt>立体の大きさを変えられますか？</dt><dd>変えられます。2cmから12cmまで、1cmずつ選べます。表面積と体積、面や辺、頂点の数も出ます。</dd>
+                <dt>問題集と同じ切り方を再現できますか？</dt><dd>頂点や辺の真ん中を通る切り方なら、ぴったり合わせられます。問題の写真は読みこめません。</dd>
+                <dt>ネットがなくても使えますか？</dt><dd>使えます。アカウント登録も要りません。</dd>
+                <dt>展開図と切断のアプリ「きりくち」は無料ですか？</dt><dd>有料です。150円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>きりくちはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは立方体の展開図をたたんでみてください。慣れたら切断へ。最初に出てくる正六角形から、つまみを動かして五角形を探しましょう📐</p>
+            <div class="guide-notes">きりくちの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Kirikuchi (Kirikuchi: 3D Solid Slicer on the English App Store) is a geometry nets app you move with your finger. Watch all 11 nets of a cube fold up, slice a solid and see the cut&#x27;s true shape, side lengths and area. It also draws three views. There are nine solids, but no cylinders or spheres, and it isn&#x27;t a workbook with explained answers. It&#x27;s a one-time 150 yen purchase with no ads, for iPhone and iPad on iOS 26.1 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kirikuchi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Watch a net fold into a solid</h2>
+            <p>&quot;Fold it up in your head,&quot; they say. You raise one face, then a second. By the third, the first has fallen over. There&#x27;s no sticky tape in your head.</p>
+            <p>In Kirikuchi, pick a solid and move the slider, and the net rises face by face. Colors match in both, so you can follow where each face goes.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ed/9a/6b/ed9a6ba5-198f-c58d-7388-2ecf82009e84/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kirikuchi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845307761" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>A cube shows all 11 of its nets, and you switch with a tap. Solids with many more, like the box and hexagonal prism, stop at 24.</p>
+            <h2>Slice a cube and see the true cross section</h2>
+            <p>Three sliders set the direction, tilt and position of the cut. It snaps to corners and midpoints, so textbook cuts come out exactly.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/solid-geometry-net-app/1.webp" width="440" height="956" alt="A cube cut into a regular hexagon" loading="lazy"></div>
+            <p>The cut is shown face on, not at a slant, with its name, side lengths and area. It also gives the ratio of the two volumes, and a slider pulls the pieces apart. No knives involved.</p>
+            <h2>12 challenges, such as &quot;a square from a tetrahedron&quot;</h2>
+            <p>There are 12 challenges, like cutting a tetrahedron to get a square. The app checks the shape for you. There are no hints, so keep sliding.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/solid-geometry-net-app/2.webp" width="440" height="956" alt="A challenge with an octahedron" loading="lazy"></div>
+            <p>Keep the cuts you like in your notebook.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/solid-geometry-net-app/4.webp" width="440" height="956" alt="Saved cuts" loading="lazy"></div>
+            <h2>Three views too; no cylinders or explanations</h2>
+            <p>Three views show the solid from the front, the top and the side. Visible edges are solid lines and hidden ones are dotted. Move the Turn slider and all three change.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/solid-geometry-net-app/3.webp" width="440" height="956" alt="Three views of a pyramid" loading="lazy"></div>
+            <p>The nine solids are the cube, box, triangular and hexagonal prisms, square pyramid, corner pyramid, tetrahedron, octahedron and a pyramid with its top cut off. There are no cylinders, cones or spheres. It doesn&#x27;t teach you how to solve problems, so keep it beside your textbook.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What age is it for?</dt><dd>Nets are good from elementary school. Cuts and three views are useful for entrance exams and through high school. You just move sliders.</dd>
+                <dt>Can I change the size?</dt><dd>Yes, from 2 to 12 cm in 1 cm steps. It shows surface area and volume, plus the number of faces, edges and vertices.</dd>
+                <dt>Can I recreate a cut from my textbook?</dt><dd>Yes, if it passes through corners or edge midpoints. It can&#x27;t read a photo of the problem.</dd>
+                <dt>Does it work offline?</dt><dd>Yes, and there&#x27;s no account.</dd>
+                <dt>Is Kirikuchi free?</dt><dd>No. It&#x27;s a one-time purchase of 150 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start by folding a cube&#x27;s net. Then try a cut: it opens on a hexagon, so move the sliders and hunt for a pentagon 📐</p>
+            <div class="guide-notes">Features of Kirikuchi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

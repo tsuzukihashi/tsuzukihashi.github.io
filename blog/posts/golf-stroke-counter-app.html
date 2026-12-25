@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/golf-stroke-counter-app.json から作る。直すのは JSON のほう -->
+    <title>Apple Watchのゴルフ打数カウンターアプリ「うちかぞえ」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ゴルフの打数をApple Watchのボタンで数えるスコアアプリ「うちかぞえ」。18ホールのスコアカードはiPhoneで見られます。GPSの距離は測れません。400円の買い切り、広告なし。">
+    <meta name="title-en" content="Golf Stroke Counter for Apple Watch: Uchikazoe - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Uchikazoe is a golf stroke counter for Apple Watch, iPhone and iPad. Tap once per shot and see the full scorecard on your phone. It has no GPS distances. 400 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/golf-stroke-counter-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="Apple Watchのゴルフ打数カウンターアプリ「うちかぞえ」">
+    <meta property="og:description" content="ゴルフの打数をApple Watchのボタンで数えるスコアアプリ「うちかぞえ」。18ホールのスコアカードはiPhoneで見られます。GPSの距離は測れません。400円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/golf-stroke-counter-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/golf-stroke-counter-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/golf-stroke-counter-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Apple Watchのゴルフ打数カウンターアプリ「うちかぞえ」",
+      "description": "ゴルフの打数をApple Watchのボタンで数えるスコアアプリ「うちかぞえ」。18ホールのスコアカードはiPhoneで見られます。GPSの距離は測れません。400円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/golf-stroke-counter-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/golf-stroke-counter-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "うちかぞえ",
+          "url": "https://apps.apple.com/jp/app/id6848479031",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "うちかぞえ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6848479031",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "パーやボギーの割合も見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "見られます。パーごとの平均打数や、18ホールあたりのパット数とOBの数も出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "使い方の練習はできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。最初に、ボタンを試す練習があります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ハーフだけでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。9ホールを選んで始めてください。平均は18ホールと分けて出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。iPhoneとApple Watchの中だけです。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ゴルフの打数カウンター「うちかぞえ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。400円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "うちかぞえはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhone、iPad、Apple Watch向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Apple Watchのゴルフ打数カウンターアプリ「うちかぞえ」",
+          "item": "https://tsuzukit.com/blog/posts/golf-stroke-counter-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">Apple Watchのゴルフ打数カウンターアプリ「うちかぞえ」</span><span class="i18n-en">Golf Stroke Counter for Apple Watch: Uchikazoe</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/golf-stroke-counter-app.webp" width="1200" height="800" alt="大きなゴルフボールを持つキャラクター" data-en-alt="The character holding a big golf ball" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>うちかぞえは、Apple Watchのボタンでゴルフの打数を数えるスコアアプリです。パット、OB、罰打も付けられて、18ホールのスコアカードはiPhoneにできます。4人まで数えられ、WatchだけでもiPhoneだけでも使えます。打ったことを自動で見つける機能と、GPSの距離はありません。400円の買い切り、広告なし。iOS 26.0、watchOS 26.0以降向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。うちかぞえの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>打ったら、Apple Watchを1回押すだけ</h2>
+            <p>グリーンに上がって「いくつ打った？」と聞かれます。林から出すのに2回。いや、3回。指を折って数えていると、うしろの組がもう見えています。</p>
+            <p>うちかぞえは、その場で1打ずつ数えるアプリです。打ったら、手首の大きなボタンを1回。パットは別のボタンで、打数にも入ります。1打ごとに保存されるので、指を折らなくても大丈夫です。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3c/73/21/3c7321d6-5802-c9aa-9acd-1b0571ccc48a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">うちかぞえ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6848479031" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/golf-stroke-counter-app/5.webp" width="440" height="956" alt="手首で1打ずつ数える案内の画面" loading="lazy"></div>
+            <p>自動で数えてくれるわけではないので、押すのは自分です。素振りが入らないのは、いいところでもあります。iPhoneがそばに無くても、Watchだけで18ホールか9ホールを始められます。その時に数えるのは自分の分だけで、記録はつながった時にiPhoneへ届きます。</p>
+            <h2>OBや前進4打も、ボタンで付けられる</h2>
+            <p>OBのボタンは、打った1打と罰の1打で2つ足します。前進4打は、最初の1打がOBになった時、前の決まった場所から4打目として打つ、日本のゴルフ場によくある決まりで、こちらは3つ。どちらもOBになった1打が入っているので、「打つ」のボタンは押さなくて大丈夫です。罰打だけなら1つ。押しまちがえたら、1つずつもどせます。</p>
+            <p>打数が多い日も、足し算はアプリがします。次の1打のことだけ考えていて大丈夫です。</p>
+            <h2>4人まで数えて、18ホールのスコアカードはiPhoneに</h2>
+            <p>iPhoneには、OUTとINに分かれたスコアカードができます。バーディー以下は丸、ボギー以上は四角で囲まれます。画像にして、いっしょに回った人へ送れます。終えたあとでも、打数は直せます。直したら、もう一度「終える」を押してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/golf-stroke-counter-app/1.webp" width="440" height="956" alt="18ホールのスコアカードの画面" loading="lazy"></div>
+            <p>同じ組の人の打数も、自分を入れて4人まで付けられます。iPhoneで名前を入れて始めると、時計にも出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/golf-stroke-counter-app/4.webp" width="440" height="956" alt="いっしょに回る人を足して始める画面" loading="lazy"></div>
+            <h2>平均、パット数、OBの数を見返せる</h2>
+            <p>回った日がたまると、平均、ベスト、パット数、OBの数が出ます。直近10回の打数はグラフになります。右肩下がりがうれしいグラフは、そう多くありません。平均に入るのは全部のホールを数えたラウンドで、ベストとグラフは18ホールの分だけです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/golf-stroke-counter-app/2.webp" width="440" height="956" alt="平均とグラフの画面" loading="lazy"></div>
+            <p>同じコース名で始めると、前に入れたパーを引き継ぎます。記録は、表計算に使えるCSVで書き出せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/golf-stroke-counter-app/3.webp" width="440" height="956" alt="これまでのラウンドの一覧の画面" loading="lazy"></div>
+            <h2>GPSの距離は出ない。コースのパーは自分で入れる</h2>
+            <p>ピンまでの距離や、コースの地図は出ません。ゴルフ場の情報も入っていないので、全部4から始まるパーを、自分で合わせます。ハンデの計算もありません。打数を数えることだけに、しぼったアプリです。</p>
+            <p>消したラウンドは、もどせません。残したい記録は、CSVで書き出しておくと安心です。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>パーやボギーの割合も見られますか？</dt><dd>見られます。パーごとの平均打数や、18ホールあたりのパット数とOBの数も出ます。</dd>
+                <dt>使い方の練習はできますか？</dt><dd>できます。最初に、ボタンを試す練習があります。</dd>
+                <dt>ハーフだけでも使えますか？</dt><dd>使えます。9ホールを選んで始めてください。平均は18ホールと分けて出ます。</dd>
+                <dt>記録はどこかへ送られますか？</dt><dd>送られません。iPhoneとApple Watchの中だけです。登録も要りません。</dd>
+                <dt>ゴルフの打数カウンター「うちかぞえ」は無料ですか？</dt><dd>有料です。400円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>うちかぞえはAndroidでも使えますか？</dt><dd>いまはiPhone、iPad、Apple Watch向けだけです。</dd>
+            </dl>
+            <p>まずは家で、ボタンを1回押すところから。次に「いくつ打った？」と聞かれたら、手首を見れば大丈夫です⛳️</p>
+            <div class="guide-notes">うちかぞえの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Uchikazoe (Uchikazoe - Golf Counter on the English App Store) is a golf stroke counter and score app for Apple Watch and iPhone. Tap once per shot, with buttons for putts, out of bounds and penalties, and get an 18-hole scorecard on your phone. Count for up to four players, or use the Watch alone. It doesn&#x27;t detect swings or measure distances. 400 yen once, no ads, for iOS 26.0 and watchOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Uchikazoe.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Hit the ball, tap your Apple Watch once</h2>
+            <p>You reach the green and someone asks your score. Two shots to get out of the trees. No, three. You&#x27;re still counting on your fingers when the next group appears.</p>
+            <p>Uchikazoe counts as you go. After each shot, tap the big button on your wrist. Putts have their own button and count toward the total. Every tap is saved, so your fingers can rest.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3c/73/21/3c7321d6-5802-c9aa-9acd-1b0571ccc48a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Uchikazoe</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6848479031" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/golf-stroke-counter-app/5.webp" width="440" height="956" alt="How counting works" loading="lazy"></div>
+            <p>It doesn&#x27;t detect your swing, so the tapping is up to you. On the bright side, practice swings never sneak in. You can start 9 or 18 holes on the Watch alone. That counts only you, and the scores reach your iPhone once they reconnect.</p>
+            <h2>Out of bounds and penalties have their own buttons</h2>
+            <p>The OB button adds two: the shot you hit plus one penalty stroke. Many Japanese courses also let you move to a forward tee after an out-of-bounds tee shot and play your fourth shot from there. The Drop zone button adds three for that. Both already include the shot that went out, so don&#x27;t tap Stroke as well. A penalty on its own adds one. Wrong tap? Undo one at a time.</p>
+            <p>Even on a high-scoring day, the app does the adding. You can just think about your next shot.</p>
+            <h2>Count up to four players, with 18-hole scorecards on iPhone</h2>
+            <p>On your iPhone, you get a scorecard with front and back nine. Birdies or better are circled and bogeys or worse are boxed. Send it as an image. You can correct a score even after the round; just tap Finish again.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/golf-stroke-counter-app/1.webp" width="440" height="956" alt="An 18-hole scorecard" loading="lazy"></div>
+            <p>You can count for up to four players, including you. Enter their names on the iPhone, start the round and they appear on the Watch.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/golf-stroke-counter-app/4.webp" width="440" height="956" alt="Starting a round" loading="lazy"></div>
+            <h2>Look back on averages, putts and penalties</h2>
+            <p>As rounds add up, you see your average, best, putts and out-of-bounds count. The last 10 rounds become a graph. It&#x27;s one of the few charts where going down is good news. Averages use rounds with every hole filled in, and the best score and graph cover 18-hole rounds only.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/golf-stroke-counter-app/2.webp" width="440" height="956" alt="Averages and the graph" loading="lazy"></div>
+            <p>Start a round with the same course name and it brings back the pars you entered. Records export as a CSV file for spreadsheets.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/golf-stroke-counter-app/3.webp" width="440" height="956" alt="Past rounds" loading="lazy"></div>
+            <h2>No GPS distances, and you set the pars</h2>
+            <p>It doesn&#x27;t show the distance to the pin or a course map. It has no course database, so every hole starts as par 4 and you adjust them. There&#x27;s no handicap calculation either. It&#x27;s made for counting.</p>
+            <p>A deleted round can&#x27;t be brought back, so export a CSV file of anything you want to keep.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it show how often I make par or bogey?</dt><dd>Yes. You also get your average by par, plus putts and out of bounds per 18 holes.</dd>
+                <dt>Is there a way to practice?</dt><dd>Yes. You can try the buttons before your first round.</dd>
+                <dt>Can I play just nine holes?</dt><dd>Yes. Choose 9 holes. Averages are kept separate from 18-hole rounds.</dd>
+                <dt>Is my data uploaded?</dt><dd>No. It stays on your iPhone and Watch, with no account.</dd>
+                <dt>Is Uchikazoe free?</dt><dd>No. It&#x27;s a one-time purchase of 400 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone, iPad and Apple Watch for now.</dd>
+            </dl>
+            <p>Try a few taps at home first. Next time someone asks your score, just look at your wrist ⛳️</p>
+            <div class="guide-notes">Features of Uchikazoe were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

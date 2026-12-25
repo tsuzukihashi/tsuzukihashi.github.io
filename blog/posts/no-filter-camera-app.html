@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/no-filter-camera-app.json から作る。直すのは JSON のほう -->
+    <title>iPhoneの補正なしカメラアプリ「すがお」デジカメ風に - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="iPhoneの補正なしカメラアプリ「すがお」は、合成や輪郭の強調を3段階で切り、直射フラッシュでデジカメ風にも撮れます。残る補正もあり、フィルターや動画はなし。300円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="No AI Camera App for iPhone: Sugao Cuts Processing - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Sugao is a no AI camera app for iPhone and iPad. Turn off merging, sharpening and noise reduction in three stages. Some processing always remains. No filters, no video. 300 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/no-filter-camera-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="iPhoneの補正なしカメラアプリ「すがお」デジカメ風に">
+    <meta property="og:description" content="iPhoneの補正なしカメラアプリ「すがお」は、合成や輪郭の強調を3段階で切り、直射フラッシュでデジカメ風にも撮れます。残る補正もあり、フィルターや動画はなし。300円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/no-filter-camera-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/no-filter-camera-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/no-filter-camera-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "iPhoneの補正なしカメラアプリ「すがお」デジカメ風に",
+      "description": "iPhoneの補正なしカメラアプリ「すがお」は、合成や輪郭の強調を3段階で切り、直射フラッシュでデジカメ風にも撮れます。残る補正もあり、フィルターや動画はなし。300円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/no-filter-camera-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/no-filter-camera-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "すがお",
+          "url": "https://apps.apple.com/jp/app/id6846441057",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "すがお",
+      "operatingSystem": "iOS",
+      "applicationCategory": "PhotographyApplication",
+      "url": "https://apps.apple.com/jp/app/id6846441057",
+      "offers": {
+        "@type": "Offer",
+        "price": "300",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "写りは、どのiPhoneでも同じですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "同じではありません。機種ごとのカメラの違いがそのまま出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "もう撮ってある写真の補正を外せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "外せません。このアプリで撮る時に切ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "シャッターの音は消せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリからは消せません。端末の決まりどおりに鳴ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットがなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。アカウント登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "補正なしのカメラアプリ「すがお」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "すがおはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "iPhoneの補正なしカメラアプリ「すがお」デジカメ風に",
+          "item": "https://tsuzukit.com/blog/posts/no-filter-camera-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">iPhoneの補正なしカメラアプリ「すがお」デジカメ風に</span><span class="i18n-en">No AI Camera App for iPhone: Sugao Cuts Processing</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/no-filter-camera-app.webp" width="1200" height="800" alt="大きなカメラを持つキャラクター" data-en-alt="The character holding a big camera" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>すがおは、iPhoneの補正なしカメラアプリです。段1で複数枚の合成、段2で輪郭の強調やノイズ除去、段3でレンズの歪み補正なども切ります。直射フラッシュを使えば、デジカメ風にも撮れます。色の基本の調整など、どうしても残る処理もあります。前のカメラは段1だけ。フィルターや動画はありません。300円の買い切り、広告なし。iOS 26.1以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。すがおの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>iPhoneの補正を、3段階で切って撮る</h2>
+            <p>夜の屋台を撮りました。写真を見ると、すみずみまで明るくて、どこも暗くない。きれいです。きれいですが、あの夜は、もう少し暗かったはずです。</p>
+            <p>iPhoneは、撮った瞬間に何枚かを合成して、明るさや輪郭を整えています。すがおは、その手入れを段ごとに切るカメラです。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ee/f9/93/eef993cc-88a5-9236-b1dd-0f5c652fc0ae/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">すがお</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6846441057" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>段1は、何枚も重ねるのをやめて、1枚だけで撮ります。段2は、輪郭をくっきりさせたり、ざらつきを消したりするのもやめます。段3は、レンズのゆがみを直すのと、暗い所を明るくするのもやめます。段3では、あとから編集したい人向けの加工前のデータ、DNGも一緒に残ります。最初は段1になっているので、段3と撮り比べてみてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/no-filter-camera-app/1.webp" width="440" height="956" alt="段3で夜に直射フラッシュを使う画面" loading="lazy"></div>
+            <h2>デジカメ風の写りは、直射フラッシュと粒で</h2>
+            <p>段のほかに選べるのは、光と粒です。光では、写真の明るさと、フラッシュのなし、自動、直射を選びます。直射は、フラッシュを正面からそのまま当てる撮り方です。暗い所で直射フラッシュを使うと、友だちだけが白く浮かんで、うしろは真っ暗。飲み会の翌朝に見る、あの写真になります。「夜」を押すと、直射と少し暗めの設定が一度に入ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/no-filter-camera-app/3.webp" width="440" height="956" alt="明るさとフラッシュを選ぶ画面" loading="lazy"></div>
+            <p>粒は、写真のざらざらのことです。「細かい」「ふつう」「あらい」から選びます。あとから模様を足しているのではなく、カメラのセンサーから出た粒です。段1はノイズ除去が残るので、粒を出すなら段2か段3で。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/no-filter-camera-app/4.webp" width="440" height="956" alt="粒のあらさを選ぶ画面" loading="lazy"></div>
+            <h2>何を切ったか、1枚ごとに撮影票に残る</h2>
+            <p>撮ると、撮影票が開きます。切ったもの、残っているもの、明るさやシャッターの数字まで書いてあります。読めなかった値は「読めませんでした」と出ます。知ったかぶりをしないカメラです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/no-filter-camera-app/2.webp" width="440" height="956" alt="切ったものが書かれた撮影票" loading="lazy"></div>
+            <p>写真はアプリの中と、許可すれば写真アプリにも入ります。アプリで消しても、写真アプリのほうは残ります。</p>
+            <h2>全部の補正は切れない。前のカメラは段1だけ、動画もない</h2>
+            <p>センサーの光を写真にするための、色を組み立てる処理や、白さの調整、基本の明るさの整えは、どの段でも残ります。「完全に無加工」とは言えないので、撮影票にもそう書いてあります。</p>
+            <p>前のカメラのように、加工前のデータを出せないカメラでは、段1しか選べません。フィルター、美肌、日付入れ、動画はありません。暗い所ではぶれやすく、いつものカメラのほうがきれいに写る場面もたくさんあります。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>写りは、どのiPhoneでも同じですか？</dt><dd>同じではありません。機種ごとのカメラの違いがそのまま出ます。</dd>
+                <dt>もう撮ってある写真の補正を外せますか？</dt><dd>外せません。このアプリで撮る時に切ります。</dd>
+                <dt>シャッターの音は消せますか？</dt><dd>アプリからは消せません。端末の決まりどおりに鳴ります。</dd>
+                <dt>ネットがなくても使えますか？</dt><dd>使えます。アカウント登録も要りません。</dd>
+                <dt>補正なしのカメラアプリ「すがお」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>すがおはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>今夜の帰り道で、足を止めて段3で1枚。夜が、夜らしく写るかもしれません。少しぶれても、それも夜らしさです🌙</p>
+            <div class="guide-notes">すがおの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Sugao (Sugao: Raw Camera, No AI HDR on the English App Store) is a no AI camera app that cuts iPhone processing in three stages: merging shots, then sharpening and noise reduction, then lens correction and brightening. Direct flash gives an old digicam feel. Some basic processing always remains, and the front camera has only stage 1. No filters or video. It&#x27;s a one-time 300 yen purchase with no ads, for iPhone and iPad on iOS 26.1 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Sugao.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Turn processing off in three stages</h2>
+            <p>You photograph a food stall at night. In the photo, every corner is bright and clear. It&#x27;s lovely. But you were there, and it was darker than that.</p>
+            <p>The moment you press the shutter, an iPhone merges several frames and tidies up the light and edges. Sugao lets you switch that off, stage by stage.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ee/f9/93/eef993cc-88a5-9236-b1dd-0f5c652fc0ae/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Sugao</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6846441057" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Stage 1 takes a single frame instead of blending several. Stage 2 also stops crisping up edges and smoothing away grain. Stage 3 stops straightening lens distortion and brightening dark areas too, and keeps a DNG, an unprocessed file for people who like to edit later. It starts on stage 1, so shoot the same thing in stage 3 to see the difference.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/no-filter-camera-app/1.webp" width="440" height="956" alt="Flash at night in stage 3" loading="lazy"></div>
+            <h2>Direct flash and grain for an old digicam feel</h2>
+            <p>Besides the stage, you choose light and grain. Light means how bright the photo is, and the flash: off, auto or direct, which fires straight at your subject. Use direct flash in the dark and your friends glow while everything behind them disappears, just like the morning-after photos of old. Tap Night to set direct flash and a slightly darker exposure in one go.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/no-filter-camera-app/3.webp" width="440" height="956" alt="Exposure and flash" loading="lazy"></div>
+            <p>Grain is the fine speckle you see in a photo. Choose Fine, Normal or Coarse. It isn&#x27;t an effect added later; it comes from the camera sensor itself. Stage 1 still has noise reduction, so use stage 2 or 3 if you want grain.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/no-filter-camera-app/4.webp" width="440" height="956" alt="Choosing the grain" loading="lazy"></div>
+            <h2>Every photo lists what was turned off</h2>
+            <p>After each shot, a record opens with what was switched off, what&#x27;s still there, and the ISO and shutter speed. If a value couldn&#x27;t be read, it says so. A camera that admits what it doesn&#x27;t know.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/no-filter-camera-app/2.webp" width="440" height="956" alt="The record of one shot" loading="lazy"></div>
+            <p>Photos stay in the app and, with your permission, go to Photos too. Deleting one in the app leaves the copy in Photos.</p>
+            <h2>Some processing stays, the front camera gets stage 1 only, and there&#x27;s no video</h2>
+            <p>Turning sensor data into a picture always takes some work: building the colors, balancing the whites and a basic tone curve. Those remain in every stage, so it can&#x27;t promise zero processing, and the record says so.</p>
+            <p>Cameras that can&#x27;t give raw data, such as the front one, offer only stage 1. There are no filters, skin smoothing, date stamps or video. In the dark, shots blur more easily, and your usual camera will often look cleaner.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Do photos look the same on every iPhone?</dt><dd>No. The differences between cameras show.</dd>
+                <dt>Can it undo processing on old photos?</dt><dd>No. It works only when you shoot with it.</dd>
+                <dt>Can I silence the shutter?</dt><dd>Not from the app. It follows your device&#x27;s rules.</dd>
+                <dt>Does it work offline?</dt><dd>Yes, and there&#x27;s no account.</dd>
+                <dt>Is Sugao free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>On your way home tonight, stop and take one photo in stage 3. Night might look like night, and it may blur a little too 🌙</p>
+            <div class="guide-notes">Features of Sugao were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/barometer-app.json から作る。直すのは JSON のほう -->
+    <title>気圧計アプリ「そらおもり」気圧の予報と頭痛の記録を並べる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="気圧計アプリ「そらおもり」は、端末のセンサーでいまの気圧を測り、予報と同じグラフに重ねます。下がる前の通知と、頭痛などの記録も。診断や治療の助言はしません。480円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Barometer App for iPhone: Soraomori, with a Headache Log - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Soraomori is a barometer app for iPhone and iPad. It measures pressure with the built-in sensor, overlays a 48-hour forecast, warns before drops and logs how you feel. It isn&#x27;t medical advice. 480 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/barometer-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="気圧計アプリ「そらおもり」気圧の予報と頭痛の記録を並べる">
+    <meta property="og:description" content="気圧計アプリ「そらおもり」は、端末のセンサーでいまの気圧を測り、予報と同じグラフに重ねます。下がる前の通知と、頭痛などの記録も。診断や治療の助言はしません。480円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/barometer-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/barometer-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/barometer-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "気圧計アプリ「そらおもり」気圧の予報と頭痛の記録を並べる",
+      "description": "気圧計アプリ「そらおもり」は、端末のセンサーでいまの気圧を測り、予報と同じグラフに重ねます。下がる前の通知と、頭痛などの記録も。診断や治療の助言はしません。480円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/barometer-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/barometer-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "そらおもり",
+          "url": "https://apps.apple.com/jp/app/id6835221088",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "そらおもり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "HealthApplication",
+      "url": "https://apps.apple.com/jp/app/id6835221088",
+      "offers": {
+        "@type": "Offer",
+        "price": "480",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "気圧センサーのないiPadでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えますが、測った値は出ません。予報の気圧だけになります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "位置情報は必要ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "予報と、下がる前の通知に必要です。場所は約1kmに丸めます。許可しない時は、センサーの記録だけ使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "病院で記録を見せられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "記録とメモをCSVで書き出せます。画面をそのまま見せても大丈夫です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apple Watchやウィジェットで見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはありません。iPhoneかiPadでアプリを開いて見てください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "気圧計アプリ「そらおもり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。480円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "そらおもりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "気圧計アプリ「そらおもり」気圧の予報と頭痛の記録を並べる",
+          "item": "https://tsuzukit.com/blog/posts/barometer-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">気圧計アプリ「そらおもり」気圧の予報と頭痛の記録を並べる</span><span class="i18n-en">Barometer App for iPhone: Soraomori, with a Headache Log</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/barometer-app.webp" width="1200" height="800" alt="雲を持つキャラクター" data-en-alt="The character holding a cloud" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>そらおもりは、気圧を測って、体調といっしょに残すアプリです。センサーで測った気圧と48時間先までの予報を1つのグラフで見られ、知らせをオンにすると、大きく下がる1時間前に通知します。気圧が不調の原因だと決める物ではなく、診断もしません。つらい時は医療機関へ。480円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。そらおもりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>いまの気圧と、3時間でどれだけ動いたかが分かる</h2>
+            <p>朝から頭が重い。寝不足なのか、天気のせいなのか。その時の気圧が残っていないと、あとからふり返るのもむずかしいです。</p>
+            <p>そらおもりは、iPhoneの気圧センサーで、いまいる場所の気圧を測ります。「3時間で−1.4 hPa、下がっている」のように向きも出て、そこへAppleの天気の予報を重ねます。グラフは24時間、3日、7日で切りかえられ、単位はhPaのほかmmHgとinHgも選べます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/barometer-app/2.webp" width="440" height="956" alt="測った気圧と、これからの予報を重ねたグラフ" loading="lazy"></div>
+            <h2>大きく下がる1時間前に、通知で知らせる</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/27/29/bc/2729bcf4-02ec-eecd-9281-8b29288a966b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">そらおもり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835221088" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>はじめに、お知らせをオンにします。3時間に何hPa（ヘクトパスカル、気圧の単位）下がったら知らせるかを、1から6の間で選びます。数字が小さいほど、小さな変化でも知らせます。予報でそうなりそうな時に、始まる1時間前に通知します。上がる時も知らせるようにできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/barometer-app/3.webp" width="440" height="956" alt="知らせる幅を4hPaにした通知の設定" loading="lazy"></div>
+            <p>予報は48時間先までなので、何日もアプリを開かないと、通知が出ないことがあります。「今日は無理しない日」と先に分かるだけで、予定の組み方が少し楽になるかもしれません。</p>
+            <h2>頭痛やだるさを1タップで残し、月ごとに見くらべる</h2>
+            <p>頭痛、めまい、関節の痛み、だるさ、眠気、気分の落ち込みから選んで押します。測った記録があれば、その時の気圧と3時間の変化もいっしょに残ります。しんどい時に、長い文章を書かなくて済みます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/barometer-app/0.webp" width="440" height="956" alt="体調を選んで残すボタンと、いまの気圧" loading="lazy"></div>
+            <p>月の終わりには、不調の時に気圧がどちらを向いていたかを、その月に測れた時間の割合と並べて見られます。ただの偶然かもしれないので、数はそのまま、数として見てください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/barometer-app/1.webp" width="440" height="956" alt="不調の時と、その月に測れた時間の、気圧の向きの割合" loading="lazy"></div>
+            <h2>気圧が原因とは決められない。つらい時は病院へ</h2>
+            <p>気圧と体調が重なって見えても、それが原因だとは言えません。診断や薬の助言をするアプリでもありません。急な強い頭痛や、いつもとちがう症状の時は、記録より先に医療機関へ相談してください。</p>
+            <p>センサーの値は、いる階の高さでも変わります。天気予報で見る気圧とは、少しちがう数字が出ることがあります。アプリを閉じているあいだは、いつも測れるわけではありません。測った気圧が残るのは30日分なので、長く取っておきたい時はCSVで書き出してください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>気圧センサーのないiPadでも使えますか？</dt><dd>使えますが、測った値は出ません。予報の気圧だけになります。</dd>
+                <dt>位置情報は必要ですか？</dt><dd>予報と、下がる前の通知に必要です。場所は約1kmに丸めます。許可しない時は、センサーの記録だけ使えます。</dd>
+                <dt>病院で記録を見せられますか？</dt><dd>記録とメモをCSVで書き出せます。画面をそのまま見せても大丈夫です。</dd>
+                <dt>Apple Watchやウィジェットで見られますか？</dt><dd>いまはありません。iPhoneかiPadでアプリを開いて見てください。</dd>
+                <dt>気圧計アプリ「そらおもり」は無料ですか？</dt><dd>有料です。480円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>そらおもりはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは今日の気圧を見るだけでも。体調の記録は、つらくなった時に1タップで大丈夫です☁️</p>
+            <div class="guide-notes">そらおもりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Soraomori (Barometer on an English iPhone) measures air pressure and keeps it alongside how you feel. See sensor readings and a 48-hour forecast on one graph, and turn on alerts to be told an hour before a big drop. It doesn&#x27;t show that pressure causes your symptoms, and it can&#x27;t diagnose. If you&#x27;re struggling, see a doctor. It&#x27;s a one-time 480 yen purchase with no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Soraomori.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Current pressure and how it moved in three hours</h2>
+            <p>Your head has felt heavy since morning. Is it lack of sleep, or the weather? Without a record of the pressure, it&#x27;s hard to look back later.</p>
+            <p>Soraomori uses the pressure sensor in your iPhone to measure where you are now. It shows the direction too, such as down 1.4 hPa in three hours, and overlays the Apple Weather forecast. Switch the graph between 24 hours, 3 days and 7 days, and choose hPa, mmHg or inHg.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/barometer-app/2.webp" width="440" height="956" alt="Measured pressure with the forecast" loading="lazy"></div>
+            <h2>An alert one hour before a big drop</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/27/29/bc/2729bcf4-02ec-eecd-9281-8b29288a966b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Soraomori</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835221088" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Turn alerts on first. Then choose how big a drop to be told about, from 1 to 6 hPa in three hours. A smaller number means alerts for smaller changes. When the forecast shows a drop that big, you get an alert an hour before it starts. You can turn on alerts for rises too.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/barometer-app/3.webp" width="440" height="956" alt="Alerts set to 4 hPa" loading="lazy"></div>
+            <p>The forecast covers 48 hours, so alerts may stop if you don&#x27;t open the app for days. Knowing in advance might make it a little easier to plan a gentle day.</p>
+            <h2>Log a headache in one tap and look back by month</h2>
+            <p>Tap a symptom such as headache, dizziness, joint pain, fatigue, drowsiness or low mood, and, when readings are available, the pressure and its three-hour change are saved with it. No need to write when you feel bad.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/barometer-app/0.webp" width="440" height="956" alt="Symptom buttons with the current pressure" loading="lazy"></div>
+            <p>At the end of the month, compare which way the pressure was moving when you felt unwell with all the hours measured that month. It may still be chance, so take the numbers as just numbers.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/barometer-app/1.webp" width="440" height="956" alt="Pressure direction when unwell and overall" loading="lazy"></div>
+            <h2>It can&#x27;t say pressure is the cause. See a doctor</h2>
+            <p>Even if they seem to line up, that doesn&#x27;t prove pressure is the cause, and the app gives no diagnosis or advice on medicine. For a sudden severe headache or unusual symptoms, contact a doctor before you log anything.</p>
+            <p>Sensor readings change with height, even between floors, so they can differ from the figure in a weather report. It can&#x27;t measure continuously while the app is closed. Readings are kept for 30 days, so export a CSV to keep them longer.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What if my iPad has no pressure sensor?</dt><dd>You can still use it, but only forecast pressure is shown.</dd>
+                <dt>Does it need my location?</dt><dd>Yes, for the forecast and the alerts before a drop. It&#x27;s rounded to about 1 km. Without it, you can still use the sensor log.</dd>
+                <dt>Can I show my records to a doctor?</dt><dd>Yes. Export records and notes as a CSV, or just show the screen.</dd>
+                <dt>Is there an Apple Watch app or widget?</dt><dd>Not at the moment. Open the app on your iPhone or iPad.</dd>
+                <dt>Is Soraomori free?</dt><dd>No. It&#x27;s a one-time purchase of 480 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>For today, just check the pressure. When you feel unwell, one tap is enough to log it ☁️</p>
+            <div class="guide-notes">Features of Soraomori were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

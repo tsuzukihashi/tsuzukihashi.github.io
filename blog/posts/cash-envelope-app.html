@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/cash-envelope-app.json から作る。直すのは JSON のほう -->
+    <title>袋分け家計簿アプリ「月給ぶくろ」残りは袋の厚みで分かる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="給料を食費や日用品の袋に分ける、袋分け家計簿アプリ「月給ぶくろ」。使うと袋が薄くなります。金額は手入力で、銀行やカードとの連携も端末どうしの同期もありません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Cash Envelope App for iPhone: Thinvelope Shows What&#x27;s Left - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Thinvelope is a cash envelope app for iPhone and iPad, an envelope budget app where envelopes get thinner as you spend. You type the amounts: no bank, card or device sync. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/cash-envelope-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="袋分け家計簿アプリ「月給ぶくろ」残りは袋の厚みで分かる">
+    <meta property="og:description" content="給料を食費や日用品の袋に分ける、袋分け家計簿アプリ「月給ぶくろ」。使うと袋が薄くなります。金額は手入力で、銀行やカードとの連携も端末どうしの同期もありません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/cash-envelope-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/cash-envelope-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/cash-envelope-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "袋分け家計簿アプリ「月給ぶくろ」残りは袋の厚みで分かる",
+      "description": "給料を食費や日用品の袋に分ける、袋分け家計簿アプリ「月給ぶくろ」。使うと袋が薄くなります。金額は手入力で、銀行やカードとの連携も端末どうしの同期もありません。500円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/cash-envelope-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/cash-envelope-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "月給ぶくろ",
+          "url": "https://apps.apple.com/jp/app/id6846714481",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "月給ぶくろ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FinanceApplication",
+      "url": "https://apps.apple.com/jp/app/id6846714481",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "月の途中からでも始められますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "始められます。いま手元にある額を入れて、袋に分けてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "使い方の練習はできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。最初に本物の画面で短い練習があり、その記録は残りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ドルやユーロでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。円、ドル、ユーロ、ポンド、ウォン、人民元、台湾ドルから選べます。両替の計算はしません。記録を付け始めると変えられないので、最初に選んでください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "入れ忘れたらどうなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "思い出した時に、袋を選んで金額を打てば大丈夫です。その分だけ袋が薄くなります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "袋分けの家計簿アプリ「月給ぶくろ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "月給ぶくろはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "袋分け家計簿アプリ「月給ぶくろ」残りは袋の厚みで分かる",
+          "item": "https://tsuzukit.com/blog/posts/cash-envelope-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">袋分け家計簿アプリ「月給ぶくろ」残りは袋の厚みで分かる</span><span class="i18n-en">Cash Envelope App for iPhone: Thinvelope Shows What&#x27;s Left</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/cash-envelope-app.webp" width="1200" height="800" alt="大きな封筒を持つキャラクター" data-en-alt="The character holding a big envelope" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>月給ぶくろは、給料を食費や日用品などの袋に分けて管理する、袋分け家計簿のアプリです。使った分を袋から出すと、袋の絵が薄くなり、残りがひと目で分かります。現金で分ける人には、下ろすお札と硬貨の枚数も出ます。金額は自分で入れ、銀行やカードとはつながりません。端末どうしの同期もありません。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。月給ぶくろの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>袋分けの残りのお金が、袋の厚みで分かる</h2>
+            <p>家計簿を付けようと、まずはレシートを箱にためる。箱はいっぱいになったのに、家計簿は4月3日で止まったまま。毎日付けるのは、なかなか大変です。</p>
+            <p>月給ぶくろは、昔ながらの袋分けをiPhoneでするアプリです。食費、日用品、外食。使いみちごとの袋にお金を入れて、使ったらそこから出します。袋の絵は使うほど薄くなるので、残りが目で分かります。最後にお金を入れた時が満タンで、金額も下に出ます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/00/27/6c/00276c83-db85-acf1-a85a-d0f0dc293f66/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">月給ぶくろ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6846714481" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cash-envelope-app/4.webp" width="440" height="956" alt="食費の袋の残りと記録の画面" loading="lazy"></div>
+            <h2>給料日は袋に配る。次の月は同じ分け方で</h2>
+            <p>給料日に、入った額を袋へ配ります。食費に4万円、趣味に1万5千円、というふうに。袋は名前も色も絵も変えられて、自分の袋も作れます。「推し」の袋を作る人を、だれも止めません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cash-envelope-app/2.webp" width="440" height="956" alt="給料を袋に配る画面" loading="lazy"></div>
+            <p>次の月は、給料を入れて「いつもの配り方」を押すと、同じ額が並びます。確かめて袋に入れれば終わりです。</p>
+            <h2>使ったら、袋を選んで金額を打つだけ</h2>
+            <p>レジを離れたら、袋を選んで、金額を打つ。それで終わりです。メモは、書いても書かなくてもかまいません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cash-envelope-app/1.webp" width="440" height="956" alt="使ったお金を袋から出す画面" loading="lazy"></div>
+            <p>足りなくなった袋は赤くなります。その時は、ほかの袋から移せます。余ったら、次の月に持ちこすか、貯金の袋へ移せます。まちがえたら、すぐに出る「取り消す」を押します。あとからなら、記録を消して入れ直します。</p>
+            <h2>現金で分けるなら、下ろすお札と硬貨の枚数が出る</h2>
+            <p>本物の封筒に分けている人には、うれしい機能があります。どの袋にいくら入れるかを決めると、銀行で下ろすお札と硬貨の枚数が出ます。1万円札を片手に、封筒の前で固まらなくてすみます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cash-envelope-app/3.webp" width="440" height="956" alt="下ろすお札と硬貨の枚数の画面" loading="lazy"></div>
+            <h2>銀行やカードとはつながらない。同期もない</h2>
+            <p>金額は、自分で入れます。口座やカードの明細を自動で取りこむことはなく、家族の端末や、iPhoneとiPadの間で共有することもできません。袋の中のお金は、あくまで画面の上の記録です。</p>
+            <p>記録は端末の中に残ります。機種変更の前に、バックアップのファイルを自分で保存しておいてください。戻すと、いまの記録は全部入れかわります。記録はCSVという表の形でも書き出せます。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>月の途中からでも始められますか？</dt><dd>始められます。いま手元にある額を入れて、袋に分けてください。</dd>
+                <dt>使い方の練習はできますか？</dt><dd>できます。最初に本物の画面で短い練習があり、その記録は残りません。</dd>
+                <dt>ドルやユーロでも使えますか？</dt><dd>使えます。円、ドル、ユーロ、ポンド、ウォン、人民元、台湾ドルから選べます。両替の計算はしません。記録を付け始めると変えられないので、最初に選んでください。</dd>
+                <dt>入れ忘れたらどうなりますか？</dt><dd>思い出した時に、袋を選んで金額を打てば大丈夫です。その分だけ袋が薄くなります。</dd>
+                <dt>袋分けの家計簿アプリ「月給ぶくろ」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>月給ぶくろはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは食費の袋をひとつだけ。月の終わりに少しでも厚みが残っていたら、来月の自分へのおみやげです✉️</p>
+            <div class="guide-notes">月給ぶくろの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Thinvelope (Thinvelope: Cash Envelopes on the English App Store) is a cash envelope app. Split your pay into envelopes such as food and fun, and take money out as you spend. The envelopes get visibly thinner, so you can see what&#x27;s left. If you use real cash, it counts the bills and coins to withdraw. You enter amounts yourself; there&#x27;s no bank, card or device sync. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Thinvelope.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Envelope budgeting where you can see what&#x27;s left</h2>
+            <p>You start saving receipts in a box so you can keep a budget. The box fills up, but the budget stops on April 3. Keeping it up every day is hard.</p>
+            <p>Thinvelope brings the old envelope method to your iPhone. Put money in an envelope for food, household or eating out, and take it out as you spend. The picture gets thinner, so you can see what&#x27;s left. It&#x27;s full when you last put money in, and the amount is shown below.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/00/27/6c/00276c83-db85-acf1-a85a-d0f0dc293f66/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Thinvelope</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6846714481" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cash-envelope-app/4.webp" width="440" height="956" alt="The food envelope" loading="lazy"></div>
+            <h2>Fill the envelopes on payday, then reuse the split</h2>
+            <p>On payday, divide the money among your envelopes: say, 40,000 yen for food and 15,000 yen for fun. Change their names, colors and pictures, or make your own. Nobody will stop you from having one called &quot;concert tickets.&quot;</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cash-envelope-app/2.webp" width="440" height="956" alt="Filling the envelopes" loading="lazy"></div>
+            <p>Next month, add your pay and tap Use my usual split. Check the amounts, put them in, and you&#x27;re done.</p>
+            <h2>Choose an envelope, type the amount, done</h2>
+            <p>After you pay, choose the envelope and type the amount. That&#x27;s it. A note is optional.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cash-envelope-app/1.webp" width="440" height="956" alt="Taking money out" loading="lazy"></div>
+            <p>An envelope that runs short turns red, and you can move money from another. If some is left over, carry it to next month or move it to savings. Made a mistake? Tap Undo right away, or delete the record later and enter it again.</p>
+            <h2>Using real cash? It counts the bills and coins to withdraw</h2>
+            <p>If you use real envelopes, there&#x27;s something for you. Once you&#x27;ve decided the amounts, it tells you how many of each bill and coin to withdraw, so you&#x27;re not left holding one big bill in front of six envelopes.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cash-envelope-app/3.webp" width="440" height="956" alt="Bills and coins to withdraw" loading="lazy"></div>
+            <h2>No bank connection and no sync</h2>
+            <p>You type the amounts yourself. It doesn&#x27;t import from banks or cards, and it can&#x27;t be shared with family or between your iPhone and iPad. The money in the envelopes is only a record on screen.</p>
+            <p>Records stay on your device, so save a backup file before changing phones. Restoring one replaces everything you have now. You can also export them as a CSV file for a spreadsheet.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I start in the middle of a month?</dt><dd>Yes. Enter what you have now and divide it up.</dd>
+                <dt>Is there a tutorial?</dt><dd>Yes. There&#x27;s a short practice on the real screens, and nothing from it is kept.</dd>
+                <dt>Which currencies can I use?</dt><dd>US dollars, euros, pounds, yen, won, yuan and New Taiwan dollars. It doesn&#x27;t convert between them. Choose first, because you can&#x27;t change it once you have records.</dd>
+                <dt>What if I forget to enter something?</dt><dd>Just choose the envelope and type the amount when you remember. The envelope gets thinner by that much.</dd>
+                <dt>Is Thinvelope free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with just one envelope for food. Any thickness left at the end of the month is a small gift to next month&#x27;s you ✉️</p>
+            <div class="guide-notes">Features of Thinvelope were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/resistor-color-code-app.json から作る。直すのは JSON のほう -->
+    <title>抵抗のカラーコードとLED抵抗の計算アプリ「オームバンド」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="抵抗のカラーコードを読み、LEDに使う抵抗を計算するアプリ「オームバンド」。手持ちの抵抗で足りるかも調べます。カメラでは読み取れません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Resistor Color Code App With LED Calculator: Ohmband - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Ohmband is a resistor color code app and LED resistor calculator for iPhone and iPad. Tap bands to read a value, then check whether the resistors you own will do. No camera reading. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/resistor-color-code-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="抵抗のカラーコードとLED抵抗の計算アプリ「オームバンド」">
+    <meta property="og:description" content="抵抗のカラーコードを読み、LEDに使う抵抗を計算するアプリ「オームバンド」。手持ちの抵抗で足りるかも調べます。カメラでは読み取れません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/resistor-color-code-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/resistor-color-code-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/resistor-color-code-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "抵抗のカラーコードとLED抵抗の計算アプリ「オームバンド」",
+      "description": "抵抗のカラーコードを読み、LEDに使う抵抗を計算するアプリ「オームバンド」。手持ちの抵抗で足りるかも調べます。カメラでは読み取れません。500円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/resistor-color-code-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/resistor-color-code-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "オームバンド",
+          "url": "https://apps.apple.com/jp/app/id6849566728",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "オームバンド",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6849566728",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "E12やE24の標準の値に対応していますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "対応しています。最初はE24で、設定でE12とE96に変えられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "LEDを並列につなぐ計算もできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "直列の計算だけです。並列の時は、LED1つに抵抗を1本ずつ付けて考えてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "コンデンサやコイルも読めますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "読めません。抵抗だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットがなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。登録も要りません。箱の中身は端末の中だけに残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "抵抗のカラーコードのアプリ「オームバンド」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "オームバンドはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "抵抗のカラーコードとLED抵抗の計算アプリ「オームバンド」",
+          "item": "https://tsuzukit.com/blog/posts/resistor-color-code-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">抵抗のカラーコードとLED抵抗の計算アプリ「オームバンド」</span><span class="i18n-en">Resistor Color Code App With LED Calculator: Ohmband</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/resistor-color-code-app.webp" width="1200" height="800" alt="大きな緑色のランプを持つキャラクター" data-en-alt="The character holding a big green lamp" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>オームバンドは、抵抗の帯の色を選ぶと値が出るカラーコードのアプリです。4本帯と5本帯に対応し、値を打てば帯の色も出ます。LEDに使う抵抗の計算と、手持ちの抵抗から使える組み合わせを探す機能も付いています。カメラで帯を読む機能はありません。家のコンセントにつなぐ回路の計算には使えません。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。オームバンドの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>抵抗のカラーコードの読み方。帯の色をタップする</h2>
+            <p>米粒より少し大きいくらいの部品に、色の帯が4本。左から読むのか、右から読むのか。これは茶色なのか、赤なのか。机の明かりを強くしても、赤はまだ、オレンジのふりをしています。</p>
+            <p>オームバンドは、画面に描かれた抵抗の帯を選んで、値を読むアプリです。帯をタップして色を合わせると、抵抗値と誤差、実際の値の範囲が出ます。4.7kΩを「4k7」と書くような、短い書き方も分かります。4本帯と5本帯を切りかえられます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6e/60/10/6e601079-8913-894d-78b7-51047e970a67/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">オームバンド</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849566728" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/resistor-color-code-app/0.webp" width="440" height="956" alt="帯の色を選んで値を読む画面" loading="lazy"></div>
+            <p>4本帯は、左の2本が数字、3本目が倍率、右端が誤差です。黄、紫、赤、金なら4.7kΩで、誤差は5%。5本帯は、数字の帯が3本になります。向きに迷ったら、ほかの帯から少し離れた1本を右に。それが誤差の帯です。値が分かっている時は、「読む」の画面で「4.7k」と打って「帯を出す」を押すと、帯の色のほうが出ます。</p>
+            <h2>LEDに使う抵抗を、電圧と色から計算する</h2>
+            <p>LEDは、電池に直接つなぐと電流が流れすぎて、いちばん明るい瞬間が最後の瞬間になることがあります。そこで、間に抵抗を入れて電流をおさえます。</p>
+            <p>電源の電圧、LEDの色、流したい電流、直列につなぐ数を選ぶと、使う抵抗が出ます。電流は最初10ミリアンペアで、30まで選べます。小さなLEDは20あたりが上限のことが多いです。直列は4個までです。計算どおりの値の部品は売っていないことが多いので、次に大きい標準の値にしてくれます。流れる電流と発熱、買う部品のワット数も出ます。電圧が足りない時は、そう教えてくれます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/resistor-color-code-app/1.webp" width="440" height="956" alt="LEDに使う抵抗の計算の画面" loading="lazy"></div>
+            <h2>手持ちの抵抗から、使える1本や2本を探す</h2>
+            <p>「箱」に、持っている抵抗と本数を書いておけます。LEDの画面は、その箱の中を調べて、足りる1本か、2本を直列にした組み合わせを、近い順に3つまで出します。無ければ、何を買えばいいかが分かります。値が大きすぎるとLEDは暗くなるので、横に出る電流も見てください。箱はワット数までは覚えないので、発熱に足りる物かは、自分で確かめます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/resistor-color-code-app/2.webp" width="440" height="956" alt="手持ちの抵抗の一覧の画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/resistor-color-code-app/3.webp" width="440" height="956" alt="抵抗を箱に足す画面" loading="lazy"></div>
+            <p>100本入りの袋は、買った日に登録しておくのがおすすめです。使うのは2本でも、残りの98本はアプリが覚えていてくれます。本数を0にすると、確認なしで一覧から消えます。</p>
+            <h2>カメラでは読めない。コンセントの回路にも使わない</h2>
+            <p>カメラで帯の色を読み取る機能はありません。6本帯の抵抗と、数字だけが書かれた小さなチップ抵抗も読めません。色が見分けにくい時や、古い抵抗は、テスターで測るのが確かです。</p>
+            <p>LEDの電圧は色ごとの目安で計算しています。買ったLEDの説明書に電圧と電流が書いてあれば、そちらに合わせてください。家のコンセントの電気をそのまま使う回路や、照明用の大きなLEDの計算には使わないでください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>E12やE24の標準の値に対応していますか？</dt><dd>対応しています。最初はE24で、設定でE12とE96に変えられます。</dd>
+                <dt>LEDを並列につなぐ計算もできますか？</dt><dd>直列の計算だけです。並列の時は、LED1つに抵抗を1本ずつ付けて考えてください。</dd>
+                <dt>コンデンサやコイルも読めますか？</dt><dd>読めません。抵抗だけです。</dd>
+                <dt>ネットがなくても使えますか？</dt><dd>使えます。登録も要りません。箱の中身は端末の中だけに残ります。</dd>
+                <dt>抵抗のカラーコードのアプリ「オームバンド」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>オームバンドはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは、机の上に転がっている1本を読んでみてください。名前が分かると、もう「ただの部品」ではなくなります💡</p>
+            <div class="guide-notes">オームバンドの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Ohmband (Ohmband: Resistor Color Code on the English App Store) is a resistor color code app for 4 and 5 band resistors. Tap the bands to get the value, or type a value to see the bands. It also works out the resistor for an LED and checks which of your own resistors will do. It can&#x27;t read bands with the camera, and it isn&#x27;t for mains-powered circuits. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Ohmband.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to read a resistor color code: tap the bands</h2>
+            <p>It&#x27;s barely bigger than a grain of rice, with four colored stripes. Do you start from the left or the right? Is that brown or red? You turn up the desk lamp. The red is still pretending to be orange.</p>
+            <p>Ohmband puts a drawn resistor on screen. Tap a band, pick its color, and you see the value, the tolerance and the real range, plus the short form, such as 4k7 for 4.7 kΩ. Switch between 4 and 5 bands.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6e/60/10/6e601079-8913-894d-78b7-51047e970a67/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Ohmband</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849566728" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/resistor-color-code-app/0.webp" width="440" height="956" alt="Reading the bands" loading="lazy"></div>
+            <p>On a 4 band resistor, the first two bands are digits, the third is the multiplier and the last is the tolerance. Yellow, violet, red, gold is 4.7k at 5%. A 5 band resistor has three digit bands. Not sure which way round it goes? The band that sits a little apart is the tolerance, and it goes on the right. Already know the value? Type 4.7k on the Read screen, tap Show bands and it draws them.</p>
+            <h2>LED resistor calculator: start from voltage and color</h2>
+            <p>Connect an LED straight to a battery and too much current can flow, making its brightest moment also its last. A resistor in between keeps the current down.</p>
+            <p>Choose the supply voltage, LED color, current and how many LEDs are in the row, up to four. Current starts at 10 mA and goes up to 30; most small LEDs top out around 20. Exact values are rarely sold, so you get the next standard size up, with the actual current, the heat and the wattage to buy. If the supply is too low, it says so.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/resistor-color-code-app/1.webp" width="440" height="956" alt="The LED resistor" loading="lazy"></div>
+            <h2>Check the resistors you already own</h2>
+            <p>List your resistors and how many you have in Box. The LED screen then looks there for a single one that will do, or two in a row, closest first, and tells you what to buy if there&#x27;s nothing suitable. A much larger resistor makes the LED dimmer, so check the current beside it. Box doesn&#x27;t store wattage, so make sure your part meets the rating shown.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/resistor-color-code-app/2.webp" width="440" height="956" alt="Your box" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/resistor-color-code-app/3.webp" width="440" height="956" alt="Adding a resistor" loading="lazy"></div>
+            <p>Log that bag of 100 on the day you buy it. You may only need two, but the app will remember the other 98. Take a count down to 0 and that resistor leaves the list, with no warning.</p>
+            <h2>No camera reading, and not for mains power</h2>
+            <p>It can&#x27;t read bands with the camera, and it doesn&#x27;t cover 6 band resistors or tiny chip resistors marked with numbers. If the colors are hard to tell apart, or the part is old, measure it with a multimeter.</p>
+            <p>LED voltages are typical figures for each color, so use the numbers on your LED&#x27;s data sheet if you have it. Don&#x27;t use it for circuits that run directly on mains power, or for high-power lighting LEDs.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Which standard values does it support?</dt><dd>E12, E24 and E96. It starts on E24, and you can change it in Settings.</dd>
+                <dt>Can it handle LEDs in parallel?</dt><dd>Only LEDs in a row. For parallel, treat each LED as its own circuit with its own resistor.</dd>
+                <dt>Does it read capacitors or inductors?</dt><dd>No, only resistors.</dd>
+                <dt>Does it work offline?</dt><dd>Yes, with no account. Your box stays on your device.</dd>
+                <dt>Is Ohmband free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with that one loose resistor on your desk. It&#x27;s been waiting to be identified 💡</p>
+            <div class="guide-notes">Features of Ohmband were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

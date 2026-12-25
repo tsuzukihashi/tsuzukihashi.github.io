@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/payday-budget-app.json から作る。直すのは JSON のほう -->
+    <title>1日予算アプリ「あとなんぼ」給料日まで今日いくら使える？ - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="1日予算アプリ「あとなんぼ」は、給料日までのお金を日数で割って、今日あといくら使えるかを出します。家賃と貯金は先に引きます。銀行やカードとはつながらず、使った額は手で入れます。250円の買い切り。">
+    <meta name="title-en" content="Atonanbo: A Daily Budget App That Counts to Payday - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Atonanbo is a daily budget app for people paid once a month. It divides your money by the days until payday and shows what&#x27;s left today. No bank connection, so you enter spending by hand. 250 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/payday-budget-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="1日予算アプリ「あとなんぼ」給料日まで今日いくら使える？">
+    <meta property="og:description" content="1日予算アプリ「あとなんぼ」は、給料日までのお金を日数で割って、今日あといくら使えるかを出します。家賃と貯金は先に引きます。銀行やカードとはつながらず、使った額は手で入れます。250円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/payday-budget-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/payday-budget-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/payday-budget-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "1日予算アプリ「あとなんぼ」給料日まで今日いくら使える？",
+      "description": "1日予算アプリ「あとなんぼ」は、給料日までのお金を日数で割って、今日あといくら使えるかを出します。家賃と貯金は先に引きます。銀行やカードとはつながらず、使った額は手で入れます。250円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/payday-budget-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/payday-budget-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "あとなんぼ",
+          "url": "https://apps.apple.com/jp/app/id6835220659",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "あとなんぼ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FinanceApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220659",
+      "offers": {
+        "@type": "Offer",
+        "price": "250",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "給料日が土日の時は、どうなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "前の平日か、次の平日にずらせます。日本の祝日を入れるかも選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "円以外の通貨でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。米ドルやユーロなどから選べます。金額の換算はしません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "食費だけ、上限を決められますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "決められます。食費や趣味などの種類ごとに上限を入れると、超えそうな記録は保存の前に知らせます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手取りや使った額は、だれかに見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "開発者には届きません。記録は端末の中にあり、アプリを開いた日に1回、控え（バックアップ）を自分のiCloud Driveに置きます。iCloud Driveが使えない時は、控えも端末の中です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1日予算アプリ「あとなんぼ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。250円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "あとなんぼはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで250円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "1日予算アプリ「あとなんぼ」給料日まで今日いくら使える？",
+          "item": "https://tsuzukit.com/blog/posts/payday-budget-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">1日予算アプリ「あとなんぼ」給料日まで今日いくら使える？</span><span class="i18n-en">Atonanbo: A Daily Budget App That Counts to Payday</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/payday-budget-app.webp" width="1200" height="800" alt="がま口の財布を持つキャラクター" data-en-alt="The character holding a coin purse" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>あとなんぼは、給料日までの残りのお金から「今日あといくら」を出す家計簿です。使いすぎた日は、明日からの1日あたりが減ります。給料日にいくら残るかの見立ても出ます。給料日は月1回だけで、週払いや月2回には合いません。銀行やカードとの連携もありません。250円の買い切り、広告なし。iOS 26.0以降、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。あとなんぼの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>給料日まで、今日あといくら使っていい？</h2>
+            <p>口座には4万円あります。多いのか、少ないのか。次の給料日まで20日なら、1日2,000円。3日なら、ちょっとしたお金持ちです。</p>
+            <p>あとなんぼは、この割り算を毎日してくれる家計簿です。開くといちばん上に「今日あと」の金額が出ます。細かい表をつけるのが続かなかった人にも、見る数字は1つだけです。</p>
+            <h2>給料日と残金を入れて、使ったら額を足す</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6b/e5/54/6be55478-2fa8-7e6f-ccaa-92a3f6a28bc9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">あとなんぼ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220659" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.untilpayday" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>はじめに、次の給料日と、それまで生活に使えるお金を入れます。家賃など、これから払う分は、はじめの1回だけ自分で引いておいてください。あとは使うたびに、額と「食費」などの種類を足すだけです。保存する前から、入れたあとの「今日あと」が下に出ます。レジの前で見ると、プリンを1つ戻す決心がつきます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/payday-budget-app/1.webp" width="440" height="956" alt="1,200円のランチを入れると、今日あとがいくらになるか出た画面" loading="lazy"></div>
+            <p>使いすぎた日があっても、だれも怒りません。残りを割り直して、明日からの1日あたりが少し減るだけです。使わなかった日は、そのぶん増えます。</p>
+            <h2>家賃、貯金、来週の飲み会は先に引いておく</h2>
+            <p>家賃やスマホ代、先に取っておきたい貯金を登録すると、次の給料日からは、手取りから先に引かれます。残った分だけを日数で割るので、そこからは家賃を払ったあとの額が出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/payday-budget-app/4.webp" width="440" height="956" alt="家賃、スマホ、電気・ガス、サブスクを並べた固定の支払い" loading="lazy"></div>
+            <p>来週の飲み会は、日付を飲み会の日にして、かかりそうな額を入れておきます。次の給料日の前日までの予定なら、今日から少しずつ取り分けられるので、当日になって急に「今日あと」がマイナスになるのを防げます。</p>
+            <p>使いはじめて3日目からは、使った記録をもとに、このペースで給料日にいくら残るか、足りないかも出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/payday-budget-app/2.webp" width="440" height="956" alt="このペースだと給料日にいくら余るかと、残りのグラフ" loading="lazy"></div>
+            <h2>使った額は手で入れます。給料日は月に1回だけ</h2>
+            <p>銀行、カード、電子マネーから、使った額を読みとる機能はありません。レシートを撮って読むこともできません。入れ忘れると、本当より多く使えるように見えてしまいます。ときどき財布や口座と見比べてください。</p>
+            <p>カード払いは、使った日に入れるのがおすすめです。給料日は月に1回だけ決められます。週ごとや月2回の給料には合いません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>給料日が土日の時は、どうなりますか？</dt><dd>前の平日か、次の平日にずらせます。日本の祝日を入れるかも選べます。</dd>
+                <dt>円以外の通貨でも使えますか？</dt><dd>使えます。米ドルやユーロなどから選べます。金額の換算はしません。</dd>
+                <dt>食費だけ、上限を決められますか？</dt><dd>決められます。食費や趣味などの種類ごとに上限を入れると、超えそうな記録は保存の前に知らせます。</dd>
+                <dt>手取りや使った額は、だれかに見られますか？</dt><dd>開発者には届きません。記録は端末の中にあり、アプリを開いた日に1回、控え（バックアップ）を自分のiCloud Driveに置きます。iCloud Driveが使えない時は、控えも端末の中です。</dd>
+                <dt>1日予算アプリ「あとなんぼ」は無料ですか？</dt><dd>有料です。250円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>あとなんぼはAndroidでも使えますか？</dt><dd>使えます。Google Playで250円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。</dd>
+            </dl>
+            <p>次の給料日まで、あと何日ですか。日にちと残金の2つを入れれば、今日の分が出ます👛</p>
+            <div class="guide-notes">あとなんぼの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Atonanbo shows how much you can still spend today, based on what&#x27;s left until payday. Overspend and tomorrow&#x27;s amount shrinks. Set money aside for plans, and see what you&#x27;ll have left at this pace. It handles one payday a month, not weekly or twice-monthly pay, and doesn&#x27;t connect to banks or cards. It&#x27;s a one-time 250 yen purchase with no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Atonanbo.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How much can you spend today and still reach payday?</h2>
+            <p>You have 40,000 yen in the bank. Is that a lot? With 20 days until payday it&#x27;s 2,000 yen a day. With three days to go, you&#x27;re practically rich.</p>
+            <p>Atonanbo does that division for you every day. Open it, and the amount left for today is at the top. If detailed budgets never lasted for you, this one asks you to look at a single number.</p>
+            <h2>Enter payday and what you have, then add what you spend</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6b/e5/54/6be55478-2fa8-7e6f-ccaa-92a3f6a28bc9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Atonanbo</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220659" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.untilpayday" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Start with your next payday and the money you can live on until then. This first time, leave out any rent or bills still due. After that, add an amount and a type such as Food whenever you spend. What will be left for today shows before you save, which is useful when you&#x27;re deciding about that second dessert.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/payday-budget-app/1.webp" width="440" height="956" alt="Adding a 1,200 yen lunch, with what will be left today" loading="lazy"></div>
+            <p>Nobody scolds you for overspending. It divides the rest again, and tomorrow&#x27;s amount gets a little smaller. Spend nothing and it grows.</p>
+            <h2>Take out rent, savings and next week&#x27;s dinner first</h2>
+            <p>Register your rent, phone bill and the savings you want to keep. From the next payday, they come off your pay first. Only what remains is divided, so from then on the amount you see is money after rent.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/payday-budget-app/4.webp" width="440" height="956" alt="Fixed bills: rent, phone, electricity and gas, subscriptions" loading="lazy"></div>
+            <p>For a dinner next week, enter what you expect to spend with that date. If it&#x27;s before your next payday, the amount is spread over the days, so it won&#x27;t wipe out your budget on the night.</p>
+            <p>From the third day, once you&#x27;ve added some spending, it also tells you how much you&#x27;ll have left, or be short, on payday at your current pace.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/payday-budget-app/2.webp" width="440" height="956" alt="What will be left on payday at this pace, with a chart" loading="lazy"></div>
+            <h2>You enter spending by hand, and it handles one payday a month</h2>
+            <p>It doesn&#x27;t read your spending from banks, cards or e-money, and it can&#x27;t scan receipts. If you forget to add something, it will look as if you have more to spend than you do, so compare it with your wallet now and then.</p>
+            <p>With cards, add the amount on the day you use them. You can set one payday a month, so it doesn&#x27;t suit weekly pay or two paydays.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What if payday falls on a weekend?</dt><dd>It moves to the weekday before or after, whichever you choose. With a yen budget, you can include Japanese holidays too.</dd>
+                <dt>Can I use dollars or other currencies?</dt><dd>Yes, you can choose others such as US dollars and euros. Amounts are never converted.</dd>
+                <dt>Can I set a limit just for food?</dt><dd>Yes. Set a limit for any type, and it warns you before you save something that goes over.</dd>
+                <dt>Can anyone see my pay and spending?</dt><dd>They don&#x27;t come to me, the developer. Your entries stay on the device. Once a day when you open the app, a backup goes to your own iCloud Drive if it&#x27;s on, or stays on the device if not.</dd>
+                <dt>Is Atonanbo free?</dt><dd>No. It&#x27;s a one-time purchase of 250 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 250 yen in Japan. This article describes the iPhone version, so some screens and features may differ.</dd>
+            </dl>
+            <p>How many days until your next payday? Enter that and what you have, and you&#x27;ll see today&#x27;s share 👛</p>
+            <div class="guide-notes">Features of Atonanbo were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

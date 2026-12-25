@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/safari-extension-app.json から作る。直すのは JSON のほう -->
+    <title>iPhoneのSafari拡張機能でYouTubeショートを非表示に - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="iPhoneのSafari拡張機能「ちょいなおし」は、YouTubeのショートとGoogleのAI要約を非表示にし、サイトをダークモードのように暗くします。動画の速さも変更可。YouTubeアプリでは効きません。500円の買い切り。">
+    <meta name="title-en" content="Hide YouTube Shorts in Safari on iPhone: Choinaoshi - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Choinaoshi is a Safari extension for iPhone and iPad. Hide YouTube Shorts and AI answers in search, darken sites and change video speed. Works only in Safari, not in the YouTube app. 500 yen once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/safari-extension-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="iPhoneのSafari拡張機能でYouTubeショートを非表示に">
+    <meta property="og:description" content="iPhoneのSafari拡張機能「ちょいなおし」は、YouTubeのショートとGoogleのAI要約を非表示にし、サイトをダークモードのように暗くします。動画の速さも変更可。YouTubeアプリでは効きません。500円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/safari-extension-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/safari-extension-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/safari-extension-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "iPhoneのSafari拡張機能でYouTubeショートを非表示に",
+      "description": "iPhoneのSafari拡張機能「ちょいなおし」は、YouTubeのショートとGoogleのAI要約を非表示にし、サイトをダークモードのように暗くします。動画の速さも変更可。YouTubeアプリでは効きません。500円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/safari-extension-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/safari-extension-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ちょいなおし",
+          "url": "https://apps.apple.com/jp/app/id6843189387",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ちょいなおし",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6843189387",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ページが崩れた時はどうすればいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "そのサイトを「直さないサイト」に足してください。Safariのツールバーのメニューで「このサイトを直す」をオフにして、ページを読み込み直しても同じです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "「すべてのWebサイト」を許可しないと使えませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "YouTubeだけのように、使うサイトを選んで許可すれば、そのサイトでは働きます。暗くする機能をどこでも使うなら、すべての許可が要ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ショートを時々だけ見たい時は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリでスイッチをオフにして、ページを開き直すと戻ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "パソコンのSafariやChromeでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chromeでは使えません。このアプリはiPhoneとiPadのSafari向けです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Safariの拡張機能「ちょいなおし」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ちょいなおしはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "iPhoneのSafari拡張機能でYouTubeショートを非表示に",
+          "item": "https://tsuzukit.com/blog/posts/safari-extension-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">iPhoneのSafari拡張機能でYouTubeショートを非表示に</span><span class="i18n-en">Hide YouTube Shorts in Safari on iPhone: Choinaoshi</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/safari-extension-app.webp" width="1200" height="800" alt="工具箱を持つキャラクター" data-en-alt="The character holding a toolbox" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ちょいなおしは、iPhoneとiPadのSafari拡張機能です。YouTubeのショートを隠す、GoogleとBingのAI要約を消す、サイトを暗くする、動画を0.5〜3倍にする、の4つができます。使う前に設定アプリでオンにします。YouTubeアプリやほかのブラウザでは効かず、広告を消す機能もありません。500円の買い切り。iOS 26.0以降向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ちょいなおしの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>YouTubeのショートと、検索のAI要約を隠す</h2>
+            <p>調べ物をしていたはずです。レシピの動画を1本見て、その下のショートを1本だけ見て、次に時計を見たら、猫が階段から降りる動画が27本目でした。</p>
+            <p>ちょいなおしは、Safariで見るYouTubeからショートの列を隠します。ショートのリンクを直接開いた時は、ふつうの動画の画面になります。おすすめや、動画の下のコメント欄を隠すこともできます。</p>
+            <p>GoogleとBingの検索結果の上に出るAIの回答も消せます。いつもの検索結果から見たい人向けです。Googleは google.com と google.co.jp の検索が対象です。直しは別々にオンとオフを選べます。はじめからオンなのは、ショート、AI要約、動画の速さの3つです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/safari-extension-app/1.webp" width="440" height="956" alt="直しを1つずつオンにする画面" loading="lazy"></div>
+            <h2>はじめに、設定アプリでSafariの機能拡張をオンにする</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/85/a2/2c/85a22cd8-e01d-d04f-4a8e-aa77298aefbd/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ちょいなおし</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843189387" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>アプリを入れただけでは、まだ何も変わりません。設定アプリの「アプリ」から「Safari」「機能拡張」「ちょいなおし」と進んでオンにし、「すべてのWebサイト」を許可します。ショートを隠すだけなら、YouTubeだけの許可でも大丈夫です。そのあとSafariでページを1つ開き、ちょいなおしのアプリに戻ります。「動いています」と出ていれば準備完了です。</p>
+            <p>「すべてのWebサイト」と聞くと、少し身がまえます。許可は、開いたページをその場で直すために使います。見たページを集めたり、外へ送ったりはしません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/safari-extension-app/2.webp" width="440" height="956" alt="見本のページで試せる練習の画面" loading="lazy"></div>
+            <p>アプリの中の見本のページで、どう変わるかを先に試せます。</p>
+            <h2>Safariをダークモードに。動画は0.5〜3倍の速さで</h2>
+            <p>夜中に開いた真っ白なページは、懐中電灯を顔に向けられたようなものです。「暗くする」をオンにすると、サイトが暗い色で開きます。写真と動画はそのままです。見づらくなるサイトは外せます。</p>
+            <p>動画には左上に札が出て、0.5倍から3倍まで選べます。選んだ速さはサイトごとに覚えます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/safari-extension-app/3.webp" width="440" height="956" alt="動画の速さとサイトごとの設定" loading="lazy"></div>
+            <p>銀行や勤怠のページのように、変えたくないサイトもあります。「直さないサイト」に入れておけば、どの直しも効きません。</p>
+            <h2>YouTubeアプリでは効かない。広告も消えない</h2>
+            <p>直せるのは、Safariで開いたページだけです。YouTubeアプリの中のショートは消えません。リンクを押すとYouTubeアプリが開く人は、Safariのアドレス欄にyoutube.comと入れて、そこから見てください。</p>
+            <p>広告を消す機能はありません。また、YouTubeや検索の画面が変わると、急に効かなくなることがあります。その時は、アプリが更新されるまで使えない機能が出ます。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ページが崩れた時はどうすればいいですか？</dt><dd>そのサイトを「直さないサイト」に足してください。Safariのツールバーのメニューで「このサイトを直す」をオフにして、ページを読み込み直しても同じです。</dd>
+                <dt>「すべてのWebサイト」を許可しないと使えませんか？</dt><dd>YouTubeだけのように、使うサイトを選んで許可すれば、そのサイトでは働きます。暗くする機能をどこでも使うなら、すべての許可が要ります。</dd>
+                <dt>ショートを時々だけ見たい時は？</dt><dd>アプリでスイッチをオフにして、ページを開き直すと戻ります。</dd>
+                <dt>パソコンのSafariやChromeでも使えますか？</dt><dd>Chromeでは使えません。このアプリはiPhoneとiPadのSafari向けです。</dd>
+                <dt>Safariの拡張機能「ちょいなおし」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ちょいなおしはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>ショートを隠す直しは、はじめからオンです。28本目の猫には、また今度会いましょう🐈</p>
+            <div class="guide-notes">ちょいなおしの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Choinaoshi (Safari Extension: Hide Shorts on the English App Store) is a Safari extension for iPhone and iPad. It hides YouTube Shorts, removes AI answers from Google and Bing results, darkens sites and plays video at 0.5x to 3x. You turn it on in the Settings app first. It doesn&#x27;t work in the YouTube app or other browsers, and it isn&#x27;t an ad blocker. It&#x27;s a one-time 500 yen purchase with no ads of its own, for iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Choinaoshi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Hide YouTube Shorts and AI answers in search</h2>
+            <p>You were looking something up. One recipe video, one Short underneath it, and the next time you check the clock you&#x27;re on your 27th cat walking down stairs.</p>
+            <p>Choinaoshi hides the rows of Shorts when you use YouTube in Safari. Open a Shorts link directly and it plays on the normal video page. You can hide recommendations and comments too.</p>
+            <p>It also removes the AI answer at the top of Google and Bing results, for when you want the links first. On Google it covers google.com and google.co.jp, not other country domains. Every fix has its own switch. Shorts, AI answers and video speed are on from the start.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/safari-extension-app/1.webp" width="440" height="956" alt="Turning on each fix" loading="lazy"></div>
+            <h2>First, turn on the extension in Settings</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/85/a2/2c/85a22cd8-e01d-d04f-4a8e-aa77298aefbd/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Choinaoshi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843189387" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Installing it changes nothing yet. In the Settings app, go to Apps, Safari, Extensions, Choinaoshi, turn it on and allow it on all websites. If you only want to hide Shorts, allowing YouTube is enough. Open any page in Safari, then go back to the Choinaoshi app. If it says &quot;Running in Safari,&quot; you&#x27;re set.</p>
+            <p>&quot;All websites&quot; can sound alarming. The permission is there so it can change the page you&#x27;re looking at. It doesn&#x27;t collect or send what you view.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/safari-extension-app/2.webp" width="440" height="956" alt="Trying it on a sample page" loading="lazy"></div>
+            <p>You can try the changes on a sample page inside the app first.</p>
+            <h2>Darken sites and play video from 0.5x to 3x</h2>
+            <p>A pure white page at midnight is a flashlight in the face. Turn on dark mode and sites open in dark colors, with photos and videos left alone. Exclude any site that looks wrong.</p>
+            <p>Videos get a small tag at the top left for choosing 0.5x to 3x, and the speed is remembered for each site.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/safari-extension-app/3.webp" width="440" height="956" alt="Speed settings for each site" loading="lazy"></div>
+            <p>Some pages, such as your bank or timesheet, are best left untouched. Add them to &quot;Sites to leave alone&quot; and none of the fixes apply.</p>
+            <h2>Not for the YouTube app, and not an ad blocker</h2>
+            <p>It only changes pages opened in Safari. Shorts inside the YouTube app stay put. If links jump to the YouTube app, type youtube.com into Safari&#x27;s address bar and watch from there.</p>
+            <p>There&#x27;s no ad blocking. When YouTube or a search site changes its layout, a fix can stop working until the app is updated.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What if a page looks broken?</dt><dd>Add it to &quot;Sites to leave alone,&quot; or turn off &quot;Fix this site&quot; in Safari&#x27;s toolbar menu, then reload the page.</dd>
+                <dt>Do I have to allow all websites?</dt><dd>No. Allow only the sites you want, such as YouTube, and it works there. Darkening every site needs access to all of them.</dd>
+                <dt>Can I bring Shorts back when I want them?</dt><dd>Yes. Turn the switch off in the app and reload the page.</dd>
+                <dt>Does it work in Safari on a Mac, or in Chrome?</dt><dd>Not in Chrome. It&#x27;s made for Safari on iPhone and iPad.</dd>
+                <dt>Is Choinaoshi free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Hiding Shorts is already on when you start. Cat number 28 can wait 🐈</p>
+            <div class="guide-notes">Features of Choinaoshi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

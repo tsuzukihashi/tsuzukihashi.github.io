@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/pet-stamp-card-app.json から作る。直すのは JSON のほう -->
+    <title>ペットの薬と予防を管理するアプリ「ペット予防スタンプ帳」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="犬と猫のフィラリアの薬や予防接種をスタンプで記録するアプリ「ペット予防スタンプ帳」。次の予定日も出ます。毎日飲む薬には向きません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="Pet Medication Tracker App: Pawcard, a Stamp Card - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Pawcard is a pet medication tracker app for iPhone and iPad. Stamp heartworm, flea and tick care and vaccines, and see the next due date. Not for daily medicine. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/pet-stamp-card-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ペットの薬と予防を管理するアプリ「ペット予防スタンプ帳」">
+    <meta property="og:description" content="犬と猫のフィラリアの薬や予防接種をスタンプで記録するアプリ「ペット予防スタンプ帳」。次の予定日も出ます。毎日飲む薬には向きません。500円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/pet-stamp-card-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/pet-stamp-card-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/pet-stamp-card-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ペットの薬と予防を管理するアプリ「ペット予防スタンプ帳」",
+      "description": "犬と猫のフィラリアの薬や予防接種をスタンプで記録するアプリ「ペット予防スタンプ帳」。次の予定日も出ます。毎日飲む薬には向きません。500円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/pet-stamp-card-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/pet-stamp-card-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ペット予防スタンプ帳",
+          "url": "https://apps.apple.com/jp/app/id6849534739",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ペット予防スタンプ帳",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6849534739",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "うさぎや鳥にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "犬と猫のためのカードです。ほかの動物の種類はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "うちの子に要らない予防は外せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "外せます。最初は、犬に駆虫薬、猫にフィラリアの行が入っていないので、使う時はペットの設定で足してください。一覧に無い種類は足せません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "家族の端末と、同じカードを使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えません。記録は1台の中だけに残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ネットがなくても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ペットの予防の記録アプリ「ペット予防スタンプ帳」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ペット予防スタンプ帳はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ペットの薬と予防を管理するアプリ「ペット予防スタンプ帳」",
+          "item": "https://tsuzukit.com/blog/posts/pet-stamp-card-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ペットの薬と予防を管理するアプリ「ペット予防スタンプ帳」</span><span class="i18n-en">Pet Medication Tracker App: Pawcard, a Stamp Card</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/pet-stamp-card-app.webp" width="1200" height="800" alt="大きな骨のおもちゃを持つキャラクター" data-en-alt="The character holding a big toy bone" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ペット予防スタンプ帳は、犬と猫のフィラリア、ノミとマダニ、駆虫薬、ワクチン、爪切りを、スタンプカードで残すアプリです。あげたら1回押すだけで次の日が出て、当日の朝に通知も出せます。抜けた月は赤い点線で分かります。間隔は1か月、3か月、1年で、毎日の薬には向きません。予定は獣医さんの指示を優先してください。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ペット予防スタンプ帳の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>フィラリアの薬、今月あげた？がひと目で分かる</h2>
+            <p>「今月のフィラリアの薬、あげた？」「え、あげてくれたんじゃないの？」。ふたりで犬を見ます。犬は、しっぽを振っています。おいしいおやつの話だと思っているので、証言はあてになりません。</p>
+            <p>ペット予防スタンプ帳は、ペットごとのスタンプカードです。あげたら「今日を押す」を1回。毎月の物は1年に12マス、駆虫薬は4マス、ワクチンは1マスで、押した所に肉球のスタンプが付きます。駆虫薬は、おなかの虫の薬のことです。1つのマスに残る日付は1つなので、同じ月にもう一度押すと新しい日付に変わります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2e/4d/4d/2e4d4dc4-b4ae-9c0c-d15d-5eeaf5b22a95/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ペット予防スタンプ帳</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849534739" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/pet-stamp-card-app/0.webp" width="440" height="956" alt="もうすぐの予防とカードの画面" loading="lazy"></div>
+            <p>予定が近い物は、カードの上に並びます。全部済むと、「全部押せています」と出て、しばらく静かになります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/pet-stamp-card-app/1.webp" width="440" height="956" alt="全部押せているカードの画面" loading="lazy"></div>
+            <h2>フィラリアの薬も予防接種も、次の予定日が自動で出る</h2>
+            <p>最後に押した日から数えて、毎月の物は1か月後、駆虫薬は3か月後、ワクチンは1年後に、次の日が出ます。間隔は変えられません。期日どおり、もうすぐ、遅れが色で分かります。</p>
+            <p>予定日の朝9時の通知は、使う時に設定で入れてください。通知の許可が要ります。</p>
+            <h2>押し忘れは、あとから日付を選んで残す</h2>
+            <p>使い始めたあとにスタンプが抜けた月は、赤い点線で出ます。あげたのに押し忘れていたなら、そのマスを押して、あげた日を選べば大丈夫です。まちがえて押した時は、同じ所から「このスタンプを消す」を選びます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/pet-stamp-card-app/2.webp" width="440" height="956" alt="あげた日を選ぶ画面" loading="lazy"></div>
+            <p>本当にあげ忘れていた時は、2回ぶんをまとめてあげたりせず、どうすればよいか獣医さんに聞いてください。冬に薬を休む子は、その月も赤くなりますが、獣医さんの指示どおりなら気にしなくて大丈夫です。</p>
+            <h2>犬も猫も、1匹ずつ別のカードで</h2>
+            <p>何匹いても、カードは1匹ずつです。履歴は新しい順に並び、前の年のカードも見返せます。病院で「前回はいつでしたか」と聞かれたら、カードを開いてどうぞ。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/pet-stamp-card-app/3.webp" width="440" height="956" alt="押したスタンプの履歴の画面" loading="lazy"></div>
+            <p>爪切りの行もあります。スタンプは1個ですが、そこにたどり着くまでの苦労は、飼い主さんだけが知っています。</p>
+            <h2>毎日の薬には向かない。間隔は獣医さんの指示で</h2>
+            <p>持病の薬のように、毎日あげる物の記録には向きません。薬の名前や量、体重を残す所もないので、そちらは別のメモと合わせて使ってください。</p>
+            <p>フィラリアの薬をあげる時期や、ワクチンの間隔は、住む地域や年齢、その子の体で変わります。アプリが数えるのは1か月、3か月、1年だけなので、「3年に1回」のように言われた時は、獣医さんの日を優先してください。ワクチンは1年に1マスで、混合ワクチンと狂犬病の注射を分けては残せません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>うさぎや鳥にも使えますか？</dt><dd>犬と猫のためのカードです。ほかの動物の種類はありません。</dd>
+                <dt>うちの子に要らない予防は外せますか？</dt><dd>外せます。最初は、犬に駆虫薬、猫にフィラリアの行が入っていないので、使う時はペットの設定で足してください。一覧に無い種類は足せません。</dd>
+                <dt>家族の端末と、同じカードを使えますか？</dt><dd>使えません。記録は1台の中だけに残ります。</dd>
+                <dt>ネットがなくても使えますか？</dt><dd>使えます。登録も要りません。</dd>
+                <dt>ペットの予防の記録アプリ「ペット予防スタンプ帳」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ペット予防スタンプ帳はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは今月の分を1つ。次に「あげた？」と聞かれたら、肉球のスタンプを見せてあげてください🐾</p>
+            <div class="guide-notes">ペット予防スタンプ帳の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Pawcard (Pawcard: Pet Care Stamp Card on the English App Store) is a pet medication tracker app for dogs and cats. Stamp heartworm, flea and tick, dewormer, vaccines and nail trims. It works out the next date, can remind you that morning and marks missed months. Intervals are one month, three months or a year, so it isn&#x27;t for daily medicine. Follow your vet&#x27;s schedule. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Pawcard.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Did you give this month&#x27;s heartworm pill? See at a glance</h2>
+            <p>&quot;Did you give the heartworm pill?&quot; &quot;I thought you did.&quot; You both look at the dog. The dog wags its tail. It thinks this is about treats, so it isn&#x27;t a reliable witness.</p>
+            <p>Pawcard is a stamp card for each pet. Tap Stamp today when you&#x27;ve given something. Monthly care has 12 spots a year, dewormer has 4 and vaccines have 1, and each one you fill gets a paw print. A spot holds one date, so stamping again in the same month replaces it.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2e/4d/4d/2e4d4dc4-b4ae-9c0c-d15d-5eeaf5b22a95/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Pawcard</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849534739" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/pet-stamp-card-app/0.webp" width="440" height="956" alt="What&#x27;s due, and the card" loading="lazy"></div>
+            <p>Anything due soon is listed at the top. When everything is done, it says so and leaves you in peace.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/pet-stamp-card-app/1.webp" width="440" height="956" alt="All caught up" loading="lazy"></div>
+            <h2>Heartworm reminders and next dates, counted from your last stamp</h2>
+            <p>Monthly care comes up a month later, dewormer in three months and vaccines in a year. These intervals are fixed. Colors show what&#x27;s on time, due soon or late.</p>
+            <p>If you want a reminder at 9:00 on the day, turn it on in Settings and allow notifications.</p>
+            <h2>Forgot to stamp? Pick the real date later</h2>
+            <p>After your first stamp, any past month without one shows as a dashed red spot. If you gave it but forgot to stamp, tap the spot and choose the day. Stamped by mistake? Tap it and choose Remove this stamp.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/pet-stamp-card-app/2.webp" width="440" height="956" alt="Choosing the date" loading="lazy"></div>
+            <p>If the dose really was missed, don&#x27;t double up. Ask your vet what to do. If your vet pauses heartworm medicine in winter, those months turn red too, and that&#x27;s fine.</p>
+            <h2>A separate card for each dog or cat</h2>
+            <p>Each pet has its own card. History is listed newest first, and you can look back at earlier years, handy when the vet asks about last time.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/pet-stamp-card-app/3.webp" width="440" height="956" alt="Stamp history" loading="lazy"></div>
+            <p>There&#x27;s a row for nail trims too. It&#x27;s only one stamp, but you&#x27;ll know what it took to get there.</p>
+            <h2>Not for daily medicine, and your vet&#x27;s schedule comes first</h2>
+            <p>It isn&#x27;t made for medicine you give every day, such as pills for a long-term condition. There&#x27;s no place for drug names, doses or weight either, so keep those in a separate note.</p>
+            <p>When to give heartworm medicine and how often to vaccinate depend on where you live and on your pet&#x27;s age and health. The app only counts one month, three months or a year, so if your vet says every three years, go by your vet&#x27;s date. Vaccines get one spot a year, so you can&#x27;t log two different shots separately.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I use it for rabbits or birds?</dt><dd>The cards are for dogs and cats. There&#x27;s no type for other animals.</dd>
+                <dt>Can I leave out treatments my pet doesn&#x27;t need?</dt><dd>Yes. Dewormer is off at first for dogs, and heartworm is off for cats, so turn them on in the pet&#x27;s settings if you need them. You can&#x27;t add your own kinds.</dd>
+                <dt>Can my family share a card?</dt><dd>No. Records stay on one device.</dd>
+                <dt>Does it work offline?</dt><dd>Yes, with no account.</dd>
+                <dt>Is Pawcard free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with this month&#x27;s stamp. Next time someone asks &quot;Did you give it?&quot;, show them the paw print 🐾</p>
+            <div class="guide-notes">Features of Pawcard were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/sprint-timer-app.json から作る。直すのは JSON のほう -->
+    <title>陸上のタイム計測アプリ「ゴールきり」動画で全員を測る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="陸上のタイム計測アプリ「ゴールきり」は、横から撮った動画のゴールに線を引くと、走った人ごとのタイムを出します。50m走やかけっこの練習に。公式の記録には使えません。400円の買い切り、広告なし。">
+    <meta name="title-en" content="Gorukiri: A Sprint Timer App That Times Every Runner - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Gorukiri is a sprint timer app that works from video. Film from the side, draw a finish line and get a time for each runner. For practice, not official results. 400 yen once, no ads or subscription.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/sprint-timer-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="陸上のタイム計測アプリ「ゴールきり」動画で全員を測る">
+    <meta property="og:description" content="陸上のタイム計測アプリ「ゴールきり」は、横から撮った動画のゴールに線を引くと、走った人ごとのタイムを出します。50m走やかけっこの練習に。公式の記録には使えません。400円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/sprint-timer-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/sprint-timer-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/sprint-timer-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "陸上のタイム計測アプリ「ゴールきり」動画で全員を測る",
+      "description": "陸上のタイム計測アプリ「ゴールきり」は、横から撮った動画のゴールに線を引くと、走った人ごとのタイムを出します。50m走やかけっこの練習に。公式の記録には使えません。400円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/sprint-timer-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/sprint-timer-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ゴールきり",
+          "url": "https://apps.apple.com/jp/app/id6835220219",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ゴールきり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220219",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "運動会など、前に撮った動画でも測れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "カメラを動かさず、ゴールを横から撮っていて、スタートの音かその瞬間が入っていれば測れます。走る子を追いかけて撮った動画には向きません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1人で練習する時も使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。アプリの合図は撮り始めてすぐ鳴るので、設定で切っておき、スタートの場所で手をたたいてから走り出してください。音が見つからない時は、スタートのコマを手で選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スタート地点が映っていなくても測れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "スタートの音が動画に入っていれば測れます。50m以外の距離でも同じです。距離を入れると、平均の速さも出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "子どもの動画が外に送られませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送りません。動画も記録も端末の中だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "陸上のタイム計測アプリ「ゴールきり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。400円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ゴールきりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで400円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "陸上のタイム計測アプリ「ゴールきり」動画で全員を測る",
+          "item": "https://tsuzukit.com/blog/posts/sprint-timer-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">陸上のタイム計測アプリ「ゴールきり」動画で全員を測る</span><span class="i18n-en">Gorukiri: A Sprint Timer App That Times Every Runner</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/sprint-timer-app.webp" width="1200" height="800" alt="ゴールテープを切るキャラクター" data-en-alt="The character crossing the finish tape" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ゴールきりは、走る人を横から撮った動画でタイムを測るアプリです。スタートは音から見つけ、ゴールは線を引くと通った人に印が付きます。何人かで走っても、動画は1本です。誤差は1秒30コマで±0.033秒ほど。iPhoneは三脚などで固定します。公式の記録には使えません。400円の買い切り、広告なし。iOS 26.0以降、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ゴールきりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>50m走のタイムを、ストップウォッチなしで何人も測る</h2>
+            <p>50m走を3人で走ると、ストップウォッチの係は大忙しです。1人目で押して、2人目で押して、3人目を押したころには、だれがだれだか分かりません。</p>
+            <p>ゴールきりなら、iPhoneを固定して、スタートの音ごとゴールを横から撮ります。動画に線を引くと、通った人に印が付いて、あとから名前とタイムを並べられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sprint-timer-app/2.webp" width="440" height="956" alt="3人の名前とタイムが並んだ結果表" loading="lazy"></div>
+            <h2>横から撮って、ゴールに線を引く</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ce/5c/fb/ce5cfb7b-3956-8a4d-ea38-3c4e9d157f48/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ゴールきり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220219" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.videotimer" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>iPhoneは三脚などに置いて、ゴールの真横から撮ります。手で持つと、線がゴールからずれてしまいます。スタートの合図は、アプリの「ピッ、ピッ、ピッ、ピーッ」でも、笛や手拍子でも大丈夫。音から始まりの時刻を見つけます。笛や手拍子を使う時は、設定でアプリの合図を切ってください。</p>
+            <p>撮れたら、動画の上でゴールに線を合わせて［この線で測る］へ。次のレースは、前の線のまま始められます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sprint-timer-app/5.webp" width="440" height="956" alt="動画の上でゴールに線を合わせる画面" loading="lazy"></div>
+            <h2>ゴールの瞬間を1コマずつ見直して、印を直す</h2>
+            <p>線の上だけを細く切って並べた、写真判定のような絵ができます。印がずれていたら、1コマずつ動かしてください。旗を振る人まで選手に数えてしまった時は、ここで消せます。並んでゴールして印が1つになった時は、足してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sprint-timer-app/1.webp" width="440" height="956" alt="フォトフィニッシュの絵と、通過の印を直す画面" loading="lazy"></div>
+            <p>名前を付けたタイムは、距離ごとに自己ベストの順で残ります。1人ずつのグラフもあるので、0.1秒縮んだ日が、ちゃんと分かります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sprint-timer-app/4.webp" width="440" height="956" alt="タイムの移り変わりと自己ベストのグラフ" loading="lazy"></div>
+            <h2>誤差は±0.03秒ほど。公式の記録には使えません</h2>
+            <p>動画はコマの集まりなので、コマとコマのあいだの時刻は分かりません。1秒30コマの動画だと、前後に0.033秒ほどずれることがあります。120コマなら0.008秒ほどです。この幅は画面にも出ます。細かく測りたい日は、アプリで120コマを選ぶか、iPhoneのスローで撮ってください。</p>
+            <p>スタートの音は、50m先まで届くのに0.15秒ほどかかります。「音が届く遅れの補正」で鳴らし方と離れた距離を選ぶと、その分を直せます。それでも、撮る角度や線の位置でずれは出ます。大会の記録ではなく、練習で前の自分と比べるための数字です。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>運動会など、前に撮った動画でも測れますか？</dt><dd>カメラを動かさず、ゴールを横から撮っていて、スタートの音かその瞬間が入っていれば測れます。走る子を追いかけて撮った動画には向きません。</dd>
+                <dt>1人で練習する時も使えますか？</dt><dd>使えます。アプリの合図は撮り始めてすぐ鳴るので、設定で切っておき、スタートの場所で手をたたいてから走り出してください。音が見つからない時は、スタートのコマを手で選べます。</dd>
+                <dt>スタート地点が映っていなくても測れますか？</dt><dd>スタートの音が動画に入っていれば測れます。50m以外の距離でも同じです。距離を入れると、平均の速さも出ます。</dd>
+                <dt>子どもの動画が外に送られませんか？</dt><dd>送りません。動画も記録も端末の中だけです。</dd>
+                <dt>陸上のタイム計測アプリ「ゴールきり」は無料ですか？</dt><dd>有料です。400円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ゴールきりはAndroidでも使えますか？</dt><dd>使えます。Google Playで400円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>アプリに見本の動画が入っているので、走る前に線を引く練習ができます。先に疲れなくて済みます🏃</p>
+            <div class="guide-notes">ゴールきりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Gorukiri times sprints from a video filmed from the side. It finds the start in the sound, and you draw a line at the finish to mark each runner who crosses. One video covers several runners. The margin is about ±0.033 s at 30 fps. Keep the iPhone still on a tripod. Not for official results. It&#x27;s a one-time 400 yen purchase with no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Gorukiri.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Time several sprinters at once without a stopwatch</h2>
+            <p>Three kids run 50 meters and the person with the stopwatch is in trouble. Press for the first, press for the second, and by the third nobody&#x27;s sure who was who.</p>
+            <p>With Gorukiri, you keep the iPhone still and film the finish from the side, with the start signal in the sound. Draw a line on the video, runners who cross it get a mark, and you put names to the times afterwards.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sprint-timer-app/2.webp" width="440" height="956" alt="Results with three names and times" loading="lazy"></div>
+            <h2>Film from the side and draw a line at the finish</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ce/5c/fb/ce5cfb7b-3956-8a4d-ea38-3c4e9d157f48/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Gorukiri</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220219" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.videotimer" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>Put the iPhone on a tripod right beside the finish. If you hold it, the line will drift. For the start, use the app&#x27;s beeps, a whistle or a clap, and it finds the moment in the sound. For a whistle or clap, mute the app&#x27;s signal in Settings.</p>
+            <p>Then line up the marker with the finish and tap Measure with This Line. The next race starts with the same line.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sprint-timer-app/5.webp" width="440" height="956" alt="Lining up the marker with the finish on the video" loading="lazy"></div>
+            <h2>Check the finish frame by frame</h2>
+            <p>It builds a photo-finish style picture from the strip under your line. If a mark is off, move it a frame at a time. If it counted someone waving a flag, delete it here. If two runners finish together and share one mark, add another.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sprint-timer-app/1.webp" width="440" height="956" alt="The photo-finish picture and the marks you can adjust" loading="lazy"></div>
+            <p>Named times are kept in order of personal best for each distance, with a chart for each runner. The day someone gets a tenth faster, you&#x27;ll see it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sprint-timer-app/4.webp" width="440" height="956" alt="A runner&#x27;s times and personal best over time" loading="lazy"></div>
+            <h2>Accurate to about ±0.03 s, and not for official results</h2>
+            <p>A video is a series of frames, so it can&#x27;t know what happened between them. At 30 frames per second, a time can be off by about 0.033 seconds either way; at 120, about 0.008. The app shows this margin. For finer times, choose 120 fps in the app or film in Slo-mo.</p>
+            <p>The start sound takes about 0.15 seconds to travel 50 m. Under Sound delay correction, choose how it was sounded and how far away, and the app adjusts for it. The angle and the position of your line still matter, so use it to compare practice runs, not for a meet.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I use a video I already have, such as one from sports day?</dt><dd>Yes, if the camera was still, filmed the finish from the side, and caught the sound or the moment of the start. Videos that follow the runner won&#x27;t work.</dd>
+                <dt>Can I use it when training alone?</dt><dd>Yes. The app&#x27;s beeps play as soon as you start filming, so mute them in Settings and clap at the start line before you run. If the sound isn&#x27;t found, you can pick the start frame by hand.</dd>
+                <dt>Does the start have to be in the picture?</dt><dd>No, as long as the start sound is in the video. That goes for distances other than 50 m too. Enter the distance to see the average speed as well.</dd>
+                <dt>Is the video uploaded anywhere?</dt><dd>No. Videos and results stay on your device.</dd>
+                <dt>Is Gorukiri free?</dt><dd>No. It&#x27;s a one-time purchase of 400 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 400 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>There&#x27;s a sample video inside, so you can practice drawing the line before anyone has to run 🏃</p>
+            <div class="guide-notes">Features of Gorukiri were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

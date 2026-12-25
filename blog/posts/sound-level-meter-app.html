@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/sound-level-meter-app.json から作る。直すのは JSON のほう -->
+    <title>騒音計アプリ「おとはかり」日時つきで音の大きさを記録 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="騒音計アプリ「おとはかり」は、iPhoneのマイクで音の大きさを測り、日時つきでPDFやCSVに残します。録音はしません。値は目安で、公的な証明には使えません。400円の買い切り、広告なしです。">
+    <meta name="title-en" content="Otohakari: A Sound Level Meter App with Dated Logs - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Otohakari is a sound level meter app. Measure loudness with your iPhone and save dated logs as PDF or CSV. No audio is recorded. Readings are approximate, not official proof. 400 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/sound-level-meter-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="騒音計アプリ「おとはかり」日時つきで音の大きさを記録">
+    <meta property="og:description" content="騒音計アプリ「おとはかり」は、iPhoneのマイクで音の大きさを測り、日時つきでPDFやCSVに残します。録音はしません。値は目安で、公的な証明には使えません。400円の買い切り、広告なしです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/sound-level-meter-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/sound-level-meter-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/sound-level-meter-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "騒音計アプリ「おとはかり」日時つきで音の大きさを記録",
+      "description": "騒音計アプリ「おとはかり」は、iPhoneのマイクで音の大きさを測り、日時つきでPDFやCSVに残します。録音はしません。値は目安で、公的な証明には使えません。400円の買い切り、広告なしです。",
+      "image": "https://tsuzukit.com/assets/images/posts/sound-level-meter-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/sound-level-meter-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "おとはかり",
+          "url": "https://apps.apple.com/jp/app/id6843144261",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "おとはかり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6843144261",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "騒音計アプリ「おとはかり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリは400円の買い切りです。広告も追加の課金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "何dBからうるさいと言えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "環境省の環境基準では、おもに住宅の地域で、昼は55dB以下、夜は45dB以下とされています。ただし屋外の騒音についての基準なので、部屋の中の足音の判定には使えません。アプリの値も目安です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "音は録音されますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "録音も保存もしません。残るのは、日時と大きさの数字と、自分で書いたメモだけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A、C、Zという設定は何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "音の高さごとの重みの付け方です。迷ったら、人の耳の感じ方に近いAのままで使ってください。Zは重みを付けない設定です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "夜のあいだ、ずっと記録できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1件で最長12時間まで記録できます。電源につなぎ、アプリを開いたまま、画面を上にして置いてください。電話が入ると、そこで記録が終わります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "おとはかりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "騒音計アプリ「おとはかり」日時つきで音の大きさを記録",
+          "item": "https://tsuzukit.com/blog/posts/sound-level-meter-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">騒音計アプリ「おとはかり」日時つきで音の大きさを記録</span><span class="i18n-en">Otohakari: A Sound Level Meter App with Dated Logs</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/sound-level-meter-app.webp" width="1200" height="800" alt="耳をすますキャラクター" data-en-alt="The character listening carefully" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>おとはかりは、iPhoneのマイクでまわりの音の大きさを測るアプリです。平均、最大、最小と高さの分布を出し、日時つきの記録をPDFとCSVにできます。音は録音しません。値は目安で、補正しないと10dB以上ずれることがあり、公の証明にはなりません。記録中はアプリを開いたままにします。400円の買い切り、広告なし。iOS 26.0以降で使えます。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。おとはかりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>「きのうの夜、うるさかった」だけでは伝わらない</h2>
+            <p>夜中に、どこかからドン。やっと眠れそうになると、また、ドン。眠れない夜が続くと、つらいですよね。でも次の日に話そうとすると、何時に、どのくらいの音が、何分続いたのかは、なかなか言葉になりません。</p>
+            <p>おとはかりは、音の大きさを数字にして、日時といっしょに残すアプリです。相談や話し合いの前に、自分の感覚を整理するための物だと思ってください。</p>
+            <h2>測って、残して、PDFにする</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c2/56/ff/c256ff31-e4ce-ebd6-f8f9-2e8425c307a9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">おとはかり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843144261" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>［測る］を押すと、針と大きな数字が動きます。「ふつうの室内くらい」のような言葉も出るので、dBという単位になじみがなくても見当がつきます。平均、最大、最小と、直近60秒のグラフもいっしょに見られます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sound-level-meter-app/0.webp" width="440" height="956" alt="49.0dBを示す針と、平均、最大、最小の画面" loading="lazy"></div>
+            <p>残したい時は［記録する］を。1秒ごとの平均と最大を、最長12時間まで記録します。録音はしないので、家族との会話が残る心配はありません。</p>
+            <p>記録には場所とメモを書けます。「寝室の窓ぎわ」「上の階から足音」と添えておくと、あとで見返した時に、何の数字かが分かります。静かな夜に測った値より少し上に線を決めておけば、それを超えていた時間も出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sound-level-meter-app/1.webp" width="440" height="956" alt="日時、平均、最大、70dBを超えた時間とグラフが出た記録" loading="lazy"></div>
+            <p>記録は新しい順に並び、日時と場所が出ます。1件ずつ、PDFか、表計算で開けるCSVで書き出せます。寝室と作業場で同じ高さに置いて比べる、といった使い方もできます。掃除機とドライヤー、うちでいちばんうるさいのはどっちだ選手権も開けます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sound-level-meter-app/2.webp" width="440" height="956" alt="寝室、リビング、作業場の記録が並んだ一覧" loading="lazy"></div>
+            <h2>値は目安。証明が要る時は窓口へ</h2>
+            <p>iPhoneのマイクは測定器ではありません。補正しないままだと、実際と10dB以上ずれることがあります。手元に騒音計があれば、並べて測って、補正値で合わせられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sound-level-meter-app/3.webp" width="440" height="956" alt="手持ちの騒音計に合わせる補正値と、しきい値の設定" loading="lazy"></div>
+            <p>検定を受けた騒音計の代わりにはならず、公の手続きの証明にも使えません。困った音が続く時は、管理会社や自治体の窓口に相談してください。騒音計を貸し出している自治体もあります。</p>
+            <p>長く記録する時は、電源につないで、アプリを開いたままにしてください。ほかのアプリに移ったり、画面をロックしたりすると、測定は続きません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>騒音計アプリ「おとはかり」は無料ですか？</dt><dd>アプリは400円の買い切りです。広告も追加の課金もありません。</dd>
+                <dt>何dBからうるさいと言えますか？</dt><dd>環境省の環境基準では、おもに住宅の地域で、昼は55dB以下、夜は45dB以下とされています。ただし屋外の騒音についての基準なので、部屋の中の足音の判定には使えません。アプリの値も目安です。</dd>
+                <dt>音は録音されますか？</dt><dd>録音も保存もしません。残るのは、日時と大きさの数字と、自分で書いたメモだけです。</dd>
+                <dt>A、C、Zという設定は何ですか？</dt><dd>音の高さごとの重みの付け方です。迷ったら、人の耳の感じ方に近いAのままで使ってください。Zは重みを付けない設定です。</dd>
+                <dt>夜のあいだ、ずっと記録できますか？</dt><dd>1件で最長12時間まで記録できます。電源につなぎ、アプリを開いたまま、画面を上にして置いてください。電話が入ると、そこで記録が終わります。</dd>
+                <dt>おとはかりはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは静かな夜の部屋を測っておくと、うるさい日と比べられます。冷蔵庫が意外とよくしゃべることにも、気づくはずです🔊</p>
+            <div class="guide-notes">おとはかりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Otohakari measures the sound around you with your iPhone&#x27;s microphone. It shows average, max, min and frequency bars, and saves dated logs as PDF or CSV. Audio is never recorded. Readings can be off by 10 dB or more without calibration and aren&#x27;t official proof. Keep the app open while logging. 400 yen once, no ads. Needs iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Otohakari.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>&quot;It was loud last night&quot; doesn&#x27;t get you far</h2>
+            <p>In the middle of the night, thump. You&#x27;re nearly asleep, and thump again. Night after night, it wears you down. But when you try to explain it the next day, it&#x27;s hard to say what time it was, how loud, and for how long.</p>
+            <p>Otohakari turns loudness into numbers and saves them with the date and time. Think of it as a way to get your own facts straight before you talk to anyone.</p>
+            <h2>Measure, log and export a PDF</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c2/56/ff/c256ff31-e4ce-ebd6-f8f9-2e8425c307a9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Otohakari</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843144261" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>Tap Measure and the needle and a big number start moving. A few words like &quot;Like a normal room&quot; appear too, so you get the idea even if decibels mean nothing to you. You also see the average, max, min and a graph of the last 60 seconds.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sound-level-meter-app/0.webp" width="440" height="956" alt="The needle at 49.0 dB with average, max and min" loading="lazy"></div>
+            <p>To keep it, tap Start log. It saves the average and max for every second, for up to 12 hours. No audio is recorded, so your conversations at home aren&#x27;t saved.</p>
+            <p>Add a place and a note, such as &quot;by the bedroom window&quot; or &quot;footsteps upstairs&quot;, so the numbers still make sense later. Set a limit a little above what you measured on a quiet night, and it counts the seconds that went above it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sound-level-meter-app/1.webp" width="440" height="956" alt="A log with the date, average, max, time above 70 dB and a graph" loading="lazy"></div>
+            <p>Logs are listed newest first with the date and place, and you can export each one as a PDF or a CSV for spreadsheets. You can also compare two rooms with the phone at the same height. You could even hold a household championship: vacuum cleaner versus hair dryer.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sound-level-meter-app/2.webp" width="440" height="956" alt="Logs from the bedroom, living room and workshop" loading="lazy"></div>
+            <h2>Readings are a guide, not proof</h2>
+            <p>An iPhone microphone isn&#x27;t a measuring instrument. Without calibration, readings can be off by 10 dB or more. If you have a real meter, put them side by side and adjust the offset.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sound-level-meter-app/3.webp" width="440" height="956" alt="Settings for the offset and the limit" loading="lazy"></div>
+            <p>It doesn&#x27;t replace a certified meter and can&#x27;t be used as official proof. If the noise goes on, talk to your building manager or local council. Some offices lend out proper meters.</p>
+            <p>For long logs, plug in and leave the app open. Measuring won&#x27;t continue if you switch apps or lock the screen.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is Otohakari free?</dt><dd>No. It&#x27;s a one-time purchase of 400 yen in Japan, and your App Store shows the local price. No ads or extra purchases.</dd>
+                <dt>How many decibels is too loud?</dt><dd>Japan&#x27;s environmental standard for mainly residential areas is 55 dB or less in the day and 45 dB or less at night. That&#x27;s for outdoor noise, so it doesn&#x27;t settle footsteps indoors, and the app&#x27;s readings are only a guide.</dd>
+                <dt>Does it record audio?</dt><dd>No. It keeps only the time, the numbers and the notes you write.</dd>
+                <dt>What are A, C and Z?</dt><dd>They&#x27;re ways of weighting high and low sounds. If you&#x27;re not sure, stay with A, which is closest to how people hear. Z applies no weighting.</dd>
+                <dt>Can it log all night?</dt><dd>Up to 12 hours per log. Plug it in, keep the app open and leave the phone face up. A phone call ends the log.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Measure your room on a quiet night first, so you have something to compare with. You may also learn how talkative your fridge is 🔊</p>
+            <div class="guide-notes">Features of Otohakari were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

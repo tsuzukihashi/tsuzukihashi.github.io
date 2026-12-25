@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/string-art-app.json から作る。直すのは JSON のほう -->
+    <title>糸かけアートの型紙と糸かけ曼荼羅の図案を作れるアプリ - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="アプリ「糸かけアート」は、写真や糸かけ曼荼羅の図案を作り、次にかける釘の番号を案内します。型紙も印刷できます。釘や糸、板は別に要ります。150円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta name="title-en" content="String Art App: Itokake, a Photo to Pattern Generator - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Itokake is a string art app for iPhone and iPad. Turn a photo or mandala into a pattern, print a nail template and follow the next nail. Board, nails and thread not included. 150 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/string-art-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="糸かけアートの型紙と糸かけ曼荼羅の図案を作れるアプリ">
+    <meta property="og:description" content="アプリ「糸かけアート」は、写真や糸かけ曼荼羅の図案を作り、次にかける釘の番号を案内します。型紙も印刷できます。釘や糸、板は別に要ります。150円の買い切り、広告なし、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/string-art-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/string-art-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/string-art-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "糸かけアートの型紙と糸かけ曼荼羅の図案を作れるアプリ",
+      "description": "アプリ「糸かけアート」は、写真や糸かけ曼荼羅の図案を作り、次にかける釘の番号を案内します。型紙も印刷できます。釘や糸、板は別に要ります。150円の買い切り、広告なし、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/string-art-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/string-art-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "糸かけアート",
+          "url": "https://apps.apple.com/jp/app/id6845421571",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "糸かけアート",
+      "operatingSystem": "iOS",
+      "applicationCategory": "DesignApplication",
+      "url": "https://apps.apple.com/jp/app/id6845421571",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "カラーの写真はカラーの糸になりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "なりません。写真の図案は、黒か白の糸1本で描きます。色を使いたい時は曼荼羅が向いています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スマホの中だけで楽しめますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "図案を眺めたり、画像で送ったりはできます。ただ、釘の案内や型紙は、板と釘と糸で実際に作る人のための機能です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "写真はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。端末の中だけで図案にするので、ネットがなくても使えます。アカウント登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ロック画面でも次の釘を見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "見られます。そのまま進めたり、戻したりもできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "糸かけの図案アプリ「糸かけアート」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。150円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "糸かけアートはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "糸かけアートの型紙と糸かけ曼荼羅の図案を作れるアプリ",
+          "item": "https://tsuzukit.com/blog/posts/string-art-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">糸かけアートの型紙と糸かけ曼荼羅の図案を作れるアプリ</span><span class="i18n-en">String Art App: Itokake, a Photo to Pattern Generator</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/string-art-app.webp" width="1200" height="800" alt="大きな糸巻きを持つキャラクター" data-en-alt="The character holding a big spool of thread" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>「糸かけアート」は、写真を1本の糸で描く図案に変えて、作る間は次の釘の番号を案内するアプリです。釘の間に色の糸を重ねる糸かけ曼荼羅も作れます。釘を打つ位置の型紙を、実際の大きさのPDFで印刷できます。板、釘、糸は別に用意してください。写真の図案は何時間もかかることがあります。150円の買い切り、広告なし。iOS 26.1以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。糸かけアートの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>写真を、1本の糸で描く図案に変える</h2>
+            <p>板に釘を丸く打って、糸を行ったり来たり。離れて見ると、うちの猫になっています。近くで見ると、糸です。猫本人は、糸のほうに用があります。</p>
+            <p>作る順番は、図案を決める、型紙を印刷する、板に釘を打つ、番号のとおりに糸をかける、の4つです。「糸かけアート」が手伝うのは、図案と型紙、それに糸をかける時の案内です。写真を渡すと、どの釘からどの釘へ糸を渡せば絵になるかを計算します。釘は120本から240本、枠は丸か四角。白い板に黒い糸、暗い板に白い糸も選べます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f2/06/37/f20637e8-1750-ea77-5f23-d60a793c3797/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">糸かけアート</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845421571" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>明るい所と暗い所がはっきりした、顔の大きい写真が向いています。背景は消せます。</p>
+            <h2>糸かけ曼荼羅の作り方。5つの見本から始める</h2>
+            <p>糸かけ曼荼羅は、丸く並んだ釘に、たとえば「いつも10本先」と決めて糸をかけていく遊びです。くり返すうちに、花のような模様が出てきます。5つの見本から選んで、何本先へ渡すか、釘の数、糸の色、板の色を変えられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/string-art-app/2.webp" width="440" height="956" alt="色を重ねる糸かけ曼荼羅の画面" loading="lazy"></div>
+            <p>見本の曼荼羅は192回から480回。写真は上限を600回から3,600回で選ぶので、はじめの1枚には曼荼羅がおすすめです。</p>
+            <h2>次の釘の番号を案内。声でも、途中からでも</h2>
+            <p>作る間は、次の釘が大きな数字で出ます。かけたら1回押すだけ。声で読み上げてもらえば、画面を見ずに手を動かせます。4秒から15秒ごとに、自動で進めることもできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/string-art-app/1.webp" width="440" height="956" alt="次の釘の番号が大きく出る画面" loading="lazy"></div>
+            <p>途中でやめても、続きの場所を覚えています。1,323回目で宅配が来ても、1,324回目から始められます。猫が糸に参加した場合は、少し戻ってください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/string-art-app/4.webp" width="440" height="956" alt="続きから作れる最初の画面" loading="lazy"></div>
+            <h2>釘の型紙を印刷できる。板と釘、糸は別に</h2>
+            <p>板の大きさを15cmから50cmで選ぶと、釘の数と間かく、糸の長さ、かかる時間の目安が出ます。猫の写真に釘200本、40cmの板なら、糸は約696m、糸をかける時間は3時間半ほどです。釘を200本打つ時間は、別にみておいてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/string-art-app/3.webp" width="440" height="956" alt="釘と糸の量、かかる時間の目安" loading="lazy"></div>
+            <p>釘を打つ位置は、実際の大きさのPDFで印刷できます。倍率は100%にして、1枚目の5cmのものさしで確かめてください。大きい板は、A4の紙を何枚か貼り合わせてください。金づちと釘は危ないので、子どもは大人と一緒に作りましょう。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>カラーの写真はカラーの糸になりますか？</dt><dd>なりません。写真の図案は、黒か白の糸1本で描きます。色を使いたい時は曼荼羅が向いています。</dd>
+                <dt>スマホの中だけで楽しめますか？</dt><dd>図案を眺めたり、画像で送ったりはできます。ただ、釘の案内や型紙は、板と釘と糸で実際に作る人のための機能です。</dd>
+                <dt>写真はどこかに送られますか？</dt><dd>送られません。端末の中だけで図案にするので、ネットがなくても使えます。アカウント登録も要りません。</dd>
+                <dt>ロック画面でも次の釘を見られますか？</dt><dd>見られます。そのまま進めたり、戻したりもできます。</dd>
+                <dt>糸かけの図案アプリ「糸かけアート」は無料ですか？</dt><dd>有料です。150円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>糸かけアートはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは釘の少ない曼荼羅から。糸は、猫の届かない所に置いてください🧵</p>
+            <div class="guide-notes">糸かけアートの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Itokake (Itokake: String Art Maker on the English App Store) is a string art app that turns a photo into a picture made with one thread, then tells you the next nail as you work. It also makes colorful mandalas and prints a life-size nail template as a PDF. You supply the board, nails and thread, and a photo piece can take hours. It&#x27;s a one-time 150 yen purchase with no ads, for iPhone and iPad on iOS 26.1 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Itokake.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Turn a photo into a one-thread picture</h2>
+            <p>Nails in a circle, one thread going back and forth. Step back, and it&#x27;s your cat. Step close, and it&#x27;s thread. The actual cat is mostly interested in the thread.</p>
+            <p>There are four stages: choose a design, print the template, hammer in the nails, then wind the thread from number to number. Itokake handles the design and template, and guides the winding. Give it a photo and it works out which nail to go to next until the picture appears. Use 120 to 240 nails, in a round or square frame, with black thread on white or white on dark.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f2/06/37/f20637e8-1750-ea77-5f23-d60a793c3797/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Itokake</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845421571" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>A close-up face with clear light and dark works best. You can remove the background.</p>
+            <h2>How to make a string art mandala from five designs</h2>
+            <p>A mandala starts with nails in a circle. You pick a rule, such as &quot;always go ten nails ahead,&quot; and as you repeat it, a flower-like pattern grows. Pick one of five designs, then change how many nails to skip, the number of nails, and the thread and board colors.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/string-art-app/2.webp" width="440" height="956" alt="Designing a mandala" loading="lazy"></div>
+            <p>The five designs take 192 to 480 steps. For a photo you set a limit between 600 and 3,600, so a mandala is a good first piece.</p>
+            <h2>It tells you the next nail, even by voice</h2>
+            <p>While you work, the next nail appears in big numbers. Tap once it&#x27;s on. Turn on the voice and keep your eyes on the board, or let it move on by itself every 4 to 15 seconds.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/string-art-app/1.webp" width="440" height="956" alt="The next nail in big numbers" loading="lazy"></div>
+            <p>Stop any time and it remembers your place. If the doorbell rings at step 1,323, you carry on at 1,324. If the cat has joined in, go back a little.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/string-art-app/4.webp" width="440" height="956" alt="Picking up where you left off" loading="lazy"></div>
+            <h2>Print the template; bring board, nails and thread</h2>
+            <p>Choose a board from 15 to 50 cm and see the nails, spacing, thread length and rough time. A cat photo with 200 nails on a 40 cm board needs about 696 m of thread and three and a half hours of winding. Allow extra time for hammering in 200 nails.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/string-art-app/3.webp" width="440" height="956" alt="What you&#x27;ll need" loading="lazy"></div>
+            <p>Print the nail positions life-size as a PDF at 100%, checking the 5 cm ruler on the first page and joining several sheets for a big board. Hammers and nails can hurt, so children should work with an adult.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does a color photo become color thread?</dt><dd>No. Photos use one black or white thread. For color, make a mandala.</dd>
+                <dt>Can I enjoy it without making the real thing?</dt><dd>You can view designs and share them as images, but the nail guide and template are for people making the real thing.</dd>
+                <dt>Are my photos uploaded?</dt><dd>No. Everything happens on your device, so it works offline too, with no account.</dd>
+                <dt>Can I see the next nail on the Lock Screen?</dt><dd>Yes, with buttons to move on or go back.</dd>
+                <dt>Is Itokake free?</dt><dd>No. It&#x27;s a one-time purchase of 150 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with a mandala that uses fewer nails. Keep the thread out of reach of the cat 🧵</p>
+            <div class="guide-notes">Features of Itokake were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

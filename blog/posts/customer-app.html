@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/customer-app.json から作る。直すのは JSON のほう -->
+    <title>顧客管理アプリ「おとくい」ひとりの店の予約帳とカルテ - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="顧客管理アプリ「おとくい」は、美容室やネイル、教室など小さな店のための顧客台帳です。カルテ、前後の写真、予約の表、月の売上を1つに。580円の買い切りで月額なし。ネット予約の受付はありません。">
+    <meta name="title-en" content="Otokui: A Client Book App for Small Salons - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Otokui is a client book app for small salons and classes. Keep client notes, before and after photos, bookings and monthly sales in one place. No online booking. 580 yen once, no monthly fee.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/customer-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="顧客管理アプリ「おとくい」ひとりの店の予約帳とカルテ">
+    <meta property="og:description" content="顧客管理アプリ「おとくい」は、美容室やネイル、教室など小さな店のための顧客台帳です。カルテ、前後の写真、予約の表、月の売上を1つに。580円の買い切りで月額なし。ネット予約の受付はありません。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/customer-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/customer-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/customer-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "顧客管理アプリ「おとくい」ひとりの店の予約帳とカルテ",
+      "description": "顧客管理アプリ「おとくい」は、美容室やネイル、教室など小さな店のための顧客台帳です。カルテ、前後の写真、予約の表、月の売上を1つに。580円の買い切りで月額なし。ネット予約の受付はありません。",
+      "image": "https://tsuzukit.com/assets/images/posts/customer-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/customer-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "おとくい",
+          "url": "https://apps.apple.com/jp/app/id6835220866",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "おとくい",
+      "operatingSystem": "iOS",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220866",
+      "offers": {
+        "@type": "Offer",
+        "price": "580",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "いま使っている連絡先や名簿から移せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "移せます。連絡先から選ぶか、名前や電話の列があるCSVを読みこみます。連絡先は、選んだ人だけを読みます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "毎週同じ曜日の生徒さんも、まとめて予約できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。回数を決めると7日ごとに入り、重なりのある回は入れる前に分かります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スマホがこわれたら、お客さんの記録はどうなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "データがiCloud Driveにあれば、新しい端末で開けます。使っていない時は、控えのファイルを書き出して、端末の外に置いておいてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "カルテに手書きはできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。カットの形やネイルのデザインを、指やApple Pencilで描けます。施術の前後の写真は、何枚でも残せます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "顧客管理アプリ「おとくい」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。580円の買い切りで、お客さんの人数で追加料金がかかることはなく、広告もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "おとくいはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで580円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "顧客管理アプリ「おとくい」ひとりの店の予約帳とカルテ",
+          "item": "https://tsuzukit.com/blog/posts/customer-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">顧客管理アプリ「おとくい」ひとりの店の予約帳とカルテ</span><span class="i18n-en">Otokui: A Client Book App for Small Salons</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/customer-app.webp" width="1200" height="800" alt="台帳を持つキャラクター" data-en-alt="The character holding a client book" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>おとくいは、ひとりや少人数の店のための顧客管理アプリです。来店ごとの施術、写真、会計を残し、予約の重なりは入れる前に知らせます。お客さんがネットで予約する機能と、スタッフとの同時編集はありません。データは自分のiCloud Driveか端末の中です。580円の買い切り、広告なし。iOS 26.0以降、Android版もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。おとくいの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>「前回と同じで」と言われたら、名前を押して前回を見る</h2>
+            <p>お客さんは笑顔で「前回と同じで」と言います。こちらも笑顔でうなずきます。頭の中では、大急ぎで前回を探しています。</p>
+            <p>おとくいは、美容室、ネイル、エステ、整体、教室のような小さな店のための顧客台帳です。名前を押すと、前回いつ来て、何をしたかが出ます。580円の買い切りで、月額料金はありません。</p>
+            <h2>カルテに、施術と前後の写真、会計を残す</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/09/56/6e/09566e88-c683-205c-66e0-97739b7b5aad/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">おとくい</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220866" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.clientbook" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <p>帰られたら［来店を記録］を。値段を決めておいたメニューを選ぶと会計が入り、メモと写真も付けられます。「前髪は眉の上」のような好みは、カルテの上にいつも出ています。次に来た時は、読むだけです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/customer-app/1.webp" width="440" height="956" alt="前回の日と回数、好みのメモ、施術の写真が並んだカルテ" loading="lazy"></div>
+            <h2>次の来店の目安と、声をかける人が分かる</h2>
+            <p>2回目の来店からは、次に来そうな時期の目安が出ます。目安を過ぎて予約のない人は「声をかける人」に並びます。声をかける文も、予約の確認の文も下書きしてくれます。勝手に送られることはなく、送るのは自分です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/customer-app/4.webp" width="440" height="956" alt="予約の確認の下書きを、メッセージやメールで開く画面" loading="lazy"></div>
+            <h2>予約の重なりと昼休みは、入れる前に分かる</h2>
+            <p>予約の表は、日、週、月で切りかえます。担当を決めておくと、人ごとに列が分かれます。同じ担当の時間が重なったり、昼休みや定休日にかかったりすると、保存する前に赤い三角の印で知らせます。それでも入れたい日は、入れられます。最初に設定の［店］で、営業の時間と休みを自分の店に合わせてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/customer-app/3.webp" width="440" height="956" alt="同じ担当の予約と重なっていると知らせる画面" loading="lazy"></div>
+            <h2>月の売上を、合計とメニューごとに見る</h2>
+            <p>月の終わりには、売上の画面を。来店ごとに入れた会計が、月の合計とメニューごとの額になっています。CSVで書き出して、表計算ソフトで開くこともできます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/customer-app/5.webp" width="440" height="956" alt="11月の会計の合計と、メニューごとの売上の画面" loading="lazy"></div>
+            <h2>ネット予約と、スタッフとの同時編集はありません</h2>
+            <p>予約は、電話やメッセージで受けて、自分で入れます。お客さんがスマホから空きを見て予約する機能はありません。会計のレシートや、カード払いの機能もありません。担当ごとに予約を分けられますが、スタッフがそれぞれの端末から同時に直すこともできません。</p>
+            <p>iCloud Driveが使える端末では、データは自動でそこに置かれ、同じApple AccountのiPhoneとiPadで開けます。使えない時は端末の中です。どちらも、開発者には届きません。体の状態などをカルテに書く時は、先にお客さんの同意をもらってください。お客さんの情報が入る端末なので、画面ロックもかけておきましょう。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>いま使っている連絡先や名簿から移せますか？</dt><dd>移せます。連絡先から選ぶか、名前や電話の列があるCSVを読みこみます。連絡先は、選んだ人だけを読みます。</dd>
+                <dt>毎週同じ曜日の生徒さんも、まとめて予約できますか？</dt><dd>できます。回数を決めると7日ごとに入り、重なりのある回は入れる前に分かります。</dd>
+                <dt>スマホがこわれたら、お客さんの記録はどうなりますか？</dt><dd>データがiCloud Driveにあれば、新しい端末で開けます。使っていない時は、控えのファイルを書き出して、端末の外に置いておいてください。</dd>
+                <dt>カルテに手書きはできますか？</dt><dd>できます。カットの形やネイルのデザインを、指やApple Pencilで描けます。施術の前後の写真は、何枚でも残せます。</dd>
+                <dt>顧客管理アプリ「おとくい」は無料ですか？</dt><dd>有料です。580円の買い切りで、お客さんの人数で追加料金がかかることはなく、広告もありません。</dd>
+                <dt>おとくいはAndroidでも使えますか？</dt><dd>使えます。Google Playで580円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。</dd>
+            </dl>
+            <p>まずは、いちばん長く通ってくれているお客さんから。次の「前回と同じで」に、すぐうなずけます✂️</p>
+            <div class="guide-notes">おとくいの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Otokui is a client book for shops run by one person or a few. It keeps each visit with notes, photos and payment, and warns you about double bookings before you save. Clients can&#x27;t book online, and staff can&#x27;t edit at the same time. Your data stays in your own iCloud Drive or on the device. It&#x27;s a one-time 580 yen purchase with no ads. Needs iOS 26.0 or later, and there&#x27;s an Android version.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Otokui.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>&quot;Same as last time&quot;? Tap a name to see the last visit</h2>
+            <p>Your client smiles and says, &quot;Same as last time, please.&quot; You smile and nod. Inside, you&#x27;re racing to remember what you did last time.</p>
+            <p>Otokui is a client book for small places: hair and nail salons, massage, lessons. Tap a name and you see when they last came and what you did. It costs 580 yen once, with no monthly fee.</p>
+            <h2>Keep notes, photos and payment for every visit</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/09/56/6e/09566e88-c683-205c-66e0-97739b7b5aad/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Otokui</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220866" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.clientbook" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <p>When the client leaves, tap Log Visit. Choose menu items you&#x27;ve priced and the payment fills in, then add notes and photos. Preferences such as &quot;bangs above the brows&quot; stay at the top of the record, ready for next time.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/customer-app/1.webp" width="440" height="956" alt="A client record with the last visit, preferences and photos" loading="lazy"></div>
+            <h2>See who&#x27;s due back and worth contacting</h2>
+            <p>From the second visit, it estimates when they&#x27;re due back. People who are past that time with no booking appear under Worth Contacting. It drafts that message, and booking confirmations too. Nothing is sent automatically, so you send them yourself.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/customer-app/4.webp" width="440" height="956" alt="A booking confirmation draft, ready for Messages or Mail" loading="lazy"></div>
+            <h2>Double bookings are caught before you save</h2>
+            <p>View bookings by day, week or month, with a column for each staff member. If a time overlaps for the same person, or runs into lunch or a day off, you get a warning before saving. You can still save it if you mean to. First, set your own hours, breaks and days off in the settings.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/customer-app/3.webp" width="440" height="956" alt="A warning that the booking overlaps another" loading="lazy"></div>
+            <h2>See monthly sales, in total and by menu item</h2>
+            <p>At the end of the month, open Sales. The payments you logged are already totaled by month and by menu item. Export a CSV to open them in a spreadsheet.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/customer-app/5.webp" width="440" height="956" alt="November sales, in total and by menu item" loading="lazy"></div>
+            <h2>No online booking, and no editing together with staff</h2>
+            <p>You take bookings by phone or message and enter them yourself. Clients can&#x27;t see openings or book from their phones. It doesn&#x27;t print receipts or take card payments either. You can sort bookings by staff member, but staff can&#x27;t edit at the same time from their own devices.</p>
+            <p>If iCloud Drive is on, your data goes there automatically and opens on an iPhone and iPad with the same Apple Account. Otherwise it stays on the device. Either way, it never comes to me. Before you write down anything about a client&#x27;s health, get their consent, and keep the screen lock on.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I bring in my existing clients?</dt><dd>Yes. Choose people from Contacts, or import a CSV with columns such as name and phone. It reads only the contacts you pick.</dd>
+                <dt>Can I add weekly bookings all at once?</dt><dd>Yes. Set how many times, and it adds one every 7 days, showing any dates that clash first.</dd>
+                <dt>What if my phone breaks?</dt><dd>If your data is in iCloud Drive, open it on the new device. If not, export a backup file now and then and keep it somewhere else.</dd>
+                <dt>Can I draw on a record?</dt><dd>Yes. Sketch a cut or a nail design with a finger or Apple Pencil, and add as many before and after photos as you like.</dd>
+                <dt>Is Otokui free?</dt><dd>No. It&#x27;s a one-time purchase of 580 yen in Japan, and your App Store shows the local price. No ads, and no fee per client.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 580 yen in Japan. This article describes the iPhone version, so some screens and features may differ.</dd>
+            </dl>
+            <p>Start with the client who has been coming the longest. Next time they say &quot;same as last time,&quot; you&#x27;ll be ready ✂️</p>
+            <div class="guide-notes">Features of Otokui were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

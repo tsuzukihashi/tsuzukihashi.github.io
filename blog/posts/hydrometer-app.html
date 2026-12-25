@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/hydrometer-app.json から作る。直すのは JSON のほう -->
+    <title>比重を記録してアルコール度数を計算するアプリ「Floatline」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="比重計の値を写して記録し、アルコール度数を計算するアプリ「Floatline」。本物の比重計が必要です。日本では免許なしに1%以上のお酒を造れません。500円の買い切り、iPhoneとiPad向け。">
+    <meta name="title-en" content="Hydrometer App: Floatline Logs Gravity and Calculates ABV - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Floatline is a hydrometer app and ABV calculator for homebrewers on iPhone and iPad. Log readings from your own hydrometer to get corrected gravity, ABV and a fermentation curve. It can&#x27;t measure liquid itself. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/hydrometer-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="比重を記録してアルコール度数を計算するアプリ「Floatline」">
+    <meta property="og:description" content="比重計の値を写して記録し、アルコール度数を計算するアプリ「Floatline」。本物の比重計が必要です。日本では免許なしに1%以上のお酒を造れません。500円の買い切り、iPhoneとiPad向け。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/hydrometer-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/hydrometer-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/hydrometer-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "比重を記録してアルコール度数を計算するアプリ「Floatline」",
+      "description": "比重計の値を写して記録し、アルコール度数を計算するアプリ「Floatline」。本物の比重計が必要です。日本では免許なしに1%以上のお酒を造れません。500円の買い切り、iPhoneとiPad向け。",
+      "image": "https://tsuzukit.com/assets/images/posts/hydrometer-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/hydrometer-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Floatline",
+          "url": "https://apps.apple.com/jp/app/id6849724369",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Floatline",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FoodApplication",
+      "url": "https://apps.apple.com/jp/app/id6849724369",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "比重計が無くても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えません。アプリは値を写して計算する物で、液体を測ることはできません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "屈折計の値でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えません。比重計の値のための計算です。Brixの値をそのまま入れることはできません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "測り忘れた日があっても大丈夫ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "大丈夫です。測った日の点だけで曲線になります。前の日の分をあとから入れたり、記録を直したりはできません。間違えた時は、消して測り直してください。最初の記録を消すと、次の記録がOGになります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録はどこかへ送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送られません。端末の中だけに残ります。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "比重の記録アプリ「Floatline」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "FloatlineはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "比重を記録してアルコール度数を計算するアプリ「Floatline」",
+          "item": "https://tsuzukit.com/blog/posts/hydrometer-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">比重を記録してアルコール度数を計算するアプリ「Floatline」</span><span class="i18n-en">Hydrometer App: Floatline Logs Gravity and Calculates ABV</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/hydrometer-app.webp" width="1200" height="800" alt="大きな茶色の瓶を持つキャラクター" data-en-alt="The character holding a big brown bottle" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Floatlineは、比重計で読んだ値を写して、液温の補正、アルコール度数と発酵度の計算、発酵の曲線を見るアプリです。3回分の値が2日以上そろうと、比重が止まったと画面で教えます。測るには本物の比重計が必要です。日本では、免許なしにアルコール1%以上のお酒を造ることは法律で禁じられています。500円の買い切り、広告なし。iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Floatlineの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>本物の比重計で測った値を、画面に写して記録する</h2>
+            <p>発酵が始まると、仕込んだ液の入った容器、発酵槽の前につい立ちたくなります。何もすることは無いのに、立ちます。泡がひとつ、ぽこ。それだけで、なんだか満足して戻っていきます。</p>
+            <p>Floatlineは、そうやってのぞいた日の比重を残すアプリです。比重は、液体が水に対してどれくらい重いか。糖がアルコールに変わるにつれて、値が下がっていきます。画面の浮きを指で動かして、本物の比重計と同じ目盛りに合わせてください。＋と−で0.001ずつ直せます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/41/ee/d7/41eed71e-eb57-0735-0baa-a9961c7127bd/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Floatline</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849724369" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/hydrometer-app/0.webp" width="440" height="956" alt="浮きを動かして比重を合わせる画面" loading="lazy"></div>
+            <h2>最初と最新の比重から、アルコール度数を計算する</h2>
+            <p>1回分の仕込みに名前を付けて、ビールの種類にあたるスタイルを8つから選び、発酵の前に最初の比重を測ります。これがOG、初期比重です。その後の比重を記録するたびに、最初と最新の値から、アルコール度数と、糖がどれくらい使われたかを表す発酵度が出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/hydrometer-app/4.webp" width="440" height="956" alt="最初の比重を記録する画面" loading="lazy"></div>
+            <p>比重は液の温度でも変わるので、液温を入れておくと、20度の時の値に直してくれます。20度用の比重計に合わせた計算で、15度用などでは少しずれます。お手持ちの物の表示を見てください。液温は前の値が残るので、毎回合わせます。ノートの角に書いた数字を、来月の自分が読めない、という事件もなくなります。</p>
+            <h2>発酵の曲線で、比重が止まったか分かる</h2>
+            <p>記録した比重は、スタイルごとの目安の最終比重に向かって下がる線になります。直近3回の値が2日以上にわたって0.001以内にそろうと、「比重が動かなくなりました」と出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/hydrometer-app/2.webp" width="440" height="956" alt="発酵の曲線の画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/hydrometer-app/1.webp" width="440" height="956" alt="比重が止まった時の画面" loading="lazy"></div>
+            <p>アプリの案内には「発酵は終わりです」と出ますが、目標の比重に届いたかまでは見ていません。瓶詰めを考える目安で、安全の保証ではないと思ってください。発酵が途中で止まっているだけのこともあり、そのまま瓶に詰めると、中の圧が上がって瓶が割れるおそれがあります。目標の比重に届いているかも見て、レシピや道具の説明に従ってください。</p>
+            <h2>仕込みごとに、曲線と度数を残す</h2>
+            <p>いくつかの仕込みを並べて残せます。比重が止まると瓶詰めの印を付けられて、そのあとは記録の追加や削除ができず、元にも戻せません。「前のあれ、おいしかったよね」の「あれ」が、名前と数字で見つかります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/hydrometer-app/3.webp" width="440" height="956" alt="仕込みの一覧の画面" loading="lazy"></div>
+            <p>材料の分量やレシピ、ホップを入れる時間を残す機能はなく、通知もありません。仕込みを横に払って消すと、確認なしで記録も消えます。</p>
+            <h2>日本では、アルコール1%以上のお酒は免許が必要</h2>
+            <p>日本では、免許なしにアルコール1%以上のお酒を造ることが、自分で飲む分でも酒税法で禁じられています。手作りビールのキットを使う時は、説明書にある1%未満の造り方を必ず守ってください。くわしい決まりは、国税庁のページで確かめられます。</p>
+            <p>アプリの度数は計算で出した目安です。1%未満かどうかを正確に確かめる道具の代わりにはなりません。20歳未満の飲酒と、飲んだあとの運転も禁止です。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>比重計が無くても使えますか？</dt><dd>使えません。アプリは値を写して計算する物で、液体を測ることはできません。</dd>
+                <dt>屈折計の値でも使えますか？</dt><dd>使えません。比重計の値のための計算です。Brixの値をそのまま入れることはできません。</dd>
+                <dt>測り忘れた日があっても大丈夫ですか？</dt><dd>大丈夫です。測った日の点だけで曲線になります。前の日の分をあとから入れたり、記録を直したりはできません。間違えた時は、消して測り直してください。最初の記録を消すと、次の記録がOGになります。</dd>
+                <dt>記録はどこかへ送られますか？</dt><dd>送られません。端末の中だけに残ります。登録も要りません。</dd>
+                <dt>比重の記録アプリ「Floatline」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>FloatlineはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次に発酵槽をのぞく時は、見るついでに1回だけ記録を。立っている理由が、ちゃんとできます🍺</p>
+            <div class="guide-notes">Floatlineの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Floatline (Floatline: Beer Hydrometer on the English App Store) is a hydrometer app and ABV calculator for homebrewers. Copy a reading from your real hydrometer and it corrects for temperature, works out ABV and attenuation, and draws the curve. It tells you when three readings over two days or more agree. It can&#x27;t measure liquid, and homebrewing laws vary by country. 500 yen once, no ads, for iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Floatline.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Copy the reading from your real hydrometer and log it</h2>
+            <p>Once fermentation starts, it&#x27;s hard not to go and stand in front of the fermenter. There&#x27;s nothing to do. One bubble. Blip. You walk away oddly satisfied.</p>
+            <p>Floatline logs the gravity from those visits. Gravity is how dense the liquid is compared with water, and it falls as sugar turns into alcohol. Drag the float on screen until it matches your real hydrometer, then fine-tune in 0.001 steps.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/41/ee/d7/41eed71e-eb57-0735-0baa-a9961c7127bd/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Floatline</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849724369" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/hydrometer-app/0.webp" width="440" height="956" alt="Matching the reading" loading="lazy"></div>
+            <h2>ABV calculator: from original and latest gravity</h2>
+            <p>Name the batch, pick one of eight styles and measure the gravity before fermentation starts. That first reading is your original gravity, or OG. Each later reading updates the ABV and the attenuation, which is how much of the sugar has been used.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/hydrometer-app/4.webp" width="440" height="956" alt="Taking the original gravity" loading="lazy"></div>
+            <p>Readings shift with temperature, so enter the sample temperature and the app corrects to 20°C (68°F). That reference is fixed, so a hydrometer calibrated at 60°F, for example, will be slightly off. The last temperature stays in place, so set it each time. And no more puzzling next month over a number in the corner of a notebook.</p>
+            <h2>A curve that shows when gravity stops</h2>
+            <p>Your readings become a line falling toward the target final gravity for the style. When the last three agree within 0.001 over at least two days, it tells you the gravity has stopped moving.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/hydrometer-app/2.webp" width="440" height="956" alt="The fermentation curve" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/hydrometer-app/1.webp" width="440" height="956" alt="Gravity has stopped" loading="lazy"></div>
+            <p>The app&#x27;s intro says fermentation is done at this point, but it doesn&#x27;t check whether you&#x27;ve reached the target gravity. Treat it as a hint that bottling may be close, not a guarantee. Fermentation can stall partway, and bottling too early can build up enough pressure to break glass. Check that you&#x27;ve reached your target gravity, and follow your recipe and equipment instructions.</p>
+            <h2>Keep a curve and ABV for every batch</h2>
+            <p>Keep several batches side by side. Once gravity has stopped, you can mark a batch as bottled, which locks its readings for good. &quot;Remember that good one?&quot; now has a name and numbers.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/hydrometer-app/3.webp" width="440" height="956" alt="Your batches" loading="lazy"></div>
+            <p>There&#x27;s no place for recipes, ingredients or hop timings, and no reminders. Swiping to delete a batch removes its readings right away, with no undo.</p>
+            <h2>Check the homebrewing rules where you live</h2>
+            <p>Homebrewing laws differ from country to country, including how much you can make and how strong it can be. In Japan, for example, making anything of 1% ABV or more without a license is illegal, even for yourself. Check your local rules first.</p>
+            <p>The ABV is a calculated estimate, not a lab result. This is for adults of legal drinking age only, and never drive after drinking.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I use it without a hydrometer?</dt><dd>No. You need a real one. The app records and calculates; it can&#x27;t measure liquid.</dd>
+                <dt>Does it take refractometer readings?</dt><dd>No. It&#x27;s built for hydrometer readings, not Brix.</dd>
+                <dt>What if I skip a few days?</dt><dd>That&#x27;s fine. The curve uses the days you measured. You can&#x27;t add a reading for an earlier date or edit one, only delete it. If you delete the first, the next one becomes the OG.</dd>
+                <dt>Is my data uploaded?</dt><dd>No. It stays on your device, with no account.</dd>
+                <dt>Is Floatline free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Next time you&#x27;re standing in front of the fermenter, log one reading. Now you have a reason to be there 🍺</p>
+            <div class="guide-notes">Features of Floatline were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

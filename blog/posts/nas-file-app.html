@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/nas-file-app.json から作る。直すのは JSON のほう -->
+    <title>iPhoneで家のNASを見るアプリ「いえぶら」SMBとFTP - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="iPhoneで家のNASやパソコンの共有フォルダを見るアプリ「いえぶら」。SMBとFTPにつなぎ、写真をめくり、動画やPDFはコピーして開きます。外出先からの接続と、NASへの保存はできません。500円の買い切り、広告なし、iPad対応。">
+    <meta name="title-en" content="NAS File App for iPhone: Iebura, for SMB and FTP - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Iebura is a NAS file app for iPhone and iPad. Connect over SMB or FTP, flip through photos and copy videos or PDFs. For use at home. No streaming, uploads or deleting. 500 yen once, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/nas-file-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="iPhoneで家のNASを見るアプリ「いえぶら」SMBとFTP">
+    <meta property="og:description" content="iPhoneで家のNASやパソコンの共有フォルダを見るアプリ「いえぶら」。SMBとFTPにつなぎ、写真をめくり、動画やPDFはコピーして開きます。外出先からの接続と、NASへの保存はできません。500円の買い切り、広告なし、iPad対応。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/nas-file-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/nas-file-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/nas-file-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "iPhoneで家のNASを見るアプリ「いえぶら」SMBとFTP",
+      "description": "iPhoneで家のNASやパソコンの共有フォルダを見るアプリ「いえぶら」。SMBとFTPにつなぎ、写真をめくり、動画やPDFはコピーして開きます。外出先からの接続と、NASへの保存はできません。500円の買い切り、広告なし、iPad対応。",
+      "image": "https://tsuzukit.com/assets/images/posts/nas-file-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/nas-file-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "いえぶら",
+          "url": "https://apps.apple.com/jp/app/id6843033051",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "いえぶら",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6843033051",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "外出先から家のNASを見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いえぶらだけではつながりません。家の中で使うアプリとして作っています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Windowsのパソコンの共有フォルダも見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "見られます。パソコン側でフォルダの共有を入にして、電源が入っている時だけつながります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "機器が一覧に出てこない時は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "iPhoneが同じWi-Fiにいるか、「ローカルネットワーク」を許可しているかを見てください。Windowsのパソコンなどは出ないこともあるので、その時はアドレスを自分で入れてください。192.168で始まることが多い番号で、機器やルーターの設定画面で確かめられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "どのメーカーのNASで使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SMBかFTPの共有を使えるかで決まります。NASの設定で、どちらかがオンになっているかを見てください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NASを見るアプリ「いえぶら」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "いえぶらはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "iPhoneで家のNASを見るアプリ「いえぶら」SMBとFTP",
+          "item": "https://tsuzukit.com/blog/posts/nas-file-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">iPhoneで家のNASを見るアプリ「いえぶら」SMBとFTP</span><span class="i18n-en">NAS File App for iPhone: Iebura, for SMB and FTP</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/nas-file-app.webp" width="1200" height="800" alt="青い箱を持つキャラクター" data-en-alt="The character holding a blue storage box" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>いえぶらは、家のNASやパソコンの共有フォルダを、iPhoneとiPadから見るアプリです。写真は横にめくるだけ。動画やPDFは端末にコピーして、ほかのアプリで開きます。写真は見るだけで、保存はできません。NASの中は書きかえず、写真を送ることもできません。家の中で使うアプリで、外出先からはこれだけではつながりません。500円の買い切り、広告なし。iOS 26.0以降向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。いえぶらの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>家のNASの写真を、iPhoneでめくって見る</h2>
+            <p>家族の写真は全部NASに入れた。これで安心。そう言ってから、もう3年、だれも開いていません。</p>
+            <p>NASは、家のネットワークにつないで使う大きな保存の箱です。いえぶらは、その中のフォルダをiPhoneからたどって、写真を横にめくれるようにします。前後の写真は先に読みこんでおくので、ソファから動かずに、七五三までさかのぼれます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/nas-file-app/2.webp" width="440" height="956" alt="NASの写真を1枚ずつめくる画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/nas-file-app/1.webp" width="440" height="956" alt="フォルダとファイルの一覧" loading="lazy"></div>
+            <h2>SMBかFTPでつなぐ。SFTPとWebDAVは使えない</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7d/59/dd/7d59dd0f-72a4-fd2a-1ea7-b81c41499a5e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">いえぶら</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843033051" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>つなぎ方は、SMBとFTPの2つ。SMBは、WindowsのパソコンやNASの共有フォルダでよく使われる方法です。迷ったら、まずSMBを試してください。</p>
+            <p>はじめに「ローカルネットワーク」の許可を聞かれます。許可すると、SMBやFTPを使えると知らせている機器が一覧に出ます。選ぶとつなぎ先の下書きができるので、ホスト名を確かめて、NASに入る時のユーザー名とパスワードを入れます。Wi-Fiのパスワードとは別のものなので、分からない時はNASを設定した人に聞いてください。パスワードは、この端末のキーチェーンにだけ保存します。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/nas-file-app/3.webp" width="440" height="956" alt="NASの中の共有フォルダ" loading="lazy"></div>
+            <p>FTPはパスワードが暗号化されずに流れます。家の中の機器だけで使ってください。</p>
+            <h2>動画とPDFは、端末にコピーしてから開く</h2>
+            <p>動画をその場で再生することはできません。iPhoneにコピーして、共有ボタンからほかのアプリで開きます。とても長い動画はコピーできないことがあるので、運動会の全編はパソコンでどうぞ。写真は見るだけで、端末には保存できません。</p>
+            <h2>NASの中は消えない。そのかわり、送ることもできない</h2>
+            <p>いえぶらには、NASの中のファイルを消す、名前を変える、上書きするボタンがありません。家族に渡しても、うっかり1年分が消えることはないです。</p>
+            <p>そのかわり、iPhoneの写真をNASに送ることもできません。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>外出先から家のNASを見られますか？</dt><dd>いえぶらだけではつながりません。家の中で使うアプリとして作っています。</dd>
+                <dt>Windowsのパソコンの共有フォルダも見られますか？</dt><dd>見られます。パソコン側でフォルダの共有を入にして、電源が入っている時だけつながります。</dd>
+                <dt>機器が一覧に出てこない時は？</dt><dd>iPhoneが同じWi-Fiにいるか、「ローカルネットワーク」を許可しているかを見てください。Windowsのパソコンなどは出ないこともあるので、その時はアドレスを自分で入れてください。192.168で始まることが多い番号で、機器やルーターの設定画面で確かめられます。</dd>
+                <dt>どのメーカーのNASで使えますか？</dt><dd>SMBかFTPの共有を使えるかで決まります。NASの設定で、どちらかがオンになっているかを見てください。</dd>
+                <dt>NASを見るアプリ「いえぶら」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>いえぶらはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは、いちばん古い写真のフォルダから。3年ぶりの再会を、ソファでどうぞ📷</p>
+            <div class="guide-notes">いえぶらの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Iebura lets you look through your NAS or a computer&#x27;s shared folders from an iPhone or iPad. Swipe through photos, which are view-only, or copy videos and PDFs to open in another app. Nothing on the NAS changes, and you can&#x27;t upload to it. It&#x27;s made for home and can&#x27;t reach your NAS from outside by itself. It&#x27;s a one-time 500 yen purchase with no ads, for iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Iebura.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Flip through NAS photos on your iPhone</h2>
+            <p>&quot;All the family photos are on the NAS now. They&#x27;re safe.&quot; Three years later, nobody has opened it.</p>
+            <p>A NAS is a storage box on your home network. Iebura lets you walk through its folders from your iPhone and swipe through the photos. The ones before and after load ahead, so you can travel back years without leaving the sofa.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/nas-file-app/2.webp" width="440" height="956" alt="Swiping through photos on a NAS" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/nas-file-app/1.webp" width="440" height="956" alt="Folders and files" loading="lazy"></div>
+            <h2>Connect by SMB or FTP (no SFTP or WebDAV)</h2>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7d/59/dd/7d59dd0f-72a4-fd2a-1ea7-b81c41499a5e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Iebura</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843033051" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <p>You can connect by SMB or FTP. SMB is what Windows PCs and most NAS shared folders use, so try that first.</p>
+            <p>It first asks for local network access. Allow it and it lists devices that announce SMB or FTP. Pick one, check the host name, and enter the user name and password for the NAS. They aren&#x27;t your Wi-Fi password, so ask whoever set it up if you don&#x27;t know them. The password is kept only in this device&#x27;s keychain.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/nas-file-app/3.webp" width="440" height="956" alt="Shared folders on a NAS" loading="lazy"></div>
+            <p>FTP sends your password without encryption. Use it only with devices inside your home.</p>
+            <h2>Copy videos and PDFs to open them</h2>
+            <p>You can&#x27;t play video straight from the NAS. Copy it to your iPhone, then use Share to open it in another app. Very large videos may fail to copy, so leave the entire sports day to a computer. Photos are view-only and can&#x27;t be saved to your device.</p>
+            <h2>Read-only: no deleting, no uploading</h2>
+            <p>There&#x27;s no button to delete, rename or overwrite anything on the NAS. You can hand it to the family without losing a year of photos.</p>
+            <p>That also means you can&#x27;t send photos from your iPhone to the NAS.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I reach my NAS away from home?</dt><dd>Not with Iebura alone. It&#x27;s made for use at home.</dd>
+                <dt>Does it work with a Windows shared folder?</dt><dd>Yes, as long as folder sharing is on and the computer is awake.</dd>
+                <dt>What if my device isn&#x27;t listed?</dt><dd>Check that your iPhone is on the same Wi-Fi and that local network access is on. Some devices, such as Windows PCs, may not appear. Type the address instead: it often starts with 192.168 and is shown in the device&#x27;s or router&#x27;s settings.</dd>
+                <dt>Which NAS brands does it work with?</dt><dd>It depends on whether your NAS offers SMB or FTP sharing. Check that one of them is on in its settings.</dd>
+                <dt>Is Iebura free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Open the oldest photo folder first. It&#x27;s been a while, so take the sofa 📷</p>
+            <div class="guide-notes">Features of Iebura were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
