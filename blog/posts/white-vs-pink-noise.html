@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/white-vs-pink-noise.json から作る。直すのは JSON のほう -->
+    <title>ホワイトノイズとピンクノイズの違い。高い音が強いか、弱いか - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ホワイトノイズとピンクノイズの違いです。ホワイトは、ひくい音から高い音まで、同じ強さ。高い音が目立ち、シャーと聞こえます。ピンクは、高い音ほど弱く、ザーと、雨のように聞こえます。音量は、小さめで使います。">
+    <meta name="title-en" content="White Noise vs Pink Noise: How Strong the High Frequencies Are - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="White noise vs pink noise. White has equal strength from low to high frequencies, so the highs stand out and it hisses. Pink weakens as frequency rises and sounds like steady rain. Use either at a low volume.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/white-vs-pink-noise.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ホワイトノイズとピンクノイズの違い。高い音が強いか、弱いか">
+    <meta property="og:description" content="ホワイトノイズとピンクノイズの違いです。ホワイトは、ひくい音から高い音まで、同じ強さ。高い音が目立ち、シャーと聞こえます。ピンクは、高い音ほど弱く、ザーと、雨のように聞こえます。音量は、小さめで使います。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/white-vs-pink-noise.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/white-vs-pink-noise.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/white-vs-pink-noise.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ホワイトノイズとピンクノイズの違い。高い音が強いか、弱いか",
+      "description": "ホワイトノイズとピンクノイズの違いです。ホワイトは、ひくい音から高い音まで、同じ強さ。高い音が目立ち、シャーと聞こえます。ピンクは、高い音ほど弱く、ザーと、雨のように聞こえます。音量は、小さめで使います。",
+      "image": "https://tsuzukit.com/assets/images/posts/white-vs-pink-noise.webp",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/white-vs-pink-noise.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "しとしと",
+          "url": "https://apps.apple.com/jp/app/id6843124634",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "しとしと",
+      "operatingSystem": "iOS",
+      "applicationCategory": "MusicApplication",
+      "url": "https://apps.apple.com/jp/app/id6843124634",
+      "offers": {
+        "@type": "Offer",
+        "price": "300",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "グリーンノイズ、とは？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "まん中の、高さを、強めた、雑音を、そう、よぶことが、あります。決まった、定ぎは、無く、作る人で、音が、ちがいます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "せんぷうきの、音でも、いいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "かまいません。むかしから、使われて、いる、手です。風が、体に、当たりつづけないように、向きを、変えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "環境音アプリ「しとしと」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、音を足すたびに料金がかかることはなく、広告もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "しとしとはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ホワイトノイズとピンクノイズの違い。高い音が強いか、弱いか",
+          "item": "https://tsuzukit.com/blog/posts/white-vs-pink-noise.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.26</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ホワイトノイズとピンクノイズの違い。高い音が強いか、弱いか</span><span class="i18n-en">White Noise vs Pink Noise: How Strong the High Frequencies Are</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/white-vs-pink-noise.webp" width="1200" height="800" alt="波の線が出るスピーカーのとなりでふとんに入るキャラクター" data-en-alt="The character tucked in bed beside a speaker sending out soft waves" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ホワイトノイズとピンクノイズの違いは、高い音の強さです。ホワイトは、ひくい音から高い音まで、同じ強さで入っています。高い音が目立ち、シャーと聞こえます。ピンクは、高い音ほど弱く、ザーという、雨やたきの音に近く、やわらかく聞こえます。もっとひくい音に寄せた、ブラウンノイズは、ゴー。まわりの音を目立たなくするのに使われます。音量は小さめに。ねむりの効果は、人によります。アプリ「しとしと」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。しとしとの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-26">2026.12.26</time> · 更新 <time datetime="2026-12-26">2026.12.26</time></p>
+                </div>
+            </div>
+            <h2>ホワイトノイズとピンクノイズの違いは、高い音の強さ</h2>
+            <p>ホワイトノイズと、ピンクノイズの、違いは、高い音が、どれだけ、強く、入って、いるか、です。ホワイトは、高い音が、強く、ピンクは、弱く、なって、います。</p>
+            <p>どちらも、決まった、メロディーや、リズムの、無い、雑音です。いろいろな、高さの、音が、でたらめに、まざって、います。ちがうのは、まぜ方。</p>
+            <p>ホワイトノイズ。ひくい音から、高い音まで、どの、高さも、同じ、強さで、入って、います。全部の、色の、光を、まぜると、白に、なる、ことから、ホワイト。放送の、無い、テレビの、すなあらし。シャー、という、音です。</p>
+            <p>同じ、強さなのに、高い音が、目立つのは、なぜか。音は、ふるえる、速さが、ばいに、なる、ごとに、1だん、高く、なった、と、耳は、感じます。ドから、上の、ドまで、1オクターブ。高い方の、1オクターブは、ひくい方より、ずっと、広い、はんいの、音を、ふくみます。同じ、強さで、しきつめると、高い方に、たくさんの、力が、集まります。</p>
+            <p>ピンクノイズ。高い音ほど、弱く、して、あります。1オクターブ、上がる、ごとに、強さが、半分。3デシベル、下がります。こうすると、どの、オクターブにも、同じ、力が、入ります。耳には、高い音と、ひくい音が、つり合って、聞こえます。ザー、という、音。強い、雨。たき。風に、ゆれる、木の葉。</p>
+            <p>もう1つ。ブラウンノイズ。ピンクより、さらに、ひくい音に、寄せて、あります。1オクターブ、上がる、ごとに、6デシベル、下がります。ゴー、という、音。遠くの、たき。ひこうきの、中。大きな、波。色の、茶色では、なく、ブラウン運動、という、ことばから、来た、名前です。</p>
+            <h2>何に使うか。えらび方と、音量</h2>
+            <p>何に、使うか。まわりの、音を、目立たなく、する、ためです。しずかな、へやでは、ドアの、音や、話し声が、きゅうに、ひびきます。うすく、雑音を、流して、おくと、その、差が、小さく、なり、気に、なりにくく、なります。音で、音を、かくす。マスキング、と、言います。</p>
+            <p>使われる、場面。べん強や、しごとに、集中したい時。となりの、へやの、音が、気に、なる時。ねる時。赤ちゃんの、ねかしつけ。耳なりが、気に、なる時に、使う人も、います。</p>
+            <p>えらび方。かくしたい、音に、合わせます。話し声や、食きの、音のような、高めの、音には、ホワイトか、ピンク。車の、音や、足音のような、ひくい音には、ブラウンか、ピンク。長く、聞くなら、ピンクや、ブラウンの方が、つかれにくい、と、感じる人が、多い。ホワイトは、高い音が、きつく、感じることが、あります。</p>
+            <p>このみで、えらんで、かまいません。雨や、波、たき火のような、しぜんの、音も、同じように、使えます。ずっと、同じ、雑音より、ゆらぎの、ある、音の方が、落ち着く人も、います。</p>
+            <p>ねむりや、集中に、よい、という、研究は、あります。ただ、けっかは、まちまちで、だれにでも、きく、と、言える、ところまでは、分かって、いません。音が、あると、かえって、ねむれない人も、います。ためして、合わなければ、やめて、かまいません。</p>
+            <p>音量。小さめに。かくしたい、音が、少し、気に、ならなく、なる、ていど。ふつうの、話し声より、小さく。大きな、音を、長い、時間、聞くと、耳を、いためます。雑音でも、同じです。イヤホンで、ひとばん中、大きく、流すのは、さけます。スピーカーを、少し、はなして、置き、タイマーで、止まるように、します。</p>
+            <p>赤ちゃんに、使う時は、とくに、小さく。きかいを、ベッドの、中や、すぐ、そばに、置かず、はなして。ねついたら、止めます。耳なりや、ねむれない、日が、つづく時は、雑音だけに、たよらず、医しに、相談してください。</p>
+            <h2>雨や波と、ホワイトノイズなど3種類の雑音を重ねる</h2>
+            <p>僕が作った「しとしと」は、雨、雷、波、焚き火、風、ざわめき、扇風機と、ホワイトノイズなど3種類の雑音を重ねて、好きな環境音を作るアプリです。ほかのアプリの音楽といっしょに鳴らせて、タイマーは15〜120分です。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6c/0c/5d/6c0c5d14-27e3-599e-cce4-20ca236ea97e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">しとしと</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843124634" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/nature-sounds-app/1.webp" width="440" height="956" alt="雨、雷、風を重ね、音ごとに音量を決めている画面" loading="lazy"></div>
+            <p>音は録音ではなく、その場で計算して作ります。眠りの効果を約束するものではありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/nature-sounds-app/3.webp" width="440" height="956" alt="30分に決めた、タイマーの画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>グリーンノイズ、とは？</dt><dd>まん中の、高さを、強めた、雑音を、そう、よぶことが、あります。決まった、定ぎは、無く、作る人で、音が、ちがいます。</dd>
+                <dt>せんぷうきの、音でも、いいですか？</dt><dd>かまいません。むかしから、使われて、いる、手です。風が、体に、当たりつづけないように、向きを、変えます。</dd>
+                <dt>環境音アプリ「しとしと」は無料ですか？</dt><dd>有料です。300円の買い切りで、音を足すたびに料金がかかることはなく、広告もありません。</dd>
+                <dt>しとしとはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>ザー、という、雨の音で、やっと、落ち着く。まどの、外は、晴れ。スマホの、中だけ、雨。せんたく物は、ぶじです☔</p>
+            <div class="guide-notes">しとしとの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>The difference between white and pink noise is the strength of the high frequencies. White noise has equal strength from low to high, so the highs stand out and it hisses. Pink noise weakens as frequency rises and sounds softer, closer to rain or a waterfall. Brown noise leans lower: a rumble. They are used to make surrounding sounds less noticeable. Keep the volume low. Any effect on sleep varies by person. The Shitoshito app layers sounds.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Shitoshito.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-26">2026-12-26</time> · Updated <time datetime="2026-12-26">2026-12-26</time></p>
+                </div>
+            </div>
+            <h2>White noise vs pink noise: the strength of the highs</h2>
+            <p>The difference between white noise and pink noise is how strongly the high frequencies are present. White noise is strong in the highs; pink noise is weaker there.</p>
+            <p>Both are noise with no fixed melody or rhythm: sounds of every pitch mixed at random. What differs is the mix.</p>
+            <p>White noise contains every pitch, low to high, at equal strength. It is named after the way all colors of light mix to white. Think of the static on a television with no signal: a hiss.</p>
+            <p>Why do the highs stand out when the strength is equal? The ear hears pitch as rising one step each time the frequency doubles: one octave. A high octave spans a far wider range of frequencies than a low one. Fill every frequency equally and much more energy ends up in the highs.</p>
+            <p>Pink noise is weaker the higher it goes: with each octave up, the power halves, a drop of 3 decibels. That puts equal energy into every octave, and to the ear highs and lows sound balanced. A steady rushing sound: heavy rain, a waterfall, leaves in the wind.</p>
+            <p>One more: brown noise. It leans lower than pink, falling 6 decibels with each octave up. A deep rumble: a distant waterfall, an aircraft cabin, heavy surf. The name comes from Brownian motion, not from the color.</p>
+            <h2>What they are for, how to choose and how loud</h2>
+            <p>What are they for? Making surrounding sounds less noticeable. In a quiet room a door or a voice breaks in sharply. A thin layer of noise narrows that contrast, and the sound bothers you less. Hiding sound with sound is called masking.</p>
+            <p>Where they are used. When you want to concentrate on study or work. When noise from the next room bothers you. At bedtime. Settling a baby. Some people use them when tinnitus is bothersome.</p>
+            <p>Choosing. Match the sound you want to mask. For higher sounds such as voices and crockery: white or pink. For low sounds such as traffic and footsteps: brown or pink. For long listening, many people find pink or brown less tiring. White can feel harsh in the highs.</p>
+            <p>Choose by preference. Natural sounds such as rain, waves and a wood fire can be used in the same way. Some people find a sound with gentle variation more calming than unchanging noise.</p>
+            <p>There are studies suggesting benefits for sleep and concentration. But the results are mixed, and it cannot be said to work for everyone. Some people sleep worse with sound. Try it, and if it does not suit you, stop.</p>
+            <p>Volume. Keep it low: just enough that the sound you are masking bothers you a little less, and quieter than ordinary conversation. Loud sound over long periods damages hearing, and noise is no exception. Avoid playing it loud through earphones all night. Place a speaker a little way off and set a timer to stop it.</p>
+            <p>For a baby, keep it especially quiet. Do not put the device in or right beside the cot: place it at a distance, and switch it off once the baby is asleep. If tinnitus or sleeplessness persists, do not rely on noise alone: see a doctor.</p>
+            <h2>Layer rain and waves with three kinds of noise</h2>
+            <p>I made Shitoshito, an app for building your own ambient sound by layering rain, thunder, waves, a wood fire, wind, chatter and a fan with three kinds of noise including white noise. It plays alongside music from other apps, and the timer runs from 15 to 120 minutes.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6c/0c/5d/6c0c5d14-27e3-599e-cce4-20ca236ea97e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Shitoshito</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843124634" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/nature-sounds-app/1.webp" width="440" height="956" alt="Rain, thunder and wind layered, each with its own volume" loading="lazy"></div>
+            <p>The sounds are not recordings: they are generated on the spot. It does not promise any effect on sleep.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/nature-sounds-app/3.webp" width="440" height="956" alt="The timer set to 30 minutes" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What is green noise?</dt><dd>A name sometimes given to noise boosted in the mid frequencies. There is no fixed definition, and it varies by maker.</dd>
+                <dt>Will the sound of a fan do?</dt><dd>Yes: people have long used it. Angle it so the air does not blow on you continuously.</dd>
+                <dt>Is Shitoshito free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads, and no extra sound packs to buy.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>The rush of rain finally settles you. Outside the window it is sunny. It rains only inside the phone. The washing is safe ☔</p>
+            <div class="guide-notes">Features of Shitoshito were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

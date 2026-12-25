@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/return-rate-calculation.json から作る。直すのは JSON のほう -->
+    <title>回収率の計算。はらいもどしを、買った金がくでわる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="馬券の回収率の計算のしかたです。はらいもどしの合計を、買った金がくの合計でわり、100をかけます。1万円買って、8500円もどれば、85パーセント。100をこえると、プラスです。的中率とのちがいも書きました。">
+    <meta name="title-en" content="How to Calculate Return Rate on Bets: Payout Divided by Stake - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to calculate return rate on bets. Divide total payouts by total stakes and multiply by 100. Stake 10,000 yen and get 8,500 back: 85 percent. Over 100 means a profit. Plus how it differs from strike rate.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/return-rate-calculation.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="回収率の計算。はらいもどしを、買った金がくでわる">
+    <meta property="og:description" content="馬券の回収率の計算のしかたです。はらいもどしの合計を、買った金がくの合計でわり、100をかけます。1万円買って、8500円もどれば、85パーセント。100をこえると、プラスです。的中率とのちがいも書きました。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/return-rate-calculation.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/return-rate-calculation.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/return-rate-calculation.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "回収率の計算。はらいもどしを、買った金がくでわる",
+      "description": "馬券の回収率の計算のしかたです。はらいもどしの合計を、買った金がくの合計でわり、100をかけます。1万円買って、8500円もどれば、85パーセント。100をこえると、プラスです。的中率とのちがいも書きました。",
+      "image": "https://tsuzukit.com/assets/images/posts/return-rate-calculation.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/return-rate-calculation.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "かいめ",
+          "url": "https://apps.apple.com/jp/app/id6835220543",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "かいめ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FinanceApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220543",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "100円が、1000円に、なったら、回収率は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1000わる100、かける100で、1000パーセントです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "回収率と、収支は、どうちがいますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "収支は、はらいもどしから、買った金がくを、引いた、金がくです。回収率は、わり合です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "競馬の収支アプリ「かいめ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。400円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "かいめはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで400円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "回収率の計算。はらいもどしを、買った金がくでわる",
+          "item": "https://tsuzukit.com/blog/posts/return-rate-calculation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">回収率の計算。はらいもどしを、買った金がくでわる</span><span class="i18n-en">How to Calculate Return Rate on Bets: Payout Divided by Stake</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/return-rate-calculation.webp" width="1200" height="800" alt="コースの前でノートとえんぴつを持つキャラクター" data-en-alt="The character holding a notebook and pencil by a racecourse" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>回収率は、はらいもどしの合計を、買った金がくの合計でわり、100をかけた数です。1万円買って、8500円もどれば、85パーセント。100パーセントをこえれば、プラス。的中率は、買ったレースのうち、当たったわり合で、もうけとは、べつです。馬券は、売上から、20から30パーセントが、先に引かれます。長くつづけると、回収率は、ここに近づきます。馬券は、20さいから。アプリ「かいめ」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。かいめの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>回収率の計算は、はらいもどしを、買った金がくでわる</h2>
+            <p>回収率は、はらいもどしの合計を、買った金がくの合計で、わって、100を、かけて、計算します。</p>
+            <p>式は、はらいもどしの合計、わる、買った金がくの合計、かける、100。たんいは、パーセントです。</p>
+            <p>1日で、1万円、馬券を、買いました。はらいもどしは、合わせて、8500円。8500わる10000は、0.85。100を、かけて、85パーセント。</p>
+            <p>100パーセントが、ちょうど、とんとん。100より、上なら、プラス。下なら、マイナスです。85パーセントは、1万円が、8500円に、なった、ということ。1500円の、マイナスです。</p>
+            <p>気をつけるのは、買った金がくに、外れた馬券も、全部、入れること。当たったレースだけで、計算すると、数字が、じっさいより、よく、見えます。</p>
+            <p>1日だけの数字は、大きく、ゆれます。1回、大きく、当たれば、300パーセント。当たらなければ、0パーセント。1か月、1年と、長い目で、合計して、見るほうが、じっさいに、近い数字に、なります。</p>
+            <h2>的中率とのちがいと、数字の見方</h2>
+            <p>よく、いっしょに、出てくる数字が、的中率です。買ったレースの数のうち、当たったレースの、わり合。20レース買って、5レース当たれば、25パーセント。</p>
+            <p>的中率が、高くても、回収率が、高いとは、かぎりません。人気の馬ばかり、買うと、よく、当たります。でも、はらいもどしが、小さいので、外れた分を、うめられないことが、あります。</p>
+            <p>ぎゃくに、あなの馬ばかり、ねらうと、めったに、当たりません。当たれば、大きい。的中率は、ひくく、回収率は、1回の当たりで、大きく、動きます。2つの数字は、べつの物を、はかっています。</p>
+            <p>知っておきたい、しくみが、あります。日本の、けい馬では、売上から、決まった、わり合が、先に、引かれます。のこりが、当たった人に、分けられます。引かれる、わり合は、馬券のしゅるいで、ちがい、およそ、20パーセントから、30パーセント。</p>
+            <p>つまり、買った人、みんなの、回収率を、平きんすると、70パーセントから、80パーセントに、なります。長く、つづけるほど、ひとりの、回収率も、このあたりに、近づいていきます。100パーセントを、こえつづけるのは、とても、むずかしい、ということです。</p>
+            <p>記録を、つける、いちばんの、ねうちは、自分が、いくら、使ったかが、はっきり、分かることです。当たった日のことは、よく、覚えています。外れた日は、わすれます。数字は、わすれません。</p>
+            <p>馬券を、買えるのは、20さいからです。使うお金は、なくなっても、こまらない、はんいで、先に、上げんを、決めます。負けを、取りもどそうと、金がくを、ふやし始めたら、その日は、やめどきです。やめられない、と感じた時は、ひとりで、かかえず、ギャンブルの、相談まど口や、いりょう機かんに、相談してください。</p>
+            <h2>点数を数えて、収支と回収率を残す</h2>
+            <p>僕が作った「かいめ」は、馬券の点数を数えて、収支と回収率を残す記録アプリです。馬番を押すと点数と金額が出て、払戻を入れると回収率が分かります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b7/57/66/b757660c-2d46-bcac-12bd-7d421c6a8aaf/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">かいめ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220543" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.horsebalance" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/horse-racing-balance-app/3.webp" width="440" height="956" alt="1年の収支と回収率、的中率の画面" loading="lazy"></div>
+            <p>買い方や競馬場ごとの成績も見られます。馬券の購入、予想、結果の自動取得はありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/horse-racing-balance-app/1.webp" width="440" height="956" alt="フォーメーションの点数と金額が出た画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>100円が、1000円に、なったら、回収率は？</dt><dd>1000わる100、かける100で、1000パーセントです。</dd>
+                <dt>回収率と、収支は、どうちがいますか？</dt><dd>収支は、はらいもどしから、買った金がくを、引いた、金がくです。回収率は、わり合です。</dd>
+                <dt>競馬の収支アプリ「かいめ」は無料ですか？</dt><dd>有料です。400円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>かいめはAndroidでも使えますか？</dt><dd>使えます。Google Playで400円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>記録を、つけ始めた人が、さいしょに、言うことは、だいたい、同じです。こんなに、使ってたのか。それが、分かるだけで、もう、元は、取れています🐎</p>
+            <div class="guide-notes">かいめの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Return rate is total payouts divided by total stakes, times 100. Stake 10,000 yen and get back 8,500: 85 percent. Over 100 percent is a profit. Strike rate is the share of races bet on that won, which is a separate matter from profit. In Japanese horse racing, 20 to 30 percent of the pool is deducted before payouts, and over time return rates drift toward what remains. Betting is for those 20 and over. The Kaime app keeps the record.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kaime.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to calculate return rate on bets: payout over stake</h2>
+            <p>To calculate return rate on bets, divide total payouts by total stakes and multiply by 100.</p>
+            <p>The formula: payouts divided by amount staked, times 100. The unit is percent.</p>
+            <p>In one day you buy 10,000 yen of tickets. Payouts total 8,500 yen. 8,500 divided by 10,000 is 0.85. Times 100: 85 percent.</p>
+            <p>A hundred percent is break-even. Above is a profit. Below is a loss. Eighty-five percent means 10,000 yen became 8,500: a loss of 1,500 yen.</p>
+            <p>The thing to watch is to include every losing ticket in the stakes. Calculate on winning races alone and the figure looks better than reality.</p>
+            <p>A single day&#x27;s figure swings wildly. One big win and it is 300 percent. No wins and it is zero. Adding up over a month or a year gives a figure closer to the truth.</p>
+            <h2>How it differs from strike rate, and reading the numbers</h2>
+            <p>The figure that usually appears alongside is the strike rate: the share of races you bet on that won. Five wins from 20 races is 25 percent.</p>
+            <p>A high strike rate does not guarantee a high return rate. Back favorites only and you win often. But the payouts are small and may not cover the losses.</p>
+            <p>Chase long shots instead and you rarely win. When you do, it is big. The strike rate is low and the return rate jumps on a single hit. The two figures measure different things.</p>
+            <p>One mechanism is worth knowing. In Japanese horse racing a fixed share is taken out of the pool first, and the rest is divided among the winners. The share varies by bet type, roughly 20 to 30 percent.</p>
+            <p>So the average return rate across all bettors is 70 to 80 percent. The longer you play, the closer your own rate drifts toward that. Staying above 100 percent is very hard.</p>
+            <p>The greatest value of keeping records is seeing plainly how much you have spent. You remember the days you won. You forget the days you lost. The numbers do not.</p>
+            <p>You must be 20 to buy betting tickets in Japan. Set a limit in advance, within money you can afford to lose. If you start raising stakes to win back losses, stop for the day. If you feel unable to stop, do not carry it alone: contact a gambling support line or a medical service.</p>
+            <h2>Count combinations and keep balance and return rate</h2>
+            <p>I made Kaime, a record-keeping app that counts the combinations on a betting ticket and keeps your balance and return rate. Tap the horse numbers for the count and cost, enter the payout and it shows the return rate.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b7/57/66/b757660c-2d46-bcac-12bd-7d421c6a8aaf/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kaime</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220543" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.horsebalance" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/horse-racing-balance-app/3.webp" width="440" height="956" alt="A year&#x27;s balance, return rate and hit rate" loading="lazy"></div>
+            <p>It also shows results by bet type and by racecourse. It does not buy tickets, give tips or fetch results automatically.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/horse-racing-balance-app/1.webp" width="440" height="956" alt="The count and cost of a formation bet" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>If 100 yen becomes 1,000 yen, what is the return rate?</dt><dd>1,000 divided by 100, times 100: 1,000 percent.</dd>
+                <dt>How do return rate and balance differ?</dt><dd>Balance is payouts minus stakes, an amount of money. Return rate is a ratio.</dd>
+                <dt>Is Kaime free?</dt><dd>No. It&#x27;s a one-time purchase of 400 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 400 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>People who start keeping records nearly all say the same thing first: I spent that much? Just knowing it has already paid for itself 🐎</p>
+            <div class="guide-notes">Features of Kaime were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

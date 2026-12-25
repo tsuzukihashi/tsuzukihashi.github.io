@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/mahjong-uma-oka.json から作る。直すのは JSON のほう -->
+    <title>麻雀のウマとオカの計算。返し点を引いて、順位点を足す - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="麻雀のウマとオカの計算のしかたです。さいごの点から、返し点の30000を引いて、1000でわります。トップにオカの20を足し、じゅん位ごとのウマを足します。42000点のトップは、ウマ10の20なら、プラス52です。">
+    <meta name="title-en" content="Mahjong Uma and Oka Calculation: Subtract the Return, Add Placement - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="A mahjong uma and oka calculation. Subtract the 30,000 return from the final points and divide by 1,000. Add the 20 oka to first place, then the uma for each rank. A 42,000 winner with 10-20 uma finishes at plus 52.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/mahjong-uma-oka.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="麻雀のウマとオカの計算。返し点を引いて、順位点を足す">
+    <meta property="og:description" content="麻雀のウマとオカの計算のしかたです。さいごの点から、返し点の30000を引いて、1000でわります。トップにオカの20を足し、じゅん位ごとのウマを足します。42000点のトップは、ウマ10の20なら、プラス52です。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/mahjong-uma-oka.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/mahjong-uma-oka.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/mahjong-uma-oka.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "麻雀のウマとオカの計算。返し点を引いて、順位点を足す",
+      "description": "麻雀のウマとオカの計算のしかたです。さいごの点から、返し点の30000を引いて、1000でわります。トップにオカの20を足し、じゅん位ごとのウマを足します。42000点のトップは、ウマ10の20なら、プラス52です。",
+      "image": "https://tsuzukit.com/assets/images/posts/mahjong-uma-oka.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/mahjong-uma-oka.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "てんうつし",
+          "url": "https://apps.apple.com/jp/app/id6835220920",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "てんうつし",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220920",
+      "offers": {
+        "@type": "Offer",
+        "price": "250",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "オカが、無い、ルールも、ありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "あります。25000点持ちの、25000点返し、のように、持ち点と、返し点が、同じなら、オカは、0です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3人で、打つ時は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "考え方は、同じです。持ち点、返し点、ウマが、ちがうので、その、たくの、決まりで、計算します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "麻雀の点数計算アプリ「てんうつし」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。250円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "てんうつしはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで250円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "麻雀のウマとオカの計算。返し点を引いて、順位点を足す",
+          "item": "https://tsuzukit.com/blog/posts/mahjong-uma-oka.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">麻雀のウマとオカの計算。返し点を引いて、順位点を足す</span><span class="i18n-en">Mahjong Uma and Oka Calculation: Subtract the Return, Add Placement</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/mahjong-uma-oka.webp" width="1200" height="800" alt="白いパイのならんだ緑のたくで紙とえんぴつを持つキャラクター" data-en-alt="The character with paper and pencil at a green table of blank tiles" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ウマとオカは、半チャンのあと、じゅん位で、点を足し引きする決まりです。25000点持ち、30000点返しなら、さいごの点から30000を引いて、1000でわります。オカは、持ち点と返し点の差の4人分で、20。トップがもらいます。ウマは、じゅん位の点。10の20なら、1位にプラス20、2位にプラス10、3位にマイナス10、4位にマイナス20。4人の合計は0です。アプリ「てんうつし」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。てんうつしの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>麻雀のウマとオカの計算は、返し点を引く所から</h2>
+            <p>麻雀の、ウマと、オカの計算は、さいごの点から、返し点を、引いて、1000で、わる所から、始めます。そこに、オカと、ウマを、足します。</p>
+            <p>半チャンが、終わると、4人の、点ぼうの数が、決まります。それを、プラスと、マイナスの、スコアに、直すのが、この計算です。ルールは、たくや、お店で、ちがうので、始める前に、みんなで、たしかめます。ここでは、よくある形で、説明します。</p>
+            <p>持ち点は、始めに、配る点。25000点。返し点は、計算の、きじゅんに、する点。30000点。25000点持ちの、30000点返しと、言います。</p>
+            <p>1つ目。さいごの点から、30000を、引いて、1000で、わります。42000点なら、プラス12。28000点なら、マイナス2。20000点なら、マイナス10。10000点なら、マイナス20。</p>
+            <p>ここで、4人を、足すと、マイナス20に、なります。みんな、5000点ずつ、少なく、始めたからです。この、20が、オカ。トップの人が、もらいます。</p>
+            <p>2つ目。トップに、オカの、20を、足します。プラス12が、プラス32。これで、4人の合計は、0に、なります。</p>
+            <h2>ウマの足し方と、例の計算、同点の時</h2>
+            <p>3つ目。ウマを、足します。ウマは、じゅん位に、おうじて、やりとりする点です。3位が、2位に。4位が、1位に、はらいます。</p>
+            <p>よくある形は、10の20。ワンツーとも、言います。1位に、プラス20。2位に、プラス10。3位に、マイナス10。4位に、マイナス20。ほかに、5の10、10の30なども、あります。数が、大きいほど、じゅん位の、重みが、ふえます。</p>
+            <p>例を、通します。さいごの点が、42000、28000、20000、10000。返し点を、引いて、プラス12、マイナス2、マイナス10、マイナス20。</p>
+            <p>トップに、オカ。プラス32、マイナス2、マイナス10、マイナス20。ウマの、10の20を、足して、プラス52、プラス8、マイナス20、マイナス40。足すと、0。合っています。</p>
+            <p>2位は、30000点に、とどかず、マイナス2でしたが、ウマで、プラス8に、なりました。じゅん位を、1つ、上げることの、大きさが、分かります。</p>
+            <p>100点の、たんいが、ある時。42300点のように。小数で、プラス12.3と、書く方法と、まるめる方法が、あります。まるめ方も、五しゃ六入など、いくつか、あるので、先に、決めます。まるめた時は、4人の合計が、0に、なるように、トップで、合わせます。</p>
+            <p>同じ点の人が、いた時。上家どり、といって、さいしょの、親に、近い人を、上の、じゅん位に、する決まりが、多いです。ウマを、分け合う、決まりも、あります。これも、始める前に、たしかめます。計算の、あとは、4人の合計が、0か、かならず、見ます。0で、なければ、どこかが、ちがっています。</p>
+            <h2>卓に1台置いて使う、点数の帳面</h2>
+            <p>僕が作った「てんうつし」は、麻雀の卓に1台置いて使う点数の帳面です。和了った人と翻、符を選ぶと、本場と供託も入れて点が動きます。4人打ちと三麻に対応し、平均順位や和了率も残ります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/74/8e/15/748e1513-8c26-6510-158b-98605381f83e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">てんうつし</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220920" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.mahjongscore" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/mahjong-score-app/3.webp" width="440" height="956" alt="ウマとオカを入れた、最後の点と順位" loading="lazy"></div>
+            <p>役や符は自分で数えてください。カメラで手牌は読めません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/mahjong-score-app/6.webp" width="440" height="956" alt="人数、持ち点、ウマなどのルールの設定" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>オカが、無い、ルールも、ありますか？</dt><dd>あります。25000点持ちの、25000点返し、のように、持ち点と、返し点が、同じなら、オカは、0です。</dd>
+                <dt>3人で、打つ時は？</dt><dd>考え方は、同じです。持ち点、返し点、ウマが、ちがうので、その、たくの、決まりで、計算します。</dd>
+                <dt>麻雀の点数計算アプリ「てんうつし」は無料ですか？</dt><dd>有料です。250円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>てんうつしはAndroidでも使えますか？</dt><dd>使えます。Google Playで250円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>オーラスで、2位から、3位に、落ちる。点ぼうでは、たった、1000点の差が、ウマで、20に、なります。麻雀は、さいごの、1局が、いちばん、長いのです🀄</p>
+            <div class="guide-notes">てんうつしの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Uma and oka adjust scores by placement after a game ends. Starting at 25,000 with a 30,000 return, subtract 30,000 from each final score and divide by 1,000. The oka is the gap between start and return for all four players, 20, and goes to the winner. The uma is a placement bonus: at 10-20, plus 20 for first, plus 10 for second, minus 10 for third and minus 20 for fourth. The four totals sum to zero. The Tenutsushi app keeps the sheet.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tenutsushi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Mahjong uma and oka calculation: start by subtracting the return</h2>
+            <p>A mahjong uma and oka calculation starts by subtracting the return from the final points and dividing by 1,000. Then you add the oka and the uma.</p>
+            <p>When a game ends each player has a pile of point sticks. This calculation turns those into plus and minus scores. Rules vary by table and parlor, so agree on them before you start. This article uses a common setup.</p>
+            <p>The starting score is what each player is dealt: 25,000. The return is the baseline for the calculation: 30,000. This is called starting at 25,000 with a 30,000 return.</p>
+            <p>Step one: subtract 30,000 from the final score and divide by 1,000. 42,000 is plus 12. 28,000 is minus 2. 20,000 is minus 10. 10,000 is minus 20.</p>
+            <p>Add the four and you get minus 20, because everyone started 5,000 short. That 20 is the oka, and it goes to the winner.</p>
+            <p>Step two: add the oka of 20 to first place. Plus 12 becomes plus 32. The four now sum to zero.</p>
+            <h2>Adding the uma, a full example, and ties</h2>
+            <p>Step three: add the uma. The uma is a transfer by placement: third pays second and fourth pays first.</p>
+            <p>A common setting is 10-20: plus 20 for first, plus 10 for second, minus 10 for third and minus 20 for fourth. Others include 5-10 and 10-30. The bigger the numbers, the more placement matters.</p>
+            <p>A full example. Final scores of 42,000, 28,000, 20,000 and 10,000. After the return: plus 12, minus 2, minus 10, minus 20.</p>
+            <p>Oka to the winner: plus 32, minus 2, minus 10, minus 20. Add the 10-20 uma: plus 52, plus 8, minus 20, minus 40. They sum to zero. It checks.</p>
+            <p>Second place was below 30,000 at minus 2, yet the uma lifts it to plus 8. You can see how much moving up one place is worth.</p>
+            <p>When scores include hundreds, such as 42,300, you can write plus 12.3 as a decimal or round. There are several rounding conventions, so settle one beforehand. When rounding, adjust the winner so the four still sum to zero.</p>
+            <p>When two players tie, a common rule ranks the one closer to the first dealer higher. Another splits the uma between them. Agree this in advance too. After calculating, always check the four sum to zero. If not, something is wrong.</p>
+            <h2>A score sheet for one device on the table</h2>
+            <p>I made Tenutsushi, a mahjong score sheet for one device on the table. Choose who won, the han and the fu, and the points move, including honba and riichi sticks. It supports four-player and three-player games and keeps average placement and win rate.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/74/8e/15/748e1513-8c26-6510-158b-98605381f83e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tenutsushi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220920" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.mahjongscore" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/mahjong-score-app/3.webp" width="440" height="956" alt="Final scores and places with uma and oka" loading="lazy"></div>
+            <p>Count the yaku and fu yourself. It cannot read a hand with the camera.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/mahjong-score-app/6.webp" width="440" height="956" alt="Rules for players, starting points and uma" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Are there rules with no oka?</dt><dd>Yes. When the start and the return are equal, such as 25,000 and 25,000, the oka is zero.</dd>
+                <dt>What about three players?</dt><dd>The idea is the same. Start, return and uma differ, so use the rules of that table.</dd>
+                <dt>Is Tenutsushi free?</dt><dd>No. It&#x27;s a one-time purchase of 250 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 250 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>Slipping from second to third in the final hand. A gap of just 1,000 points becomes 20 through the uma. In mahjong the last hand is the longest 🀄</p>
+            <div class="guide-notes">Features of Tenutsushi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

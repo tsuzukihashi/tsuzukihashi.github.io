@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/speaker-box-volume.json から作る。直すのは JSON のほう -->
+    <title>スピーカーボックスの容量の計算。内がわの寸法をかける - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="スピーカーボックスの容量の計算のしかたです。外の寸法から、板のあつさの2倍を引いて、内がわの、はば、高さ、おく行きを出し、かけます。40、35、30センチの箱で、板が1.8センチなら、約30リットル。ユニットの分を引きます。">
+    <meta name="title-en" content="How to Calculate Speaker Box Volume: Multiply the Inside Dimensions - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to calculate speaker box volume. Subtract twice the panel thickness from each outside dimension to get the inside width, height and depth, then multiply. A 40 by 35 by 30 cm box in 1.8 cm board is about 30 liters. Subtract the driver.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/speaker-box-volume.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="スピーカーボックスの容量の計算。内がわの寸法をかける">
+    <meta property="og:description" content="スピーカーボックスの容量の計算のしかたです。外の寸法から、板のあつさの2倍を引いて、内がわの、はば、高さ、おく行きを出し、かけます。40、35、30センチの箱で、板が1.8センチなら、約30リットル。ユニットの分を引きます。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/speaker-box-volume.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/speaker-box-volume.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/speaker-box-volume.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "スピーカーボックスの容量の計算。内がわの寸法をかける",
+      "description": "スピーカーボックスの容量の計算のしかたです。外の寸法から、板のあつさの2倍を引いて、内がわの、はば、高さ、おく行きを出し、かけます。40、35、30センチの箱で、板が1.8センチなら、約30リットル。ユニットの分を引きます。",
+      "image": "https://tsuzukit.com/assets/images/posts/speaker-box-volume.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/speaker-box-volume.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "サブウーファーの箱設計",
+          "url": "https://apps.apple.com/jp/app/id6850537522",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "サブウーファーの箱設計",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6850537522",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "すいしょう容量が、分かりません。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ユニットの、説明書や、メーカーの、しりょうに、あります。密閉と、バスレフで、べつの数字が、のっています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "中に、わたを、入れると？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "きゅう音ざいを、入れると、箱が、少し、大きく、なったように、はたらきます。密閉の、箱で、よく、使います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "サブウーファーの箱設計アプリ「サブウーファーの箱設計」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "サブウーファーの箱設計はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "スピーカーボックスの容量の計算。内がわの寸法をかける",
+          "item": "https://tsuzukit.com/blog/posts/speaker-box-volume.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">スピーカーボックスの容量の計算。内がわの寸法をかける</span><span class="i18n-en">How to Calculate Speaker Box Volume: Multiply the Inside Dimensions</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/speaker-box-volume.webp" width="1200" height="800" alt="丸いスピーカーのついた木の箱のとなりでメジャーを持つキャラクター" data-en-alt="The character holding a tape measure beside a wooden speaker box" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>スピーカーボックスの容量は、内がわの、はば、高さ、おく行きを、かけて出します。外の寸法から、板のあつさの2倍を引きます。外が40、35、30センチ、板が1.8センチなら、内がわは36.4、31.4、26.4センチ。かけて1000でわると、約30リットル。ここから、ユニットと、ほきょうの木、ポートの分を引いた物が、実容量です。アプリ「サブウーファーの箱設計」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。サブウーファーの箱設計の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>スピーカーボックスの容量の計算は、内がわの寸法をかける</h2>
+            <p>スピーカーボックスの、容量は、内がわの、はば、高さ、おく行きを、かけて、計算します。</p>
+            <p>大事なのは、内がわ、という所。音に、きくのは、箱の中の、空気の量です。外の、大きさでは、ありません。板の、あつさの分、中は、小さく、なります。</p>
+            <p>内がわの、寸法は、外の、寸法から、板の、あつさの、2倍を、引きます。板は、両がわに、あるからです。</p>
+            <p>例。外の、はば、40センチ。高さ、35センチ。おく行き、30センチ。板は、あつさ、1.8センチの、MDF。2倍で、3.6センチ。</p>
+            <p>内がわ。はば、36.4センチ。高さ、31.4センチ。おく行き、26.4センチ。かけます。36.4かける31.4で、約1,143。それに、26.4を、かけて、約30,170立方センチ。</p>
+            <p>リットルに、直します。1000で、わる。約30.2リットル。外の、寸法で、計算すると、42リットル。3わり近く、ちがいます。海外の、しりょうは、立方フィートで、書いてあります。1立方フィートは、約28.3リットル。</p>
+            <h2>実容量と、すいしょう容量。密閉とバスレフ</h2>
+            <p>30.2リットルは、空の箱の、容量です。じっさいには、箱の中に、物が、入ります。その分を、引いた物が、実容量。</p>
+            <p>引く物。1つ目。スピーカーの、ユニット。うしろの、じしゃくと、わくが、箱の中に、出っぱります。25センチから、30センチの、ウーファーで、1リットルから、3リットルほど。メーカーの、しりょうに、のっています。</p>
+            <p>2つ目。ほきょうの木。箱の、内がわに、入れる、つっぱりや、角の木。たて、よこ、長さを、かけて、体せきを、出します。3つ目。バスレフの、ポート。つつや、ダクトが、箱の中で、しめる分。</p>
+            <p>例の箱で、ユニットが、2リットル、ほきょうが、0.5リットルなら、実容量は、27.7リットル。</p>
+            <p>この、実容量を、ユニットの、メーカーが、すすめる、容量に、合わせます。ユニットごとに、ちょうどいい、箱の、大きさが、あります。小さすぎると、ひくい音が、出にくく、こもります。大きすぎると、しまりが、なくなり、ユニットが、動きすぎることが、あります。</p>
+            <p>箱の、しゅるい。密閉は、あなの、無い箱。作りやすく、しまった、ひくい音。小さめの、容量で、すみます。バスレフは、ポートという、あなの、ある箱。ひくい音が、よく、のびますが、容量は、大きめで、ポートの、太さと、長さを、合わせる、ひつようが、あります。ポートの、長さは、箱の、容量と、どのくらい、ひくい音を、ねらうかで、決まるので、容量を、変えたら、計算し直します。</p>
+            <p>同じ、容量でも、形は、えらべます。車の、荷室に、合わせて、はばを、広く、おく行きを、あさく。形を、変えたら、内がわの、寸法から、もう一度、計算します。板は、あつく、かたい物を。うすいと、箱が、ふるえて、音が、にごります。つなぎ目は、せっちゃくざいで、すき間なく。板を、切る時は、目と、手を、まもり、木の、こなを、すわないように、します。大きな音を、長く、聞くと、耳を、いためます。</p>
+            <h2>幅、高さ、奥行きを決めると、実容量とポートの長さが出る</h2>
+            <p>僕が作った「サブウーファーの箱設計」は、ウーファーボックスの幅、高さ、奥行きを決めると、実容量とポートの長さ、低音の曲線が出るアプリです。バスレフと密閉、背の傾いたくさび形に対応し、板ごとの寸法と合板への並べ方も分かります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/18/65/61/18656174-8e12-359c-8dc2-25e6bfc7e924/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">サブウーファーの箱設計</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850537522" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/subwoofer-box-app/0.webp" width="440" height="956" alt="箱の絵と容量とポートの長さの画面" loading="lazy"></div>
+            <p>スピーカーの数値は自分で入れます。車内の実際の音は計算できません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/subwoofer-box-app/1.webp" width="440" height="956" alt="板の寸法と合板への並べ方の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>すいしょう容量が、分かりません。</dt><dd>ユニットの、説明書や、メーカーの、しりょうに、あります。密閉と、バスレフで、べつの数字が、のっています。</dd>
+                <dt>中に、わたを、入れると？</dt><dd>きゅう音ざいを、入れると、箱が、少し、大きく、なったように、はたらきます。密閉の、箱で、よく、使います。</dd>
+                <dt>サブウーファーの箱設計アプリ「サブウーファーの箱設計」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>サブウーファーの箱設計はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>外を、はかって、ぴったり、30リットル。組み立てたら、中は、21リットル。板にも、あつさが、ある。あたり前のことほど、切った後に、思い出します🔊</p>
+            <div class="guide-notes">サブウーファーの箱設計の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Speaker box volume is the inside width times height times depth. Subtract twice the panel thickness from each outside dimension. With outside dimensions of 40, 35 and 30 cm in 1.8 cm board, the inside is 36.4, 31.4 and 26.4 cm. Multiplied and divided by 1,000: about 30 liters. Subtract the driver, bracing and port to get the net volume. The Boomply app designs the box.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Boomply.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to calculate speaker box volume: multiply the inside dimensions</h2>
+            <p>To calculate speaker box volume, multiply the inside width, height and depth.</p>
+            <p>The point is &quot;inside&quot;. What affects the sound is the amount of air in the box, not its outer size. The panel thickness makes the inside smaller.</p>
+            <p>Each inside dimension is the outside dimension less twice the panel thickness, because there is a panel on both sides.</p>
+            <p>An example. Outside width 40 cm, height 35 cm, depth 30 cm. The board is 1.8 cm MDF. Doubled: 3.6 cm.</p>
+            <p>Inside: width 36.4 cm, height 31.4 cm, depth 26.4 cm. Multiply. 36.4 times 31.4 is about 1,143. Times 26.4 is about 30,170 cubic centimeters.</p>
+            <p>Convert to liters: divide by 1,000. About 30.2 liters. Calculated from the outside dimensions it would be 42 liters, nearly 30 percent off. Overseas sources use cubic feet: one cubic foot is about 28.3 liters.</p>
+            <h2>Net volume and recommended volume; sealed and ported</h2>
+            <p>The 30.2 liters is the volume of the empty box. In reality things take up space inside. What is left is the net volume.</p>
+            <p>What to subtract. First, the driver. Its magnet and basket project into the box. For a 25 to 30 cm woofer, about 1 to 3 liters. The manufacturer&#x27;s data gives the figure.</p>
+            <p>Second, bracing: struts and corner battens inside the box. Multiply their three dimensions for the volume. Third, the port of a ported box: the space the tube or duct occupies inside.</p>
+            <p>In the example box, with 2 liters for the driver and 0.5 for bracing, the net volume is 27.7 liters.</p>
+            <p>Match this net volume to the one the driver manufacturer recommends. Every driver has a box size that suits it. Too small and the bass is weak and boxy. Too large and it loses tightness, and the cone may travel too far.</p>
+            <p>Box types. Sealed has no opening: easy to build, tight bass, and a smaller volume suffices. Ported has an opening called a port: deeper bass extension, but a larger volume and a port whose diameter and length must be matched. Port length depends on box volume and tuning frequency, so recalculate it whenever the volume changes.</p>
+            <p>For the same volume you can choose the shape: wider and shallower to fit a car&#x27;s luggage space, say. Whenever the shape changes, recalculate from the inside dimensions. Use thick, stiff board: thin panels vibrate and muddy the sound. Glue every joint airtight. When cutting board, protect your eyes and hands and avoid breathing the dust. Long exposure to loud sound damages hearing.</p>
+            <h2>Set width, height and depth for net volume and port length</h2>
+            <p>I made Boomply, an app that gives the net volume, port length and bass response curve once you set a woofer box&#x27;s width, height and depth. It handles ported and sealed boxes and wedge shapes with a slanted back, and shows each panel&#x27;s size and how to lay them out on plywood.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/18/65/61/18656174-8e12-359c-8dc2-25e6bfc7e924/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Boomply</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850537522" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/subwoofer-box-app/0.webp" width="440" height="956" alt="63.1 liters" loading="lazy"></div>
+            <p>You enter the driver&#x27;s parameters yourself. It cannot calculate the actual sound inside a car.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/subwoofer-box-app/1.webp" width="440" height="956" alt="The cut list" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>I do not know the recommended volume.</dt><dd>It is in the driver&#x27;s manual or the manufacturer&#x27;s data, with separate figures for sealed and ported.</dd>
+                <dt>What does stuffing do?</dt><dd>Damping material makes the box behave as if slightly larger. It is common in sealed boxes.</dd>
+                <dt>Is Boomply free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Measured on the outside: exactly 30 liters. Assembled: 21 inside. Boards have thickness. The obvious things are the ones you remember after cutting 🔊</p>
+            <div class="guide-notes">Features of Boomply were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

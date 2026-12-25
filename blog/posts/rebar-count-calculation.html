@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/rebar-count-calculation.json から作る。直すのは JSON のほう -->
+    <title>鉄筋の本数の計算。配置長をピッチでわって、1を足す - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="鉄筋の本数の計算のしかたです。ならべるはんいの長さを、ピッチでわって、1を足します。3600ミリに、200ピッチなら、18足す1で、19本。重さは、長さの合計に、1メートルあたりの重さをかけます。D10は0.56キロです。">
+    <meta name="title-en" content="How to Calculate Rebar Quantity: Length Over Spacing, Plus One - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to calculate rebar quantity. Divide the length of the run by the spacing and add one. Over 3,600 mm at 200 mm spacing: 18 plus 1 is 19 bars. For weight, multiply total length by the weight per meter. D10 is 0.56 kg.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/rebar-count-calculation.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="鉄筋の本数の計算。配置長をピッチでわって、1を足す">
+    <meta property="og:description" content="鉄筋の本数の計算のしかたです。ならべるはんいの長さを、ピッチでわって、1を足します。3600ミリに、200ピッチなら、18足す1で、19本。重さは、長さの合計に、1メートルあたりの重さをかけます。D10は0.56キロです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/rebar-count-calculation.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/rebar-count-calculation.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/rebar-count-calculation.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "鉄筋の本数の計算。配置長をピッチでわって、1を足す",
+      "description": "鉄筋の本数の計算のしかたです。ならべるはんいの長さを、ピッチでわって、1を足します。3600ミリに、200ピッチなら、18足す1で、19本。重さは、長さの合計に、1メートルあたりの重さをかけます。D10は0.56キロです。",
+      "image": "https://tsuzukit.com/assets/images/posts/rebar-count-calculation.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/rebar-count-calculation.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ひろいだし",
+          "url": "https://apps.apple.com/jp/app/id6835220787",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ひろいだし",
+      "operatingSystem": "iOS",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220787",
+      "offers": {
+        "@type": "Offer",
+        "price": "300",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "たてと、よこの、両方に、入れる時は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "向きごとに、べつに、計算します。たての、鉄筋は、よこの長さを、配置長に。よこの、鉄筋は、たての長さを、配置長に、します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "重さは、なぜ、いりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ねだんが、重さで、決まることが、多く、はこぶ車の、つめる重さを、見るのにも、使います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "鉄筋の計算アプリ「ひろいだし」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ひろいだしはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで300円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "鉄筋の本数の計算。配置長をピッチでわって、1を足す",
+          "item": "https://tsuzukit.com/blog/posts/rebar-count-calculation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">鉄筋の本数の計算。配置長をピッチでわって、1を足す</span><span class="i18n-en">How to Calculate Rebar Quantity: Length Over Spacing, Plus One</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/rebar-count-calculation.webp" width="1200" height="800" alt="あみ目にならべた鉄のぼうのとなりでヘルメットをかぶるキャラクター" data-en-alt="The character in a hard hat beside a grid of steel bars" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>鉄筋の本数は、ならべるはんいの長さを、ピッチでわって、1を足します。3600ミリに、200ミリのピッチなら、18足す1で、19本。重さは、1本の長さに、本数をかけ、1メートルあたりの重さをかけます。D10は0.56キロ、D13は0.995キロ。1.8メートルが19本なら、34.2メートルで、約19.2キロ。径とピッチは、図面にしたがいます。アプリ「ひろいだし」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ひろいだしの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>鉄筋の本数の計算は、配置長をピッチでわって、1を足す</h2>
+            <p>鉄筋の本数は、ならべる、はんいの、長さを、ピッチで、わって、1を、足して、計算します。</p>
+            <p>ことばを、そろえます。配置長は、鉄筋を、ならべる、はんいの、長さ。ピッチは、となりの、鉄筋との、間かく。中心から、中心まで。切寸は、1本の、長さ。</p>
+            <p>例。配置長、3600ミリ。ピッチ、200ミリ。3600わる200で、18。1を、足して、19本。</p>
+            <p>なぜ、1を、足すのか。18は、間の数だからです。さくの、くいと、同じ。くいと、くいの間が、18こ、あれば、くいは、19本。はしと、はしの、両方に、1本ずつ、立つからです。</p>
+            <p>わり切れない時。配置長、3500ミリ。ピッチ、200ミリ。3500わる200で、17.5。切り上げて、18。1を、足して、19本。切りすてると、はしの、間かくが、ピッチより、広く、なってしまいます。</p>
+            <p>配置長の、取り方にも、気をつけます。コンクリートの、はしから、はしまで、では、ありません。鉄筋は、表面から、少し、中に、入れます。かぶり、と言います。両はしの、かぶりを、引いた、長さが、配置長です。かぶりの、あつさは、図面に、書いてあります。</p>
+            <h2>重さの計算。定尺から、何本とれるか</h2>
+            <p>重さ。鉄筋は、重さで、売り買い、されることが、多いので、本数の、次に、重さを、出します。式は、切寸、かける、本数、かける、1メートルあたりの、重さ。</p>
+            <p>1メートルあたりの、重さは、太さで、決まっています。D10は、0.56キロ。D13は、0.995キロ。D16は、1.56キロ。D19は、2.25キロ。Dの、あとの数字は、およその、直けいを、ミリで、表します。</p>
+            <p>例。D10、切寸、1.8メートル、19本。1.8かける19で、34.2メートル。34.2かける0.56で、約19.2キロ。</p>
+            <p>切寸には、つぎ手や、定着の、長さも、入れます。鉄筋を、つなぐ所は、重ねて、つなぐので、重ねた分、長く、いります。はしを、おり曲げる時は、曲げた分も。この、長さの、決まりは、図面や、しよう書に、あります。</p>
+            <p>定尺。鉄筋は、決まった、長さで、売られています。3.5メートルから、0.5メートルきざみ。5.5メートルや、6メートルが、よく、使われます。そこから、切寸を、何本、取れるかを、考えます。</p>
+            <p>5.5メートルの、定尺から、1.8メートルは、3本。5.4メートル、使って、0.1メートル、あまります。19本、いるなら、19わる3で、6.3。7本の、定尺が、いります。</p>
+            <p>あまりを、へらす、くふう。長い、切寸と、短い、切寸を、1本の、定尺から、組み合わせて、取ります。定尺の、長さを、変えて、くらべる。あまった、たんざいを、短い、ぶ材に、回す。じっさいに、たのむ時は、よびも、少し、足します。</p>
+            <p>ここで、出すのは、数と、重さです。どの、太さを、どの、間かくで、入れるかは、たて物の、強さに、かかわるので、せっ計した人が、決めます。図面と、ちがう、太さや、ピッチに、自分で、変えては、いけません。分からない所は、せっ計した人や、げん場の、かんとくに、たしかめてください。</p>
+            <h2>径、配置長、ピッチ、切寸を入れると、本数と重量が出る</h2>
+            <p>僕が作った「ひろいだし」は、鉄筋の拾い出しをするアプリです。径、配置長、ピッチ、切寸を入れると、本数と重量が出ます。定尺の本数と切り方、加工指示書のPDFも。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5a/46/c0/5a46c0c9-1eac-62cc-8191-a5d09aeb826a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ひろいだし</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220787" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.sitecalc" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/rebar-calculator-app/0.webp" width="440" height="956" alt="D10を200ピッチで並べた時の本数と重さ" loading="lazy"></div>
+            <p>図面の読み取りと構造計算はできません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/rebar-calculator-app/2.webp" width="440" height="956" alt="定尺の本数、端材、切り方の一覧" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>たてと、よこの、両方に、入れる時は？</dt><dd>向きごとに、べつに、計算します。たての、鉄筋は、よこの長さを、配置長に。よこの、鉄筋は、たての長さを、配置長に、します。</dd>
+                <dt>重さは、なぜ、いりますか？</dt><dd>ねだんが、重さで、決まることが、多く、はこぶ車の、つめる重さを、見るのにも、使います。</dd>
+                <dt>鉄筋の計算アプリ「ひろいだし」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ひろいだしはAndroidでも使えますか？</dt><dd>使えます。Google Playで300円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>18本、たのんで、ならべたら、さいごの、1本が、足りない。げん場で、みんなが、いちどは、やります。さくの、くいを、思い出してください🏗️</p>
+            <div class="guide-notes">ひろいだしの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>For rebar quantity, divide the length of the run by the spacing and add one. Over 3,600 mm at 200 mm spacing: 18 plus 1 is 19 bars. For weight, multiply bar length by the count and by the weight per meter. D10 is 0.56 kg and D13 is 0.995 kg. Nineteen bars of 1.8 m is 34.2 m, about 19.2 kg. Diameter and spacing follow the drawings. The Hiroidashi app does the take-off.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hiroidashi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to calculate rebar quantity: length over spacing, plus one</h2>
+            <p>To calculate rebar quantity, divide the length of the run by the spacing and add one.</p>
+            <p>First the terms. The run length is the distance over which bars are laid. The spacing, or pitch, is the distance from the center of one bar to the center of the next. The cut length is the length of one bar.</p>
+            <p>An example. Run length 3,600 mm. Spacing 200 mm. 3,600 divided by 200 is 18. Add one: 19 bars.</p>
+            <p>Why add one? Because 18 is the number of gaps. It is like fence posts: 18 gaps between posts means 19 posts, since there is one at each end.</p>
+            <p>When it does not divide evenly. Run length 3,500 mm, spacing 200 mm. 3,500 divided by 200 is 17.5. Round up to 18. Add one: 19 bars. Rounding down would leave the end gap wider than the specified spacing.</p>
+            <p>Take care how you measure the run. It is not the full width of the concrete. Bars sit a little inside the surface: this is the cover. The run length is the width less the cover at both ends. The cover is given on the drawings.</p>
+            <h2>Calculating weight; how many bars from a stock length</h2>
+            <p>Weight. Rebar is often bought and sold by weight, so after the count comes the weight. The formula: cut length times count times weight per meter.</p>
+            <p>The weight per meter is fixed by diameter. D10: 0.56 kg. D13: 0.995 kg. D16: 1.56 kg. D19: 2.25 kg. The number after D is roughly the diameter in millimeters.</p>
+            <p>An example. D10, cut length 1.8 m, 19 bars. 1.8 times 19 is 34.2 m. 34.2 times 0.56 is about 19.2 kg.</p>
+            <p>The cut length includes laps and anchorage. Where bars are joined they overlap, and the overlap adds length. So do bent ends. The required lengths are in the drawings and specifications.</p>
+            <p>Stock lengths. Rebar is sold in set lengths, from 3.5 m in steps of 0.5 m. Lengths of 5.5 m and 6 m are common. You then work out how many cut lengths each yields.</p>
+            <p>A 5.5 m stock bar yields three of 1.8 m: 5.4 m used, 0.1 m left over. For 19 bars, 19 divided by 3 is 6.3: seven stock bars.</p>
+            <p>Reducing waste. Combine long and short cut lengths from one stock bar. Compare different stock lengths. Use offcuts for short members. When ordering, add a small allowance for spares.</p>
+            <p>What this gives you is the count and the weight. Which diameter goes at what spacing bears on the strength of the structure, and is decided by the designer. Do not change the diameter or spacing from the drawings yourself. If anything is unclear, check with the designer or the site supervisor.</p>
+            <h2>Enter diameter, run, spacing and cut length for count and weight</h2>
+            <p>I made Hiroidashi, an app for rebar take-off. Enter the diameter, run length, spacing and cut length and it gives the count and weight, along with the number of stock bars, a cutting plan and a bar schedule PDF.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5a/46/c0/5a46c0c9-1eac-62cc-8191-a5d09aeb826a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hiroidashi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220787" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.sitecalc" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/rebar-calculator-app/0.webp" width="440" height="956" alt="Count and weight for D10 bars at 200 mm spacing" loading="lazy"></div>
+            <p>It cannot read drawings or do structural calculations.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/rebar-calculator-app/2.webp" width="440" height="956" alt="Stock bars, offcuts and cutting patterns" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What about bars in both directions?</dt><dd>Calculate each direction separately. For bars running one way, the run length is the dimension across them, and vice versa.</dd>
+                <dt>Why do I need the weight?</dt><dd>Price is often set by weight, and you need it to check vehicle loads for delivery.</dd>
+                <dt>Is Hiroidashi free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 300 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>You order 18, lay them out and find yourself one short at the end. Everyone on site does it once. Remember the fence posts 🏗️</p>
+            <div class="guide-notes">Features of Hiroidashi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

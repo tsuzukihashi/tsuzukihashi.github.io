@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/12v-wire-size.json から作る。直すのは JSON のほう -->
+    <title>12Vの電線の太さの計算。電流と長さから、電圧降下を見る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="12Vの電線の太さの計算のしかたです。ワット数を12でわって、電流を出します。電線の長さと電流から、電圧降下を計算し、3パーセントほどにおさまる太さをえらびます。60ワットは5アンペア。かた道4メートルなら、2スケア。">
+    <meta name="title-en" content="How to Calculate 12V Wire Size: Current, Length and Voltage Drop - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to calculate 12V wire size. Divide watts by 12 for the current. From the wire length and current, work out the voltage drop and choose a size that keeps it to about 3 percent. Sixty watts is 5 A; over a 4 m run that calls for 2 sq mm.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/12v-wire-size.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="12Vの電線の太さの計算。電流と長さから、電圧降下を見る">
+    <meta property="og:description" content="12Vの電線の太さの計算のしかたです。ワット数を12でわって、電流を出します。電線の長さと電流から、電圧降下を計算し、3パーセントほどにおさまる太さをえらびます。60ワットは5アンペア。かた道4メートルなら、2スケア。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/12v-wire-size.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/12v-wire-size.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/12v-wire-size.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "12Vの電線の太さの計算。電流と長さから、電圧降下を見る",
+      "description": "12Vの電線の太さの計算のしかたです。ワット数を12でわって、電流を出します。電線の長さと電流から、電圧降下を計算し、3パーセントほどにおさまる太さをえらびます。60ワットは5アンペア。かた道4メートルなら、2スケア。",
+      "image": "https://tsuzukit.com/assets/images/posts/12v-wire-size.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/12v-wire-size.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "電線の太さ計算",
+          "url": "https://apps.apple.com/jp/app/id6851031148",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "電線の太さ計算",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6851031148",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "スケアと、AWGは、どう、ちがいますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "スケアは、断面積の、平方ミリ。AWGは、アメリカの、番号で、数が、小さいほど、太い。2スケアは、AWG14に、近いです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "24Vだと、どう、なりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "同じ、ワット数で、電流が、半分に、なります。電圧降下の、わり合いは、4分の1。細い、電線で、すみます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電線の太さの計算アプリ「電線の太さ計算」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。600円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電線の太さ計算はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "12Vの電線の太さの計算。電流と長さから、電圧降下を見る",
+          "item": "https://tsuzukit.com/blog/posts/12v-wire-size.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">12Vの電線の太さの計算。電流と長さから、電圧降下を見る</span><span class="i18n-en">How to Calculate 12V Wire Size: Current, Length and Voltage Drop</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/12v-wire-size.webp" width="1200" height="800" alt="赤と黒の電線のたばのとなりで電線を持つキャラクター" data-en-alt="The character holding a wire beside coils of red and black cable" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>12Vの電線の太さは、流れる電流と、電線の長さで決めます。電流は、ワット数を12でわります。60ワットなら、5アンペア。電圧降下は、長さと電流に、比例し、太さに、反比例します。5アンペア、4メートル、1.25スケアで、0.56ボルト、約4.7パーセント。2スケアなら、約2.9パーセント。3パーセントほどが目安。つなぐ前に、専門の人に見てもらいます。アプリ「電線の太さ計算」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。電線の太さ計算の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>12Vの電線の太さの計算は、電流と長さから</h2>
+            <p>12Vの、電線の、太さは、流れる、電流と、電線の、長さから、計算します。見るのは、2つ。電線が、あつく、ならないか。電圧が、下がりすぎないか。</p>
+            <p>まず、電流。きかいの、ワット数を、電圧の、12で、わります。60ワットの、れいぞうこなら、60わる12で、5アンペア。</p>
+            <p>同じ、60ワットを、家の、100ボルトで、動かすと、0.6アンペア。12Vでは、8倍より、多い、電流が、流れます。電圧が、ひくいと、同じ、仕事を、するのに、たくさんの、電流が、いる。だから、12Vの、配線は、思ったより、太い、電線が、いります。</p>
+            <p>次に、電圧降下。電線にも、わずかな、ていこうが、あり、電流が、流れると、とちゅうで、電圧が、下がります。細くて、長いほど、大きく、下がります。</p>
+            <p>式。電圧降下は、2かける、かた道の、長さ、かける、電流、かける、0.0175、わる、電線の、断面積。長さは、メートル。断面積は、平方ミリメートル。日本では、スケアと、よびます。2を、かけるのは、行きと、帰りの、2本分だから。0.0175は、どうの、ていこうの、数字です。</p>
+            <p>例。5アンペア。かた道、4メートル。1.25スケア。2かける4かける5かける0.0175で、0.7。1.25で、わって、0.56ボルト。12ボルトの、約4.7パーセント。2スケアなら、0.7わる2で、0.35ボルト。約2.9パーセント。</p>
+            <h2>電圧降下の目安と、ヒューズ。つなぐ前に</h2>
+            <p>電圧降下の、目安は、3パーセントほど。12ボルトなら、0.36ボルト。れいぞうこや、でんし機きは、電圧が、下がると、止まったり、うまく、動かなかったり、します。明かりなど、少し、下がっても、こまらない物は、もう少し、ゆるくても、かまいません。</p>
+            <p>さっきの、例では、1.25スケアは、4.7パーセントで、足りません。2スケアで、2.9パーセント。こちらを、えらびます。まよったら、1つ、太い方へ。太すぎて、こまるのは、値段と、取り回しだけです。</p>
+            <p>電線が、流せる、電流の、上限も、見ます。きょよう電流と、言います。電線の、せい品に、書いてあります。これを、こえると、電線が、あつく、なり、ひふくが、とけて、火事に、なります。何本も、たばねたり、あつい、場所を、通すと、上限は、下がります。</p>
+            <p>ヒューズ。電線を、まもる、ための、部品です。ショートした時、電池は、何百アンペアも、流せます。電線は、数秒で、赤く、なります。ヒューズが、先に、切れて、止めます。</p>
+            <p>ヒューズの、大きさは、きかいの、電流より、大きく、電線の、きょよう電流より、小さく。きかいが、5アンペアで、電線が、20アンペアまでなら、7.5か、10アンペア。置く、場所は、電池の、プラスの、たん子の、すぐ、近く。電池と、ヒューズの間の、電線は、まもられて、いないので、短く、します。</p>
+            <p>モーターの、ある、きかいは、動き出す時に、ふだんの、何倍かの、電流が、流れます。せい品の、説明書に、すいしょうの、電線と、ヒューズが、あれば、そちらを、先に、します。</p>
+            <p>12Vは、さわっても、感電は、しにくい、電圧です。でも、火事の、きけんは、100ボルトと、変わりません。つなぎ目は、あっちゃく、たん子で、しっかり。ねじって、テープを、まくだけは、だめ。金ぞくの、角を、通す所は、ほごの、チューブを。作業の前に、電池の、マイナスを、外します。リチウムの、電池や、走りながらの、じゅう電を、組む時は、とくに、せい品の、決まりを、守ります。計算は、計画の、目安です。つなぐ前に、せんもんの人に、見てもらってください。</p>
+            <h2>車の絵に機器を置くと、電線の太さとヒューズと電圧降下が出る</h2>
+            <p>僕が作った「電線の太さ計算」は、車を上から見た絵に冷蔵庫や照明を置くと、電線の太さ、ヒューズ、電圧降下が1本ずつ出るアプリです。買う電線の長さや、充電なしで電池が何日もつかも見られます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/60/fb/ea/60fbeaef-9401-8235-2736-c23802277805/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">電線の太さ計算</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6851031148" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/wire-size-calculator-app/0.webp" width="440" height="956" alt="車の絵に機器と電線の太さが出た画面" loading="lazy"></div>
+            <p>12Vと24V用で、100Vの配線は扱いません。結果は計画の目安なので、つなぐ前に専門の人に見てもらってください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/wire-size-calculator-app/1.webp" width="440" height="956" alt="冷蔵庫の電線とヒューズと電圧降下の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>スケアと、AWGは、どう、ちがいますか？</dt><dd>スケアは、断面積の、平方ミリ。AWGは、アメリカの、番号で、数が、小さいほど、太い。2スケアは、AWG14に、近いです。</dd>
+                <dt>24Vだと、どう、なりますか？</dt><dd>同じ、ワット数で、電流が、半分に、なります。電圧降下の、わり合いは、4分の1。細い、電線で、すみます。</dd>
+                <dt>電線の太さの計算アプリ「電線の太さ計算」は無料ですか？</dt><dd>有料です。600円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>電線の太さ計算はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>太い方が、安心。そう思って、全部を、いちばん、太い、電線で、引いたら、かべの、中に、入りません。計算は、やりすぎを、止める、ためにも、あります🔌</p>
+            <div class="guide-notes">電線の太さ計算の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Choose 12 V wire size from the current and the length of the run. Current is watts divided by 12: 60 W is 5 A. Voltage drop rises with length and current and falls with thickness. For 5 A over 4 m in 1.25 sq mm: 0.56 V, about 4.7 percent. In 2 sq mm: about 2.9 percent. Aim for around 3 percent. Have a professional check before you connect. The Wire Size Calculator app plans it.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Wire Size Calculator.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to calculate 12V wire size: from current and length</h2>
+            <p>To calculate 12 V wire size, start from the current flowing and the length of the wire. Check two things: that the wire will not overheat, and that the voltage will not drop too far.</p>
+            <p>First, the current. Divide the appliance&#x27;s wattage by the voltage, 12. A 60 W refrigerator: 60 divided by 12 is 5 A.</p>
+            <p>The same 60 W on a 100 V household supply draws 0.6 A. At 12 V more than eight times the current flows. Low voltage needs a lot of current to do the same work, which is why 12 V wiring calls for thicker wire than you might expect.</p>
+            <p>Next, voltage drop. Wire has a small resistance, and when current flows some voltage is lost along the way. The thinner and longer the wire, the greater the loss.</p>
+            <p>The formula. Voltage drop equals 2 times the one-way length times the current times 0.0175, divided by the wire&#x27;s cross-sectional area. Length is in meters and area in square millimeters. The 2 is for the outward and return wires. The 0.0175 is the resistivity of copper.</p>
+            <p>An example. 5 A, 4 m one way, 1.25 sq mm. 2 times 4 times 5 times 0.0175 is 0.7. Divided by 1.25: 0.56 V, about 4.7 percent of 12 V. In 2 sq mm: 0.7 divided by 2 is 0.35 V, about 2.9 percent.</p>
+            <h2>Voltage drop targets, fuses, and before you connect</h2>
+            <p>The target for voltage drop is about 3 percent: 0.36 V on a 12 V system. Refrigerators and electronics may cut out or misbehave when the voltage sags. For lights and other things that tolerate a little loss, the target can be looser.</p>
+            <p>In the example above, 1.25 sq mm gives 4.7 percent: not enough. At 2 sq mm it is 2.9 percent. Choose that. When in doubt, go one size up. The only penalties for too thick are cost and stiffness.</p>
+            <p>Check also the maximum current the wire can carry, its ampacity. It is stated on the product. Exceed it and the wire heats, the insulation melts and a fire can start. Bundling several wires together or running them through hot spaces lowers the limit.</p>
+            <p>The fuse. Its job is to protect the wire. In a short circuit a battery can deliver hundreds of amps, and a wire glows red in seconds. The fuse blows first and stops it.</p>
+            <p>Size the fuse above the appliance&#x27;s current and below the wire&#x27;s ampacity. For a 5 A load on wire rated to 20 A: 7.5 or 10 A. Place it right by the battery&#x27;s positive terminal. The wire between battery and fuse is unprotected, so keep it short.</p>
+            <p>Appliances with motors draw several times their running current at start-up. Where the manual recommends a wire size and fuse, follow that first.</p>
+            <p>Twelve volts is unlikely to give you a shock. But the fire risk is no less than at 100 V. Make joints with crimp terminals, firmly: twisting and taping will not do. Where wire passes a metal edge, sleeve it. Disconnect the battery negative before working. With lithium batteries or charging from the alternator, follow the manufacturer&#x27;s requirements closely. The sums are a planning guide. Have a professional look before you connect anything.</p>
+            <h2>Place appliances on a van plan for wire size, fuse and voltage drop</h2>
+            <p>I made Wire Size Calculator, an app where you place a refrigerator or lights on a top-down drawing of a vehicle and get the wire size, fuse and voltage drop for each run. It also shows how much wire to buy and how many days the battery lasts without charging.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/60/fb/ea/60fbeaef-9401-8235-2736-c23802277805/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Wire Size Calculator</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6851031148" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/wire-size-calculator-app/0.webp" width="440" height="956" alt="Your van, wired on paper" loading="lazy"></div>
+            <p>It is for 12 V and 24 V and does not cover 100 V wiring. The results are a planning guide, so have a professional check before connecting.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/wire-size-calculator-app/1.webp" width="440" height="956" alt="The fridge&#x27;s wire" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How do sq mm and AWG differ?</dt><dd>Sq mm is the cross-sectional area. AWG is the American gauge, where a smaller number means thicker. Two sq mm is close to AWG 14.</dd>
+                <dt>What changes at 24 V?</dt><dd>For the same wattage the current halves, and the percentage voltage drop falls to a quarter. Thinner wire will do.</dd>
+                <dt>Is Wire Size Calculator free?</dt><dd>No. It&#x27;s a one-time purchase of 600 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Thicker is safer. So you run everything in the fattest cable, and it will not fit inside the wall. Sums are also there to stop you overdoing it 🔌</p>
+            <div class="guide-notes">Features of Wire Size Calculator were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

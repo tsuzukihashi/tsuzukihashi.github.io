@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/work-hours-calculation.json から作る。直すのは JSON のほう -->
+    <title>勤務時間の計算。退勤から出勤を引いて、休憩を引く - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="勤務時間の計算のしかたです。退勤の時こくから、出勤の時こくを引き、休憩を引きます。9時から18時で、休憩1時間なら、8時間。休憩は、6時間をこえると45分、8時間をこえると1時間が、さいていです。">
+    <meta name="title-en" content="How to Calculate Work Hours With Breaks: Out Minus In Minus Break - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to calculate work hours with breaks. Take clock-out minus clock-in, then subtract the break. 9:00 to 18:00 with a 1-hour break is 8 hours. In Japan the minimum break is 45 minutes over 6 hours and 1 hour over 8.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/work-hours-calculation.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="勤務時間の計算。退勤から出勤を引いて、休憩を引く">
+    <meta property="og:description" content="勤務時間の計算のしかたです。退勤の時こくから、出勤の時こくを引き、休憩を引きます。9時から18時で、休憩1時間なら、8時間。休憩は、6時間をこえると45分、8時間をこえると1時間が、さいていです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/work-hours-calculation.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/work-hours-calculation.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/work-hours-calculation.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "勤務時間の計算。退勤から出勤を引いて、休憩を引く",
+      "description": "勤務時間の計算のしかたです。退勤の時こくから、出勤の時こくを引き、休憩を引きます。9時から18時で、休憩1時間なら、8時間。休憩は、6時間をこえると45分、8時間をこえると1時間が、さいていです。",
+      "image": "https://tsuzukit.com/assets/images/posts/work-hours-calculation.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/work-hours-calculation.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "でたいり",
+          "url": "https://apps.apple.com/jp/app/id6835220955",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "でたいり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220955",
+      "offers": {
+        "@type": "Offer",
+        "price": "700",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "10分は、何時間ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "10わる60で、約0.17時間です。15分は、0.25。20分は、約0.33。30分は、0.5。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "休憩を、取れなかった時は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "その時間は、はたらいた時間として、数えます。つづく時は、会社に、伝えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "タイムカードアプリ「でたいり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。700円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "でたいりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで700円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "勤務時間の計算。退勤から出勤を引いて、休憩を引く",
+          "item": "https://tsuzukit.com/blog/posts/work-hours-calculation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">勤務時間の計算。退勤から出勤を引いて、休憩を引く</span><span class="i18n-en">How to Calculate Work Hours With Breaks: Out Minus In Minus Break</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/work-hours-calculation.webp" width="1200" height="800" alt="かべの時計とカードのたなのとなりでカードを持つキャラクター" data-en-alt="The character holding a card beside a wall clock and a rack of cards" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>勤務時間は、退勤の時こくから、出勤の時こくを引き、休憩の時間を引いて出します。9時から18時で、休憩1時間なら、8時間。給料を計算する時は、分を60でわって、時間に直します。7時間45分は、7.75時間。休憩は、勤務が6時間をこえると45分、8時間をこえると1時間が、法律のさいていです。1日8時間、週40時間をこえた分は、わりましになります。アプリ「でたいり」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。でたいりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>勤務時間の計算は、退勤から出勤を引いて、休憩を引く</h2>
+            <p>勤務時間は、退勤の、時こくから、出勤の、時こくを、引いて、そこから、休憩の、時間を、引いて、計算します。</p>
+            <p>例。出勤、9時。退勤、18時。18引く9で、9時間。これは、会社に、いた時間。休憩が、1時間なら、9引く1で、8時間。これが、勤務時間です。</p>
+            <p>分が、ある時。出勤、8時45分。退勤、17時30分。休憩、1時間。時間と、分を、べつべつに、引くと、まちがえやすいので、全部を、分に、直します。8時45分は、525分。17時30分は、1050分。1050引く525で、525分。休憩の、60分を、引いて、465分。60で、わって、7時間45分。</p>
+            <p>給料を、計算する時は、分を、時間の、小数に、直します。45分は、45わる60で、0.75時間。7時間45分は、7.75時間。7.45では、ありません。ここが、いちばん、多い、まちがいです。</p>
+            <p>時給、1,200円なら、1,200かける7.75で、9,300円。7.45で、計算すると、8,940円。360円、少なく、なって、しまいます。</p>
+            <p>日を、またぐ時。出勤、22時。退勤、よく朝の、6時。退勤に、24を、足して、30時と、考えます。30引く22で、8時間。休憩、1時間で、7時間。</p>
+            <h2>休憩の決まりと、わりまし。時間の切りすて</h2>
+            <p>休憩には、法律の、さいていが、あります。労働基準法で、勤務時間が、6時間を、こえる時は、少なくとも、45分。8時間を、こえる時は、少なくとも、1時間。</p>
+            <p>こえる、という所が、だいじ。ちょうど、6時間なら、休憩は、無くても、法律には、ふれません。ちょうど、8時間なら、45分で、足ります。8時間を、1分でも、こえると、1時間、いります。</p>
+            <p>休憩は、勤務の、とちゅうに、取ります。さいしょや、さいごに、まとめて、つけて、早く、帰る形は、休憩に、なりません。休憩の間は、仕事から、はなれて、自由に、すごせることが、決まりです。電話番を、しながらの、昼ごはんは、休憩では、なく、勤務時間です。</p>
+            <p>わりまし。1日、8時間、または、週、40時間を、こえた分は、時間外で、少なくとも、2わり5分の、わりまし。夜の、10時から、朝の、5時は、しんやで、少なくとも、2わり5分。法律で、決まった、休日に、はたらくと、少なくとも、3わり5分。時間外と、しんやが、重なると、少なくとも、5わりに、なります。</p>
+            <p>時給、1,200円で、1時間、ざんぎょうすると、1,200かける1.25で、1,500円。</p>
+            <p>時間の、切りすて。勤務時間は、1分たんいで、数えるのが、原そくです。毎日、15分に、みたない分を、切りすてる、やり方は、はたらいた分の、給料が、はらわれないことに、なります。1か月の、時間外の、合計で、30分に、みたない、はしたを、切りすて、30分から、上を、1時間に、切り上げる、まとめ方は、みとめられています。</p>
+            <p>着がえや、じゅんびの、時間が、勤務に、入るか、どうかは、会社の、しじで、しているかで、決まります。決まりの、こまかい所は、はたらき方や、年れいで、変わります。まよう時は、会社の、たんとうの人や、労働基準かんとく署に、たしかめてください。</p>
+            <h2>お店の1台を、みんなのタイムカードにする</h2>
+            <p>僕が作った「でたいり」は、お店のiPadやiPhone1台を、みんなのタイムカードにするアプリです。押し忘れは印で気づけて、直した記録も残ります。給料は残業や深夜の割増を入れた目安です。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fd/72/b8/fd72b884-8572-94fb-55c2-ac200464f2f7/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">でたいり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220955" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.timeclock" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-card-app/1.webp" width="440" height="956" alt="勤務中の人に、休憩に入ると退勤のボタンが出た画面" loading="lazy"></div>
+            <p>法律で求められる勤務の記録として足りるかは、確かめていません。各自のスマホからは打刻できません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-card-app/2.webp" width="440" height="956" alt="1人ずつの勤務時間と、金額の目安が並んだ集計の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>10分は、何時間ですか？</dt><dd>10わる60で、約0.17時間です。15分は、0.25。20分は、約0.33。30分は、0.5。</dd>
+                <dt>休憩を、取れなかった時は？</dt><dd>その時間は、はたらいた時間として、数えます。つづく時は、会社に、伝えます。</dd>
+                <dt>タイムカードアプリ「でたいり」は無料ですか？</dt><dd>有料です。700円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>でたいりはAndroidでも使えますか？</dt><dd>使えます。Google Playで700円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。</dd>
+            </dl>
+            <p>7時間45分を、7.45と、打って、給料が、少し、へる。時計は、60で、ひと回り。電たくは、100で、ひと回り。2人は、なかなか、分かり合えません⏰</p>
+            <div class="guide-notes">でたいりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Work hours are clock-out minus clock-in minus break time. 9:00 to 18:00 with a 1-hour break is 8 hours. For pay, divide minutes by 60 to get decimal hours: 7 hours 45 minutes is 7.75 hours. In Japan the legal minimum break is 45 minutes when work exceeds 6 hours and 1 hour when it exceeds 8. Hours beyond 8 a day or 40 a week earn a premium. The Detairi app is a shared time card.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Detairi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to calculate work hours with breaks: out minus in minus break</h2>
+            <p>To calculate work hours with breaks, take the clock-out time minus the clock-in time, then subtract the break.</p>
+            <p>An example. In at 9:00, out at 18:00. 18 minus 9 is 9 hours: the time spent at work. With a 1-hour break, 9 minus 1 is 8 hours. That is the working time.</p>
+            <p>With minutes. In at 8:45, out at 17:30, a 1-hour break. Subtracting hours and minutes separately invites mistakes, so convert everything to minutes. 8:45 is 525 minutes. 17:30 is 1,050. 1,050 minus 525 is 525. Less the 60-minute break: 465. Divided by 60: 7 hours 45 minutes.</p>
+            <p>For pay, convert minutes to decimal hours. Forty-five minutes is 45 divided by 60: 0.75 hours. So 7 hours 45 minutes is 7.75 hours, not 7.45. This is the commonest mistake of all.</p>
+            <p>At 1,200 yen an hour, 1,200 times 7.75 is 9,300 yen. Using 7.45 gives 8,940: 360 yen short.</p>
+            <p>Across midnight. In at 22:00, out at 6:00 next morning. Add 24 to the clock-out and treat it as 30:00. 30 minus 22 is 8 hours. With a 1-hour break: 7.</p>
+            <h2>Break rules, premiums and rounding</h2>
+            <p>Breaks have a legal minimum. Under Japan&#x27;s Labor Standards Act, when working time exceeds 6 hours the break must be at least 45 minutes, and when it exceeds 8 hours at least 1 hour.</p>
+            <p>The word &quot;exceeds&quot; matters. For exactly 6 hours the law requires no break. For exactly 8 hours, 45 minutes is enough. Go one minute past 8 hours and 1 hour is required.</p>
+            <p>A break is taken partway through the shift. Attaching it to the start or end so as to leave early does not count. During a break you must be free of work and able to use the time as you wish. Lunch while minding the phones is not a break: it is working time.</p>
+            <p>Premiums. Hours beyond 8 a day or 40 a week are overtime, paid at a premium of at least 25 percent. From 10 p.m. to 5 a.m. is late-night work, also at least 25 percent. Work on a statutory day off: at least 35 percent. Overtime that is also late-night: at least 50 percent.</p>
+            <p>At 1,200 yen an hour, one hour of overtime is 1,200 times 1.25: 1,500 yen.</p>
+            <p>Rounding. Working time is counted to the minute in principle. Cutting off anything under 15 minutes every day means work goes unpaid. What is allowed is rounding the monthly overtime total: dropping a fraction under 30 minutes and rounding 30 minutes or more up to an hour.</p>
+            <p>Whether time spent changing or preparing counts as work depends on whether the employer requires it. The details vary with the working arrangement and the worker&#x27;s age. When in doubt, check with the person in charge at work or with the Labor Standards Inspection Office.</p>
+            <h2>Turn one device at the shop into everyone&#x27;s time card</h2>
+            <p>I made Detairi, an app that turns one iPad or iPhone at the shop into a time card for everyone. Missed punches are flagged, and corrections leave a record. Pay is an estimate including overtime and late-night premiums.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fd/72/b8/fd72b884-8572-94fb-55c2-ac200464f2f7/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Detairi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220955" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.timeclock" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-card-app/1.webp" width="440" height="956" alt="Start Break and Clock Out for someone who is working" loading="lazy"></div>
+            <p>I have not confirmed whether it suffices as the working-time record the law requires. Staff cannot clock in from their own phones.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-card-app/2.webp" width="440" height="956" alt="Hours and estimated pay for each person" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How many hours is 10 minutes?</dt><dd>Ten divided by 60: about 0.17 hours. Fifteen minutes is 0.25, twenty about 0.33, thirty 0.5.</dd>
+                <dt>What if I could not take my break?</dt><dd>That time counts as time worked. If it keeps happening, tell your employer.</dd>
+                <dt>Is Detairi free?</dt><dd>No. It&#x27;s a one-time purchase of 700 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 700 yen in Japan. This article describes the iPhone version, so some screens and features may differ.</dd>
+            </dl>
+            <p>You key 7 hours 45 minutes as 7.45 and your pay shrinks a little. The clock goes round in sixties, the calculator in hundreds. The two rarely see eye to eye ⏰</p>
+            <div class="guide-notes">Features of Detairi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

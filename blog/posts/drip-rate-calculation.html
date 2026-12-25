@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/drip-rate-calculation.json から作る。直すのは JSON のほう -->
+    <title>点滴の滴下数の計算。量に、てき数をかけて、分でわる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="点滴の滴下数の計算のしかたです。入れる量に、1ミリリットルあたりのてき数をかけ、時間を分にした数でわります。500ミリリットルを4時間、20てきのセットなら、1分に約42てき。学ぶ人のための説明です。">
+    <meta name="title-en" content="IV Drip Rate Calculation: Volume Times Drop Factor Over Minutes - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="An IV drip rate calculation for learners. Multiply the volume by the drops per milliliter and divide by the time in minutes. For 500 mL over 4 hours with a 20-drop set: about 42 drops a minute.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/drip-rate-calculation.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="点滴の滴下数の計算。量に、てき数をかけて、分でわる">
+    <meta property="og:description" content="点滴の滴下数の計算のしかたです。入れる量に、1ミリリットルあたりのてき数をかけ、時間を分にした数でわります。500ミリリットルを4時間、20てきのセットなら、1分に約42てき。学ぶ人のための説明です。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/drip-rate-calculation.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/drip-rate-calculation.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/drip-rate-calculation.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "点滴の滴下数の計算。量に、てき数をかけて、分でわる",
+      "description": "点滴の滴下数の計算のしかたです。入れる量に、1ミリリットルあたりのてき数をかけ、時間を分にした数でわります。500ミリリットルを4時間、20てきのセットなら、1分に約42てき。学ぶ人のための説明です。",
+      "image": "https://tsuzukit.com/assets/images/posts/drip-rate-calculation.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/drip-rate-calculation.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "しずく式",
+          "url": "https://apps.apple.com/jp/app/id6835220832",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "しずく式",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220832",
+      "offers": {
+        "@type": "Offer",
+        "price": "250",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "小数に、なった時は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "しずくは、半分に、できないので、整数に、まるめます。まるめ方は、学校や、しせつの、決まりに、合わせます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "20てきと、60てきは、どう、使い分けますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ゆっくり、少しずつ、入れる時は、60てきの、セットが、合わせやすいです。えらぶのは、指じと、しせつの、決まりです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "点滴の滴下計算アプリ「しずく式」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。250円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "しずく式はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで250円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "点滴の滴下数の計算。量に、てき数をかけて、分でわる",
+          "item": "https://tsuzukit.com/blog/posts/drip-rate-calculation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">点滴の滴下数の計算。量に、てき数をかけて、分でわる</span><span class="i18n-en">IV Drip Rate Calculation: Volume Times Drop Factor Over Minutes</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/drip-rate-calculation.webp" width="1200" height="800" alt="ノートに書くキャラクターとスタンドにつるしたふくろ" data-en-alt="The character writing in a notebook beside a bag on a stand" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>点滴の、1分あたりの滴下数は、入れる量に、1ミリリットルあたりのてき数をかけ、時間を分にした数でわって、出します。大人用のセットは、20てきで1ミリリットル。子ども用は、60てき。500ミリリットルを4時間なら、500かける20、わる240で、1分に約42てきです。じっさいの場では、指じと、しせつの手じゅんに、したがい、かならず、たしかめ合います。アプリ「しずく式」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。しずく式の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>点滴の滴下数の計算は、量に、てき数をかけて、分でわる</h2>
+            <p>点滴の、1分あたりの滴下数は、入れる量に、1ミリリットルあたりの、てき数を、かけて、時間を、分にした数で、わって、計算します。</p>
+            <p>この記事は、かんごを、学ぶ人に、向けた、計算の、説明です。じっさいの、ちりょうの、はんだんには、使わないでください。</p>
+            <p>点滴の、くだの、とちゅうに、しずくが、ぽたぽた、落ちる、つつが、あります。この、しずくの、数で、速さを、合わせます。</p>
+            <p>1ミリリットルが、何てきに、なるかは、セットで、決まっています。大人用は、20てきで、1ミリリットル。子ども用は、60てきで、1ミリリットル。ふくろに、書いてあります。</p>
+            <p>式です。1分の、てき数は、入れる量、かける、1ミリリットルあたりの、てき数、わる、時間の、分。</p>
+            <p>例。500ミリリットルを、4時間で。大人用の、20てきの、セット。4時間は、240分。500かける20は、10000。10000わる240は、41.7。1分に、およそ、42てきです。</p>
+            <h2>10秒の数に直す。子ども用のセットの近道。まちがえやすい所</h2>
+            <p>1分間、ずっと、数えるのは、たいへんです。10秒あたりに、直します。1分の数を、6で、わります。42わる6で、7。10秒に、7てき。時計の、びょうしんを、見ながら、合わせます。</p>
+            <p>1てきが、何秒おきか、でも、考えられます。60を、1分の数で、わります。60わる42で、約1.4秒に、1てき。</p>
+            <p>子ども用の、60てきの、セットには、近道が、あります。1時間に、入れる、ミリリットルの数が、そのまま、1分の、てき数に、なります。1時間に、60ミリリットルなら、1分に、60てき。式に、入れると、60かける60、わる60で、たしかに、60です。</p>
+            <p>1時間あたりの量、流りょうは、入れる量を、時間で、わります。500ミリリットルを、4時間なら、1時間に、125ミリリットル。</p>
+            <p>まちがえやすい所。1つ目。時間を、分に、直し、わすれる。4で、わってしまうと、60倍の数が、出ます。2つ目。セットの、てき数を、取りちがえる。20と60で、3倍、ちがいます。3つ目。わり切れない時に、学校や、しせつの、決まりと、ちがう、まるめ方を、する。</p>
+            <p>答えが、出たら、大きさを、たしかめます。1分に、42てきは、1秒に、1てきより、少し、おそい。ふつうに、ある、速さです。1分に、2500てき、と出たら、どこかで、まちがえています。</p>
+            <p>じっさいの場では、計算が、合っていても、それだけでは、足りません。指じの、中身。かんじゃさんの、ようす。しせつの、手じゅん。これも、いっしょに、たしかめます。そして、2人で、たしかめ合います。しずくの速さは、体の向きや、うでの、まげのばしでも、変わるので、時間を、おいて、見直します。きかいで、速さを、合わせる、ポンプを、使う場面も、多いです。</p>
+            <h2>式と途中の数を見ながら、検算する</h2>
+            <p>僕が作った「しずく式」は、点滴の滴下数と流量を計算する補助アプリです。答えといっしょに式と途中の数が出るので、自分で検算できます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/35/d6/d8/35d6d8ba-9a68-b8cf-71c0-2e0023787a79/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">しずく式</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220832" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.dripcalc" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/iv-drip-app/1.webp" width="440" height="956" alt="滴下数、流量、10秒あたりの滴数の式が並んだ画面" loading="lazy"></div>
+            <p>医療機器ではありません。薬の名前や量、体重での換算は扱わず、入れられる数は整数だけです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/iv-drip-app/4.webp" width="440" height="956" alt="滴下数40滴から、流量と時間を出した画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>小数に、なった時は？</dt><dd>しずくは、半分に、できないので、整数に、まるめます。まるめ方は、学校や、しせつの、決まりに、合わせます。</dd>
+                <dt>20てきと、60てきは、どう、使い分けますか？</dt><dd>ゆっくり、少しずつ、入れる時は、60てきの、セットが、合わせやすいです。えらぶのは、指じと、しせつの、決まりです。</dd>
+                <dt>点滴の滴下計算アプリ「しずく式」は無料ですか？</dt><dd>有料です。250円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>しずく式はAndroidでも使えますか？</dt><dd>使えます。Google Playで250円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>じっ習の前の夜に、この式を、とく人へ。たんいを、そろえて、けた数を、うたがう。それだけで、ほとんどの、まちがいは、ふせげます。おうえんしています💧</p>
+            <div class="guide-notes">しずく式の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>The drip rate per minute is the volume times the drops per milliliter, divided by the time in minutes. In Japan an adult set gives 20 drops per mL and a pediatric set 60. For 500 mL over 4 hours: 500 times 20, divided by 240, is about 42 drops a minute. In practice, follow the order and your facility&#x27;s procedure and always double-check. The Shizukushiki app shows the working.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Shizukushiki.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>IV drip rate calculation: volume times drop factor over minutes</h2>
+            <p>In an IV drip rate calculation, the drops per minute are the volume times the drops per milliliter, divided by the time in minutes.</p>
+            <p>This article explains the calculation for people studying nursing. Do not use it to make real treatment decisions.</p>
+            <p>Partway along the IV line is a chamber where drops fall one by one. The speed is set by counting those drops.</p>
+            <p>Drops per mL depend on the set. In Japan: adult 20, pediatric 60. Elsewhere 10 or 15 also exist, so read the packaging.</p>
+            <p>The formula. Drops per minute equals volume, times drops per mL, divided by time in minutes.</p>
+            <p>An example. Five hundred mL over 4 hours with a 20-drop adult set. Four hours is 240 minutes. 500 times 20 is 10,000. 10,000 divided by 240 is 41.7. About 42 drops a minute.</p>
+            <h2>Per 10 seconds, the pediatric shortcut, and common errors</h2>
+            <p>Counting for a whole minute is tedious. Convert to drops per 10 seconds: divide the per-minute figure by 6. 42 divided by 6 is 7. Seven drops in 10 seconds, set against the second hand.</p>
+            <p>You can also think in seconds per drop: 60 divided by the per-minute figure. 60 divided by 42 is about one drop every 1.4 seconds.</p>
+            <p>The 60-drop pediatric set has a shortcut. The milliliters per hour equal the drops per minute. Sixty mL an hour is 60 drops a minute. Put it in the formula: 60 times 60, divided by 60, is indeed 60.</p>
+            <p>The flow rate per hour is the volume divided by the hours. 500 mL over 4 hours is 125 mL an hour.</p>
+            <p>Common errors. One: forgetting to convert hours to minutes. Divide by 4 and the answer is 60 times too big. Two: mixing up the drop factor. Twenty and 60 differ threefold. Three: rounding a different way from your school or facility&#x27;s rule when it does not divide evenly.</p>
+            <p>When you have an answer, check its size. Forty-two drops a minute is a little slower than one a second: an ordinary rate. If you get 2,500 a minute, something went wrong.</p>
+            <p>In practice, a correct sum is not enough. You also check what the order says, how the patient is doing and what your facility&#x27;s procedure requires, and a second person checks it with you. The drip rate also changes with posture and arm position, so it is rechecked at intervals. Infusion pumps that control the rate are widely used too.</p>
+            <h2>Check your working with the formula in view</h2>
+            <p>I made Shizukushiki, a helper app that calculates IV drip rate and flow rate. It shows the formula and the intermediate figures with the answer, so you can check the working yourself.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/35/d6/d8/35d6d8ba-9a68-b8cf-71c0-2e0023787a79/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Shizukushiki</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220832" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.dripcalc" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/iv-drip-app/1.webp" width="440" height="956" alt="The formulas for drip rate, flow rate and drops per 10 seconds" loading="lazy"></div>
+            <p>It is not a medical device. It does not handle drug names, doses or weight-based conversion, and accepts whole numbers only.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/iv-drip-app/4.webp" width="440" height="956" alt="Getting the flow rate and time from 40 drops a minute" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What if the answer is a decimal?</dt><dd>A drop cannot be halved, so round to a whole number, following your school or facility&#x27;s rule.</dd>
+                <dt>When do you use a 20-drop set and when a 60-drop set?</dt><dd>When infusing slowly in small amounts, the 60-drop set is easier to adjust. The choice follows the order and facility rules.</dd>
+                <dt>Is Shizukushiki free?</dt><dd>No. It&#x27;s a one-time purchase of 250 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 250 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>To whoever is working this formula the night before placement: match the units and doubt the number of digits. That alone prevents most errors. I am rooting for you 💧</p>
+            <div class="guide-notes">Features of Shizukushiki were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/medical-deduction-calculation.json から作る。直すのは JSON のほう -->
+    <title>医療費控除の計算。はらった額から、10万円を引く - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="医療費控除の計算のしかたです。1年に、はらった医療費から、保けん金などで、もどった額を引き、さらに10万円を引きます。所とくが200万円より少ない人は、所とくの5パーセント。もどる税金は、その額に、税りつをかけた数です。">
+    <meta name="title-en" content="How to Calculate the Medical Expense Deduction in Japan - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to calculate the medical expense deduction in Japan. From the year&#x27;s costs, subtract insurance payouts and 100,000 yen, or 5 percent of income if that is under 2 million yen. The tax you get back is that amount times your tax rate.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/medical-deduction-calculation.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="医療費控除の計算。はらった額から、10万円を引く">
+    <meta property="og:description" content="医療費控除の計算のしかたです。1年に、はらった医療費から、保けん金などで、もどった額を引き、さらに10万円を引きます。所とくが200万円より少ない人は、所とくの5パーセント。もどる税金は、その額に、税りつをかけた数です。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/medical-deduction-calculation.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/medical-deduction-calculation.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/medical-deduction-calculation.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "医療費控除の計算。はらった額から、10万円を引く",
+      "description": "医療費控除の計算のしかたです。1年に、はらった医療費から、保けん金などで、もどった額を引き、さらに10万円を引きます。所とくが200万円より少ない人は、所とくの5パーセント。もどる税金は、その額に、税りつをかけた数です。",
+      "image": "https://tsuzukit.com/assets/images/posts/medical-deduction-calculation.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/medical-deduction-calculation.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ひかえぶくろ",
+          "url": "https://apps.apple.com/jp/app/id6835220608",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ひかえぶくろ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FinanceApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220608",
+      "offers": {
+        "@type": "Offer",
+        "price": "250",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "10万円に、とどかないと、むりですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "所とくが、200万円、いじょうの人は、10万円を、こえないと、うけられません。200万円より、少ない人は、所とくの、5パーセントを、こえれば、対しょうに、なります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "会社員でも、申告が、いりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いります。年まつ調せいでは、うけられないので、自分で、かくてい申告を、します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "医療費控除アプリ「ひかえぶくろ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。250円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ひかえぶくろはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで250円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "医療費控除の計算。はらった額から、10万円を引く",
+          "item": "https://tsuzukit.com/blog/posts/medical-deduction-calculation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">医療費控除の計算。はらった額から、10万円を引く</span><span class="i18n-en">How to Calculate the Medical Expense Deduction in Japan</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/medical-deduction-calculation.webp" width="1200" height="800" alt="紙のたばとふうとうの前で紙を持つキャラクター" data-en-alt="The character holding a slip of paper over a pile of receipts and an envelope" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>医療費控除の額は、1年に、はらった医療費から、保けん金などで、もどった額を引き、さらに10万円を引いて、出します。所とくが200万円より少ない人は、10万円のかわりに、所とくの5パーセント。30万円はらって、5万円もどったなら、控除は15万円です。もどる税金は、これに、税りつをかけた額。家族の分も、合わせられます。アプリ「ひかえぶくろ」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ひかえぶくろの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>医療費控除の計算は、はらった額から、10万円を引く</h2>
+            <p>医療費控除の額は、1年に、はらった医療費から、保けん金などで、もどった額を、引き、さらに、10万円を、引いて、計算します。</p>
+            <p>医療費控除は、1年の、医療費が、多かった時に、税金が、少し、かるくなる、しくみです。かくてい申告を、すると、うけられます。ここでは、計算の、考え方を、説明します。じっさいの、申告は、国税ちょうの、案内や、税む署で、たしかめてください。</p>
+            <p>式です。1月1日から、12月31日までに、はらった、医療費の、合計。引く、保けん金などで、うめられた額。引く、10万円。答えが、控除の額。上げんは、200万円です。</p>
+            <p>10万円の所は、所とくで、変わります。その年の、総所とく金がく等が、200万円より、少ない人は、10万円の、かわりに、その、5パーセントを、引きます。所とくが、150万円なら、7万5千円です。</p>
+            <p>例。1年で、医療費を、30万円、はらった。入院の、保けん金が、5万円、出た。30万、引く、5万、引く、10万で、15万円。これが、控除の額です。</p>
+            <p>保けん金は、その、もとに、なった、医療費からだけ、引きます。入院の、保けん金が、入院の、ひ用より、多くても、ほかの、医療費からは、引きません。</p>
+            <h2>もどる税金の出し方と、入る物、入らない物</h2>
+            <p>気をつけたいのは、控除の額が、そのまま、もどるわけでは、ない、ということ。控除は、税金を、かける前の、所とくから、引く数です。</p>
+            <p>もどる、所とく税の、目安は、控除の額、かける、自分の、所とく税の、税りつ。税りつは、所とくで、5パーセントから、45パーセントまで。控除が、15万円で、税りつが、10パーセントなら、1万5千円。</p>
+            <p>次の年の、住民税も、へります。住民税は、およそ、10パーセント。15万円の、控除なら、1万5千円ほど。合わせて、3万円ほどが、かるくなる、目安です。もともと、所とく税を、はらっていない人は、もどる、所とく税は、ありません。</p>
+            <p>合わせられる、はんい。自分の分だけで、なく、くらしの、お金を、いっしょに、している、家族の分も、足せます。はなれて、くらす、子どもや、親でも、仕送りを、しているなら、入ります。所とくの、多い人が、まとめて、申告すると、税りつが、高い分、もどりも、大きく、なります。</p>
+            <p>入る物。病院や、歯科での、ちりょうの、ひ用。ちりょうの、ための、薬代。薬局で、買った、かぜ薬も、入ります。通院の、電車や、バスの、運ちん。出産の、ひ用。</p>
+            <p>入らない物。美ようの、ための、せい形。病気の、よぼうの、ための、ちゅうしゃ。体に、いい、と思って、のむ、サプリ。自分の車で、通院した時の、ガソリン代や、ちゅう車場代。けんこうしんだんは、ふつうは、入りません。</p>
+            <p>りょうしゅう書は、申告の時に、出さなくて、よく、なりました。そのかわり、明細書を、作って、出します。りょうしゅう書は、5年間、家で、取っておきます。申告を、わすれた年の分も、5年前まで、さかのぼれます。薬局の、決まった薬だけを、対しょうにした、セルフメディケーション税せい、という、べつの、しくみも、あります。どちらか、1つを、えらびます。</p>
+            <h2>家族の医療費を1年分ためて、控除の目安を出す</h2>
+            <p>僕が作った「ひかえぶくろ」は、家族の医療費を1年分ためて、医療費控除の目安を出すアプリです。領収書の写真から日付と金額を読み取れます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d0/5a/bb/d05abbbe-0587-2e3a-897b-16ae67b7e6fd/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ひかえぶくろ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220608" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.medicalexpense" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/medical-expense-app/1.webp" width="440" height="956" alt="日付、人、支払先、金額を入れる画面" loading="lazy"></div>
+            <p>国税庁の医療費集計フォームに貼る表も作れますが、貼るにはパソコンのExcelが要ります。確定申告の送信はできません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/medical-expense-app/2.webp" width="440" height="956" alt="人ごと、病院ごとの合計が出た画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>10万円に、とどかないと、むりですか？</dt><dd>所とくが、200万円、いじょうの人は、10万円を、こえないと、うけられません。200万円より、少ない人は、所とくの、5パーセントを、こえれば、対しょうに、なります。</dd>
+                <dt>会社員でも、申告が、いりますか？</dt><dd>いります。年まつ調せいでは、うけられないので、自分で、かくてい申告を、します。</dd>
+                <dt>医療費控除アプリ「ひかえぶくろ」は無料ですか？</dt><dd>有料です。250円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ひかえぶくろはAndroidでも使えますか？</dt><dd>使えます。Google Playで250円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>りょうしゅう書は、さいふの、おくで、くしゃくしゃに、なる前に、1つの、ふくろへ。2月の、自分が、12月の、自分に、かんしゃします🧾</p>
+            <div class="guide-notes">ひかえぶくろの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>The medical expense deduction is the year&#x27;s medical costs, minus insurance payouts, minus 100,000 yen. If your income is under 2 million yen, subtract 5 percent of income instead of the 100,000. Pay 300,000 and get 50,000 back from insurance, and the deduction is 150,000. The tax returned is that figure times your tax rate. Family members&#x27; costs can be combined. The Hikaebukuro app keeps the year&#x27;s receipts.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hikaebukuro.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to calculate the medical expense deduction in Japan: subtract 100,000 yen</h2>
+            <p>To calculate the medical expense deduction in Japan, take the year&#x27;s medical costs, subtract insurance payouts, then subtract 100,000 yen.</p>
+            <p>The medical expense deduction lightens your tax a little in a year of heavy medical costs. You claim it by filing a tax return. This article explains how the calculation works. For an actual return, check the National Tax Agency&#x27;s guidance or your tax office.</p>
+            <p>The formula. Total medical costs paid from 1 January to 31 December. Minus amounts covered by insurance and the like. Minus 100,000 yen. The answer is the deduction. The cap is 2 million yen.</p>
+            <p>The 100,000 yen part depends on income. If your total income for the year is under 2 million yen, you subtract 5 percent of it instead. On income of 1.5 million yen, that is 75,000.</p>
+            <p>An example. You paid 300,000 yen in medical costs over the year. An insurance policy paid out 50,000 for a hospital stay. 300,000 minus 50,000 minus 100,000 is 150,000 yen. That is the deduction.</p>
+            <p>An insurance payout is subtracted only from the cost it was paid for. If a hospital benefit exceeds the hospital bill, the excess is not taken off other medical costs.</p>
+            <h2>How much tax comes back, and what counts</h2>
+            <p>The thing to note is that the deduction is not the amount you get back. It is a figure subtracted from income before tax is applied.</p>
+            <p>The income tax returned is roughly the deduction times your income tax rate, which runs from 5 to 45 percent depending on income. A deduction of 150,000 yen at a 10 percent rate is 15,000 yen.</p>
+            <p>The following year&#x27;s resident tax falls too. Resident tax is roughly 10 percent, so about 15,000 yen on a 150,000 deduction. Together, about 30,000 yen lighter as a guide. If you paid no income tax to begin with, there is none to return.</p>
+            <p>Who can be combined. Not only your own costs but those of family members who share your household finances. A child or parent living apart counts if you support them. When the higher earner claims for everyone, the higher rate gives a larger return.</p>
+            <p>What counts. Treatment at hospitals and dentists. Medicines for treatment, including cold remedies bought at a pharmacy. Train and bus fares to appointments. Childbirth costs.</p>
+            <p>What does not. Cosmetic surgery. Vaccinations for prevention. Supplements taken for general health. Fuel and parking when driving yourself to appointments. Health check-ups do not normally count.</p>
+            <p>Receipts no longer need to be submitted with the return. Instead you prepare and submit a statement of expenses, and keep the receipts at home for five years. Years you forgot to claim can be filed up to five years back. There is also a separate scheme covering only certain pharmacy medicines, called the self-medication tax system, and you choose one or the other.</p>
+            <h2>Collect a year of family medical costs and estimate the deduction</h2>
+            <p>I made Hikaebukuro, an app that collects a year of your family&#x27;s medical costs and estimates the medical expense deduction. It reads the date and amount from a photo of a receipt.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d0/5a/bb/d05abbbe-0587-2e3a-897b-16ae67b7e6fd/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hikaebukuro</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220608" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.medicalexpense" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/medical-expense-app/1.webp" width="440" height="956" alt="Entering the date, person, payee and amount" loading="lazy"></div>
+            <p>It also produces a table to paste into the National Tax Agency&#x27;s medical expense form, though pasting needs Excel on a computer. It cannot submit a tax return.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/medical-expense-app/2.webp" width="440" height="956" alt="Totals by person and by clinic" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is it impossible under 100,000 yen?</dt><dd>If your income is 2 million yen or more, there is no deduction until costs pass 100,000 yen. If it is under 2 million yen, you qualify once costs exceed 5 percent of it.</dd>
+                <dt>Do company employees need to file?</dt><dd>Yes. It cannot be claimed through the year-end adjustment, so you file a return yourself.</dd>
+                <dt>Is Hikaebukuro free?</dt><dd>No. It&#x27;s a one-time purchase of 250 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 250 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>Get the receipts into one envelope before they crumple at the back of your wallet. February you will thank December you 🧾</p>
+            <div class="guide-notes">Features of Hikaebukuro were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

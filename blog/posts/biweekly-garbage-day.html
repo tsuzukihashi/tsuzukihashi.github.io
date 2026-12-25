@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/biweekly-garbage-day.json から作る。直すのは JSON のほう -->
+    <title>ごみの隔週の数え方。もとの日から、14日ごとに数える - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ごみの隔週の数え方です。隔週は、1週おき。集める日を1つ決めて、そこから14日ごとに数えます。月が変わっても、つづけて数えます。第2・第4のような決め方とは、5週ある月で、ずれます。自分の地区が、どちらかを先に見ます。">
+    <meta name="title-en" content="How to Count Biweekly Garbage Collection: Every 14 Days From a Start Date - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to count biweekly garbage collection. Biweekly means every other week: fix one collection date and count every 14 days from it, straight through month ends. A &quot;2nd and 4th&quot; rule differs in five-week months. Check which your area uses.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/biweekly-garbage-day.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ごみの隔週の数え方。もとの日から、14日ごとに数える">
+    <meta property="og:description" content="ごみの隔週の数え方です。隔週は、1週おき。集める日を1つ決めて、そこから14日ごとに数えます。月が変わっても、つづけて数えます。第2・第4のような決め方とは、5週ある月で、ずれます。自分の地区が、どちらかを先に見ます。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/biweekly-garbage-day.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/biweekly-garbage-day.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/biweekly-garbage-day.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ごみの隔週の数え方。もとの日から、14日ごとに数える",
+      "description": "ごみの隔週の数え方です。隔週は、1週おき。集める日を1つ決めて、そこから14日ごとに数えます。月が変わっても、つづけて数えます。第2・第4のような決め方とは、5週ある月で、ずれます。自分の地区が、どちらかを先に見ます。",
+      "image": "https://tsuzukit.com/assets/images/posts/biweekly-garbage-day.webp",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/biweekly-garbage-day.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "出し日",
+          "url": "https://apps.apple.com/jp/app/id6845305396",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "出し日",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6845305396",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "月に、5回目の、曜日は、どう、なりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "第何、の、決め方では、5回目は、休みの、地区が、多い。隔週なら、じゅん番が、来れば、集めます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "もとの日を、わすれました。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "地区の、カレンダーか、市区町村の、サイトで、次に、集める日を、1つ、見つければ、そこから、数え直せます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ゴミ出しアプリ「出し日」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。150円の買い切りで、広告も追加の課金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "出し日はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ごみの隔週の数え方。もとの日から、14日ごとに数える",
+          "item": "https://tsuzukit.com/blog/posts/biweekly-garbage-day.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.26</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ごみの隔週の数え方。もとの日から、14日ごとに数える</span><span class="i18n-en">How to Count Biweekly Garbage Collection: Every 14 Days From a Start Date</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/biweekly-garbage-day.webp" width="1200" height="800" alt="丸のついたカレンダーの前でびんとかんのふくろを持つキャラクター" data-en-alt="The character holding a bag of bottles and cans before a calendar with circled weeks" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ごみの隔週は、集める日を1つ決めて、そこから14日ごとに数えます。月が変わっても、数え直しません。第2・第4水曜のような決め方は、月ごとに数え直すので、べつの物です。5回、水曜がある月の後は、間が3週間あきます。隔週は、いつも2週間。自分の地区のカレンダーで、どちらの決め方かを見ます。年まつ年始は、日が変わることがあります。カレンダーに、先の日づけを書いておきます。アプリ「出し日」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。出し日の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-26">2026.12.26</time> · 更新 <time datetime="2026-12-26">2026.12.26</time></p>
+                </div>
+            </div>
+            <h2>ごみの隔週の数え方は、もとの日から、14日ごと</h2>
+            <p>ごみの、隔週は、集める日を、1つ、決めて、そこから、14日ごとに、数えます。</p>
+            <p>隔週は、1週、おき、という、意味です。今週、集めたら、来週は、休み、さ来週に、また、集める。びんや、かん、ペットボトル、古紙、もえない、ごみに、多い、決め方です。</p>
+            <p>数え方。1つ目。地区の、カレンダーや、おしらせで、じっさいに、集める日を、1つ、見つけます。たとえば、4月2日の、水曜。これが、もとの日。</p>
+            <p>2つ目。そこから、14日ずつ、足します。4月2日。16日。30日。5月14日。28日。6月11日。月が、変わっても、数え直しません。ただ、14日ずつ、進めます。</p>
+            <p>ある日が、集める日か、どうかを、たしかめるには。もとの日から、その日までの、日数を、数え、14で、わります。われれば、集める日。あまりが、7なら、休みの、週です。4月2日から、5月28日までは、56日。56わる14は、4。集める日です。</p>
+            <p>かんたんな、おぼえ方。カレンダーに、先の、半年分、丸を、つけて、しまいます。1回、やれば、まよいません。</p>
+            <h2>第2・第4との違い。ずれる時と、わすれないこつ</h2>
+            <p>にて、いるけれど、ちがう、決め方が、あります。第2、第4、水曜。その月の、2回目と、4回目の、水曜。月ごとに、数え直します。</p>
+            <p>ふだんは、隔週と、同じ、2週間おきに、見えます。ちがいが、出るのは、水曜が、5回、ある月。4回目の、水曜の、次は、よく月の、2回目の、水曜。その間は、3週間、あきます。隔週なら、いつも、2週間です。</p>
+            <p>れい。4月の、水曜が、2日、9日、16日、23日、30日の、5回。第2、第4なら、9日と、23日。次は、5月の、2回目の、水曜、14日。23日から、21日、あきます。隔週で、9日から、数えると、9日、23日、5月7日、21日。同じ、水曜でも、5月からは、1週、ずれます。</p>
+            <p>だから、はじめに、自分の、地区が、どちらの、決め方かを、見ます。おしらせに、隔週、と、あるか。第2、第4、と、あるか。月に、2回、という、書き方なら、第2、第4のような、決め方の、ことが、多いです。分からなければ、カレンダーの、日づけを、3か月分、見ると、分かります。</p>
+            <p>ずれる時。年まつ、年始は、集める日が、休みに、なったり、べつの日に、うつったり、します。祝日は、集める、地区と、休む、地区が、あります。台風や、大雪で、中止に、なる、ことも。年度が、かわる、4月に、曜日や、週が、変わる、地区も、あります。新しい、カレンダーが、とどいたら、もとの日を、たしかめ直します。</p>
+            <p>わすれない、こつ。前の夜に、げんかんに、出して、おく。カレンダーや、スマホの、予定に、くり返しで、入れる。2週間ごと、という、くり返しが、えらべます。時こくも、たしかめます。多くの、地区は、朝、8時や、8時半までに、出す、決まり。前の夜に、出しては、いけない、地区も、あります。</p>
+            <p>分け方、ふくろ、出す、場所、時間は、市区町村で、ちがいます。引っこした、後は、前の、町の、やり方を、わすれて、新しい、町の、おしらせを、はじめから、読みます。出しそびれた、ごみを、べつの日に、置くと、近所の、めいわくに、なります。次に、集める日まで、家で、あずかります。</p>
+            <h2>次に出すごみを、ホーム画面やロック画面に出す</h2>
+            <p>僕が作った「出し日」は、次に出すごみをホーム画面やロック画面に出すアプリです。毎週、隔週、第2・第4水曜のような決め方ができて、前の夜か当日の朝に通知もします。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/12/e0/1f/12e01ff2-8a9d-2370-cd22-9c891f33cd92/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">出し日</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845305396" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/garbage-day-reminder-app/1.webp" width="440" height="956" alt="出し日の予定の画面。明日のごみと月のカレンダー" loading="lazy"></div>
+            <p>市区町村の収集日は入っていないので、最初に自分で入れてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/garbage-day-reminder-app/5.webp" width="440" height="956" alt="種類の編集画面。下にこれからの日付が並ぶ" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>月に、5回目の、曜日は、どう、なりますか？</dt><dd>第何、の、決め方では、5回目は、休みの、地区が、多い。隔週なら、じゅん番が、来れば、集めます。</dd>
+                <dt>もとの日を、わすれました。</dt><dd>地区の、カレンダーか、市区町村の、サイトで、次に、集める日を、1つ、見つければ、そこから、数え直せます。</dd>
+                <dt>ゴミ出しアプリ「出し日」は無料ですか？</dt><dd>無料ではありません。150円の買い切りで、広告も追加の課金もありません。</dd>
+                <dt>出し日はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>朝、7時50分。ふくろを、持って、走る。集める、場所は、からっぽ。きれいです。来週でした。走って、帰る、うしろすがたを、からすが、見て、います🗑️</p>
+            <div class="guide-notes">出し日の機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>For biweekly garbage collection, fix one collection date and count every 14 days from it, without restarting at month end. A rule like &quot;2nd and 4th Wednesday&quot; restarts each month and is a different thing: after a month with five Wednesdays the gap is three weeks. Biweekly is always two weeks. Check your local calendar for which rule applies. Dates can change around New Year. Mark coming dates on a calendar. The Dashibi app shows the next one.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Dashibi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-26">2026-12-26</time> · Updated <time datetime="2026-12-26">2026-12-26</time></p>
+                </div>
+            </div>
+            <h2>How to count biweekly garbage collection: every 14 days from a start date</h2>
+            <p>To count biweekly garbage collection, fix one collection date and count every 14 days from it.</p>
+            <p>Biweekly means every other week: collected this week, skipped next week, collected again the week after. It is common for bottles, cans, plastic bottles, paper and non-burnable waste.</p>
+            <p>How to count. One: find one actual collection date in your local calendar or notices. Say Wednesday, April 2. That is your start date.</p>
+            <p>Two: add 14 days at a time. April 2, 16, 30. May 14, 28. June 11. Do not restart when the month changes: just keep stepping 14 days.</p>
+            <p>To check whether a given day is a collection day: count the days from the start date and divide by 14. If it divides exactly, it is a collection day. A remainder of 7 means an off week. From April 2 to May 28 is 56 days. 56 divided by 14 is 4: a collection day.</p>
+            <p>The simple way to remember: circle the next six months of dates on a calendar. Do it once and the doubt is gone.</p>
+            <h2>How it differs from &quot;2nd and 4th&quot;, when it shifts and how to remember</h2>
+            <p>There is a similar but different rule: the 2nd and 4th Wednesday, meaning the second and fourth Wednesday of that month. It restarts every month.</p>
+            <p>Usually it looks the same as biweekly, two weeks apart. The difference shows in a month with five Wednesdays. After the fourth Wednesday, the next collection is the second Wednesday of the following month: a gap of three weeks. Biweekly is always two weeks.</p>
+            <p>An example. April has five Wednesdays: the 2nd, 9th, 16th, 23rd and 30th. Under &quot;2nd and 4th&quot;, collections are the 9th and 23rd, and then the second Wednesday in May, the 14th: 21 days after the 23rd. Biweekly from the 9th gives the 9th, the 23rd, May 7 and May 21. Both are Wednesdays, but from May they are a week apart.</p>
+            <p>So first see which rule your area uses. Does the notice say biweekly, or 2nd and 4th? &quot;Twice a month&quot; usually means the numbered-week rule. If unsure, three months of dates in the calendar will tell you.</p>
+            <p>When it shifts. Around New Year, collections may be suspended or moved. On public holidays some areas collect and some do not. Typhoons and heavy snow can cancel them. Some areas change the weekday or week when the new fiscal year starts in April. When the new calendar arrives, check your start date again.</p>
+            <p>How to remember. Put it by the door the night before. Add it to a calendar or your phone as a repeating event: &quot;every 2 weeks&quot; is an option. Check the time too. Many areas require waste to be out by 8:00 or 8:30 in the morning, and some do not allow it to be put out the night before.</p>
+            <p>Sorting, bags, location and times differ by municipality. After a move, forget how the old town did it and read the new town&#x27;s notices from the start. Leaving missed rubbish out on another day inconveniences the neighbors: keep it at home until the next collection.</p>
+            <h2>Shows the next garbage to put out on your home and lock screens</h2>
+            <p>I made Dashibi, an app that shows the next garbage to put out on your home screen and lock screen. It handles weekly, biweekly and rules such as the 2nd and 4th Wednesday, and notifies you the night before or on the morning.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/12/e0/1f/12e01ff2-8a9d-2370-cd22-9c891f33cd92/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Dashibi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845305396" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/garbage-day-reminder-app/1.webp" width="440" height="956" alt="The schedule, with tomorrow&#x27;s trash and a calendar" loading="lazy"></div>
+            <p>It does not include municipal collection schedules: you enter them yourself at the start.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/garbage-day-reminder-app/5.webp" width="440" height="956" alt="Editing a type, with the coming dates below" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What happens on a fifth weekday of the month?</dt><dd>Under the numbered-week rule most areas skip the fifth. Under biweekly it is collected if its turn comes.</dd>
+                <dt>I have forgotten my start date.</dt><dd>Find the next collection date in the local calendar or on the municipal website and count from there.</dd>
+                <dt>Is Dashibi free?</dt><dd>No. It is a one-time purchase of 150 yen, with no ads and nothing more to buy.</dd>
+                <dt>Is there an Android version of Dashibi?</dt><dd>It is only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Ten to eight in the morning. You run with the bag. The collection point is empty and spotless. It was next week. A crow watches you jog home 🗑️</p>
+            <div class="guide-notes">Features of Dashibi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

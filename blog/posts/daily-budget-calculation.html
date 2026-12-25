@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/daily-budget-calculation.json から作る。直すのは JSON のほう -->
+    <title>1日に使えるお金の計算。のこりを、日数でわる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="1日に使えるお金の計算のしかたです。今、のこっているお金から、これからはらう、決まった支はらいと、のこしたい額を引き、給料日までの日数でわります。6万円から2万円を引いて、20日なら、1日2000円です。">
+    <meta name="title-en" content="How to Calculate a Daily Spending Budget: Divide What Is Left by Days - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to calculate a daily spending budget. From the money you have left, subtract the fixed bills still to come and what you want to keep, then divide by the days until payday. 60,000 yen minus 20,000, over 20 days: 2,000 yen a day.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/daily-budget-calculation.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="1日に使えるお金の計算。のこりを、日数でわる">
+    <meta property="og:description" content="1日に使えるお金の計算のしかたです。今、のこっているお金から、これからはらう、決まった支はらいと、のこしたい額を引き、給料日までの日数でわります。6万円から2万円を引いて、20日なら、1日2000円です。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/daily-budget-calculation.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/daily-budget-calculation.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/daily-budget-calculation.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "1日に使えるお金の計算。のこりを、日数でわる",
+      "description": "1日に使えるお金の計算のしかたです。今、のこっているお金から、これからはらう、決まった支はらいと、のこしたい額を引き、給料日までの日数でわります。6万円から2万円を引いて、20日なら、1日2000円です。",
+      "image": "https://tsuzukit.com/assets/images/posts/daily-budget-calculation.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/daily-budget-calculation.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "あとなんぼ",
+          "url": "https://apps.apple.com/jp/app/id6835220659",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "あとなんぼ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FinanceApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220659",
+      "offers": {
+        "@type": "Offer",
+        "price": "250",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "のこしたい額は、いくらに、しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はじめは、少なくて、かまいません。0に、しないことが、大事です。給料日に、少し、のこる、けいけんが、つづける力に、なります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "給料日の、当日は、数えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "今日から、給料が、入る前の日までを、数えます。今日も、1日に、入れます。当日の、朝に、入るなら、前の日までです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1日予算アプリ「あとなんぼ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。250円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "あとなんぼはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで250円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "1日に使えるお金の計算。のこりを、日数でわる",
+          "item": "https://tsuzukit.com/blog/posts/daily-budget-calculation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">1日に使えるお金の計算。のこりを、日数でわる</span><span class="i18n-en">How to Calculate a Daily Spending Budget: Divide What Is Left by Days</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/daily-budget-calculation.webp" width="1200" height="800" alt="コインを同じ山に分けてならべるキャラクター" data-en-alt="The character with a purse behind rows of equal coin stacks" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>1日に使えるお金は、今のこっているお金から、これからはらう、決まった支はらいと、のこしたい額を引き、給料日までの日数でわって、出します。のこりが6万円、支はらいが1万5千円、のこしたいのが5千円、給料日まで20日なら、4万円わる20で、1日2000円。使いすぎた日は、のこりを、のこりの日数で、わり直します。使わなかった日は、次の日からが、ふえます。アプリ「あとなんぼ」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。あとなんぼの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>1日に使えるお金の計算は、のこりを、日数でわる</h2>
+            <p>1日に、使えるお金は、今、のこっているお金から、これから、はらう分を、引いて、給料日までの、日数で、わって、計算します。</p>
+            <p>月の、予算を、立てても、月の、終わりに、足りなくなる。よく、あります。月という、たんいが、長すぎて、今日、いくらまで、使っていいかが、見えないからです。</p>
+            <p>そこで、1日に、直します。式は、1つ。今の、のこり。引く、これから、はらう、決まった、支はらい。引く、のこしたい額。それを、給料日までの、日数で、わる。</p>
+            <p>これから、はらう、決まった、支はらいは、家ちん、電気、ガス、水道、スマホ、ていきの、サービス、ローン、などです。もう、はらった物は、入れません。まだ、引き落とされていない物だけ。</p>
+            <p>例。今日、こうざと、さいふに、合わせて、6万円。これから、スマホと、電気で、1万5千円。ちょ金に、5千円、のこしたい。給料日まで、あと、20日。</p>
+            <p>6万、引く、1万5千、引く、5千で、4万円。4万、わる、20で、2000円。今日から、1日、2000円までです。食ひも、日用品も、おやつも、この中から。</p>
+            <h2>使いすぎた日のあと。週で見る方法</h2>
+            <p>この、計算の、いい所は、毎日、やり直せることです。</p>
+            <p>ある日、のみ会で、6000円、使いました。4000円の、オーバー。使えるお金の、4万円から、6000円を、引いて、次の日の、のこりは、3万4千円。のこりの、日数は、19日。わると、約1790円。1日、210円、へりました。</p>
+            <p>4000円の、使いすぎが、のこりの、19日に、うすく、広がります。次の日を、0円に、する、ひつようは、ありません。これなら、つづけられます。</p>
+            <p>ぎゃくも、あります。家に、いて、500円しか、使わなかった日。1500円が、のこって、次の日からの、1日分が、少し、ふえます。使わなかった分が、見えると、うれしいものです。</p>
+            <p>毎日が、同じ、使い方では、ない人は、週で、見ます。1日、2000円なら、1週間で、1万4千円。平日は、1500円で、すませて、休みの日に、多めに。週の、中で、合えば、いいのです。</p>
+            <p>大きな、出ひが、分かっている時は、先に、引いておきます。けっこん式の、ごしゅうぎ。車けん。旅行。のこしたい額と、同じように、あつかいます。年に、1回の、支はらいも、月に、ならして、取り分けておくと、その月に、あわてません。</p>
+            <p>カードで、はらった分は、使った日に、数えます。引き落としの、日では、なく。まだ、こうざに、お金が、あるように、見えても、もう、使った、お金です。1日の、額が、食ひにも、足りないほど、小さくなる時は、やりくりでは、なく、決まった、支はらいの、見直しどきです。くらしが、きびしい時は、住んでいる所の、まど口に、相談できます。</p>
+            <h2>給料日までの残りから、「今日あといくら」を出す</h2>
+            <p>僕が作った「あとなんぼ」は、給料日までの残りのお金から「今日あといくら」を出す家計簿です。使いすぎた日は、明日からの1日あたりが減ります。給料日にいくら残るかの見立ても出ます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6b/e5/54/6be55478-2fa8-7e6f-ccaa-92a3f6a28bc9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">あとなんぼ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220659" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.untilpayday" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/payday-budget-app/1.webp" width="440" height="956" alt="1,200円のランチを入れると、今日あとがいくらになるか出た画面" loading="lazy"></div>
+            <p>給料日は月1回だけで、週払いや月2回には合いません。銀行やカードとの連携もありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/payday-budget-app/2.webp" width="440" height="956" alt="このペースだと給料日にいくら余るかと、残りのグラフ" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>のこしたい額は、いくらに、しますか？</dt><dd>はじめは、少なくて、かまいません。0に、しないことが、大事です。給料日に、少し、のこる、けいけんが、つづける力に、なります。</dd>
+                <dt>給料日の、当日は、数えますか？</dt><dd>今日から、給料が、入る前の日までを、数えます。今日も、1日に、入れます。当日の、朝に、入るなら、前の日までです。</dd>
+                <dt>1日予算アプリ「あとなんぼ」は無料ですか？</dt><dd>有料です。250円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>あとなんぼはAndroidでも使えますか？</dt><dd>使えます。Google Playで250円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。</dd>
+            </dl>
+            <p>給料日の、3日前に、さいふを、のぞいて、ためいき。あの、3日間を、月の、はじめから、少しずつ、分けておく、計算です👛</p>
+            <div class="guide-notes">あとなんぼの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Your daily spending budget is the money you have left, minus the fixed bills still to come and what you want to keep, divided by the days until payday. With 60,000 yen left, 15,000 in bills, 5,000 to keep and 20 days to go: 40,000 divided by 20 is 2,000 yen a day. After a day of overspending, divide what remains by the days remaining again. A day of spending nothing raises the days that follow. The Atonanbo app does the sum.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Atonanbo.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to calculate a daily spending budget: divide what is left by days</h2>
+            <p>To calculate a daily spending budget, take the money you have left, subtract what you still have to pay, and divide by the days until payday.</p>
+            <p>You set a monthly budget and still run short at the end of the month. It happens a lot, because a month is too long a unit to show how much you may spend today.</p>
+            <p>So convert to a day. One formula. What you have now. Minus the fixed bills still to come. Minus what you want to keep. Divided by the days until payday.</p>
+            <p>Fixed bills still to come are rent, electricity, gas, water, phone, subscriptions, loan repayments and the like. Leave out what has already been paid. Only what has yet to be debited.</p>
+            <p>An example. Today you have 60,000 yen across your account and wallet. Phone and electricity will take 15,000. You want to keep 5,000 for savings. Payday is 20 days away.</p>
+            <p>60,000 minus 15,000 minus 5,000 is 40,000. 40,000 divided by 20 is 2,000. From today, 2,000 yen a day, covering food, household goods and treats alike.</p>
+            <h2>After a day of overspending; looking at it by the week</h2>
+            <p>The good thing about this sum is that you can redo it every day.</p>
+            <p>One day a night out costs 6,000 yen: 4,000 over. Take that 6,000 off the 40,000 you had to spend, and next day you have 34,000 left and 19 days to go. That is about 1,790 yen a day. Down 210 yen a day.</p>
+            <p>The 4,000 yen overspend is spread thinly over the remaining 19 days. There is no need to spend nothing the next day. That is something you can keep up.</p>
+            <p>It works the other way too. A day at home spending only 500 yen leaves 1,500 over, and the daily figure from then on goes up a little. Seeing what you did not spend is a pleasure.</p>
+            <p>If your days are not all alike, look at it by the week. At 2,000 yen a day that is 14,000 a week. Get by on 1,500 on weekdays and spend more at the weekend. It only has to balance within the week.</p>
+            <p>When a large expense is coming, subtract it in advance: a wedding gift, a vehicle inspection, a trip. Treat it like the amount you want to keep. Setting aside a monthly share of annual bills avoids panic in the month they fall due.</p>
+            <p>Count card purchases on the day you make them, not the day they are debited. The money may still appear in your account, but it is already spent. If the daily figure shrinks below what food alone costs, it is time to review fixed bills rather than squeeze harder. If things are really tight, your local authority has consultation desks.</p>
+            <h2>&quot;How much left today&quot; from what remains until payday</h2>
+            <p>I made Atonanbo, a household budget app that works out &quot;how much left today&quot; from the money remaining until payday. Overspend one day and the daily figure from tomorrow falls. It also projects how much will be left on payday.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6b/e5/54/6be55478-2fa8-7e6f-ccaa-92a3f6a28bc9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Atonanbo</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220659" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.untilpayday" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/payday-budget-app/1.webp" width="440" height="956" alt="Adding a 1,200 yen lunch, with what will be left today" loading="lazy"></div>
+            <p>It handles one payday a month only, so it does not suit weekly or twice-monthly pay. It does not link to banks or cards.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/payday-budget-app/2.webp" width="440" height="956" alt="What will be left on payday at this pace, with a chart" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How much should I set aside?</dt><dd>A little is fine to begin with. What matters is that it is not zero. Having a bit left on payday is what keeps you going.</dd>
+                <dt>Do I count payday itself?</dt><dd>Count from today up to the day before the pay arrives, and include today. If it comes in on the morning of payday, count up to the day before.</dd>
+                <dt>Is Atonanbo free?</dt><dd>No. It&#x27;s a one-time purchase of 250 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 250 yen in Japan. This article describes the iPhone version, so some screens and features may differ.</dd>
+            </dl>
+            <p>Three days before payday, a look in the wallet and a sigh. This sum spreads those three days out across the month from the start 👛</p>
+            <div class="guide-notes">Features of Atonanbo were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

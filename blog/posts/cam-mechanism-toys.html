@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/cam-mechanism-toys.json から作る。直すのは JSON のほう -->
+    <title>カムのからくりの仕組み。回る動きを、上下に変える - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="カムのからくりの仕組みです。じくについた、まん丸でない板が回ると、上にのったぼうが、上がったり下がったりします。動く高さは、じくから、いちばん遠い所と、近い所の差。形ごとの動きのちがいも書きました。">
+    <meta name="title-en" content="How a Cam Mechanism Works: Turning Rotation Into Up and Down - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How a cam mechanism works. As an off-center or non-circular disc turns on a shaft, a rod resting on it rises and falls. The lift equals the difference between the farthest and nearest points from the shaft. Plus how each shape moves.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/cam-mechanism-toys.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="カムのからくりの仕組み。回る動きを、上下に変える">
+    <meta property="og:description" content="カムのからくりの仕組みです。じくについた、まん丸でない板が回ると、上にのったぼうが、上がったり下がったりします。動く高さは、じくから、いちばん遠い所と、近い所の差。形ごとの動きのちがいも書きました。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/cam-mechanism-toys.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/cam-mechanism-toys.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/cam-mechanism-toys.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "カムのからくりの仕組み。回る動きを、上下に変える",
+      "description": "カムのからくりの仕組みです。じくについた、まん丸でない板が回ると、上にのったぼうが、上がったり下がったりします。動く高さは、じくから、いちばん遠い所と、近い所の差。形ごとの動きのちがいも書きました。",
+      "image": "https://tsuzukit.com/assets/images/posts/cam-mechanism-toys.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/cam-mechanism-toys.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "からくりおもちゃ",
+          "url": "https://apps.apple.com/jp/app/id6850489256",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "からくりおもちゃ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://apps.apple.com/jp/app/id6850489256",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "クランクとは、どう、ちがいますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "クランクは、じくを、コの字に、まげて、ぼうを、つなぎます。おすのも、引くのも、できます。カムは、おし上げるだけで、下がるのは、重さに、まかせます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ぼうが、下がりません。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "あなが、きつくて、引っかかっていることが、多いです。あなを、少し、広げるか、ぼうに、おもりを、足します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "からくりおもちゃの工作アプリ「Cranklet」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "CrankletはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "カムのからくりの仕組み。回る動きを、上下に変える",
+          "item": "https://tsuzukit.com/blog/posts/cam-mechanism-toys.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">カムのからくりの仕組み。回る動きを、上下に変える</span><span class="i18n-en">How a Cam Mechanism Works: Turning Rotation Into Up and Down</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/cam-mechanism-toys.webp" width="1200" height="800" alt="ハンドルを回すキャラクターと箱の上の黄色い鳥" data-en-alt="The character turning a handle on a box with a yellow bird on top" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>カムは、回る動きを、上下の動きに、変える部品です。じくに、まん丸でない板か、中心をずらした丸い板を、つけます。回ると、上にのったぼうが、おし上げられ、また下がります。動く高さは、じくから、いちばん遠いふちと、近いふちの差。中心を1センチずらした丸なら、2センチ。たまご形や、かたつむり形で、動き方が変わります。アプリ「からくりおもちゃ」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。からくりおもちゃの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>カムのからくりの仕組みは、回る板が、ぼうをおし上げる</h2>
+            <p>カムの、からくりの仕組みは、じくといっしょに、回る板が、上に、のった、ぼうを、おし上げたり、下げたり、する、という物です。</p>
+            <p>ハンドルを、回すと、人形が、ぴょこぴょこ、動く、おもちゃ。からくりおもちゃや、オートマタと、言います。中を、のぞくと、たいてい、カムが、入っています。</p>
+            <p>部品は、3つ。じく。ハンドルに、つながった、ぼうです。カム。じくに、とめた、板。フォロワー。カムの、上に、のって、動きを、うけとる、ぼうです。その先に、人形が、ついています。</p>
+            <p>まん丸の板を、まん中で、じくに、とめると、どうなるか。回しても、ふちの、高さは、変わりません。ぼうは、動きません。</p>
+            <p>そこで、じくを、中心から、ずらして、とめます。回ると、ふちが、じくから、遠くなったり、近くなったり。上の、ぼうは、それに、合わせて、上がり、下がります。</p>
+            <p>動く高さは、計算できます。じくから、いちばん、遠い、ふちまでの、長さ。引く、いちばん、近い、ふちまでの、長さ。半けい3センチの丸を、中心から、1センチ、ずらすと、遠い所は、4センチ。近い所は、2センチ。差は、2センチ。ずらした長さの、2倍です。</p>
+            <h2>カムの形で、動きが変わる。作る時のこつ</h2>
+            <p>カムの、形を、変えると、動きの、リズムが、変わります。</p>
+            <p>中心を、ずらした丸。なめらかに、上がって、なめらかに、下がります。1回転で、1回。ゆったりした、動きです。</p>
+            <p>たまご形。とがった方が、上に、来た時に、すっと、上がります。丸い方では、しばらく、ひくいまま。上がっている時間が、短い、動きです。</p>
+            <p>かたつむり形。うずまきのように、だんだん、ふちが、遠くなり、さいごに、だんが、あります。ゆっくり、上がって、ストンと、落ちます。金づちで、たたく動きや、びっくりする動きに、向きます。回す向きは、1つだけ。ぎゃくに、回すと、だんで、引っかかります。</p>
+            <p>出っぱりが、いくつも、ある形。1回転で、何回も、上下します。3つ、あれば、3回。こきざみな、動きです。</p>
+            <p>1本の、じくに、カムを、いくつも、ならべると、いくつもの、動きを、1つの、ハンドルで、動かせます。カムの、向きを、ずらして、とめると、動く、じゅんばんが、ずれます。鳥の、左右の、はねを、たがいちがいに、することも、できます。</p>
+            <p>作る時の、こつ。フォロワーの、ぼうは、あなに、通して、まっすぐ、上下するように、します。ぼうの、下に、小さな、丸い板を、つけると、カムから、外れにくく、なります。カムは、じくに、しっかり、とめます。から回りが、いちばん、多い、しっぱいです。はさみや、カッターを、使う時は、大人と、いっしょに。</p>
+            <h2>段ボールと竹串で、回すと動くおもちゃを作る</h2>
+            <p>僕が作った「からくりおもちゃ」は、段ボールと竹串とのりで、ハンドルを回すと動くおもちゃを作るアプリです。作れるのは、はばたく鳥、てくてく子犬、およぐ魚の3つ。動きを画面で確かめ、型紙を印刷して、1手順ずつ進めます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/05/47/96/054796b0-d824-3366-d03a-cb8a829fe906/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">からくりおもちゃ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850489256" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/karakuri-papercraft-app/0.webp" width="440" height="956" alt="指で回すと動くはばたく鳥の画面" loading="lazy"></div>
+            <p>対象は6歳からで、切る作業は大人がやってください。小さな部品は、3歳未満の子の手が届かない所に置いてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/karakuri-papercraft-app/1.webp" width="440" height="956" alt="1手順ずつ進む作り方の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>クランクとは、どう、ちがいますか？</dt><dd>クランクは、じくを、コの字に、まげて、ぼうを、つなぎます。おすのも、引くのも、できます。カムは、おし上げるだけで、下がるのは、重さに、まかせます。</dd>
+                <dt>ぼうが、下がりません。</dt><dd>あなが、きつくて、引っかかっていることが、多いです。あなを、少し、広げるか、ぼうに、おもりを、足します。</dd>
+                <dt>からくりおもちゃの工作アプリ「Cranklet」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>CrankletはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>ハンドルを、回すと、鳥が、はばたく。分かっていても、もう1回、回したくなります。仕組みを、知ったあとのほうが、ふしぎと、楽しいのです⚙️</p>
+            <div class="guide-notes">からくりおもちゃの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>A cam turns rotation into up-and-down motion. A disc that is not circular, or a circle mounted off-center, is fixed to a shaft. As it turns, a rod resting on top is pushed up and comes down again. The lift is the difference between the farthest and nearest edges from the shaft: a circle offset by 1 cm gives 2 cm. Egg and snail shapes move differently. The Cranklet app builds toys this way.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Cranklet.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How a cam mechanism works: a turning disc lifts a rod</h2>
+            <p>How a cam mechanism works: a disc turning with a shaft pushes a rod resting on it up, then lets it down.</p>
+            <p>Toys where turning a handle makes a figure bob up and down are called automata. Look inside and you will usually find a cam.</p>
+            <p>Three parts. The shaft: a rod joined to the handle. The cam: a disc fixed to the shaft. The follower: a rod resting on the cam that takes up its motion, with the figure on its end.</p>
+            <p>What if you fix a perfect circle to the shaft at its center? As it turns, the height of the edge never changes. The rod does not move.</p>
+            <p>So you fix the shaft off-center. As the disc turns, its edge moves farther from and nearer to the shaft, and the rod above rises and falls with it.</p>
+            <p>The lift can be calculated: the distance from the shaft to the farthest edge, minus the distance to the nearest. Offset a circle of 3 cm radius by 1 cm: the far point is 4 cm, the near point 2 cm. The difference is 2 cm, twice the offset.</p>
+            <h2>Cam shapes change the motion; tips for making one</h2>
+            <p>Change the shape of the cam and the rhythm of the motion changes.</p>
+            <p>An offset circle. A smooth rise and a smooth fall, once per turn. A gentle motion.</p>
+            <p>An egg shape. The rod rises as the pointed end comes up, and stays low while the round end passes. The time spent raised is short.</p>
+            <p>A snail shape. The edge spirals gradually outward and ends in a step. A slow rise, then a sudden drop. Good for hammering or a startled jump. It turns one way only: backward, it jams on the step.</p>
+            <p>A shape with several lobes. The rod goes up and down several times per turn: three lobes, three times. A quick, fluttering motion.</p>
+            <p>Line several cams along one shaft and one handle drives several motions. Fix them at different angles and the motions happen in sequence. A bird&#x27;s two wings can be made to alternate.</p>
+            <p>Tips for making one. Pass the follower rod through a hole so it moves straight up and down. A small disc on the bottom of the rod keeps it from slipping off the cam. Fix the cam firmly to the shaft: slipping is the commonest failure. Use scissors and craft knives with an adult.</p>
+            <h2>Make a moving toy from cardboard and skewers</h2>
+            <p>I made Cranklet, an app for building toys that move when you turn a handle, from cardboard, bamboo skewers and glue. There are three: a flapping bird, a trotting puppy and a swimming fish. You check the motion on screen, print the templates and work through one step at a time.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/05/47/96/054796b0-d824-3366-d03a-cb8a829fe906/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Cranklet</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850489256" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/karakuri-papercraft-app/0.webp" width="440" height="956" alt="Try the crank" loading="lazy"></div>
+            <p>For ages six and up, with an adult doing the cutting. Keep small parts out of reach of children under three.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/karakuri-papercraft-app/1.webp" width="440" height="956" alt="One step at a time" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How does a cam differ from a crank?</dt><dd>A crank is a shaft bent into a U with a rod attached, and it both pushes and pulls. A cam only pushes up and relies on weight to come down.</dd>
+                <dt>The rod will not come down.</dt><dd>Usually the hole is too tight. Widen it a little or add weight to the rod.</dd>
+                <dt>Is Cranklet free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Turn the handle and the bird flaps. You know why and you still want to turn it again. Oddly, it is more fun once you understand it ⚙️</p>
+            <div class="guide-notes">Features of Cranklet were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

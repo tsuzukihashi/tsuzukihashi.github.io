@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/parking-max-fee.json から作る。直すのは JSON のほう -->
+    <title>コインパーキングの最大料金の仕組み。上限のきく時間は3しゅるい - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="コインパーキングの最大料金の仕組みです。決まった時間の中では、料金がそれより上がらない、という上限です。入れてから24時間、その日の24時まで、昼だけ、夜だけ、と種類があります。くり返しが無い所は、2日目から上限がなくなります。">
+    <meta name="title-en" content="How Parking Maximum Fees Work: A Cap, With Three Kinds of Period - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How parking maximum fees work. Within a set period the charge will not rise above the cap. Types include 24 hours from entry, until midnight that day, daytime only and night only. Where it applies only once, day two has no limit.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/parking-max-fee.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="コインパーキングの最大料金の仕組み。上限のきく時間は3しゅるい">
+    <meta property="og:description" content="コインパーキングの最大料金の仕組みです。決まった時間の中では、料金がそれより上がらない、という上限です。入れてから24時間、その日の24時まで、昼だけ、夜だけ、と種類があります。くり返しが無い所は、2日目から上限がなくなります。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/parking-max-fee.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/parking-max-fee.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/parking-max-fee.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "コインパーキングの最大料金の仕組み。上限のきく時間は3しゅるい",
+      "description": "コインパーキングの最大料金の仕組みです。決まった時間の中では、料金がそれより上がらない、という上限です。入れてから24時間、その日の24時まで、昼だけ、夜だけ、と種類があります。くり返しが無い所は、2日目から上限がなくなります。",
+      "image": "https://tsuzukit.com/assets/images/posts/parking-max-fee.webp",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/parking-max-fee.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Walkback",
+          "url": "https://apps.apple.com/jp/app/id6850108143",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Walkback",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6850108143",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "最大料金の、時間の、とちゅうで、出して、入れ直すと？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1回、出すと、そこで、せいさん。入れ直すと、新しい、計算が、始まります。上限は、引きつがれません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "24時間を、1分、こえたら？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1分でも、こえると、次の、1たんい分の、料金が、まるごと、かかります。くり返しが、無い所では、上限なしの、料金に、うつります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "駐車の時間アプリ「Walkback」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "WalkbackはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "コインパーキングの最大料金の仕組み。上限のきく時間は3しゅるい",
+          "item": "https://tsuzukit.com/blog/posts/parking-max-fee.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.26</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">コインパーキングの最大料金の仕組み。上限のきく時間は3しゅるい</span><span class="i18n-en">How Parking Maximum Fees Work: A Cap, With Three Kinds of Period</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/parking-max-fee.webp" width="1200" height="800" alt="ちゅう車場のかんばんの前で虫めがねを持つキャラクター" data-en-alt="The character holding a magnifying glass in front of a car park sign" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>コインパーキングの最大料金は、決まった時間の中で、料金がそれより上がらない上限です。大事なのは、いつからいつまでか。入れてから24時間の物、その日の24時で区切る物、昼や夜の時間帯だけの物があります。24時で区切る所は、日をまたぐと、2日分。くり返しが無い所は、上限は1回だけで、その後はふつうの料金が、そのままかかります。土日や祝日は、ちがうこともあります。アプリ「Walkback」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Walkbackの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-26">2026.12.26</time> · 更新 <time datetime="2026-12-26">2026.12.26</time></p>
+                </div>
+            </div>
+            <h2>コインパーキングの最大料金の仕組みは、決まった時間の中の上限</h2>
+            <p>コインパーキングの、最大料金は、決まった、時間の、中では、料金が、それより、上がらない、という、上限の、仕組みです。</p>
+            <p>ふつうの、料金は、時間で、上がります。30分、200円なら、1時間で、400円、5時間で、2,000円。そこに、最大料金、1,200円、と、あれば、5時間、止めても、1,200円。6回分の、3時間で、上限に、当たり、そこからは、ふえません。</p>
+            <p>大事なのは、その、上限が、いつから、いつまでの物か。ここで、3つの、しゅるいに、分かれます。</p>
+            <p>1つ目。入れてから、何時間。入庫後、24時間、最大、1,200円。車を、入れた、時こくから、数えます。夜の、22時に、入れたら、次の日の、22時まで、1,200円。いちばん、分かりやすい、形です。12時間や、6時間の物も、あります。</p>
+            <p>2つ目。その日の、24時まで。当日、最大、1,200円。夜中の、0時で、区切ります。22時に、入れて、次の、朝、8時に、出すと。1日目は、22時から、24時の、2時間で、800円。2日目は、0時から、8時の、8時間で、3,200円の、ところ、上限の、1,200円。合わせて、2,000円。同じ、10時間でも、入れてから、24時間の、所なら、1,200円です。</p>
+            <p>3つ目。時間帯ごと。昼間、最大、8時から、20時、1,000円。夜間、最大、20時から、8時、400円。昼と、夜で、べつの、上限。18時に、入れて、次の、朝、9時に、出すと、昼の、18時から、20時、夜の、20時から、8時、次の、昼の、8時から、9時の、3つを、それぞれ、計算して、足します。</p>
+            <h2>くり返しの有無と、かんばんの読み方</h2>
+            <p>いちばんの、落としあな。くり返しが、あるか、無いか。</p>
+            <p>くり返し、あり。24時間ごとに、また、上限が、きく。48時間、止めると、1,200円が、2回で、2,400円。くり返し、なし。1回かぎり、と、書かれる、ことも。上限が、きくのは、はじめの、1回だけ。その後は、ふつうの、料金が、上限なしで、かかります。</p>
+            <p>30分、200円、入庫後、24時間、最大、1,200円、くり返し、なし。48時間、止めると。はじめの、24時間は、1,200円。次の、24時間は、1時間、400円が、24時間で、9,600円。合わせて、10,800円。くり返し、ありなら、2,400円。4倍より、大きい、ちがいです。</p>
+            <p>旅行や、出ちょうで、何日か、止める時は、ここを、かならず、見ます。</p>
+            <p>ほかに、見る所。曜日。平日だけ、最大料金、あり。土日、祝日は、べつの、金がく、または、上限なし。場所。この、番号の、車室だけ、最大料金、あり。大きな、字の、金がくは、いちばん、安い、じょうけんの物、という、ことが、あります。</p>
+            <p>とくべつな、期間。年まつ年始、れんきゅう、近くで、もよおしが、ある日は、とくべつ料金に、なり、上限が、なくなる、所が、あります。かんばんに、紙が、はられて、いる、ことも。</p>
+            <p>読み方の、じゅん番。1つ目。ふつうの、料金。何分で、何円か。2つ目。最大料金の、金がくと、時間。入れてから、か、当日、か、時間帯、か。3つ目。くり返しの、有無。4つ目。曜日と、車室の、じょうけん。5つ目。とくべつな、期間の、おしらせ。止める前に、車を、おりて、かんばんを、全部、読みます。写真に、とって、おくと、後で、たしかめられます。入れた、時こくも、ひかえます。かんばんの、書き方は、会社で、ちがいます。分からない時は、かんばんの、電話番号に、聞くのが、たしかです。かんばんを、見る時は、ほかの、車の、動きに、気を、つけてください。</p>
+            <h2>車へ歩き始める時刻を出す</h2>
+            <p>僕が作った「Walkback」は、車へ歩き始める時刻を出すアプリです。払った時間、最大駐車時間、道路清掃のうち早いものから、歩く時間と余裕を引きます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bf/99/7f/bf997f28-9fb1-9991-cb43-0d734363d36c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Walkback</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850108143" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/parking-timer-app/0.webp" width="440" height="956" alt="戻り始めが14時38分と出た画面" loading="lazy"></div>
+            <p>通知もありますが、時刻は停めた時のままで、離れた分は入りません。着いた先で画面の時刻を見てください。距離は直線の目安で、支払いはできません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/parking-timer-app/2.webp" width="440" height="956" alt="払った時間と清掃の時間を入れる画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>最大料金の、時間の、とちゅうで、出して、入れ直すと？</dt><dd>1回、出すと、そこで、せいさん。入れ直すと、新しい、計算が、始まります。上限は、引きつがれません。</dd>
+                <dt>24時間を、1分、こえたら？</dt><dd>1分でも、こえると、次の、1たんい分の、料金が、まるごと、かかります。くり返しが、無い所では、上限なしの、料金に、うつります。</dd>
+                <dt>駐車の時間アプリ「Walkback」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>WalkbackはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>最大、600円。やすい、と、止める。次の日、せいさんきが、言います。7,200円です。かんばんの、すみに、ありの、ような、字で、平日のみ。その日は、日曜でした🚗</p>
+            <div class="guide-notes">Walkbackの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>A parking maximum fee is a cap: within a set period the charge will not rise above it. What matters is which period. Some run 24 hours from entry, some reset at midnight, some cover only a daytime or night-time band. With a midnight reset, staying past midnight costs two days. Where the cap does not repeat, it applies once and the normal rate then runs uncapped. Weekends and holidays may differ. The Walkback app times your return.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Walkback.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-26">2026-12-26</time> · Updated <time datetime="2026-12-26">2026-12-26</time></p>
+                </div>
+            </div>
+            <h2>How parking maximum fees work: a cap within a set period</h2>
+            <p>A parking maximum fee works as a cap: within a set period, the charge will not rise above it.</p>
+            <p>The ordinary charge rises with time. At 200 yen per 30 minutes, an hour is 400 yen and five hours 2,000. With a maximum of 1,200 yen, five hours costs 1,200. You reach the cap at three hours, six units, and it stops rising.</p>
+            <p>What matters is over which period the cap applies. There are three main types.</p>
+            <p>One: a number of hours from entry. &quot;Maximum 1,200 yen for 24 hours after entry&quot; counts from when you drove in. Enter at 22:00 and 1,200 yen covers you until 22:00 the next day. This is the easiest kind to follow. Twelve-hour and six-hour versions exist too.</p>
+            <p>Two: until midnight that day. &quot;Daily maximum 1,200 yen&quot; resets at 0:00. Enter at 22:00 and leave at 8:00 next morning. Day one, 22:00 to midnight, is two hours: 800 yen. Day two, midnight to 8:00, is eight hours: 3,200 yen, capped at 1,200. Total 2,000 yen. The same ten hours under a 24-hours-from-entry cap would be 1,200.</p>
+            <p>Three: by time band. &quot;Daytime maximum, 8:00 to 20:00, 1,000 yen. Night maximum, 20:00 to 8:00, 400 yen.&quot; Separate caps for day and night. Enter at 18:00 and leave at 9:00 next morning and you add three parts: daytime 18:00 to 20:00, night 20:00 to 8:00, and the next daytime 8:00 to 9:00.</p>
+            <h2>Whether the cap repeats, and how to read the sign</h2>
+            <p>The biggest pitfall is whether the cap repeats.</p>
+            <p>Repeating: the cap applies again every 24 hours. Park 48 hours and you pay 1,200 yen twice, 2,400. Non-repeating, sometimes written &quot;once only&quot;: the cap applies to the first period alone. After that the ordinary rate runs with no limit.</p>
+            <p>Take 200 yen per 30 minutes, a maximum of 1,200 yen for 24 hours after entry, non-repeating, and park for 48 hours. The first 24 hours: 1,200 yen. The next 24: 400 yen an hour for 24 hours, 9,600. Total 10,800 yen. With a repeating cap: 2,400. More than four times as much.</p>
+            <p>When leaving the car for several days on a trip, always check this.</p>
+            <p>Other things to check. Days: the cap may apply on weekdays only, with a different amount or no cap at weekends and on holidays. Bays: the cap may apply only to certain numbered spaces. The price in large type is sometimes the one for the cheapest conditions.</p>
+            <p>Special periods. Over New Year, long holidays and on days of nearby events, some car parks switch to special rates with no cap. There may be a notice stuck on the sign.</p>
+            <p>The order to read in. One: the ordinary rate, yen per how many minutes. Two: the maximum, its amount and period: from entry, daily or by time band. Three: whether it repeats. Four: conditions on days and bays. Five: notices of special periods. Before parking, get out and read the whole sign. Photograph it so you can check later, and note your entry time. Wording differs between operators. If unsure, phoning the number on the sign is the surest course. Watch for moving vehicles while you read it.</p>
+            <h2>Shows when to start walking back to the car</h2>
+            <p>I made Walkback, an app that shows the time to start walking back to your car. It takes the earliest of your paid time, the maximum stay and street cleaning, and subtracts the walking time and a margin.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bf/99/7f/bf997f28-9fb1-9991-cb43-0d734363d36c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Walkback</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850108143" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/parking-timer-app/0.webp" width="440" height="956" alt="Leave at 2:38 p.m." loading="lazy"></div>
+            <p>It can notify you, but the time is as calculated when you parked and does not account for how far you have since gone: check the time on screen when you arrive. Distance is a straight-line estimate, and it cannot make payments.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/parking-timer-app/2.webp" width="440" height="956" alt="What did you pay for?" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What if I leave and re-enter within the capped period?</dt><dd>Leaving settles the bill. Re-entering starts a new calculation: the cap does not carry over.</dd>
+                <dt>What if I go one minute over 24 hours?</dt><dd>Even one minute over is charged as a full extra unit. Where the cap does not repeat, the uncapped rate begins.</dd>
+                <dt>Is Walkback free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Maximum 600 yen. A bargain, you think, and park. Next day the machine announces: 7,200 yen. In ant-sized type in the corner of the sign: weekdays only. It was Sunday 🚗</p>
+            <div class="guide-notes">Features of Walkback were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

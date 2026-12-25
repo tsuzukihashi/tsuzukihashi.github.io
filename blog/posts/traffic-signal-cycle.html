@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/traffic-signal-cycle.json から作る。直すのは JSON のほう -->
+    <title>信号のサイクルの秒数。ひと回りは、60秒から120秒ほど - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="信号のサイクルの秒数の目安です。青、黄、赤がひと回りする時間は、60秒から120秒ほど。大きな交差点ほど、長くなります。黄は3秒から4秒。全部が赤になる時間が、2秒から3秒。青の分け方と、となりとのずらし方も決めます。">
+    <meta name="title-en" content="Traffic Signal Cycle Length in Seconds: About 60 to 120 - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Traffic signal cycle length in seconds, as a guide. One full round of green, yellow and red takes about 60 to 120 seconds, longer at bigger junctions. Yellow lasts 3 to 4 seconds and the all-red interval 2 to 3.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/traffic-signal-cycle.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="信号のサイクルの秒数。ひと回りは、60秒から120秒ほど">
+    <meta property="og:description" content="信号のサイクルの秒数の目安です。青、黄、赤がひと回りする時間は、60秒から120秒ほど。大きな交差点ほど、長くなります。黄は3秒から4秒。全部が赤になる時間が、2秒から3秒。青の分け方と、となりとのずらし方も決めます。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/traffic-signal-cycle.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/traffic-signal-cycle.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/traffic-signal-cycle.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "信号のサイクルの秒数。ひと回りは、60秒から120秒ほど",
+      "description": "信号のサイクルの秒数の目安です。青、黄、赤がひと回りする時間は、60秒から120秒ほど。大きな交差点ほど、長くなります。黄は3秒から4秒。全部が赤になる時間が、2秒から3秒。青の分け方と、となりとのずらし方も決めます。",
+      "image": "https://tsuzukit.com/assets/images/posts/traffic-signal-cycle.webp",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/traffic-signal-cycle.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "信号のまち",
+          "url": "https://apps.apple.com/jp/app/id6835221459",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "信号のまち",
+      "operatingSystem": "iOS",
+      "applicationCategory": "GameApplication",
+      "url": "https://apps.apple.com/jp/app/id6835221459",
+      "offers": {
+        "@type": "Offer",
+        "price": "240",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "夜中に、黄色が、点めつ、して、いるのは？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "車の、少ない、時間に、サイクルを、止めて、いる、形です。黄の、点めつは、ほかの、交通に、注意して、進めます。赤の、点めつは、いちど、止まります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "おしボタン式は、おすと、すぐ、変わりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "すぐとは、かぎりません。車の、青を、決まった、秒数、たもってから、変わる、物が、多いです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "交通整理ゲーム「信号のまち」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。240円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "信号のまちはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "信号のサイクルの秒数。ひと回りは、60秒から120秒ほど",
+          "item": "https://tsuzukit.com/blog/posts/traffic-signal-cycle.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.26</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">信号のサイクルの秒数。ひと回りは、60秒から120秒ほど</span><span class="i18n-en">Traffic Signal Cycle Length in Seconds: About 60 to 120</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/traffic-signal-cycle.webp" width="1200" height="800" alt="交差点の信号機の前でストップウォッチを持つキャラクター" data-en-alt="The character holding a stopwatch at a junction with a traffic signal" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>信号のサイクルは、青、黄、赤がひと回りする時間で、60秒から120秒ほどです。大きな交差点ほど、長くなります。黄は、3秒から4秒。その後に、全部の向きが赤になる時間が、2秒から3秒。どの向きに、青を何秒わたすかの分け方を、スプリットと言います。となりの信号と、青の始まりをずらすのが、オフセット。秒数は、場所や時間帯でちがいます。アプリ「信号のまち」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。信号のまちの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-26">2026.12.26</time> · 更新 <time datetime="2026-12-26">2026.12.26</time></p>
+                </div>
+            </div>
+            <h2>信号のサイクルの秒数は、ひと回り60秒から120秒ほど</h2>
+            <p>信号の、サイクルは、青、黄、赤が、ひと回りする、時間です。秒数は、60秒から、120秒ほどが、目安です。</p>
+            <p>小さな、交差点は、短め。60秒から、90秒。車線の、多い、大きな、交差点は、長め。120秒から、長い所で、180秒ほど。同じ、交差点でも、朝、昼、夜で、変わります。</p>
+            <p>なぜ、大きいと、長いか。向きを、切りかえる、たびに、黄と、全部が、赤の、時間が、入ります。この間は、どの、車も、進めません。サイクルが、短いと、切りかえが、多くなり、進めない、時間の、わり合いが、ふえます。車の、多い、交差点では、サイクルを、長くして、1回の、青で、たくさん、通します。</p>
+            <p>ただ、長すぎると、待つ人が、いらいら、します。歩く人が、赤で、わたって、しまう、もとにも、なります。長さは、通す、台数と、待つ、時間の、つり合いで、決まります。</p>
+            <p>黄は、3秒から、4秒。止まれる、車は、止まり、止まれない、車が、通りぬける、ための、時間です。速い、道ほど、長く、とります。</p>
+            <p>黄の、後に、全部の、向きが、赤に、なる、時間が、2秒から、3秒、あります。交差点の、中に、のこった、車が、出るのを、待つ、ためです。こちらが、赤に、なった、しゅん間に、よこが、青に、なる、わけでは、ありません。</p>
+            <h2>青の分け方と、となりの信号とのずらし方。歩く人の青</h2>
+            <p>サイクルが、決まったら、その中で、青を、どう、分けるかを、決めます。これを、スプリット、と、言います。</p>
+            <p>サイクルが、90秒の、交差点で、考えます。向きは、大通りと、細い、道の、2つ。切りかえが、2回、あるので、黄と、全部が、赤の、時間も、2回で、合わせて、12秒。のこりは、78秒。大通りと、細い、道の、車の、数が、2対1なら、大通りに、52秒、細い、道に、26秒。車の、多い方に、多く、わたします。</p>
+            <p>右に、曲がる、車が、多い、交差点では、右折の、矢じるしの、時間を、べつに、作ります。向かいから、来る、車が、止まって、いる間に、曲がれます。その分、サイクルは、長く、なります。</p>
+            <p>歩く人の、青。わたり切る、時間が、いります。歩く、速さを、1秒に、1メートルと、見て、計算することが、多い。はば、15メートルの、道なら、15秒。そこに、歩き出す、までの、時間を、足します。お年よりや、子どもの、多い、場所では、もっと、長く、とります。</p>
+            <p>青が、点めつ、し始めたら、わたり始めません。わたって、いる、とちゅうなら、急いで、わたり切るか、引き返します。</p>
+            <p>となりの、信号との、ずらし方。これを、オフセット、と、言います。1つ目の、信号を、青で、出た、車が、次の、信号に、着く、ころに、そこも、青に、なるように、青の、始まりを、ずらします。うまく、合うと、止まらずに、いくつも、通れます。</p>
+            <p>計算は、きょり、わる、速さ。次の、信号まで、300メートル。時速、40キロは、1秒に、約11メートル。300わる11で、約27秒。次の、信号の、青を、27秒、おくらせます。反たい向きの、車にも、合わせたいので、両方に、ちょうどよい、ずらし方は、むずかしく、なります。今は、車の、数を、センサーで、はかって、秒数を、自動で、変える、信号も、多いです。秒数は、場所ごとに、けいさつが、決めて、います。ここの、数字は、目安です。どんな、時も、信号を、守り、黄で、むりに、入りません。</p>
+            <h2>信号機の青の順番と秒数を組んで、車と歩行者と電車を流す</h2>
+            <p>僕が作った「信号のまち」は、信号機の青の順番と秒数を組んで、車と歩行者と電車を3分間流すパズルです。事故がなく、待ち時間が短いほど星が増えます。12ステージのほか、自分の交差点も作れます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8f/c0/58/8fc05866-55e7-1d0a-e1dd-0c89207e3981/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">信号のまち</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835221459" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/traffic-light-game-app/1.webp" width="440" height="956" alt="右折の矢印の順番を組む画面" loading="lazy"></div>
+            <p>走っている車を指で動かしたり、その場で信号を変えたりはしません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/traffic-light-game-app/5.webp" width="440" height="956" alt="二つの交差点の青をずらす画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>夜中に、黄色が、点めつ、して、いるのは？</dt><dd>車の、少ない、時間に、サイクルを、止めて、いる、形です。黄の、点めつは、ほかの、交通に、注意して、進めます。赤の、点めつは、いちど、止まります。</dd>
+                <dt>おしボタン式は、おすと、すぐ、変わりますか？</dt><dd>すぐとは、かぎりません。車の、青を、決まった、秒数、たもってから、変わる、物が、多いです。</dd>
+                <dt>交通整理ゲーム「信号のまち」は無料ですか？</dt><dd>有料です。240円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>信号のまちはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>青に、なる、少し、前に、よこの、信号を、見て、今だ、と、当てる。当たると、ちょっと、うれしい。全部が、赤の、2秒を、知って、いる人だけの、小さな、あそびです🚦</p>
+            <div class="guide-notes">信号のまちの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>A signal cycle is the time for green, yellow and red to go round once: about 60 to 120 seconds, longer at bigger junctions. Yellow lasts 3 to 4 seconds, followed by 2 to 3 seconds when every direction is red. How the green time is shared between directions is called the split. Staggering the start of green between neighboring signals is the offset. Timings vary by place and time of day. The Signal Town app is a signal puzzle.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Signal Town.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-26">2026-12-26</time> · Updated <time datetime="2026-12-26">2026-12-26</time></p>
+                </div>
+            </div>
+            <h2>Traffic signal cycle length in seconds: about 60 to 120</h2>
+            <p>A traffic signal cycle is the time for green, yellow and red to go round once. As a guide, the cycle length is about 60 to 120 seconds.</p>
+            <p>Small junctions run shorter, 60 to 90 seconds. Large multi-lane junctions run longer, 120 seconds and up to about 180 in places. Even at one junction it changes between morning, midday and night.</p>
+            <p>Why longer at big junctions? Every change of direction inserts a yellow and an all-red, during which no vehicle moves. With a short cycle there are more changes, so a larger share of the time is lost. At busy junctions the cycle is lengthened to pass more vehicles on each green.</p>
+            <p>But too long and people waiting lose patience, and pedestrians start crossing on red. The length is a balance between vehicles served and time spent waiting.</p>
+            <p>Yellow lasts 3 to 4 seconds: time for vehicles that can stop to stop, and for those that cannot to clear. Faster roads get longer.</p>
+            <p>After yellow comes 2 to 3 seconds when every direction is red, so that vehicles still inside the junction can clear. The cross street does not turn green the instant yours turns red.</p>
+            <h2>Sharing the green, staggering neighbors, and the pedestrian green</h2>
+            <p>Once the cycle is set, the green time within it has to be shared out. This is called the split.</p>
+            <p>Say the cycle is 90 seconds at a junction of a main road and a side road. The lights change over twice in each cycle, so there are two yellows and two all-reds, taking 12 seconds in total and leaving 78. If traffic on the main road and the side road is 2 to 1, the main road gets 52 seconds and the side road 26. More goes to the busier direction.</p>
+            <p>Where many vehicles turn across the oncoming flow, a separate turn-arrow phase is added, letting them turn while oncoming traffic is held. The cycle grows by that much.</p>
+            <p>The pedestrian green must allow time to cross. Walking speed is commonly taken as 1 meter per second: a 15 m road needs 15 seconds, plus time to step off. Where there are many older people or children, more is allowed.</p>
+            <p>Once the green starts flashing, do not start to cross. If you are already crossing, finish quickly or turn back.</p>
+            <p>Staggering neighboring signals is called the offset. The start of green is shifted so that vehicles leaving the first signal on green arrive at the next just as it turns green. When it works, you pass several without stopping.</p>
+            <p>The sum is distance divided by speed. The next signal is 300 m on. Forty km/h is about 11 m per second. 300 divided by 11 is about 27 seconds: delay the next green by 27 seconds. Since you want to suit the opposite direction too, an offset that works both ways is harder to find. Many signals now measure traffic with sensors and adjust their timings automatically. In Japan the police set each site&#x27;s timings; the figures here are Japan&#x27;s. Always obey the signal, and do not force your way in on yellow.</p>
+            <h2>Set the order and seconds of the greens to keep traffic flowing</h2>
+            <p>I made Signal Town, a puzzle where you set the order and seconds of the green lights and keep cars, pedestrians and trains flowing for three minutes. The fewer the accidents and the shorter the waits, the more stars you earn. Besides its 12 stages, you can build your own junction.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8f/c0/58/8fc05866-55e7-1d0a-e1dd-0c89207e3981/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Signal Town</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835221459" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/traffic-light-game-app/1.webp" width="440" height="956" alt="Planning phases with a right-turn arrow" loading="lazy"></div>
+            <p>You do not drag moving cars with your finger or switch the lights on the spot.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/traffic-light-game-app/5.webp" width="440" height="956" alt="Offsetting greens at two junctions" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Why do some signals flash yellow late at night?</dt><dd>The cycle is suspended when traffic is light. Flashing yellow means proceed with caution. Flashing red means stop first.</dd>
+                <dt>Does a push-button signal change at once?</dt><dd>Not necessarily. Many hold the vehicle green for a set time before changing.</dd>
+                <dt>Is Signal Town free?</dt><dd>No. It&#x27;s a one-time purchase of 240 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Watching the cross-street signal and calling the moment yours turns green. Getting it right is a small joy. A little game for those who know about the two seconds of all-red 🚦</p>
+            <div class="guide-notes">Features of Signal Town were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

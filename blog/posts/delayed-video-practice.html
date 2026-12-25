@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/delayed-video-practice.json から作る。直すのは JSON のほう -->
+    <title>フォーム確認は遅延再生で。数秒おくれの自分を見る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="フォーム確認に、遅延再生を使う方法です。カメラの映像を、数秒おくらせて、画面に流しつづけます。動いたあと、顔を上げると、今の自分の動きが見られます。おくらせる秒数の決め方と、カメラの置き方を書きました。">
+    <meta name="title-en" content="Delayed Video for Checking Form: Watch Yourself Seconds Later - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to use delayed video for checking form. The camera feed plays on screen a few seconds late, continuously. Finish a movement, look up and watch what you just did. Plus how to choose the delay and place the camera.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/delayed-video-practice.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="フォーム確認は遅延再生で。数秒おくれの自分を見る">
+    <meta property="og:description" content="フォーム確認に、遅延再生を使う方法です。カメラの映像を、数秒おくらせて、画面に流しつづけます。動いたあと、顔を上げると、今の自分の動きが見られます。おくらせる秒数の決め方と、カメラの置き方を書きました。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/delayed-video-practice.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/delayed-video-practice.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/delayed-video-practice.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "フォーム確認は遅延再生で。数秒おくれの自分を見る",
+      "description": "フォーム確認に、遅延再生を使う方法です。カメラの映像を、数秒おくらせて、画面に流しつづけます。動いたあと、顔を上げると、今の自分の動きが見られます。おくらせる秒数の決め方と、カメラの置き方を書きました。",
+      "image": "https://tsuzukit.com/assets/images/posts/delayed-video-practice.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/delayed-video-practice.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ふりかえりカメラ",
+          "url": "https://apps.apple.com/jp/app/id6835219872",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ふりかえりカメラ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6835219872",
+      "offers": {
+        "@type": "Offer",
+        "price": "1000",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1人で練習する時に、向いていますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "向いています。とってくれる人が、いなくても、自分で、くり返し、たしかめられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "画面が小さくて、見えにくいです。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "タブレットを使うか、画面を、テレビにうつすと、はなれていても、見やすくなります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "遅延カメラアプリ「ふりかえりカメラ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。1,000円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ふりかえりカメラはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで1,000円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "フォーム確認は遅延再生で。数秒おくれの自分を見る",
+          "item": "https://tsuzukit.com/blog/posts/delayed-video-practice.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">フォーム確認は遅延再生で。数秒おくれの自分を見る</span><span class="i18n-en">Delayed Video for Checking Form: Watch Yourself Seconds Later</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/delayed-video-practice.webp" width="1200" height="800" alt="タブレットの前でバットをかまえるキャラクター" data-en-alt="The character holding a bat in front of a tablet on a tripod" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>遅延再生は、カメラの映像を数秒おくらせて、流しつづける方法です。動き終わって、画面を見ると、さっきの自分がうつっています。とって、止めて、再生する手間がありません。おくらせる秒数は、動きの長さに、画面へ向き直る時間を足して決めます。スイング1回なら5秒ほど。カメラは、こしの高さで体ぜんたいが入る所に置きます。1回に見る所は1つにしぼります。アプリ「ふりかえりカメラ」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ふりかえりカメラの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>フォーム確認に遅延再生を使うと、動いてすぐ見られる</h2>
+            <p>フォーム確認に、遅延再生を使うと、動いた数秒あとに、その動きを、画面で、見ることが、できます。</p>
+            <p>自分のフォームは、自分では、見えません。鏡を見ながらだと、首が、鏡のほうを向いて、フォームが、変わってしまいます。動画にとる方法は、たしかですが、手間が、かかります。</p>
+            <p>ろくがボタンをおす。もどって、かまえる。動く。スマホまで行って、止める。再生する。見る。また、ろくがをおす。これを、10回やると、練習より、スマホをさわっている時間のほうが、長くなります。</p>
+            <p>遅延再生は、ここを、まるごと、なくします。カメラは、ずっと、うつしつづけています。画面には、5秒前の映像が、流れつづけます。動いて、顔を上げる。ちょうど、さっきの自分が、動き始める所です。見終わったら、また、動く。何も、さわりません。</p>
+            <p>体の感かくが、まだのこっているうちに、見られるのが、大きいです。今のは、うまくいった気がする。見ると、ひじが下がっている。感じたことと、じっさいの差が、その場で、分かります。</p>
+            <p>向いているのは、短く、くり返す動きです。ゴルフや、野球のスイング。テニスのサーブ。バスケットのシュート。ダンスのひとふり。スクワットなどの、きん力トレーニング。楽きの、かまえ方にも、使えます。</p>
+            <h2>おくらせる秒数、カメラの置き方、見方のこつ</h2>
+            <p>おくらせる秒数の、決め方です。動きにかかる時間に、画面のほうへ、向き直る時間を、足します。スイング1回なら、動きに2秒、向き直るのに2秒から3秒。5秒ほどが、ちょうどです。</p>
+            <p>短すぎると、顔を上げた時には、もう、終わっています。長すぎると、ぼんやり、待つ時間が、できます。何回かためして、合わせます。画面まで、歩いて見に行くなら、その時間も、足します。</p>
+            <p>長い動きは、もっと長く。ダンスの8カウントや、てつぼうの1わざなら、10秒から15秒。動きぜんたいが、終わってから、見始められる長さにします。</p>
+            <p>カメラの、置き方です。高さは、こしから、むねのあたり。ゆかに置いて、見上げる角度だと、体が、ゆがんで、うつります。台や、三きゃくに、のせます。体ぜんたいと、道具の先までが、入る所まで、はなします。</p>
+            <p>向きは、見たい物で、決めます。こしの回り方、ひざの向きは、正面から。前後のかたむき、うでの通り道は、真横から。1回の練習で、向きを、あちこち変えず、どちらかに、決めます。</p>
+            <p>見方の、こつです。1回の練習で、見る所は、1つだけ。ひじだけ。ひざだけ。全部を、いっぺんに見ようとすると、何も、分かりません。今日は、ひじ、と決めたら、ほかは、見ないふりをします。</p>
+            <p>お手本の動画や、コーチに言われたことと、くらべます。ボールや、道具をふる時は、まわりに、人や、物が無いか、先に、たしかめます。スマホや、タブレットは、とんできた物が、当たらない場所に、置きます。</p>
+            <h2>決めた秒数だけ遅れた映像を、流し続ける</h2>
+            <p>僕が作った「ふりかえりカメラ」は、置いたiPhoneやiPadに、決めた秒数だけ遅れた映像を流し続けるアプリです。撮って止めて再生する手間なしに、フォームを確かめられます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/53/10/10/5310105e-5b21-ba42-2e4d-e0edae9a4208/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ふりかえりカメラ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835219872" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.delaycamera" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/delay-camera-app/5.webp" width="440" height="956" alt="左右を反転して、3秒前の動きを映した画面" loading="lazy"></div>
+            <p>直前の映像は写真に残せます。音は録れません。フォームの良し悪しを教える機能もありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/delay-camera-app/6.webp" width="440" height="956" alt="遅らせる秒数を5秒にした、始める前の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>1人で練習する時に、向いていますか？</dt><dd>向いています。とってくれる人が、いなくても、自分で、くり返し、たしかめられます。</dd>
+                <dt>画面が小さくて、見えにくいです。</dt><dd>タブレットを使うか、画面を、テレビにうつすと、はなれていても、見やすくなります。</dd>
+                <dt>遅延カメラアプリ「ふりかえりカメラ」は無料ですか？</dt><dd>有料です。1,000円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ふりかえりカメラはAndroidでも使えますか？</dt><dd>使えます。Google Playで1,000円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>5秒前の自分は、だいたい、思っていたより、かっこわるいです。でも、そこからしか、上手には、なれません📹</p>
+            <div class="guide-notes">ふりかえりカメラの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Delayed video plays the camera feed a few seconds late, continuously. Finish moving, look at the screen, and there you are doing it. No recording, stopping and replaying. Set the delay to the length of the movement plus the time to turn to the screen: about 5 seconds for a single swing. Put the camera at hip height where your whole body fits in frame. Pick just one thing to watch each time. The Second Look app keeps the delayed feed running.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Second Look.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Delayed video for checking form: see it right after you move</h2>
+            <p>With delayed video for checking form, you can watch a movement on screen a few seconds after you make it.</p>
+            <p>You cannot see your own form. Watching in a mirror turns your head toward it and changes the form itself. Filming works, but it is a chore.</p>
+            <p>Press record. Walk back and set up. Move. Walk to the phone and stop. Play. Watch. Press record again. Ten rounds of that and you have spent more time on the phone than practicing.</p>
+            <p>Delayed playback removes all of that. The camera keeps filming. The screen keeps showing what happened five seconds ago. Move, look up, and your earlier self is just beginning the movement. When it finishes, go again. You touch nothing.</p>
+            <p>The great advantage is seeing it while the feel is still in your body. That one felt good. On screen, the elbow dropped. The gap between sensation and reality shows up on the spot.</p>
+            <p>It suits short, repeated movements. A golf or baseball swing. A tennis serve. A basketball shot. A dance phrase. Strength exercises such as squats. Even how you hold an instrument.</p>
+            <h2>Choosing the delay, placing the camera, and what to watch</h2>
+            <p>Choosing the delay. Add the time the movement takes to the time it takes to turn to the screen. For one swing, 2 seconds of movement and 2 to 3 to turn: about 5 seconds works.</p>
+            <p>Too short and it is over before you look up. Too long and you stand waiting. Try a few values. If you walk over to the screen, add that time too.</p>
+            <p>Longer movements need longer delays. For an eight-count of dance or one skill on the horizontal bar, 10 to 15 seconds. Make it long enough that you start watching after the whole movement is done.</p>
+            <p>Placing the camera. Height: hip to chest. Left on the floor looking up, it distorts the body. Use a stand or tripod. Back it off until your whole body and the tip of your equipment are in frame.</p>
+            <p>Choose the angle by what you want to see. Hip rotation and knee direction: from the front. Forward lean and the path of the arm: from the side. Do not keep moving it within a session. Pick one.</p>
+            <p>What to watch. One thing per session. Just the elbow. Just the knee. Try to watch everything and you learn nothing. Decide today is elbow day and ignore the rest.</p>
+            <p>Compare with a reference video or what your coach told you. When swinging at a ball or with equipment, check first that no people or objects are nearby, and put the phone or tablet where nothing can fly into it.</p>
+            <h2>A feed delayed by the seconds you choose, running nonstop</h2>
+            <p>I made Second Look, an app that keeps playing a feed delayed by the number of seconds you set on an iPhone or iPad you have propped up. You can check your form without recording, stopping and replaying.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/53/10/10/5310105e-5b21-ba42-2e4d-e0edae9a4208/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Second Look</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835219872" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.delaycamera" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/delay-camera-app/5.webp" width="440" height="956" alt="A mirrored picture from 3 seconds ago" loading="lazy"></div>
+            <p>You can save the last moments to Photos. It does not record sound, and it does not judge whether your form is good or bad.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/delay-camera-app/6.webp" width="440" height="956" alt="The start screen with the delay set to 5 seconds" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is it good for practicing alone?</dt><dd>Yes. With no one to film you, you can still check again and again on your own.</dd>
+                <dt>The screen is too small to see well.</dt><dd>A tablet, or mirroring the screen to a television, makes it easier to see from a distance.</dd>
+                <dt>Is Second Look free?</dt><dd>No. It&#x27;s a one-time purchase of 1,000 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 1,000 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>You, five seconds ago, generally look less cool than you thought. But improvement starts nowhere else 📹</p>
+            <div class="guide-notes">Features of Second Look were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

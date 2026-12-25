@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/conduit-offset-bend.json から作る。直すのは JSON のほう -->
+    <title>オフセット曲げの計算。高さに、角度のかけ数をかける - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="電線管のオフセット曲げの計算です。よけたい高さに、角度ごとのかけ数をかけると、2つの印の間かくが出ます。30度なら2倍、45度なら1.4倍。曲げた分だけ、管がちぢむ分も、足します。アメリカのEMT管の手曲げの話です。">
+    <meta name="title-en" content="How to Calculate an Offset Bend: Height Times the Multiplier - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to calculate an offset bend in conduit. Multiply the offset height by the multiplier for your angle to get the distance between the two marks: 2 for 30 degrees, 1.4 for 45. Then allow for shrink. This covers hand-bending EMT.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/conduit-offset-bend.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="オフセット曲げの計算。高さに、角度のかけ数をかける">
+    <meta property="og:description" content="電線管のオフセット曲げの計算です。よけたい高さに、角度ごとのかけ数をかけると、2つの印の間かくが出ます。30度なら2倍、45度なら1.4倍。曲げた分だけ、管がちぢむ分も、足します。アメリカのEMT管の手曲げの話です。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/conduit-offset-bend.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/conduit-offset-bend.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/conduit-offset-bend.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "オフセット曲げの計算。高さに、角度のかけ数をかける",
+      "description": "電線管のオフセット曲げの計算です。よけたい高さに、角度ごとのかけ数をかけると、2つの印の間かくが出ます。30度なら2倍、45度なら1.4倍。曲げた分だけ、管がちぢむ分も、足します。アメリカのEMT管の手曲げの話です。",
+      "image": "https://tsuzukit.com/assets/images/posts/conduit-offset-bend.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/conduit-offset-bend.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Stubup",
+          "url": "https://apps.apple.com/jp/app/id6849753889",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Stubup",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6849753889",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "かけ数を、わすれました。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "30度の2だけ、覚えておけば、たいていは、足ります。ベンダーに、書いてある物も、多いです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2つの曲げの角度が、そろいません。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2回とも、ベンダーの同じ目印まで、曲げます。角度が見える、水じゅんきを当てると、たしかです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電線管の曲げ計算アプリ「Stubup」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "StubupはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "オフセット曲げの計算。高さに、角度のかけ数をかける",
+          "item": "https://tsuzukit.com/blog/posts/conduit-offset-bend.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">オフセット曲げの計算。高さに、角度のかけ数をかける</span><span class="i18n-en">How to Calculate an Offset Bend: Height Times the Multiplier</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/conduit-offset-bend.webp" width="1200" height="800" alt="だんの形に曲がった管を持つキャラクター" data-en-alt="The character holding a pipe bent into a step shape" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>オフセットは、管を同じ角度で2回、ぎゃく向きに曲げて、物をよける曲げ方です。よけたい高さに、角度のかけ数をかけると、2つの印の間かくが出ます。10度は6、22.5度は2.6、30度は2、45度は1.4、60度は1.2。6インチを30度なら12インチです。曲げるとちぢむ分も、足します。アメリカのEMT管の話で、日本の管には合いません。電気工事には資格がいります。アプリ「Stubup」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Stubupの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>オフセット曲げの計算は、高さかける、かけ数</h2>
+            <p>オフセット曲げの計算は、よけたい高さに、角度ごとのかけ数を、かけるだけです。これで、2つの印の間かくが、出ます。</p>
+            <p>はじめに。これは、アメリカで広く使われる、EMTという、うすい金ぞくの電線管を、手で曲げる時の、計算です。長さは、インチで、あつかいます。日本の電線管には、そのままでは、合いません。</p>
+            <p>オフセットは、管のとちゅうを、同じ角度で、2回、曲げます。1回目で、ななめに上がり、2回目で、ぎゃくに曲げて、元と、平行に、もどします。Zの字を、ゆるくしたような形です。かべから出たボックスや、はりを、よける時に、使います。</p>
+            <p>知りたいのは、2つの曲げの、間かくです。これは、よけたい高さと、曲げる角度で、決まります。かけ数は、角度ごとに、決まっています。10度は、6。22.5度は、2.6。30度は、2。45度は、1.4。60度は、1.2。</p>
+            <p>例です。6インチ、よけたい。30度で、曲げる。6かける2で、12インチ。管に、12インチはなして、2つの印を、つけます。45度なら、6かける1.4で、8.4インチ。</p>
+            <p>かけ数の、正体です。直角三角形の、ななめの辺を、高さでわった数。数学では、コセカントと、言います。30度だと、ななめの辺は、高さの、ちょうど2倍。だから、30度が、いちばん、計算しやすく、よく使われます。</p>
+            <h2>ちぢみの分と、曲げる時のこつ</h2>
+            <p>もう1つ、考えることが、あります。ちぢみです。管を、ななめに曲げると、まっすぐの時より、先まで、届かなくなります。ななめに歩くと、まっすぐ歩くより、進まないのと、同じです。</p>
+            <p>ちぢむ量は、高さ1インチあたりで、決まっています。10度は、16分の1インチ。22.5度は、16分の3インチ。30度は、4分の1インチ。45度は、8分の3インチ。60度は、2分の1インチ。</p>
+            <p>さっきの例。6インチを、30度。6かける4分の1で、1.5インチ、ちぢみます。じゃま物までの長さが、40インチなら、1つ目の印を、41.5インチの所に、つけます。ちぢむ分を、先に足しておくのです。2つ目の印は、そこから12インチ手前の、29.5インチの所です。</p>
+            <p>じゃま物の、手前で曲げ終わるなら、ちぢみを、足します。管のはしから、はかって、じゃま物のむこうで曲げる時は、考え方が、変わります。図をかいて、たしかめます。</p>
+            <p>角度の、えらび方です。あさい角度は、線を通しやすく、見た目も、なめらか。そのかわり、長い場所が、いります。ふかい角度は、短い場所で、すみますが、線を引くのが、重くなります。まよったら、30度です。</p>
+            <p>曲げる時の、こつです。2回目の曲げは、管を、ちょうど半回転させてから。ずれると、ねじれた、犬の足のような形になります。管に、まっすぐの線を、1本引いておくと、ずれが、分かります。</p>
+            <p>ベンダーという道具によって、印を合わせる場所や、数字が、少し、ちがいます。道具の説明を、読みます。それから、大事なこと。電線管の工事は、電気工事です。日本では、電気工事士の資格が、いります。国ごとの決まりに、したがってください。</p>
+            <h2>高さを入れると、印の位置が絵に出る</h2>
+            <p>僕が作った「Stubup」は、EMT電線管を手曲げする人のために、印の位置を計算するアプリです。高さを入れると、印が絵に出ます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/79/14/eb/7914eb46-cc2a-0a38-7af9-921b6396e21e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Stubup</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849753889" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/conduit-bend-calculator-app/0.webp" width="440" height="956" alt="オフセットの2つの印が出た画面" loading="lazy"></div>
+            <p>立ち上げ、オフセット、3点サドル、平行オフセットの4つで、1/2から2インチまで。取り込み量は自分で直せます。日本の薄鋼管やねじなし管には、そのままでは合いません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/conduit-bend-calculator-app/3.webp" width="440" height="956" alt="立ち上がりの高さと印の位置が出た画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>かけ数を、わすれました。</dt><dd>30度の2だけ、覚えておけば、たいていは、足ります。ベンダーに、書いてある物も、多いです。</dd>
+                <dt>2つの曲げの角度が、そろいません。</dt><dd>2回とも、ベンダーの同じ目印まで、曲げます。角度が見える、水じゅんきを当てると、たしかです。</dd>
+                <dt>電線管の曲げ計算アプリ「Stubup」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>StubupはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>学校で、三角関数は何の役に立つの、と聞いた人へ。答えは、てんじょうのうらで、管を曲げています🔧</p>
+            <div class="guide-notes">Stubupの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>An offset is two equal, opposite bends that step conduit around an obstruction. Multiply the offset height by the multiplier for the angle to get the spacing between the two marks: 6 for 10 degrees, 2.6 for 22.5, 2 for 30, 1.4 for 45, 1.2 for 60. A 6 inch offset at 30 degrees gives 12 inches. Bending shortens the run, so add the shrink. This is for US EMT only. Electrical work often needs a license. The Stubup app shows the marks.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Stubup.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to calculate an offset bend: height times multiplier</h2>
+            <p>To calculate an offset bend, multiply the height you need to clear by the multiplier for your angle. That gives the distance between the two marks.</p>
+            <p>First: this is the calculation for hand-bending EMT, the thin-walled metal conduit widely used in the United States. Lengths are in inches. It does not transfer directly to conduit used elsewhere.</p>
+            <p>An offset is two bends of the same angle partway along the conduit. The first sends it up at a slant, and the second bends it back parallel to where it started: a relaxed Z shape. It is used to step around a box that stands off the wall, or a beam.</p>
+            <p>What you need is the spacing between the two bends, which depends on the offset height and the bend angle. Each angle has a set multiplier. 10 degrees: 6. 22.5 degrees: 2.6. 30 degrees: 2. 45 degrees: 1.4. 60 degrees: 1.2.</p>
+            <p>An example. You need to clear 6 inches and will bend at 30 degrees. 6 times 2 is 12 inches. Put two marks on the conduit 12 inches apart. At 45 degrees it would be 6 times 1.4, or 8.4 inches.</p>
+            <p>What the multiplier really is: the hypotenuse of a right triangle divided by its height, known in mathematics as the cosecant. At 30 degrees the hypotenuse is exactly twice the height, which is why 30 degrees is the easiest to work with and the most used.</p>
+            <h2>Shrink, and tips for bending</h2>
+            <p>There is one more thing to allow for: shrink. Conduit bent on a slant does not reach as far as it did straight, just as walking diagonally gets you less far forward.</p>
+            <p>Shrink is given per inch of offset height. 10 degrees: 1/16 inch. 22.5 degrees: 3/16 inch. 30 degrees: 1/4 inch. 45 degrees: 3/8 inch. 60 degrees: 1/2 inch.</p>
+            <p>Back to the example: 6 inches at 30 degrees. 6 times 1/4 is 1.5 inches of shrink. If the obstruction is 40 inches away, put the first mark at 41.5 inches. You add the shrink in advance. The second mark goes 12 inches back from there, at 29.5 inches.</p>
+            <p>When the offset finishes before the obstruction, you add the shrink. When you measure from the conduit end and bend beyond the obstruction, the reasoning changes. Sketch it and check.</p>
+            <p>Choosing the angle. Shallow angles make wire pulling easier and look smoother but need more length. Steep angles fit in a short space but make pulling harder. When in doubt, 30 degrees.</p>
+            <p>A tip for bending: rotate the conduit exactly half a turn before the second bend. Get it wrong and you produce a twisted dog leg. A straight pencil line along the conduit shows any drift.</p>
+            <p>The alignment point and figures differ a little between benders, so read the instructions for yours. And one important point: installing conduit is electrical work, and most places require a license or permit for it. Follow the rules where you live.</p>
+            <h2>Enter the height and the marks appear on a drawing</h2>
+            <p>I made Stubup, an app that calculates mark positions for people hand-bending EMT conduit. Enter the height and the marks appear on a drawing.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/79/14/eb/7914eb46-cc2a-0a38-7af9-921b6396e21e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Stubup</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849753889" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/conduit-bend-calculator-app/0.webp" width="440" height="956" alt="An offset" loading="lazy"></div>
+            <p>It covers four bends (stub-up, offset, three-point saddle and parallel offset) for 1/2 to 2 inch sizes, and you can adjust the take-up yourself. It does not apply directly to Japanese thin-wall or threadless conduit.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/conduit-bend-calculator-app/3.webp" width="440" height="956" alt="A stub-up" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>I have forgotten the multipliers.</dt><dd>Remembering 2 for 30 degrees covers most cases. Many benders have them printed on too.</dd>
+                <dt>My two bends come out at different angles.</dt><dd>Bend to the same mark on the bender both times. A level that shows angle makes it certain.</dd>
+                <dt>Is Stubup free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>To everyone who asked at school what trigonometry is for: the answer is up above the ceiling, bending conduit 🔧</p>
+            <div class="guide-notes">Features of Stubup were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

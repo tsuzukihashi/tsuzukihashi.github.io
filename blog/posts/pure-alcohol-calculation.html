@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/pure-alcohol-calculation.json から作る。直すのは JSON のほう -->
+    <title>純アルコール量の計算。量×度数×0.8で、グラムが出る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="純アルコール量の計算のしかたです。お酒の量（ミリリットル）に、度数（パーセント）を100でわった数をかけ、0.8をかけます。5パーセントのビール500ミリリットルは、500×0.05×0.8で、20グラムです。">
+    <meta name="title-en" content="How to Calculate Grams of Pure Alcohol: Volume × ABV × 0.8 - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to calculate grams of pure alcohol. Multiply the volume in milliliters by the strength as a decimal, then by 0.8. A 500 ml beer at 5 percent is 500 × 0.05 × 0.8 = 20 grams.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/pure-alcohol-calculation.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="純アルコール量の計算。量×度数×0.8で、グラムが出る">
+    <meta property="og:description" content="純アルコール量の計算のしかたです。お酒の量（ミリリットル）に、度数（パーセント）を100でわった数をかけ、0.8をかけます。5パーセントのビール500ミリリットルは、500×0.05×0.8で、20グラムです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/pure-alcohol-calculation.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/pure-alcohol-calculation.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/pure-alcohol-calculation.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "純アルコール量の計算。量×度数×0.8で、グラムが出る",
+      "description": "純アルコール量の計算のしかたです。お酒の量（ミリリットル）に、度数（パーセント）を100でわった数をかけ、0.8をかけます。5パーセントのビール500ミリリットルは、500×0.05×0.8で、20グラムです。",
+      "image": "https://tsuzukit.com/assets/images/posts/pure-alcohol-calculation.webp",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/pure-alcohol-calculation.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ひかえめ",
+          "url": "https://apps.apple.com/jp/app/id6835220272",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ひかえめ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "HealthApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220272",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "かんに、グラムが、書いて、ある物も、ありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "あります。純アルコール量を、グラムで、書いた、商品が、ふえて、います。書いて、あれば、計算は、いりません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "水で、わると、へりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "へりません。うすく、なる、だけで、入れた、お酒の、中の、アルコールの、量は、同じです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "禁酒・禁煙アプリ「ひかえめ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。400円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ひかえめはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで400円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "純アルコール量の計算。量×度数×0.8で、グラムが出る",
+          "item": "https://tsuzukit.com/blog/posts/pure-alcohol-calculation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.26</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">純アルコール量の計算。量×度数×0.8で、グラムが出る</span><span class="i18n-en">How to Calculate Grams of Pure Alcohol: Volume × ABV × 0.8</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/pure-alcohol-calculation.webp" width="1200" height="800" alt="3つのお酒のうつわと電たくの前でメモを持つキャラクター" data-en-alt="The character holding a notepad behind three drinks and a calculator" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>純アルコール量は、お酒の量（ミリリットル）×度数（パーセント）÷100×0.8で、グラムが出ます。0.8は、アルコールの重さの比です。5パーセントのビール500ミリリットルは、20グラム。15パーセントの日本酒1合は、約22グラム。7パーセントのチューハイ350ミリリットルは、約20グラム。同じ1ぱいでも、度数と量で、大きく変わります。体への影響は、人でちがいます。アプリ「ひかえめ」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ひかえめの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-26">2026.12.26</time> · 更新 <time datetime="2026-12-26">2026.12.26</time></p>
+                </div>
+            </div>
+            <h2>純アルコール量の計算は、量×度数×0.8</h2>
+            <p>純アルコール量は、お酒の、量（ミリリットル）に、度数（パーセント）を、100で、わった数を、かけ、さらに、0.8を、かけると、グラムで、出ます。</p>
+            <p>式で、書くと。量、ミリリットル。かける、度数、パーセント、わる、100。かける、0.8。</p>
+            <p>純アルコール量は、その、お酒に、ふくまれる、アルコール、そのものの、重さです。お酒は、しゅるいで、こさが、ちがいます。ビールの、1ぱいと、ウイスキーの、1ぱいでは、入って、いる、アルコールが、まるで、ちがう。何ばい、飲んだか、では、くらべられないので、グラムに、そろえます。</p>
+            <p>度数は、お酒の、中の、アルコールの、わり合い。体せきで、何パーセントか。5パーセントの、ビールは、100ミリリットルの、うち、5ミリリットルが、アルコールです。</p>
+            <p>0.8は、アルコールの、重さの、比。水は、1ミリリットルで、1グラム。アルコールは、水より、軽く、1ミリリットルで、約0.8グラム。体せきを、重さに、直す、ための、数です。</p>
+            <p>やって、みます。ビール。5パーセント、500ミリリットルの、ロング、かん。500、かける、0.05で、25。25、かける、0.8で、20グラム。</p>
+            <h2>お酒ごとの計算と、目安の数字</h2>
+            <p>日本酒。15パーセント、1合、180ミリリットル。180、かける、0.15で、27。かける、0.8で、21.6グラム。約22グラム。</p>
+            <p>ワイン。12パーセント、グラス、1ぱい、120ミリリットル。120、かける、0.12で、14.4。かける、0.8で、約11.5グラム。ボトル、1本、750ミリリットルなら、72グラム。</p>
+            <p>チューハイ。7パーセント、350ミリリットル。350、かける、0.07で、24.5。かける、0.8で、19.6グラム。約20グラム。9パーセントの、500ミリリットルなら。500、かける、0.09で、45。かける、0.8で、36グラム。1本で、ビールの、ロング、かん、2本に、近い、量です。</p>
+            <p>ウイスキー。40パーセント、ダブル、60ミリリットル。60、かける、0.4で、24。かける、0.8で、19.2グラム。しょうちゅう。25パーセント、100ミリリットル。100、かける、0.25で、25。かける、0.8で、20グラム。</p>
+            <p>ならべると、ビールの、ロング、かん、1本。日本酒、1合。7パーセントの、チューハイ、1かん。ウイスキーの、ダブル、1ぱい。どれも、約20グラム。見た目の、量は、ぜんぜん、ちがうのに、中の、アルコールは、ほぼ、同じです。</p>
+            <p>目安の、数字。国の、飲酒の、ガイドラインでは、生活習かん病の、リスクを、高める、量として、1日あたりの、純アルコール量で、男性は、40グラム、以上。女性は、20グラム、以上、が、しめされて、います。これより、少なければ、安全、という、意味では、ありません。少ない、量でも、リスクが、上がる、病気が、あります。</p>
+            <p>体への、えいきょうは、人で、ちがいます。年れい。体の、大きさ。体しつ。顔が、赤く、なる人は、アルコールを、分かいする、力が、弱い、体しつで、同じ、量でも、ふたんが、大きく、なります。お年よりは、わかい、ころより、少ない、量で、よいます。20さい、未満の人、にんしん中や、じゅにゅう中の人、運てんする人、薬を、飲んで、いる人は、飲みません。短い、時間に、たくさん、飲むのは、命に、かかわります。毎日、たくさん、飲んで、いる人が、きゅうに、やめると、体に、きけんな、しょうじょうが、出ることが、あります。先に、医りょうきかんに、相談してください。飲む、量が、気に、なる時も、相談、できます。</p>
+            <h2>お酒とたばこを、やめるか減らすかを選んで、日数を数える</h2>
+            <p>僕が作った「ひかえめ」は、お酒とたばこを「やめる」か「減らす」かを選んで、日数や本数を数える記録アプリです。飲むと続きは0に戻りますが、しなかった日の合計と最長の日数は残ります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3d/05/ca/3d05ca5e-82a2-8f73-4a76-d13448813f0b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ひかえめ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220272" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.quittracker" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/quit-drinking-app/4.webp" width="440" height="956" alt="お酒はやめる、たばこは減らす、と決めた画面" loading="lazy"></div>
+            <p>医療の助言はありません。毎日たくさん飲む人が急にやめるのは危ないことがあるので、先に医療機関へ。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/quit-drinking-app/1.webp" width="440" height="956" alt="飲んだあとも、しなかった24日が残っている画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>かんに、グラムが、書いて、ある物も、ありますか？</dt><dd>あります。純アルコール量を、グラムで、書いた、商品が、ふえて、います。書いて、あれば、計算は、いりません。</dd>
+                <dt>水で、わると、へりますか？</dt><dd>へりません。うすく、なる、だけで、入れた、お酒の、中の、アルコールの、量は、同じです。</dd>
+                <dt>禁酒・禁煙アプリ「ひかえめ」は無料ですか？</dt><dd>有料です。400円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ひかえめはAndroidでも使えますか？</dt><dd>使えます。Google Playで400円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>とりあえず、の、1ぱいも、計算すると、ちゃんと、20グラム。とりあえず、で、すむ、数字では、ありませんでした。今日は、ここまでに、して、おきます🍵</p>
+            <div class="guide-notes">ひかえめの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Grams of pure alcohol = volume in ml × strength in percent ÷ 100 × 0.8. The 0.8 is the density of alcohol. A 500 ml beer at 5 percent is 20 grams. A 180 ml serving of sake at 15 percent is about 22 grams. A 350 ml canned highball at 7 percent is about 20 grams. One &quot;drink&quot; varies greatly with strength and volume. The effect on the body differs from person to person. The Hikaeme app counts days.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hikaeme.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-26">2026-12-26</time> · Updated <time datetime="2026-12-26">2026-12-26</time></p>
+                </div>
+            </div>
+            <h2>How to calculate grams of pure alcohol: volume × ABV × 0.8</h2>
+            <p>To calculate grams of pure alcohol, multiply the volume of the drink in milliliters by its strength as a decimal (5 percent is 0.05), then by 0.8.</p>
+            <p>As a formula: volume in milliliters, times strength in percent divided by 100, times 0.8.</p>
+            <p>Grams of pure alcohol means the weight of the alcohol itself in the drink. Drinks differ in strength: a glass of beer and a glass of whisky contain very different amounts. &quot;How many glasses&quot; cannot be compared, so everything is converted to grams.</p>
+            <p>Strength is the proportion of alcohol in the drink by volume. In a 5 percent beer, 5 ml of every 100 ml is alcohol.</p>
+            <p>The 0.8 is the density of alcohol. Water weighs 1 gram per milliliter. Alcohol is lighter, about 0.8 grams per milliliter. It converts volume to weight.</p>
+            <p>Try it. Beer: a 500 ml can at 5 percent. 500 times 0.05 is 25. 25 times 0.8 is 20 grams.</p>
+            <h2>Worked examples by drink, and the reference figures</h2>
+            <p>Sake: one 180 ml serving at 15 percent. 180 times 0.15 is 27. Times 0.8 is 21.6 grams, about 22.</p>
+            <p>Wine: one 120 ml glass at 12 percent. 120 times 0.12 is 14.4. Times 0.8 is about 11.5 grams. A whole 750 ml bottle is 72 grams.</p>
+            <p>Canned highball: 350 ml at 7 percent. 350 times 0.07 is 24.5. Times 0.8 is 19.6 grams, about 20. A 500 ml can at 9 percent: 500 times 0.09 is 45, times 0.8 is 36 grams. One can holds nearly as much as two 500 ml beers.</p>
+            <p>Whisky: a 60 ml double at 40 percent. 60 times 0.4 is 24. Times 0.8 is 19.2 grams. Shochu: 100 ml at 25 percent. 100 times 0.25 is 25. Times 0.8 is 20 grams.</p>
+            <p>Side by side: one 500 ml beer, one serving of sake, one 7 percent highball, one double whisky. Each is about 20 grams. They look nothing alike in volume, yet the alcohol inside is almost the same.</p>
+            <p>Reference figures. Japan&#x27;s national drinking guidelines give, as the level that raises the risk of lifestyle-related disease, an average daily intake of 40 grams or more of pure alcohol for men and 20 grams or more for women. That does not mean less is safe: for some diseases the risk rises even at small amounts.</p>
+            <p>The effect on the body differs between people: age, body size, constitution. People who flush red have a constitution that breaks down alcohol poorly, so the same amount is a heavier burden. Older people are affected by less than when they were young. People under 20, those who are pregnant or breastfeeding, anyone driving and anyone taking medication should not drink. Drinking a lot in a short time can be fatal. For someone who drinks heavily every day, stopping suddenly can bring on dangerous symptoms: consult a medical institution first. You can also seek advice if your drinking worries you.</p>
+            <h2>Choose to quit or cut down, and count the days</h2>
+            <p>I made Hikaeme, a tracking app in which you choose to quit or to cut down on alcohol and tobacco and count the days or the number. Drinking resets the streak to zero, but the total of days without and your longest run remain.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3d/05/ca/3d05ca5e-82a2-8f73-4a76-d13448813f0b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hikaeme</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220272" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.quittracker" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/quit-drinking-app/4.webp" width="440" height="956" alt="Set to quit alcohol and cut back on tobacco" loading="lazy"></div>
+            <p>It gives no medical advice. For someone who drinks heavily every day, stopping suddenly can be dangerous: go to a medical institution first.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/quit-drinking-app/1.webp" width="440" height="956" alt="Twenty-four days without still showing after a drink" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Do some cans show the grams?</dt><dd>Yes. More products now state pure alcohol in grams. Where it is printed, no calculation is needed.</dd>
+                <dt>Does diluting reduce it?</dt><dd>No. It is only diluted: the alcohol in the measure you poured is unchanged.</dd>
+                <dt>Is Hikaeme free?</dt><dd>No. It&#x27;s a one-time purchase of 400 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 400 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>Even that &quot;just the one to start&quot; comes to a full 20 grams when you do the sum. Not a &quot;just the one&quot; sort of number after all. That will do for today 🍵</p>
+            <div class="guide-notes">Features of Hikaeme were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

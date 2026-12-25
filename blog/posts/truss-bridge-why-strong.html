@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/truss-bridge-why-strong.json から作る。直すのは JSON のほう -->
+    <title>トラス橋は、なぜ強い？三角形は、形がくずれないから - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="トラス橋が、なぜ強いかの説明です。ぼうを、三角形に組むと、形がくずれません。四角形は、おすと、つぶれます。三角に組んだぼうは、ほぼ曲げられず、引っぱられるか、おされるか。少ない材料で、長い橋が作れます。">
+    <meta name="title-en" content="Why Are Truss Bridges Strong? Because Triangles Hold Their Shape - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Why are truss bridges strong? Bars joined into triangles cannot change shape, whereas a square collapses when pushed. Bars in a triangle are barely bent: mostly pulled or pushed. That lets a long bridge be built with little material.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/truss-bridge-why-strong.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="トラス橋は、なぜ強い？三角形は、形がくずれないから">
+    <meta property="og:description" content="トラス橋が、なぜ強いかの説明です。ぼうを、三角形に組むと、形がくずれません。四角形は、おすと、つぶれます。三角に組んだぼうは、ほぼ曲げられず、引っぱられるか、おされるか。少ない材料で、長い橋が作れます。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/truss-bridge-why-strong.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/truss-bridge-why-strong.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/truss-bridge-why-strong.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "トラス橋は、なぜ強い？三角形は、形がくずれないから",
+      "description": "トラス橋が、なぜ強いかの説明です。ぼうを、三角形に組むと、形がくずれません。四角形は、おすと、つぶれます。三角に組んだぼうは、ほぼ曲げられず、引っぱられるか、おされるか。少ない材料で、長い橋が作れます。",
+      "image": "https://tsuzukit.com/assets/images/posts/truss-bridge-why-strong.webp",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/truss-bridge-why-strong.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "たにかけ",
+          "url": "https://apps.apple.com/jp/app/id6845415654",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "たにかけ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "GameApplication",
+      "url": "https://apps.apple.com/jp/app/id6845415654",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "つり橋と、どう、ちがいますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "つり橋は、太い、ケーブルの、引っぱりで、重さを、うけます。とても、長い、きょりに、向きます。トラスは、三角の、ぼうで、うけます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "家で、ためせますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ストローと、わゴムや、パスタと、マシュマロで、三角の、橋を、作り、本を、のせて、くらべられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "橋を作るゲーム「たにかけ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。150円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "たにかけはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "トラス橋は、なぜ強い？三角形は、形がくずれないから",
+          "item": "https://tsuzukit.com/blog/posts/truss-bridge-why-strong.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.26</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">トラス橋は、なぜ強い？三角形は、形がくずれないから</span><span class="i18n-en">Why Are Truss Bridges Strong? Because Triangles Hold Their Shape</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/truss-bridge-why-strong.webp" width="1200" height="800" alt="三角に組んだ赤い橋の手前で三角じょうぎを持つキャラクター" data-en-alt="The character holding a set square in front of a red truss bridge" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>トラス橋が強いのは、ぼうを、三角形に組んでいるからです。四角形は、角をおすと、ひし形につぶれます。三角形は、3つの辺の長さが決まると、形が1つに決まるので、つぶれません。三角に組んだぼうには、曲げる力がほぼかからず、引っぱる力か、おす力がかかります。ぼうは、曲げに弱く、引っぱりと、おしに強い。だから、細いぼうでも、重さにたえます。アプリ「たにかけ」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。たにかけの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-26">2026.12.26</time> · 更新 <time datetime="2026-12-26">2026.12.26</time></p>
+                </div>
+            </div>
+            <h2>トラス橋が強いのは、三角形の形がくずれないから</h2>
+            <p>トラス橋が、強いのは、ぼうを、三角形に、組んで、いるからです。三角形は、力を、かけても、形が、くずれません。</p>
+            <p>鉄道の、鉄橋を、思いうかべて、ください。よこから、見ると、鉄の、ぼうが、ぎざぎざに、組まれて、三角形が、ならんで、います。あれが、トラスです。</p>
+            <p>ためして、みます。ストローを、4本、つないで、四角形を、作ります。角を、おすと、ぐにゃりと、ひし形に、つぶれます。角の、所が、回るからです。</p>
+            <p>3本で、三角形を、作ります。角を、おしても、形が、変わりません。三角形は、3つの、辺の、長さが、決まると、形が、1つに、決まります。辺の、長さを、変えずに、べつの、形に、なることが、できません。</p>
+            <p>つぶれる、四角形も、対角線に、1本、ぼうを、入れると、つぶれなく、なります。三角形、2つに、分かれたからです。たなの、うらの、ななめの、板。足場の、ななめの、ぼう。同じ、考え方です。</p>
+            <p>トラス橋は、この、三角形を、よこに、いくつも、つなげて、長く、した物。1つ1つが、くずれないので、ぜんたいも、くずれません。</p>
+            <h2>ぼうにかかる力。少ない材料で、長い橋</h2>
+            <p>もう1つの、わけ。三角に、組んだぼうには、曲げる力が、ほぼ、かからず、引っぱる力か、おす力が、かかります。</p>
+            <p>じょうぎを、両手で、持って、まん中を、おすと、かんたんに、しなります。これが、曲げ。同じ、じょうぎを、長さの、方向に、引っぱっても、びくとも、しません。ぼうは、曲げに、弱く、引っぱりと、おしに、強いのです。</p>
+            <p>1本の、太い、はりを、わたした橋は、車が、のると、はりが、曲げられます。たえる、ためには、はりを、とても、太く、しなければ、なりません。長い橋では、はりの、自分の、重さだけで、たいへんです。</p>
+            <p>トラスは、つなぎ目の、重さを、ぼうの、引っぱりと、おしに、変えて、うけます。とくいな、力を、おもに、使うので、細い、ぼうでも、たえられます。同じ、強さを、少ない、材料で、出せます。すき間だらけで、かるくて、強い。それが、トラスです。</p>
+            <p>どの、ぼうが、引っぱられ、どれが、おされるか。両はしで、ささえた、トラス橋に、車が、のると。上の、ぼうは、おされて、ちぢもうと、します。下の、ぼうは、引っぱられて、のびようと、します。間の、ななめの、ぼうは、場所と、向きで、引っぱりか、おしかに、分かれます。</p>
+            <p>おされる、ぼうには、気を、つける所が、あります。細くて、長い、ぼうを、おすと、つぶれる前に、よこへ、ぐにゃっと、曲がって、しまいます。ざくつ、と、言います。だから、おされる、ぼうは、太く、短く。引っぱられる、ぼうは、細くても、かまいません。ロープや、ケーブルが、使えるのは、引っぱりの、所だけです。</p>
+            <p>ななめの、ぼうの、向きで、形に、名前が、あります。上向きと、下向きの、三角が、かわりばんこに、ならぶ形は、ワーレントラス。ななめが、まん中に、向かって、下がる形は、プラットトラス。その、ぎゃくが、ハウトラス。材料と、時代で、えらばれて、きました。橋の、ほかにも、屋根を、ささえる、ほね組み、クレーンの、うで、鉄とう、じてん車の、フレーム。身の、回りの、三角を、さがすと、たくさん、見つかります。</p>
+            <h2>指で橋を組んで、車を渡らせる</h2>
+            <p>僕が作った「たにかけ」は、指で橋を組んで車を渡らせる、橋を作るゲームアプリです。道、木材、鉄骨、ロープを予算の中でつなぎ、重さがかかると部材が緑から赤に変わります。全24面で、詰まったらヒントも見られます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b1/8d/00/b18d00e6-ba59-d66e-9093-8e3aa7eb3e51/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">たにかけ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845415654" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bridge-building-game-app/1.webp" width="956" height="440" alt="部材をなぞって橋を組む画面" loading="lazy"></div>
+            <p>自由に作って遊ぶ面や、面を自作する機能はありません。iPhoneでは横画面で遊びます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bridge-building-game-app/2.webp" width="956" height="440" alt="塔から吊った橋の下を船が通る面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>つり橋と、どう、ちがいますか？</dt><dd>つり橋は、太い、ケーブルの、引っぱりで、重さを、うけます。とても、長い、きょりに、向きます。トラスは、三角の、ぼうで、うけます。</dd>
+                <dt>家で、ためせますか？</dt><dd>ストローと、わゴムや、パスタと、マシュマロで、三角の、橋を、作り、本を、のせて、くらべられます。</dd>
+                <dt>橋を作るゲーム「たにかけ」は無料ですか？</dt><dd>有料です。150円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>たにかけはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>パスタと、マシュマロで、橋を、作る。じしん作。本を、1さつ、のせる。たえた。2さつ目。たえた。3さつ目の、前に、マシュマロを、1つ、食べたのが、はいいんです🌉</p>
+            <div class="guide-notes">たにかけの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>A truss bridge is strong because its bars are joined into triangles. A square collapses into a diamond when you push a corner. A triangle, once its three side lengths are fixed, has one possible shape, so it cannot collapse. Bars in a triangle carry almost no bending, mainly pulling or pushing. A bar is weak in bending and strong in tension and compression, so slender bars bear the load. The Tanikake app is a bridge-building game.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tanikake.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-26">2026-12-26</time> · Updated <time datetime="2026-12-26">2026-12-26</time></p>
+                </div>
+            </div>
+            <h2>Why are truss bridges strong? Because triangles hold their shape</h2>
+            <p>Truss bridges are strong because their bars are joined into triangles, and a triangle does not change shape under load.</p>
+            <p>Picture a steel railway bridge. From the side, the steel bars zigzag, forming a row of triangles. That is a truss.</p>
+            <p>Try it. Join four straws into a square. Push a corner and it folds into a diamond, because the joints at the corners rotate.</p>
+            <p>Join three into a triangle. Push a corner and nothing moves. Once a triangle&#x27;s three side lengths are fixed, its shape is fixed too. It cannot become another shape without a side changing length.</p>
+            <p>Even the collapsing square holds once you add one bar along a diagonal, because it has become two triangles. The diagonal board behind a bookcase and the diagonal braces on scaffolding work on the same idea.</p>
+            <p>A truss bridge is many of these triangles joined in a row. Since none of them can deform, neither can the whole.</p>
+            <h2>The forces in the bars; long spans from little material</h2>
+            <p>A second reason: bars joined in triangles carry almost no bending, mostly pulling or pushing.</p>
+            <p>Hold a ruler in both hands and press the middle: it bends easily. That is bending. Pull the same ruler along its length and it does not budge. A bar is weak in bending and strong in tension and compression.</p>
+            <p>A bridge made of one thick beam bends when a vehicle crosses. To resist, the beam must be very deep. On a long span the beam&#x27;s own weight becomes the problem.</p>
+            <p>A truss takes load at its joints as tension and compression in its bars. It mostly uses the forces a bar handles well, so slim bars suffice. The same strength comes from less material. Full of gaps, light, yet strong: that is a truss.</p>
+            <p>Which bars are pulled and which pushed? When a vehicle crosses a truss bridge supported at both ends, the top bars are compressed and try to shorten. The bottom bars are stretched and try to lengthen. The diagonals between are in tension or compression depending on their position and slope.</p>
+            <p>Compressed bars need care. Push on a long slender bar and it bows sideways before it crushes. This is called buckling. So bars in compression are made stout and short, while bars in tension can be slender. Rope and cable can be used only where the force is tension.</p>
+            <p>The slope of the diagonals gives different truss types their names. Triangles pointing up and down in turn make a Warren truss. Diagonals sloping down toward the center make a Pratt truss, and the reverse is a Howe truss. Each was chosen for the materials and the era. Beyond bridges there are roof trusses, crane jibs, pylons and bicycle frames. Look for triangles around you and you will find plenty.</p>
+            <h2>Build a bridge with your finger and send a car across</h2>
+            <p>I made Tanikake, a bridge-building game where you assemble a bridge with your finger and send a car across. You connect road, timber, steel and rope within a budget, and members turn from green to red as load comes on. There are 24 levels, with hints if you get stuck.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b1/8d/00/b18d00e6-ba59-d66e-9093-8e3aa7eb3e51/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tanikake</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845415654" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bridge-building-game-app/1.webp" width="956" height="440" alt="Building with beams" loading="lazy"></div>
+            <p>There is no free-build mode and no level editor. On iPhone it plays in landscape.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bridge-building-game-app/2.webp" width="956" height="440" alt="A suspension bridge with a boat below" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How does it differ from a suspension bridge?</dt><dd>A suspension bridge carries the load in tension through thick cables and suits very long spans. A truss carries it through triangulated bars.</dd>
+                <dt>Can I try it at home?</dt><dd>Build triangulated bridges from straws and elastic bands, or dry pasta and marshmallows, and compare how many books each holds.</dd>
+                <dt>Is Tanikake free?</dt><dd>No. It&#x27;s a one-time purchase of 150 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>A bridge of pasta and marshmallows. Your masterpiece. One book: it holds. A second: it holds. The cause of failure was eating one marshmallow before the third 🌉</p>
+            <div class="guide-notes">Features of Tanikake were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

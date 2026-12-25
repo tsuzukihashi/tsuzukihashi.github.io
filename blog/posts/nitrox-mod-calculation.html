@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/nitrox-mod-calculation.json から作る。直すのは JSON のほう -->
+    <title>ナイトロックスのMODの計算。32パーセントなら33メートル - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ナイトロックスのMOD、最大水深の計算のしかたです。さんその分あつの上げんを、さんそのわり合でわり、1を引いて、10をかけます。上げん1.4、さんそ32パーセントなら、33メートル。こう習で学んだ人の、ふく習用です。">
+    <meta name="title-en" content="How to Calculate MOD for Nitrox: 33 Meters for 32 Percent - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to calculate MOD for nitrox, the maximum operating depth. Divide the oxygen partial pressure limit by the oxygen fraction, subtract 1 and multiply by 10. With a 1.4 limit and 32 percent oxygen: 33 m. A refresher for certified divers.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/nitrox-mod-calculation.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ナイトロックスのMODの計算。32パーセントなら33メートル">
+    <meta property="og:description" content="ナイトロックスのMOD、最大水深の計算のしかたです。さんその分あつの上げんを、さんそのわり合でわり、1を引いて、10をかけます。上げん1.4、さんそ32パーセントなら、33メートル。こう習で学んだ人の、ふく習用です。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/nitrox-mod-calculation.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/nitrox-mod-calculation.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/nitrox-mod-calculation.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ナイトロックスのMODの計算。32パーセントなら33メートル",
+      "description": "ナイトロックスのMOD、最大水深の計算のしかたです。さんその分あつの上げんを、さんそのわり合でわり、1を引いて、10をかけます。上げん1.4、さんそ32パーセントなら、33メートル。こう習で学んだ人の、ふく習用です。",
+      "image": "https://tsuzukit.com/assets/images/posts/nitrox-mod-calculation.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/nitrox-mod-calculation.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ディープミックス",
+          "url": "https://apps.apple.com/jp/app/id6850055548",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ディープミックス",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6850055548",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1.6という数字も、聞きます。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1.6気あつは、ひじょうの時の、上げんとして、教わる数字です。ふだんの、計画には、1.4を、使います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "海水と、たん水で、ちがいますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "わずかに、ちがいます。こう習では、10メートルで、1気あつの、式を、使うのが、ふつうです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ナイトロックスの計算アプリ「ディープミックス」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ディープミックスはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ナイトロックスのMODの計算。32パーセントなら33メートル",
+          "item": "https://tsuzukit.com/blog/posts/nitrox-mod-calculation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ナイトロックスのMODの計算。32パーセントなら33メートル</span><span class="i18n-en">How to Calculate MOD for Nitrox: 33 Meters for 32 Percent</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/nitrox-mod-calculation.webp" width="1200" height="800" alt="タンクをせおって海の中をおよぐキャラクター" data-en-alt="The character swimming underwater with a tank on its back" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>MODは、そのガスで、もぐっていい、いちばん深い所です。計算は、さんその分あつの上げんを、さんそのわり合でわり、1を引いて、10をかけます。上げんを1.4気あつ、さんそを32パーセントとすると、切りすてて、33メートルです。36パーセントなら、28メートル。タンクのさんそは、かならず、自分ではかります。こう習で学んだ決まりが、先です。アプリ「ディープミックス」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ディープミックスの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>ナイトロックスのMODの計算は、上げんを、わり合でわる</h2>
+            <p>ナイトロックスの、MODは、さんその、分あつの、上げんを、さんその、わり合で、わり、1を、引いて、10を、かけて、計算します。答えは、メートルです。</p>
+            <p>この記事は、ナイトロックスの、こう習を、うけた、ダイバーの、ふく習の、ための物です。こう習を、うけていない人は、ナイトロックスを、使えません。じっさいの、ダイビングでは、こう習で、学んだ決まりと、インストラクターの、指じに、したがってください。</p>
+            <p>ナイトロックスは、空気より、さんそを、多くした、ガスです。ちっそが、少ない分、体に、たまる、ちっそが、へります。そのかわり、深く、もぐると、さんそが、体に、どくに、なります。だから、深さの、上げんが、あります。それが、MOD。</p>
+            <p>さんその、分あつは、まわりの、あつ力、かける、さんその、わり合。水の中では、10メートルごとに、1気あつ、ふえます。水面で、1気あつ。10メートルで、2気あつ。30メートルで、4気あつ。</p>
+            <p>分あつの、上げんは、ふつう、1.4気あつを、使います。この数字を、こえないのが、決まりです。</p>
+            <p>式。MODは、かっこ、上げん、わる、さんその、わり合、引く、1、かっこ、かける、10。さんその、わり合は、小数で。32パーセントなら、0.32。</p>
+            <h2>例の計算と、切りすて。タンクは自分ではかる</h2>
+            <p>さんそ、32パーセント。上げん、1.4。1.4わる0.32で、4.375。1を引いて、3.375。10を、かけて、33.75。</p>
+            <p>ここで、四しゃ五入は、しません。かならず、切りすて。33メートルです。34に、すると、上げんを、こえます。安全の、がわへ、まるめます。</p>
+            <p>さんそ、36パーセント。1.4わる0.36で、3.888。1を引いて、2.888。10を、かけて、28.88。切りすてて、28メートル。</p>
+            <p>さんそが、多いほど、MODは、あさく、なります。32パーセントで、33メートル。36パーセントで、28メートル。ふつうの、空気、21パーセントなら、56メートル。ただし、これは、さんそだけを、見た数字です。空気で、56メートルまで、もぐれる、という、いみでは、ありません。こう習で、みとめられた、深さの、上げんが、先です。</p>
+            <p>ぎゃくの、計算も、あります。もぐる深さを、決めて、そこで、使える、いちばん、こい、ガスを、出します。上げん、わる、その深さの、気あつ。25メートルなら、3.5気あつ。1.4わる3.5で、0.40。40パーセントまで、です。</p>
+            <p>計算より、大事な、ことが、あります。タンクの、中の、さんそは、かならず、自分で、はかります。ラベルに、32と、書いてあっても、じっさいは、ずれることが、あります。はかった数字で、MODを、出し、タンクに、書きます。ダイブコンピュータにも、その数字を、入れます。</p>
+            <p>MODを、こえると、さんその、どくで、けいれんが、起きる、おそれが、あります。水の中での、けいれんは、いのちに、かかわります。前ぶれが、無いことも、あります。MODは、こえては、いけない線です。少し、手前に、自分の、上げんを、置き、深さを、こまめに、見ます。さんそに、さらされた、時間にも、上げんが、あります。これは、こう習の、表や、ダイブコンピュータで、たしかめます。</p>
+            <h2>ダイヤルを酸素の割合に回すと、最大水深が出る</h2>
+            <p>僕が作った「ディープミックス」は、ナイトロックスの認定を持つダイバーのための計算アプリです。ダイヤルを酸素の割合に回すと、最大水深が出ます。潜る深さに合う混合や、充填の手順、ダイブの記録も扱えます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/17/a6/5b/17a65b91-5608-c2e5-066b-6ef78d4e0aae/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ディープミックス</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850055548" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/nitrox-mod-app/0.webp" width="440" height="956" alt="ダイヤルを回して最大水深を見る画面" loading="lazy"></div>
+            <p>減圧や潜水時間の計算はできず、ダイブコンピュータの代わりにはなりません。タンクは必ず自分で分析してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/nitrox-mod-app/1.webp" width="440" height="956" alt="予定の深さから混合を出す画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>1.6という数字も、聞きます。</dt><dd>1.6気あつは、ひじょうの時の、上げんとして、教わる数字です。ふだんの、計画には、1.4を、使います。</dd>
+                <dt>海水と、たん水で、ちがいますか？</dt><dd>わずかに、ちがいます。こう習では、10メートルで、1気あつの、式を、使うのが、ふつうです。</dd>
+                <dt>ナイトロックスの計算アプリ「ディープミックス」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ディープミックスはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>計算は、りくの上で。はかるのは、自分の手で。水の中では、数字を、守るだけ。じゅんびが、たいくつなほど、ダイビングは、楽しくなります🤿</p>
+            <div class="guide-notes">ディープミックスの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>MOD is the deepest you may go on a given gas. Divide the oxygen partial pressure limit by the oxygen fraction, subtract 1 and multiply by 10. With a limit of 1.4 bar and 32 percent oxygen, rounding down gives 33 m. For 36 percent it is 28 m. Always analyze the oxygen in your tank yourself. What you were taught in training comes first. The Deepmix app does the sums.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Deepmix.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to calculate MOD for nitrox: limit over fraction</h2>
+            <p>To calculate MOD for nitrox, divide the oxygen partial pressure limit by the oxygen fraction, subtract 1 and multiply by 10. The answer is in meters.</p>
+            <p>This article is a refresher for divers who have taken a nitrox course. Without that training you cannot use nitrox. On a real dive, follow the rules you were taught and your instructor&#x27;s directions.</p>
+            <p>Nitrox is a gas with more oxygen than air. With less nitrogen, less nitrogen builds up in the body. In exchange, oxygen becomes toxic at depth. So there is a depth limit. That is the MOD.</p>
+            <p>Oxygen partial pressure is the surrounding pressure times the oxygen fraction. Underwater, pressure rises 1 bar every 10 m. One bar at the surface. Two at 10 m. Four at 30 m.</p>
+            <p>The usual working limit for oxygen partial pressure is 1.4 bar. The rule is not to exceed it.</p>
+            <p>The formula. MOD equals, in brackets, limit divided by oxygen fraction, minus 1, close brackets, times 10. Use the fraction as a decimal: 32 percent is 0.32.</p>
+            <h2>Worked examples, rounding down, and analyzing your tank</h2>
+            <p>Oxygen 32 percent, limit 1.4. 1.4 divided by 0.32 is 4.375. Minus 1 is 3.375. Times 10 is 33.75.</p>
+            <p>Do not round to nearest here. Always round down: 33 m. Call it 34 and you exceed the limit. Round toward safety.</p>
+            <p>Oxygen 36 percent. 1.4 divided by 0.36 is 3.888. Minus 1 is 2.888. Times 10 is 28.88. Round down: 28 m.</p>
+            <p>The more oxygen, the shallower the MOD. Thirty-three meters at 32 percent. Twenty-eight at 36 percent. For ordinary air at 21 percent, 56 m. That figure looks at oxygen alone. It does not mean you may dive to 56 m on air: the depth limit of your certification comes first.</p>
+            <p>The sum also runs the other way. Fix the depth and find the richest gas usable there: limit divided by the pressure at that depth. At 25 m it is 3.5 bar. 1.4 divided by 3.5 is 0.40: up to 40 percent.</p>
+            <p>Something matters more than the arithmetic. Always analyze the oxygen in your tank yourself. A label saying 32 can be off. Work out the MOD from your measured figure and write it on the tank. Enter that figure in your dive computer too.</p>
+            <p>Exceed the MOD and oxygen toxicity may cause convulsions. A convulsion underwater is life-threatening, and there may be no warning. The MOD is a line not to be crossed. Set your own limit a little short of it and check your depth often. There are limits on oxygen exposure time as well: check them with your course tables or dive computer.</p>
+            <h2>Turn the dial to the oxygen fraction for the maximum depth</h2>
+            <p>I made Deepmix, a calculator app for nitrox-certified divers. Turn the dial to the oxygen fraction and it gives the maximum depth. It also handles the best mix for a planned depth, filling steps and dive logs.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/17/a6/5b/17a65b91-5608-c2e5-066b-6ef78d4e0aae/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Deepmix</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850055548" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/nitrox-mod-app/0.webp" width="440" height="956" alt="The oxygen dial" loading="lazy"></div>
+            <p>It does not calculate decompression or dive time and is no substitute for a dive computer. Always analyze your tank yourself.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/nitrox-mod-app/1.webp" width="440" height="956" alt="Best mix" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>I have also heard the figure 1.6.</dt><dd>A partial pressure of 1.6 bar is taught as a contingency limit. Plans use 1.4.</dd>
+                <dt>Does it differ between salt and fresh water?</dt><dd>Slightly. Courses normally use the formula of 1 bar per 10 m.</dd>
+                <dt>Is Deepmix free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Do the sums on land. Analyze with your own hands. Underwater, just keep to the number. The duller the preparation, the better the dive 🤿</p>
+            <div class="guide-notes">Features of Deepmix were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

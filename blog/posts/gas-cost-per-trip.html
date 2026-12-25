@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/gas-cost-per-trip.json から作る。直すのは JSON のほう -->
+    <title>ガソリン代の計算。距離を燃費でわって、ねだんをかける - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ガソリン代を、距離から計算する方法です。走る距離を、燃費でわると、使うガソリンの量。それに、1リットルのねだんを、かけます。300キロを、リッター15キロの車で、1リットル170円なら、3400円です。">
+    <meta name="title-en" content="How to Calculate Fuel Cost for a Trip: Distance, Economy, Price - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to calculate fuel cost for a trip. Divide the distance by your fuel economy to get the liters used, then multiply by the price per liter. For 300 km at 15 km per liter and 170 yen a liter: 3,400 yen.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/gas-cost-per-trip.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ガソリン代の計算。距離を燃費でわって、ねだんをかける">
+    <meta property="og:description" content="ガソリン代を、距離から計算する方法です。走る距離を、燃費でわると、使うガソリンの量。それに、1リットルのねだんを、かけます。300キロを、リッター15キロの車で、1リットル170円なら、3400円です。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/gas-cost-per-trip.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/gas-cost-per-trip.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/gas-cost-per-trip.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ガソリン代の計算。距離を燃費でわって、ねだんをかける",
+      "description": "ガソリン代を、距離から計算する方法です。走る距離を、燃費でわると、使うガソリンの量。それに、1リットルのねだんを、かけます。300キロを、リッター15キロの車で、1リットル170円なら、3400円です。",
+      "image": "https://tsuzukit.com/assets/images/posts/gas-cost-per-trip.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/gas-cost-per-trip.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "燃費・給油記録 Brimfill",
+          "url": "https://apps.apple.com/jp/app/id6850418749",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "燃費・給油記録 Brimfill",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6850418749",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "電気自動車は、どう計算しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "考え方は同じです。1キロワット時で走れる距離と、電気の、ねだんで、計算します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "満タンに、しない時は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "その時は、計算せず、入れた量だけ、ひかえます。次に満タンにした時、間に入れた量を、全部、足して、その数で、走った距離を、わります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "給油記録アプリ「燃費・給油記録 Brimfill」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "燃費・給油記録 BrimfillはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ガソリン代の計算。距離を燃費でわって、ねだんをかける",
+          "item": "https://tsuzukit.com/blog/posts/gas-cost-per-trip.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ガソリン代の計算。距離を燃費でわって、ねだんをかける</span><span class="i18n-en">How to Calculate Fuel Cost for a Trip: Distance, Economy, Price</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/gas-cost-per-trip.webp" width="1200" height="800" alt="赤い車のとなりできゅう油のノズルを持つキャラクター" data-en-alt="The character holding a fuel nozzle beside a small red car" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ガソリン代は、距離、わる、燃費、かける、1リットルのねだんで、出します。300キロを、1リットルで15キロ走る車で行くと、使うのは20リットル。1リットル170円なら、3400円です。行って帰るなら、2倍。乗る人数でわれば、1人分。燃費は、満タンにして走り、次の満タンで入った量で、走った距離をわると、自分の車の数字が出ます。アプリ「燃費・給油記録 Brimfill」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。燃費・給油記録 Brimfillの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>ガソリン代の計算は、距離を燃費でわって、ねだんをかける</h2>
+            <p>ガソリン代は、走る距離を、燃費でわり、1リットルのねだんを、かけて、計算します。</p>
+            <p>燃費は、ガソリン1リットルで、何キロ、走れるか、という数字です。リッター15キロなら、1リットルで、15キロ。</p>
+            <p>式を、2つに、分けます。1つ目。使うガソリンの量。距離、わる、燃費。300キロ、走る。燃費が、リッター15キロ。300わる15で、20リットル。</p>
+            <p>2つ目。ガソリン代。使う量、かける、1リットルのねだん。20リットル、かける、170円。3400円です。</p>
+            <p>行って、帰るなら、2倍。6800円。4人で、乗るなら、4でわって、1人、1700円。</p>
+            <p>1キロあたり、いくらか、も、出せます。ねだん、わる、燃費。170わる15で、約11.3円。これを、覚えておくと、距離を、かけるだけで、すみます。100キロなら、約1130円。</p>
+            <h2>自分の車の燃費の出し方と、ずれるわけ</h2>
+            <p>計算に、使う燃費は、カタログの数字より、自分の車の、じっさいの数字が、たしかです。カタログの数字は、決まった、じょうけんでの、けんさの結果で、ふだんの走りでは、それより、ひくく出ることが、多いです。</p>
+            <p>出し方は、満タン法と、言います。1つ目。ガソリンを、満タンに、します。この時の、走行距離を、ひかえます。トリップメーターを、0に、もどすと、楽です。</p>
+            <p>2つ目。ふつうに、走ります。3つ目。次に、また、満タンに、します。入った量を、ひかえます。レシートに、書いてあります。</p>
+            <p>4つ目。走った距離を、入った量で、わります。450キロ走って、32リットル、入った。450わる32で、約14.1。リッター約14キロです。</p>
+            <p>1回だけでは、ずれます。きゅう油きが、止まる所は、毎回、少し、ちがうからです。何回か、つづけて、平均すると、たしかな数字に、なります。</p>
+            <p>燃費は、走り方で、変わります。高速道路を、同じ速さで、走ると、のびます。町の中の、止まったり、進んだりは、落ちます。エアコン。坂道。重い荷物。冬の、だんぼう運転。タイヤの、空気が、少ない時も、落ちます。</p>
+            <p>旅行の、見つもりでは、少し、わるめの燃費で、計算しておくと、足りなくなりません。ガソリン代の、ほかに、高速道路の料金、ちゅう車場の料金が、かかります。車を、出してくれた人は、車の、いたみや、保けんのお金も、自分で、もっています。わり算の答えに、少し、上のせするのが、気もちのいい、わり方です。</p>
+            <h2>満タンの記録から、燃費と1kmあたりの費用を出す</h2>
+            <p>僕が作った「燃費・給油記録 Brimfill」は、満タンにした時の走行距離、給油量、金額を入れると、燃費をメーターの針で見せるアプリです。満タンでない給油も残せて、次の満タンでまとめて計算します。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/2f/b2/122fb2fd-3ba9-6389-4e4c-8036a8a02e37/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">燃費・給油記録 Brimfill</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850418749" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/gas-mileage-log-app/0.webp" width="440" height="956" alt="直近の満タンの燃費をメーターの針で見せる画面" loading="lazy"></div>
+            <p>車ごとの記録、平均、1kmあたりの費用、今月の支出も出ます。燃費が出るのは2回目の満タンからです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/gas-mileage-log-app/1.webp" width="440" height="956" alt="満タンごとの燃費の棒と給油の履歴の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>電気自動車は、どう計算しますか？</dt><dd>考え方は同じです。1キロワット時で走れる距離と、電気の、ねだんで、計算します。</dd>
+                <dt>満タンに、しない時は？</dt><dd>その時は、計算せず、入れた量だけ、ひかえます。次に満タンにした時、間に入れた量を、全部、足して、その数で、走った距離を、わります。</dd>
+                <dt>給油記録アプリ「燃費・給油記録 Brimfill」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>燃費・給油記録 BrimfillはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>ガソリン代を、1円まで、きっちり、わる人。たのもしいですが、帰りのコーヒーは、その人に、おごってもらいましょう⛽</p>
+            <div class="guide-notes">燃費・給油記録 Brimfillの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Fuel cost is distance divided by fuel economy, times the price per liter. Driving 300 km in a car that does 15 km per liter uses 20 liters. At 170 yen a liter, that is 3,400 yen. Double it for a round trip, and divide by the number of people for each share. To find your own car&#x27;s economy, fill up, drive, fill up again and divide the distance by the liters that went in. The Brimfill app logs each fill.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Brimfill.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to calculate fuel cost for a trip: distance divided by economy, times price</h2>
+            <p>To calculate fuel cost for a trip, divide the distance by your fuel economy and multiply by the price per liter.</p>
+            <p>Fuel economy is how many kilometers the car travels on one liter. Fifteen kilometers per liter means 15 km on a liter.</p>
+            <p>Split it into two steps. One: the fuel used. Distance divided by economy. You drive 300 km at 15 km per liter. 300 divided by 15 is 20 liters.</p>
+            <p>Two: the cost. Liters used times the price per liter. Twenty liters times 170 yen. That is 3,400 yen.</p>
+            <p>Double it for there and back: 6,800 yen. With four in the car, divide by four: 1,700 yen each.</p>
+            <p>You can also find the cost per kilometer: price divided by economy. 170 divided by 15 is about 11.3 yen. Remember that and you only need to multiply by distance. A hundred kilometers is about 1,130 yen.</p>
+            <h2>Finding your own fuel economy, and why it varies</h2>
+            <p>The economy you use should be your own car&#x27;s real figure, not the catalog one. Catalog values come from tests under set conditions, and everyday driving usually falls short of them.</p>
+            <p>The way to find it is called the full-tank method. One: fill the tank. Note the odometer reading. Resetting the trip meter to zero makes it easy.</p>
+            <p>Two: drive as usual. Three: fill the tank again and note how many liters went in. It is on the receipt.</p>
+            <p>Four: divide the distance driven by the liters added. You drove 450 km and 32 liters went in. 450 divided by 32 is about 14.1: roughly 14 km per liter.</p>
+            <p>A single measurement is rough, because the pump cuts off at a slightly different point each time. Averaging several fills in a row gives a reliable figure.</p>
+            <p>Economy changes with how you drive. Steady highway cruising improves it. Stop-and-go town driving worsens it. So do air conditioning, hills, heavy loads, cold-weather warm-up and underinflated tires.</p>
+            <p>For a trip estimate, use a slightly pessimistic economy and you will not come up short. Besides fuel there are tolls and parking. Whoever provides the car also bears wear and insurance, so adding a little on top of the division is the gracious way to split.</p>
+            <h2>Economy and cost per km from your fill-ups</h2>
+            <p>I made Brimfill, an app where you enter the odometer reading, liters and amount paid at each fill-up and it shows your fuel economy on a gauge. Partial fills can be logged too and are worked in at the next full tank.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/2f/b2/122fb2fd-3ba9-6389-4e4c-8036a8a02e37/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Brimfill</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850418749" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/gas-mileage-log-app/0.webp" width="440" height="956" alt="28.7 MPG" loading="lazy"></div>
+            <p>It also gives per-car records, averages, cost per kilometer and this month&#x27;s spending. Economy appears from the second full tank on.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/gas-mileage-log-app/1.webp" width="440" height="956" alt="Tank by tank" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How does this work for an electric car?</dt><dd>The same idea: use the distance per kilowatt-hour and the price of electricity.</dd>
+                <dt>What if I do not fill the tank?</dt><dd>Skip the calculation then and just note the liters. At the next full tank, add up all the liters since the last full tank and divide the distance driven by that total.</dd>
+                <dt>Is Brimfill free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>The person who splits the fuel to the last yen. Admirable, but let them buy the coffee on the way home ⛽</p>
+            <div class="guide-notes">Features of Brimfill were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

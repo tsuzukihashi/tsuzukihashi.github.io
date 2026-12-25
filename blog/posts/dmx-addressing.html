@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/dmx-addressing.json から作る。直すのは JSON のほう -->
+    <title>DMXのアドレスの設定。前の先頭に、チャンネル数を足す - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="DMXのアドレスの設定のしかたです。1台目を1にしたら、次の先頭は、前の先頭に、チャンネル数を足した数。7チャンネルの灯体なら、1、8、15、22。DIPスイッチは、1、2、4、8と倍になる数を、足し合わせて作ります。">
+    <meta name="title-en" content="How to Set DMX Addresses: Add the Channel Count to the Last Start - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to set DMX addresses. If the first fixture starts at 1, each next start is the previous start plus the channel count: 1, 8, 15, 22 for 7-channel fixtures. DIP switches add up doubling values: 1, 2, 4, 8 and so on.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/dmx-addressing.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="DMXのアドレスの設定。前の先頭に、チャンネル数を足す">
+    <meta property="og:description" content="DMXのアドレスの設定のしかたです。1台目を1にしたら、次の先頭は、前の先頭に、チャンネル数を足した数。7チャンネルの灯体なら、1、8、15、22。DIPスイッチは、1、2、4、8と倍になる数を、足し合わせて作ります。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/dmx-addressing.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/dmx-addressing.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/dmx-addressing.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "DMXのアドレスの設定。前の先頭に、チャンネル数を足す",
+      "description": "DMXのアドレスの設定のしかたです。1台目を1にしたら、次の先頭は、前の先頭に、チャンネル数を足した数。7チャンネルの灯体なら、1、8、15、22。DIPスイッチは、1、2、4、8と倍になる数を、足し合わせて作ります。",
+      "image": "https://tsuzukit.com/assets/images/posts/dmx-addressing.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/dmx-addressing.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "DMXアドレス計算とDIPスイッチ",
+          "url": "https://apps.apple.com/jp/app/id6850518831",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "DMXアドレス計算とDIPスイッチ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6850518831",
+      "offers": {
+        "@type": "Offer",
+        "price": "700",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "つなぐ順番と、アドレスの順番は、同じでないと、だめですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ちがっていても、動きます。信号は、全部の灯体に、同じように、とどきます。そろえておくと、分かりやすいです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "間を、あけても、いいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "かまいません。10きざみや、20きざみにして、覚えやすくする人も、多いです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DMXのアドレス計算アプリ「DMXアドレス計算とDIPスイッチ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DMXアドレス計算とDIPスイッチはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "DMXのアドレスの設定。前の先頭に、チャンネル数を足す",
+          "item": "https://tsuzukit.com/blog/posts/dmx-addressing.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">DMXのアドレスの設定。前の先頭に、チャンネル数を足す</span><span class="i18n-en">How to Set DMX Addresses: Add the Channel Count to the Last Start</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/dmx-addressing.webp" width="1200" height="800" alt="ぶたいのライトの下でスイッチの箱を持つキャラクター" data-en-alt="The character holding a switch box under stage lights" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>DMXは照明をあやつる信号で、1本の線に512チャンネルが流れます。次の灯体の先頭は、前の先頭に、前の灯体のチャンネル数を足した数。7チャンネルなら、1、8、15、22です。DIPスイッチは、1番から順に、1、2、4、8、16、32、64、128、256を表し、上げた数を足します。17なら1番と5番。512をこえたら次のユニバースへ。アプリ「DMXアドレス計算とDIPスイッチ」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。DMXアドレス計算とDIPスイッチの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>DMXのアドレスの設定は、先頭に、チャンネル数を足していく</h2>
+            <p>DMXのアドレスは、1台目の先頭を決めたら、次の灯体の先頭を、前の先頭に、前の灯体のチャンネル数を足した数にして、設定していきます。</p>
+            <p>DMXは、ぶたいや、ライブの照明を、あやつるための、信号の決まりです。卓から、1本のケーブルで、灯体を、じゅずつなぎに、つないでいきます。その1本に、1番から512番までの、チャンネルが、流れています。この512を、1ユニバースと、言います。</p>
+            <p>1つのチャンネルは、0から255までの、数を、1つ、運びます。明るさ。赤の強さ。首ふりの向き。灯体は、機能の数だけ、チャンネルを、使います。明るさだけの灯体は、1チャンネル。赤、緑、青の灯体は、3チャンネル。動く灯体は、16チャンネルをこえることも、あります。</p>
+            <p>先頭アドレスは、その灯体が、何番のチャンネルから、聞き始めるか、という番号です。7チャンネルの灯体を、アドレス1にすると、1番から7番を、使います。</p>
+            <p>だから、次の灯体は、8番から。8番から14番を、使います。3台目は、15。4台目は、22。前の先頭に、7を、足していくだけです。1、8、15、22。</p>
+            <p>チャンネル数は、同じ灯体でも、モードで、変わります。かんたんなモードは、少なく、こまかいモードは、多い。灯体のメニューで、今のモードを、たしかめてから、数えます。</p>
+            <h2>DIPスイッチの読み方と、よくある失敗</h2>
+            <p>アドレスを、画面の数字で入れる灯体は、そのまま、数字を、入れます。古い灯体や、安い灯体には、小さなスイッチが、9こか10こ、ならんだ物が、あります。DIPスイッチです。</p>
+            <p>スイッチには、1つずつ、数が、わりあてられています。1番は1。2番は2。3番は4。4番は8。5番は16。6番は32。7番は64。8番は128。9番は256。倍、倍に、ふえます。</p>
+            <p>上げたスイッチに、わりあてられた数を、足した物が、アドレスです。17にしたい。16と1。5番と1番を、上げます。100にしたい。64と32と4。7番、6番、3番。</p>
+            <p>作り方の、こつ。大きい数から、引いていきます。100から、入る中でいちばん大きい64を引いて、36。32を引いて、4。4を引いて、0。使った数のスイッチを、上げます。</p>
+            <p>10番目のスイッチは、アドレスでは、ないことが、多いです。音に合わせて光るモードなど、べつの機能の、切りかえです。また、全部下げた形を、0ではなく、1とする灯体も、あります。その時は、足した数に、1を足した物が、アドレスです。説明書を、かならず、たしかめます。</p>
+            <p>よくある失敗です。1つ目。アドレスが、重なる。7チャンネルの灯体を、1と5に、置いた。5番から7番が、両方に使われ、おかしな光り方を、します。2つ目。512を、はみ出す。先頭が510で、7チャンネル。足りません。次のユニバースへ、回します。</p>
+            <p>わざと、同じアドレスにすることは、あります。同じ灯体を、まったく同じに、動かしたい時です。つなぎ終わりの灯体には、ターミネーターという、小さなせんを、さすと、信号が、安定します。高い所の灯体をさわる時は、落下ぼうしと、足場の安全を、先に、たしかめてください。</p>
+            <h2>チャンネル数と台数から、先頭アドレスを割り当てる</h2>
+            <p>僕が作った「DMXアドレス計算とDIPスイッチ」は、灯体の種類とチャンネル数、台数を入れると先頭アドレスを順に割り当て、DIPスイッチの絵を出すアプリです。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/27/72/51/277251d6-9aab-b46b-0c2c-31927df181c6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">DMXアドレス計算とDIPスイッチ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850518831" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/dmx-address-calculator-app/0.webp" width="440" height="956" alt="バーに吊った灯体と先頭アドレスの画面" loading="lazy"></div>
+            <p>重なりは赤で知らせ、最大16ユニバースまで。スイッチの形からアドレスも分かり、パッチ表を送れます。灯体の操作や信号の確認はできません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/dmx-address-calculator-app/1.webp" width="440" height="956" alt="1番と5番を上げたDIPスイッチの絵の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>つなぐ順番と、アドレスの順番は、同じでないと、だめですか？</dt><dd>ちがっていても、動きます。信号は、全部の灯体に、同じように、とどきます。そろえておくと、分かりやすいです。</dd>
+                <dt>間を、あけても、いいですか？</dt><dd>かまいません。10きざみや、20きざみにして、覚えやすくする人も、多いです。</dd>
+                <dt>DMXのアドレス計算アプリ「DMXアドレス計算とDIPスイッチ」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>DMXアドレス計算とDIPスイッチはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>1つだけ、ちがう色で光る灯体。たいてい、スイッチ1つの、上げわすれです。本番の5分前に、気づきます💡</p>
+            <div class="guide-notes">DMXアドレス計算とDIPスイッチの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>DMX controls stage lighting, with 512 channels on one line. The next fixture starts at the previous start plus the previous fixture&#x27;s channel count. Seven-channel fixtures from 1 go 1, 8, 15, 22. DIP switches, in order from switch 1, stand for 1, 2, 4, 8, 16, 32, 64, 128 and 256, and you add up those switched on. For 17, switches 1 and 5. Past 512, move to the next universe. The Patchbar app works out the patch.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Patchbar.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to set DMX addresses: keep adding the channel count</h2>
+            <p>To set DMX addresses, fix the first fixture&#x27;s start, then give each following fixture a start equal to the previous start plus the previous fixture&#x27;s channel count.</p>
+            <p>DMX is the signal standard for controlling stage and concert lighting. From the desk, one cable daisy-chains through the fixtures. That one line carries channels numbered 1 to 512, which together make one universe.</p>
+            <p>Each channel carries one number from 0 to 255. Brightness. The level of red. The pan position. A fixture uses as many channels as it has functions. A simple dimmer: 1 channel. A red, green and blue fixture: 3. A moving light can use more than 16.</p>
+            <p>The start address is the channel number from which a fixture begins listening. A 7-channel fixture at address 1 uses channels 1 to 7.</p>
+            <p>So the next fixture starts at 8 and uses 8 to 14. The third starts at 15, the fourth at 22. You just keep adding 7 to the previous start. 1, 8, 15, 22.</p>
+            <p>Channel count changes with mode even on the same fixture: fewer in a simple mode, more in a detailed one. Check the current mode in the fixture&#x27;s menu before counting.</p>
+            <h2>Reading DIP switches, and common mistakes</h2>
+            <p>Fixtures with a numeric display take the address directly. Older and cheaper fixtures have a row of nine or ten tiny switches instead: DIP switches.</p>
+            <p>Each switch is assigned a value. Switch 1 is 1. Switch 2 is 2. Switch 3 is 4. Switch 4 is 8. Switch 5 is 16. Switch 6 is 32. Switch 7 is 64. Switch 8 is 128. Switch 9 is 256. Each doubles the last.</p>
+            <p>The address is the sum of the values of the switches turned on. For 17: 16 plus 1, so switches 5 and 1. For 100: 64 plus 32 plus 4, so switches 7, 6 and 3.</p>
+            <p>A tip for working it out: subtract from the largest value down. From 100, take the largest that fits, 64, leaving 36. Take 32, leaving 4. Take 4, leaving 0. Turn on the switches for the values you used.</p>
+            <p>The tenth switch is usually not part of the address but toggles another function, such as sound-activated mode. Some fixtures also treat all-off as address 1 rather than 0, in which case the address is the sum plus 1. Always check the manual.</p>
+            <p>Common mistakes. One: overlapping addresses. Seven-channel fixtures at 1 and 5 share channels 5 to 7 and behave strangely. Two: running past 512. A start of 510 with 7 channels does not fit. Move it to the next universe.</p>
+            <p>Giving fixtures the same address on purpose is fine when you want identical units to move exactly together. A terminator plug in the last fixture of the chain steadies the signal. When working on fixtures at height, check safety cables and your footing first.</p>
+            <h2>Assign start addresses from channel count and quantity</h2>
+            <p>I made Patchbar, an app that assigns start addresses in sequence from the fixture type, channel count and quantity you enter, and draws the DIP switch setting.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/27/72/51/277251d6-9aab-b46b-0c2c-31927df181c6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Patchbar</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850518831" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/dmx-address-calculator-app/0.webp" width="440" height="956" alt="Six fixtures" loading="lazy"></div>
+            <p>It flags overlaps in red and handles up to 16 universes. It can also read an address from a switch pattern and share the patch sheet. It cannot control fixtures or check the signal.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/dmx-address-calculator-app/1.webp" width="440" height="956" alt="Raise 1 and 5" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Must cable order match address order?</dt><dd>No, it works either way: every fixture receives the same signal. Matching them is just easier to follow.</dd>
+                <dt>Can I leave gaps between addresses?</dt><dd>Yes. Many people step in tens or twenties to make them easy to remember.</dd>
+                <dt>Is Patchbar free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>One fixture glowing the wrong color. Usually a single switch left down, noticed five minutes before the show 💡</p>
+            <div class="guide-notes">Features of Patchbar were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

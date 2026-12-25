@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/taxi-fare-how-it-works.json から作る。直すのは JSON のほう -->
+    <title>タクシーの料金の仕組み。初乗りに、きょりと時間を足す - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="タクシーの料金の仕組みです。初乗りの料金に、走ったきょりごとの加算を足します。じゅうたいなどで、おそい時は、時間でも加算されます。夜の10時から朝の5時は、2わりまし。むかえに来てもらう料金や、高速代は、べつです。">
+    <meta name="title-en" content="How Taxi Fares Work in Japan: Flag-Fall Plus Distance and Time - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How taxi fares work in Japan. A flag-fall fare, plus an increment for each set distance travelled. In slow traffic, time adds increments too. From 10 p.m. to 5 a.m. there is a 20 percent surcharge. Pickup fees and tolls are separate.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/taxi-fare-how-it-works.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="タクシーの料金の仕組み。初乗りに、きょりと時間を足す">
+    <meta property="og:description" content="タクシーの料金の仕組みです。初乗りの料金に、走ったきょりごとの加算を足します。じゅうたいなどで、おそい時は、時間でも加算されます。夜の10時から朝の5時は、2わりまし。むかえに来てもらう料金や、高速代は、べつです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/taxi-fare-how-it-works.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/taxi-fare-how-it-works.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/taxi-fare-how-it-works.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "タクシーの料金の仕組み。初乗りに、きょりと時間を足す",
+      "description": "タクシーの料金の仕組みです。初乗りの料金に、走ったきょりごとの加算を足します。じゅうたいなどで、おそい時は、時間でも加算されます。夜の10時から朝の5時は、2わりまし。むかえに来てもらう料金や、高速代は、べつです。",
+      "image": "https://tsuzukit.com/assets/images/posts/taxi-fare-how-it-works.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/taxi-fare-how-it-works.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "はしりちん",
+          "url": "https://apps.apple.com/jp/app/id6848712655",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "はしりちん",
+      "operatingSystem": "iOS",
+      "applicationCategory": "TravelApplication",
+      "url": "https://apps.apple.com/jp/app/id6848712655",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "メーターは、いつから、回りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "お客さんを、乗せて、走り出す時からです。むかえに、来る、とちゅうの分は、むかえの、料金に、ふくまれます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "道を、まちがえられたら？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "その場で、伝えます。回り道の分を、引いてもらえることが、あります。乗る時に、道の、希望を、伝えておくと、ふせげます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "タクシー料金アプリ「はしりちん」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。600円の買い切りで、広告も追加の課金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "はしりちんはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "タクシーの料金の仕組み。初乗りに、きょりと時間を足す",
+          "item": "https://tsuzukit.com/blog/posts/taxi-fare-how-it-works.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">タクシーの料金の仕組み。初乗りに、きょりと時間を足す</span><span class="i18n-en">How Taxi Fares Work in Japan: Flag-Fall Plus Distance and Time</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/taxi-fare-how-it-works.webp" width="1200" height="800" alt="黄色いタクシーのとなりで手を上げるキャラクター" data-en-alt="The character raising a hand beside a yellow taxi" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>タクシーの料金は、初乗りに、加算を足す仕組みです。決まったきょりまでは、初乗りの料金。そこから先は、決まったきょりを走るごとに、加算。時速10キロより、おそい時は、時間でも加算されます。だから、じゅうたいで、料金が上がります。夜の10時から朝の5時は、2わりまし。むかえに来てもらう料金、高速代は、べつ。金がくは、ちいきと会社で、ちがいます。アプリ「はしりちん」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。はしりちんの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>タクシーの料金の仕組みは、初乗りに、加算を足す</h2>
+            <p>タクシーの、料金は、初乗りの、料金に、走った、きょりと、時間の、加算を、足す、仕組みです。</p>
+            <p>初乗り。乗った時に、かかる、さいしょの、料金です。決まった、きょりまでは、この、金がくの、まま。</p>
+            <p>きょりの、加算。初乗りの、きょりを、こえると、決まった、きょりを、走るごとに、決まった、金がくが、足されます。メーターが、カチッと、上がるのが、これです。</p>
+            <p>時間の、加算。ここが、分かりにくい所。車が、時速、10キロより、おそく、走っている時は、きょりの、代わりに、時間で、加算されます。じゅうたい。信号まち。お客さんの、つごうで、待っている時。止まっていても、メーターが、上がるのは、このためです。高速道路を、走っている間は、時間の、加算が、つかない、ちいきが、多いです。</p>
+            <p>金がくは、ちいきごとに、国の、にんかを、うけて、決まっていて、会社でも、少し、ちがいます。東京の、23区などの、例では、初乗りが、1キロまで、500円。その先は、232メートルごとに、100円。おそい時は、1分25秒ごとに、100円。料金は、かいていされるので、乗る前に、タクシー会社や、ちいきの、きょう会の、案内を、たしかめてください。</p>
+            <p>この、例で、5キロ、じゅうたい無しで、走ると。初乗りの、1キロを、引いて、5000引く1000で、4000メートル。232で、わって、17.2。切り上げて、18回の、加算。18かける100で、1800円。500たす1800で、2300円ほどです。</p>
+            <h2>わりましと、べつにかかる物。安くするには</h2>
+            <p>しんや、そう朝の、わりまし。夜の、10時から、朝の、5時まで。2わりまし。多くは、加算される、きょりが、短くなる形で、かかります。メーターが、昼より、早く、上がるわけです。同じ、道でも、夜は、高く、なります。</p>
+            <p>むかえに、来てもらう、料金。電話や、アプリで、よぶと、かかることが、あります。数百円ほど。時間を、決めて、よやくすると、よやくの、料金が、かかる会社も。</p>
+            <p>高速道路や、有料道路の、料金は、メーターと、べつに、お客さんが、はらいます。使うか、どうかは、運転手さんが、聞いてくれます。急ぐなら、使う。急がないなら、下の道で、と、伝えます。</p>
+            <p>わりびき。しょうがい者手ちょうを、見せると、1わり引きに、なる、ちいきが、多いです。遠くまで、乗ると、ある金がくを、こえた分が、わりびきに、なる会社も、あります。</p>
+            <p>空こうなど、決まった、行き先には、定がくの、料金が、ある所も。メーターより、安く、なることが、多く、じゅうたいでも、上がりません。よやくの時に、聞いてみます。</p>
+            <p>安くする、こつ。じゅうたいの、時間と、道を、さける。時間の、加算が、へります。乗る場所を、えらぶ。行きたい方向の、車線で、乗ると、回り道が、いりません。何人かで、乗る。タクシーの、料金は、1台、いくら、なので、4人で、わると、電車と、あまり、変わらないことも。</p>
+            <p>着いたら、メーターの、金がくを、たしかめて、はらいます。りょうしゅう書を、もらっておくと、わすれ物を、した時に、会社と、車が、分かります。支はらいの、方法は、乗る前に、たしかめると、安心です。</p>
+            <h2>GPSで距離と時間を測り、料金の目安をメーターのように出す</h2>
+            <p>僕が作った「はしりちん」は、GPSで距離と時間を測り、料金の目安をメーターのように出すアプリです。料金の決まりは自分で入れます。各地のタクシー料金は入っていません。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2e/75/47/2e7547c1-a124-c1f0-068a-40e86931fccc/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">はしりちん</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6848712655" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/taxi-fare-app/3.webp" width="440" height="956" alt="深夜割増が付き、次の加算までの距離が出たメーター" loading="lazy"></div>
+            <p>乗る前の検索もできません。検定を受けたメーターではないので、請求には使えません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/taxi-fare-app/1.webp" width="440" height="956" alt="初乗りと加算と高速代の内わけが出た画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>メーターは、いつから、回りますか？</dt><dd>お客さんを、乗せて、走り出す時からです。むかえに、来る、とちゅうの分は、むかえの、料金に、ふくまれます。</dd>
+                <dt>道を、まちがえられたら？</dt><dd>その場で、伝えます。回り道の分を、引いてもらえることが、あります。乗る時に、道の、希望を、伝えておくと、ふせげます。</dd>
+                <dt>タクシー料金アプリ「はしりちん」は無料ですか？</dt><dd>無料ではありません。600円の買い切りで、広告も追加の課金もありません。</dd>
+                <dt>はしりちんはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>赤信号で、止まって、いる間に、カチッ。あの音が、いちばん、大きく、聞こえるのは、さいふの、中身が、少ない時です🚕</p>
+            <div class="guide-notes">はしりちんの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>A Japanese taxi fare is a flag-fall plus increments. The flag-fall covers a set initial distance. Beyond that an increment is added for each further set distance. Below 10 km/h, time adds increments as well, which is why fares climb in traffic. From 10 p.m. to 5 a.m. there is a 20 percent surcharge. Pickup fees and expressway tolls are separate. The amounts vary by region and company. The Hashirichin app estimates a fare.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hashirichin.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How taxi fares work in Japan: flag-fall plus increments</h2>
+            <p>Taxi fares in Japan work as a flag-fall fare plus increments for the distance and time travelled.</p>
+            <p>The flag-fall is the initial charge when you get in. Up to a set distance the fare stays at that amount.</p>
+            <p>Distance increments. Once past the flag-fall distance, a set amount is added for each further set distance. That is the meter clicking up.</p>
+            <p>Time increments. This is the confusing part. When the car is moving at under 10 km/h, increments accrue by time instead of distance: in traffic, at lights, while waiting at the passenger&#x27;s request. This is why the meter climbs at a standstill. In many areas time increments do not apply on expressways.</p>
+            <p>The amounts are set by region with government approval and differ a little between companies. As an example, in Tokyo&#x27;s 23 wards the flag-fall is 500 yen for the first 1 km, then 100 yen per 232 m, or 100 yen per 1 minute 25 seconds when slow. Fares are revised from time to time, so check the taxi company or regional association before you ride.</p>
+            <p>On those example figures, 5 km without traffic. Take off the 1 km flag-fall: 5,000 minus 1,000 is 4,000 m. Divided by 232 is 17.2, rounded up to 18 increments. 18 times 100 is 1,800 yen. 500 plus 1,800 is about 2,300 yen.</p>
+            <h2>Surcharges, extras, and keeping the fare down</h2>
+            <p>Late-night and early-morning surcharge. From 10 p.m. to 5 a.m., 20 percent. It is usually applied by shortening the distance per increment, so the meter clicks up sooner than by day. The same route costs more at night.</p>
+            <p>Pickup fee. Calling a taxi by phone or app may incur one, of a few hundred yen. Some companies charge a reservation fee for a booked time.</p>
+            <p>Expressway and toll road charges are paid by the passenger on top of the meter. The driver will ask whether to use one. Say yes if you are in a hurry, or ask for ordinary roads if not.</p>
+            <p>Discounts. In many areas showing a disability certificate gives 10 percent off. Some companies discount the portion of a long-distance fare above a certain amount.</p>
+            <p>For fixed destinations such as airports there may be a flat fare, often cheaper than the meter and unaffected by traffic. Ask when booking.</p>
+            <p>Keeping the fare down. Avoid congested times and roads: fewer time increments. Choose where you get in: hailing on the side of the road heading your way saves a detour. Share. A taxi fare is per car, so split four ways it can be close to the train.</p>
+            <p>On arrival, check the meter and pay. Keep the receipt: if you leave something behind it identifies the company and the car. Checking accepted payment methods before you get in saves worry.</p>
+            <h2>Measures distance and time by GPS and shows an estimate like a meter</h2>
+            <p>I made Hashirichin, an app that measures distance and time by GPS and shows an estimated fare like a meter. You enter the fare rules yourself: regional taxi tariffs are not included.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2e/75/47/2e7547c1-a124-c1f0-068a-40e86931fccc/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hashirichin</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6848712655" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/taxi-fare-app/3.webp" width="440" height="956" alt="The meter with the night rate and distance to the next step" loading="lazy"></div>
+            <p>It cannot look up a fare before you ride. It is not a certified meter and cannot be used for charging.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/taxi-fare-app/1.webp" width="440" height="956" alt="A breakdown with base fare, steps and tolls" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>When does the meter start?</dt><dd>When the taxi sets off with you aboard. The drive to collect you is covered by the pickup fee.</dd>
+                <dt>What if the driver takes a wrong turn?</dt><dd>Say so at the time. The company may deduct the detour. Stating your preferred route when you get in prevents it.</dd>
+                <dt>Is Hashirichin free?</dt><dd>No. It&#x27;s a one-time purchase of 600 yen, with no ads and no extra purchases.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Stopped at a red light, and click. That sound is never louder than when your wallet is thin 🚕</p>
+            <div class="guide-notes">Features of Hashirichin were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
