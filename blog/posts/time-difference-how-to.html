@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/time-difference-how-to.json から作る。直すのは JSON のほう -->
+    <title>時差の計算方法。UTCの数字どうしを引き算する - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="時差の計算方法を書きました。日本はUTC+9。相手の都市のUTCの数字から9を引くと時差です。ロンドンは冬なら0なので9時間おくれ。夏時間と日付の変わり方も。2人の起きている時間をならべるアプリも紹介します。">
+    <meta name="title-en" content="Time Difference Calculation: Subtract the UTC Offsets - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How time difference calculation works. Japan is UTC+9. Subtract 9 from the other city&#x27;s UTC offset. London is 0 in winter, so it is nine hours behind. Also daylight saving and date changes, plus an app that lines up two people&#x27;s days.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/time-difference-how-to.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="時差の計算方法。UTCの数字どうしを引き算する">
+    <meta property="og:description" content="時差の計算方法を書きました。日本はUTC+9。相手の都市のUTCの数字から9を引くと時差です。ロンドンは冬なら0なので9時間おくれ。夏時間と日付の変わり方も。2人の起きている時間をならべるアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/time-difference-how-to.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/time-difference-how-to.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/time-difference-how-to.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "時差の計算方法。UTCの数字どうしを引き算する",
+      "description": "時差の計算方法を書きました。日本はUTC+9。相手の都市のUTCの数字から9を引くと時差です。ロンドンは冬なら0なので9時間おくれ。夏時間と日付の変わり方も。2人の起きている時間をならべるアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/time-difference-how-to.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/time-difference-how-to.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "時差計算",
+          "url": "https://apps.apple.com/jp/app/id6850275649",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "時差計算",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6850275649",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "UTCとGMTは、同じですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ふだんの時差の計算では、同じと考えて大丈夫です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "時差が30分きざみの国はありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "あります。インドはUTC+5時間30分で、日本より3時間30分おくれています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "時差計算アプリ「時差計算」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "時差計算はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "時差の計算方法。UTCの数字どうしを引き算する",
+          "item": "https://tsuzukit.com/blog/posts/time-difference-how-to.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">時差の計算方法。UTCの数字どうしを引き算する</span><span class="i18n-en">Time Difference Calculation: Subtract the UTC Offsets</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/time-difference-how-to.webp" width="1200" height="800" alt="地球儀を持つキャラクター" data-en-alt="The character holding a globe" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>時差は、世界の基準のUTCからのずれで出します。日本はUTC+9。相手の都市の数字から、自分の数字を引きます。ロンドンは冬がUTC+0なので、0－9で9時間おくれ。日本が21時なら、ロンドンは12時です。ニューヨークは冬がUTC-5で、14時間おくれ。夏時間は1時間ちぢまります。0時より前になったら前の日です。2人の起きている時間をならべるアプリ「時差計算 Meetwindow」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。時差計算の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>時差の計算方法は、UTCの数字の引き算</h2>
+            <p>世界の時刻は、UTCという基準からのずれで決まっています。日本はUTC+9。基準より9時間進んでいる、という意味です。日本には夏時間がないので、1年じゅう+9です。</p>
+            <p>時差は、相手の数字から自分の数字を引くと出ます。ロンドンは冬がUTC+0。0－9で、マイナス9。日本より9時間おくれています。日本が21時なら、ロンドンは12時です。</p>
+            <p>ニューヨークは冬がUTC-5。-5－9で、マイナス14。日本が21時なら、ニューヨークは同じ日の朝7時です。こちらが1日を終えるころ、あちらは朝ごはんです。</p>
+            <h2>夏時間と、日付の変わり方</h2>
+            <p>やっかいなのは夏時間です。ヨーロッパや北アメリカの多くの地域は、春から秋のあいだ、時計を1時間進めます。そのあいだ、ロンドンはUTC+1、ニューヨークはUTC-4。日本との差は、8時間と13時間にちぢまります。</p>
+            <p>切りかわる日は、国によって違います。春と秋の数週間は、いつもの時差と1時間ずれることがあります。会議の時間を決める時は、その日の時刻を調べるのが確実です。南半球は、季節が逆なので夏時間の時期も逆です。</p>
+            <p>日付にも気をつけます。日本の朝8時から14時間引くと、マイナス6時。0時より前になったら、前の日です。24を足して、前の日の18時。日本の月曜の朝は、ニューヨークの日曜の夕方です。</p>
+            <h2>2人の起きている時間を、ならべる</h2>
+            <p>時差が分かっても、電話にちょうどいい時間をさがすのは、また別の計算です。僕が作った「時差計算 Meetwindow」は、離れた都市に住む2人の1日をならべて、どちらも起きている時間を見せます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/26/87/f5/2687f524-5429-de3e-bc31-d11b48a9eea4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">時差計算</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850275649" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-zone-converter-app/0.webp" width="440" height="956" alt="東京とリスボンの2人とも起きている時間の画面" loading="lazy"></div>
+            <p>寝る時間と起きる時間を入れると、重なる時間が山吹色で出ます。通話の予定と記録、しばらく空いた時のお知らせもあります。比べるのは2人だけで、通話そのものはできません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-zone-converter-app/3.webp" width="440" height="956" alt="2人の都市を入れて始める画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>UTCとGMTは、同じですか？</dt><dd>ふだんの時差の計算では、同じと考えて大丈夫です。</dd>
+                <dt>時差が30分きざみの国はありますか？</dt><dd>あります。インドはUTC+5時間30分で、日本より3時間30分おくれています。</dd>
+                <dt>時差計算アプリ「時差計算」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>時差計算はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>おはようとおやすみを、同時に言い合える。時差のいい所です🌍</p>
+            <div class="guide-notes">時差計算の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Time differences come from UTC offsets. Japan is UTC+9. Subtract your own offset from the other city&#x27;s. London is UTC+0 in winter, so 0 minus 9 means nine hours behind. When it is 9 pm in Japan, it is noon in London. New York is UTC-5 in winter, 14 hours behind. During daylight saving time the gap shrinks by an hour. Before midnight means the previous day. The Meetwindow app lines up two people&#x27;s waking hours.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Meetwindow.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Time difference calculation: subtract the UTC offsets</h2>
+            <p>Clocks around the world are set as offsets from a reference called UTC. Japan is UTC+9, meaning nine hours ahead of it. Japan has no daylight saving time, so it is +9 all year.</p>
+            <p>To find the difference, subtract your offset from theirs. London is UTC+0 in winter. Zero minus 9 is minus 9, so it is nine hours behind Japan. When it is 9 pm in Japan, it is noon in London.</p>
+            <p>New York is UTC-5 in winter. Minus 5 minus 9 is minus 14. At 9 pm in Japan, it is 7 am the same day in New York. As you finish your day, they are having breakfast.</p>
+            <h2>Daylight saving and date changes</h2>
+            <p>The tricky part is daylight saving time. Much of Europe and North America moves the clock forward an hour from spring to autumn. During that time London is UTC+1 and New York is UTC-4, and the gap with Japan shrinks to 8 and 13 hours.</p>
+            <p>The changeover dates differ by country. For a few weeks in spring and autumn the gap can be an hour off from what you are used to. When you set a meeting, look up the time for that exact day. In the southern hemisphere the seasons are reversed, and so is the daylight saving period.</p>
+            <p>Watch the date too. Take 14 hours from 8 am in Japan and you get minus 6. When you go before midnight, it is the previous day. Add 24 and it is 6 pm the day before. Monday morning in Japan is Sunday evening in New York.</p>
+            <h2>Line up two people&#x27;s waking hours</h2>
+            <p>Knowing the difference still leaves the question of when to call. I made Meetwindow, which lines up a day for two people in different cities and shows when both are awake.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/26/87/f5/2687f524-5429-de3e-bc31-d11b48a9eea4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Meetwindow</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850275649" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-zone-converter-app/0.webp" width="440" height="956" alt="Tokyo and Lisbon" loading="lazy"></div>
+            <p>Enter bedtimes and wake-up times and the overlap shows in golden yellow. It keeps call plans and a history, and can remind you when it has been a while. It compares two people only and does not make the call itself.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-zone-converter-app/3.webp" width="440" height="956" alt="Two cities to start" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Are UTC and GMT the same?</dt><dd>For everyday time difference math, you can treat them as the same.</dd>
+                <dt>Are there half-hour time zones?</dt><dd>Yes. India is UTC+5:30, three and a half hours behind Japan.</dd>
+                <dt>Is Meetwindow free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Saying good morning and good night in the same breath is the nice part of a time difference 🌍</p>
+            <div class="guide-notes">Features of Meetwindow were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/fuel-economy-how-to.json から作る。直すのは JSON のほう -->
+    <title>燃費の計算方法。走ったきょり÷入れたガソリンの量 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="燃費の計算方法を書きました。満タンにして走り、次も満タンにします。走ったきょりを、2回目に入れた量で割ると燃費です。450キロで30リットルなら、1リットル15キロ。1キロあたりのガソリン代の出し方も。給油を記録するアプリも紹介します。">
+    <meta name="title-en" content="How to Calculate Fuel Economy: Distance Over Fuel Added - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to calculate fuel economy. Fill the tank, drive, then fill it again. Divide the distance driven by the fuel added at the second fill. 450 km on 30 liters is 15 km per liter. Also cost per kilometer, plus a fuel log app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/fuel-economy-how-to.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="燃費の計算方法。走ったきょり÷入れたガソリンの量">
+    <meta property="og:description" content="燃費の計算方法を書きました。満タンにして走り、次も満タンにします。走ったきょりを、2回目に入れた量で割ると燃費です。450キロで30リットルなら、1リットル15キロ。1キロあたりのガソリン代の出し方も。給油を記録するアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/fuel-economy-how-to.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/fuel-economy-how-to.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/fuel-economy-how-to.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "燃費の計算方法。走ったきょり÷入れたガソリンの量",
+      "description": "燃費の計算方法を書きました。満タンにして走り、次も満タンにします。走ったきょりを、2回目に入れた量で割ると燃費です。450キロで30リットルなら、1リットル15キロ。1キロあたりのガソリン代の出し方も。給油を記録するアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/fuel-economy-how-to.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/fuel-economy-how-to.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "はしりがき",
+          "url": "https://apps.apple.com/jp/app/id6835220605",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "はしりがき",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220605",
+      "offers": {
+        "@type": "Offer",
+        "price": "1000",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "車の画面に出る燃費と、ちがうのはなぜですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "車の表示は、計算で出した目安です。満タン法とくらべて、少しよい数字が出ることが多いと言われます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電気自動車は、どう計りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1キロワット時あたり何キロ走るか、で表します。走ったきょりを、使った電気の量で割ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Androidで使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google PlayにはしりがきのAndroid版があります。この記事で紹介した画面と対応OSはiPhone版のものです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "燃費の計算方法。走ったきょり÷入れたガソリンの量",
+          "item": "https://tsuzukit.com/blog/posts/fuel-economy-how-to.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">3分で読める</span><span class="i18n-en">3 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">燃費の計算方法。走ったきょり÷入れたガソリンの量</span><span class="i18n-en">How to Calculate Fuel Economy: Distance Over Fuel Added</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/fuel-economy-how-to.webp" width="1200" height="800" alt="給油ノズルを持つキャラクター" data-en-alt="The character holding a fuel nozzle" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>燃費は、走ったきょりを、使ったガソリンの量で割って出します。満タン法がかんたんです。満タンにし、きょりの計器を0にもどす。走る。次も満タンにして、入れた量と走ったきょりを見ます。450キロ走って30リットル入ったなら、1リットルあたり15キロです。1キロ走るのにかかるお金は、ガソリンの値段を燃費で割ります。170円なら、約11円。給油を記録して燃費を出すアプリ「はしりがき」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。はしりがきの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>燃費の計算方法は、満タンから満タンまで</h2>
+            <p>燃費は、走ったきょりを、入れたガソリンの量で割ると出ます。満タンから次の満タンまでを1回分として計る、満タン法が、いちばんかんたんです。</p>
+            <p>手順です。1つ目。ガソリンを満タンにします。2つ目。メーターにある、トリップメーターを0にもどします。区間のきょりを計る計器です。3つ目。ふだんどおりに走ります。</p>
+            <p>4つ目。次の給油でも、満タンにします。レシートで、入れた量を見ます。トリップメーターで、走ったきょりを見ます。きょりを、入れた量で割ります。</p>
+            <p>例です。450キロ走って、30リットル入りました。450÷30で、15。1リットルで15キロ走る、という意味です。</p>
+            <p>2回目に入れた量が、前の満タンから使った量と同じになる。これが、満タン法のしくみです。だから、とちゅうで満タンにせず少しだけ入れた時は、その量をおぼえておき、次に満タンにした時の量に足して計算します。</p>
+            <h2>1キロあたりの値段。計る時のこつ</h2>
+            <p>燃費が分かると、1キロ走るのにいくらかかるかも出せます。ガソリンの値段を、燃費で割ります。1リットル170円で、燃費が15キロなら、170÷15で、約11円。往復40キロの通勤なら、1日で約450円です。</p>
+            <p>満タンには、ばらつきがあります。給油機が自動で止まった所を、満タンと決めます。そこから足したり、足さなかったりすると、量が1リットルから2リットル変わります。毎回、止まった所でやめます。</p>
+            <p>1回だけの数字は、あてになりません。入り方のばらつきや、その時の道で変わるからです。3回から5回つづけて計って、ならして見ます。</p>
+            <p>燃費は、走り方と季節で変わります。短いきょりのくり返し、じゅうたい、急な発進は、悪くします。冬は、エンジンがあたたまるまでに多く使います。夏は、エアコンの分が乗ります。タイヤの空気がへっていても、悪くなります。</p>
+            <p>カタログの燃費より低く出るのが、ふつうです。カタログは、決められた走り方で計った数字だからです。自分の車の、いつもの数字を知っておくと、急に悪くなった時に、車の不調に気づけます。</p>
+            <p>海外では、100キロ走るのに何リットル使うか、で表す国もあります。100を、燃費で割ります。15キロなら、約6.7リットル。こちらは、数字が小さいほど、よい燃費です。</p>
+            <h2>給油を記録して、燃費を出す</h2>
+            <p>僕が作った「はしりがき」は、車とバイクの給油と整備を記録するiPhoneアプリです。満タンで入れた記録から、燃費を出します。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/94/ad/ee/94adee68-e988-4cf0-3e34-9e9384e4bc77/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">はしりがき</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220605" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.mileagelog" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fuel-economy-log-app/2.webp" width="440" height="956" alt="給油量と単価を入れる画面" loading="lazy"></div>
+            <p>燃費のグラフ、月ごとの費用、オイル交換や点検の次の時期も見られます。1,000円の買い切りで、広告も追加の課金もありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/fuel-economy-log-app/3.webp" width="440" height="956" alt="燃費のグラフと給油の記録の一覧" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>車の画面に出る燃費と、ちがうのはなぜですか？</dt><dd>車の表示は、計算で出した目安です。満タン法とくらべて、少しよい数字が出ることが多いと言われます。</dd>
+                <dt>電気自動車は、どう計りますか？</dt><dd>1キロワット時あたり何キロ走るか、で表します。走ったきょりを、使った電気の量で割ります。</dd>
+                <dt>Androidで使えますか？</dt><dd>Google PlayにはしりがきのAndroid版があります。この記事で紹介した画面と対応OSはiPhone版のものです。</dd>
+            </dl>
+            <p>レシートをすてる前に、数字を2つだけ見る。それで、車のきげんが分かります⛽</p>
+            <div class="guide-notes">はしりがきの機能は2026年12月23日にApp Storeの説明文と画面で、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Fuel economy is the distance driven divided by the fuel used. The full-tank method is the easy way. Fill up and reset the trip meter. Drive. Fill up again and note the liters added and the distance covered. If you drove 450 km and put in 30 liters, 450 over 30 is 15 km per liter. For the cost per kilometer, divide the fuel price by the fuel economy: at 170 yen a liter, about 11 yen. The Hashirigaki app logs fill-ups and works out the figure.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hashirigaki.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to calculate fuel economy: full tank to full tank</h2>
+            <p>Fuel economy is the distance driven divided by the fuel put in. The easiest way is the full-tank method, where one measurement runs from one full tank to the next.</p>
+            <p>The steps. One: fill the tank. Two: reset the trip meter on the dashboard, the counter that measures distance for a stretch of driving. Three: drive as you normally do.</p>
+            <p>Four: at the next fill-up, fill the tank again. Read the liters added from the receipt and the distance from the trip meter. Divide the distance by the liters.</p>
+            <p>An example. You drove 450 km and it took 30 liters. 450 divided by 30 is 15. That means 15 km on each liter.</p>
+            <p>The amount added at the second fill equals what you used since the first. That is how the full-tank method works. So if you put in a part fill along the way, note those liters and add them to the liters from the next full fill.</p>
+            <h2>Cost per kilometer, and tips for measuring</h2>
+            <p>With the fuel economy known, you can find the cost of each kilometer. Divide the fuel price by the fuel economy. At 170 yen a liter and 15 km per liter, 170 over 15 is about 11 yen. A 40 km round-trip commute costs about 450 yen a day.</p>
+            <p>Full is not always equally full. Treat the point where the pump clicks off automatically as full. Topping up some times and not others shifts the amount by a liter or two. Stop at the click every time.</p>
+            <p>A single measurement is not reliable. It varies with how the tank filled and the roads you happened to drive. Measure three to five times in a row and look at the average.</p>
+            <p>Fuel economy changes with how you drive and with the season. Repeated short trips, traffic jams and hard acceleration make it worse. In winter, more fuel goes on warming the engine. In summer the air conditioning adds its share. Under-inflated tires hurt it as well.</p>
+            <p>Coming out below the catalogue figure is normal. That figure is measured under a set driving pattern. Knowing your own car&#x27;s usual number lets you notice a fault when it suddenly gets worse.</p>
+            <p>Some countries state it as liters used per 100 km. Divide 100 by the km-per-liter figure. Fifteen km per liter is about 6.7 liters per 100 km. On this scale, smaller is better.</p>
+            <h2>Log fill-ups and get the figure</h2>
+            <p>I made Hashirigaki, an iPhone app for logging fuel and maintenance for cars and motorcycles. It works out fuel economy from your full-tank fill-ups.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/94/ad/ee/94adee68-e988-4cf0-3e34-9e9384e4bc77/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hashirigaki</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220605" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.mileagelog" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fuel-economy-log-app/2.webp" width="440" height="956" alt="Fill-up entry screen with amount and unit price" loading="lazy"></div>
+            <p>It also shows a fuel economy graph, monthly costs and when the next oil change or inspection is due. It costs 1,000 yen once, with no ads and no further purchases.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/fuel-economy-log-app/3.webp" width="440" height="956" alt="Fuel economy chart and list of fill-ups" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Why does it differ from the car&#x27;s display?</dt><dd>The display is a calculated estimate. It is often said to read a little better than the full-tank method.</dd>
+                <dt>How about an electric car?</dt><dd>It is stated as kilometers per kilowatt-hour: distance driven divided by electricity used.</dd>
+                <dt>Is there an Android version?</dt><dd>There is an Android version of Hashirigaki on Google Play. The screens and OS requirements here are for the iPhone version.</dd>
+            </dl>
+            <p>Before you throw the receipt away, look at two numbers. They tell you how the car is feeling ⛽</p>
+            <div class="guide-notes">Features were checked against the App Store description and screenshots, and price and OS against the listing, on December 23, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/concrete-volume-how-to.json から作る。直すのは JSON のほう -->
+    <title>コンクリートの量の計算方法。たて×よこ×厚さ - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="コンクリートの量の計算方法を書きました。たて、よこ、厚さをメートルでかけると立米が出ます。3m×2m×10cmなら0.6立米。袋の数への直し方も。寸法から袋の数を出すアプリも紹介します。">
+    <meta name="title-en" content="How to Calculate Concrete Volume: Length x Width x Thickness - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to calculate how much concrete you need. Multiply length, width and thickness in meters for cubic meters. A 3 m by 2 m slab 10 cm thick is 0.6 cubic meters. I show how to turn that into bags, and an iPhone app that does it.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/concrete-volume-how-to.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="コンクリートの量の計算方法。たて×よこ×厚さ">
+    <meta property="og:description" content="コンクリートの量の計算方法を書きました。たて、よこ、厚さをメートルでかけると立米が出ます。3m×2m×10cmなら0.6立米。袋の数への直し方も。寸法から袋の数を出すアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/concrete-volume-how-to.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/concrete-volume-how-to.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/concrete-volume-how-to.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "コンクリートの量の計算方法。たて×よこ×厚さ",
+      "description": "コンクリートの量の計算方法を書きました。たて、よこ、厚さをメートルでかけると立米が出ます。3m×2m×10cmなら0.6立米。袋の数への直し方も。寸法から袋の数を出すアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/concrete-volume-how-to.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/concrete-volume-how-to.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "コンクリート計算",
+          "url": "https://apps.apple.com/jp/app/id6850591880",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "コンクリート計算",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6850591880",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1立米は、何リットルですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1000リットルです。たて、よこ、高さが1mずつの箱の量です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "厚さは、どのくらいにすればいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使い方で変わります。車が乗る所や建物の基礎は、専門の方に確かめてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "コンクリートの計算アプリ「コンクリート計算」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "コンクリート計算はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "コンクリートの量の計算方法。たて×よこ×厚さ",
+          "item": "https://tsuzukit.com/blog/posts/concrete-volume-how-to.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">コンクリートの量の計算方法。たて×よこ×厚さ</span><span class="i18n-en">How to Calculate Concrete Volume: Length x Width x Thickness</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/concrete-volume-how-to.webp" width="1200" height="800" alt="灰色のバケツを持つキャラクター" data-en-alt="The character holding a gray bucket" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>コンクリートの量は、たて×よこ×厚さで出します。全部メートルに直すのがコツで、3m×2mを厚さ10cmで打つなら、3×2×0.1で0.6立米。袋入りを使う時は、袋に書かれた出来上がりの量で割ります。1袋が約12リットルなら50袋で、1割ほど多めに用意します。数字は目安です。寸法から袋の数を出すアプリ「コンクリート計算 Pourbag」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。コンクリート計算の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>コンクリートの量は、たて×よこ×厚さ</h2>
+            <p>コンクリートの量は、体積です。たて×よこ×厚さ。むずかしいのは計算ではなく、単位のほうです。</p>
+            <p>全部をメートルに直してから、かけてください。厚さ10cmは0.1m。たて3m、よこ2mの土間なら、3×2×0.1で0.6立方メートル。現場では「0.6立米」と言います。10cmを10のままかけると60立米になり、小さなプールが作れます。</p>
+            <p>柱を立てる丸い穴は、半径×半径×3.14×深さ。直径30cm、深さ50cmの穴なら、0.15×0.15×3.14×0.5で、約0.035立米です。</p>
+            <h2>立米を、袋の数に直す</h2>
+            <p>水をまぜるだけの袋入りを使う時は、1袋で出来上がる量を見ます。袋に書いてあり、25kgの袋で約12リットルが目安です。1立米は1000リットルなので、0.6立米は600リットル。600÷12で50袋です。</p>
+            <p>地面はたいてい平らではなく、こぼれる分もあります。1割ほど多めにして、55袋。重さは25kg×55で、約1.4トン。数字を見てから運び方を考える人が多いです。僕もそうします。</p>
+            <p>量が多い時は、ミキサー車で運んでもらう生コンのほうが合うこともあります。強度や鉄筋が大事な所は、専門の方に相談してください。練る時は、手袋と保護めがねをつけてください。固まる前のコンクリートは、肌や目をいためます。</p>
+            <h2>寸法から、袋の数まで出す</h2>
+            <p>僕が作った「コンクリート計算：生コンと袋の数 Pourbag」は、土間、布基礎、柱穴、丸型枠の寸法から、必要な立米と袋の数、水の目安、運ぶ重さを出します。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a2/9a/f0/a29af0dd-fb59-768e-2d88-71657a250c31/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">コンクリート計算</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850591880" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/concrete-calculator-app/0.webp" width="440" height="956" alt="土間の寸法から55袋と出た画面" loading="lazy"></div>
+            <p>当日は、1袋練るごとに押すと残りの数が減ります。打ったあとの養生の日数と水まきも残せます。強度や鉄筋、砂とセメントの配合の計算はできません。数字は目安です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/concrete-calculator-app/1.webp" width="440" height="956" alt="練った袋を消していく画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>1立米は、何リットルですか？</dt><dd>1000リットルです。たて、よこ、高さが1mずつの箱の量です。</dd>
+                <dt>厚さは、どのくらいにすればいいですか？</dt><dd>使い方で変わります。車が乗る所や建物の基礎は、専門の方に確かめてください。</dd>
+                <dt>コンクリートの計算アプリ「コンクリート計算」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>コンクリート計算はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>計算は5分、練るのは1日。腰は、先にお礼を言っておいてあげてください🧱</p>
+            <div class="guide-notes">コンクリート計算の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Concrete volume is length times width times thickness. The trick is to put everything in meters. A slab 3 m by 2 m and 10 cm thick is 3 x 2 x 0.1, or 0.6 cubic meters. For bagged mix, divide by the yield printed on the bag. At about 12 liters a bag that is 50 bags, plus roughly 10% extra. These are estimates. The Pourbag app turns your dimensions into a bag count.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Pourbag.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Length times width times thickness</h2>
+            <p>The amount of concrete is a volume, so it is length times width times thickness. The math is easy. The units are where people slip.</p>
+            <p>Convert everything to meters before you multiply. Ten centimeters is 0.1 m. For a slab 3 m by 2 m, that is 3 x 2 x 0.1, or 0.6 cubic meters. Leave the 10 as 10 and you get 60 cubic meters, which is a small swimming pool.</p>
+            <p>For a round post hole, it is radius times radius times 3.14 times depth. A hole 30 cm across and 50 cm deep is 0.15 x 0.15 x 3.14 x 0.5, or about 0.035 cubic meters.</p>
+            <h2>From cubic meters to bags</h2>
+            <p>With bagged mix that only needs water, look for the yield on the bag. A 25 kg bag makes roughly 12 liters. One cubic meter is 1,000 liters, so 0.6 cubic meters is 600 liters, and 600 divided by 12 is 50 bags.</p>
+            <p>The ground is never quite flat, and some gets spilled. Add about 10% and you have 55 bags. At 25 kg each that is nearly 1.4 tonnes. Most people start thinking about transport after they see that number. So would I.</p>
+            <p>For large pours, ready-mix delivered by truck may suit you better. Where strength or rebar matters, please talk to a professional. Wear gloves and eye protection when you mix. Wet concrete can hurt your skin and eyes.</p>
+            <h2>From dimensions straight to bags</h2>
+            <p>I made Pourbag for this. From the dimensions of a slab, strip footing, post holes or round forms, it gives the cubic meters, the number of bags, a water estimate and the weight to carry.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a2/9a/f0/a29af0dd-fb59-768e-2d88-71657a250c31/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Pourbag</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850591880" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/concrete-calculator-app/0.webp" width="440" height="956" alt="55 bags" loading="lazy"></div>
+            <p>On the day, tap after each bag you mix and the count goes down. You can also log curing days and watering afterward. It does not calculate strength, rebar or sand and cement ratios, and the numbers are estimates.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/concrete-calculator-app/1.webp" width="440" height="956" alt="37 to go" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How many liters is one cubic meter?</dt><dd>It is 1,000 liters, the volume of a box one meter on each side.</dd>
+                <dt>How thick should the slab be?</dt><dd>It depends on the use. For driveways and building foundations, check with a professional.</dd>
+                <dt>Is Pourbag free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Five minutes of math, one long day of mixing. Thank your back in advance 🧱</p>
+            <div class="guide-notes">Features of Pourbag were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

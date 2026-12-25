@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/mahjong-fu-calculation.json から作る。直すのは JSON のほう -->
+    <title>麻雀の符計算のやり方。20符から足していく - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="麻雀の符計算のやり方を、順番に書きました。20符から始めて、あがり方、面子、雀頭、待ちの分を足し、10の位に切り上げます。翻と符から点を出すアプリ「点棒帳」も紹介します。">
+    <meta name="title-en" content="Mahjong Fu Calculation: Start at 20 and Add - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to count fu in Japanese mahjong, step by step. Start at 20, add for how you won, your sets, your pair and your wait, then round up to the next ten. I also show Tenbo, an iPhone app that turns han and fu into points.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/mahjong-fu-calculation.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="麻雀の符計算のやり方。20符から足していく">
+    <meta property="og:description" content="麻雀の符計算のやり方を、順番に書きました。20符から始めて、あがり方、面子、雀頭、待ちの分を足し、10の位に切り上げます。翻と符から点を出すアプリ「点棒帳」も紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/mahjong-fu-calculation.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/mahjong-fu-calculation.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/mahjong-fu-calculation.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "麻雀の符計算のやり方。20符から足していく",
+      "description": "麻雀の符計算のやり方を、順番に書きました。20符から始めて、あがり方、面子、雀頭、待ちの分を足し、10の位に切り上げます。翻と符から点を出すアプリ「点棒帳」も紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/mahjong-fu-calculation.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/mahjong-fu-calculation.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "点棒帳",
+          "url": "https://apps.apple.com/jp/app/id6845148454",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "点棒帳",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6845148454",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "鳴いた平和の形は、何符ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "足すと20符ですが、ロンの時は30符として数えるのがふつうです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "満貫なら、符は数えなくていいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "5翻以上なら符は関係ありません。3翻と4翻は、符で満貫になるかが変わります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "麻雀の点数計算アプリ「点棒帳」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。150円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "点棒帳はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "麻雀の符計算のやり方。20符から足していく",
+          "item": "https://tsuzukit.com/blog/posts/mahjong-fu-calculation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">麻雀の符計算のやり方。20符から足していく</span><span class="i18n-en">Mahjong Fu Calculation: Start at 20 and Add</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/mahjong-fu-calculation.webp" width="1200" height="800" alt="赤い丸が1つ描かれた大きな牌を持つキャラクター" data-en-alt="The character holding a big white tile with one red dot" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>符計算は、20符から始める足し算です。門前のロンで10符、ツモで2符。刻子は2符から、槓子は8符から。役牌の雀頭と、嵌張・辺張・単騎の待ちは2符ずつ足します。最後に1の位を切り上げます。七対子は25符、平和のツモは20符で決まりです。翻と符を選ぶと点が出るアプリ「点棒帳」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。点棒帳の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>符計算のやり方は、20符から足すだけ</h2>
+            <p>点数計算でつまずく人の多くは、符のところで止まります。僕もそうでした。でも中身は足し算で、順番さえ決めれば迷いません。</p>
+            <p>まず、あがったら必ずもらえる20符。次にあがり方で、鳴いていない手のロンは10符、ツモは2符を足します。</p>
+            <p>面子は、順子が0符。刻子は、2から8の牌を鳴いていれば2符、手の中で作れば4符です。1と9と字牌は、その倍。槓子はもっと大きくて、鳴いた槓が8符、手の中の槓が16符、1と9と字牌はここも倍になります。</p>
+            <p>雀頭が役牌なら2符。自分の風と場の風が重なる牌の雀頭は、4符にする決まりもあります。待ちが、順子のまん中を待つ嵌張、端の3か7を待つ辺張、雀頭を待つ単騎なら2符。両面待ちは0符です。全部足したら、1の位を切り上げます。32符は40符です。</p>
+            <h2>例で数える、そして例外を2つ</h2>
+            <p>鳴いていない手で、中を3枚手の中に持ち、残りの面子は順子、雀頭は役牌でない牌で、嵌張待ちをロンしたとします。20符に、門前ロンの10符、字牌の暗刻の8符、嵌張の2符。合計40符です。</p>
+            <p>例外は2つだけ覚えてください。七対子はいつも25符で、切り上げません。平和は、ツモなら20符、ロンなら30符です。ここを足し算で出そうとすると、夜が明けます。</p>
+            <h2>翻と符が出たら、点はアプリで</h2>
+            <p>符が数えられたら、あとは表です。僕が作った「点棒帳」は、翻と符、親か子、ロンかツモを選ぶと支払いが出ます。3翻30符の子のロンなら3900点です。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/65/fc/e9/65fce916-a64a-cfb4-1906-8007b35be308/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">点棒帳</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845148454" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/mahjong-point-calculator-app/3.webp" width="440" height="956" alt="3翻30符の点数計算" loading="lazy"></div>
+            <p>役の早見表と、対局中の持ち点の記録も入っています。ただ、翻と符は自分で数えます。カメラで牌は読めず、あがりの形かどうかも判定しません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/mahjong-point-calculator-app/4.webp" width="440" height="956" alt="役の早見表" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>鳴いた平和の形は、何符ですか？</dt><dd>足すと20符ですが、ロンの時は30符として数えるのがふつうです。</dd>
+                <dt>満貫なら、符は数えなくていいですか？</dt><dd>5翻以上なら符は関係ありません。3翻と4翻は、符で満貫になるかが変わります。</dd>
+                <dt>麻雀の点数計算アプリ「点棒帳」は無料ですか？</dt><dd>有料です。150円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>点棒帳はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>はじめは、ゆっくり指を折って数えて大丈夫。待ってくれない卓のほうが、わるいんです🀄</p>
+            <div class="guide-notes">点棒帳の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Fu counting is addition that starts at 20. Add 10 for a concealed ron or 2 for a tsumo. Triplets start at 2 and kans at 8. A value pair adds 2, and so does a closed, edge or pair wait. Round the total up to the next ten. Seven pairs is always 25, and pinfu tsumo is always 20. The Tenbo app gives the payment once you choose han and fu.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tenbo.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Fu calculation starts at 20 and adds up</h2>
+            <p>Most people who get stuck on mahjong scoring get stuck at fu. I did too. It is only addition, and a fixed order keeps you from getting lost.</p>
+            <p>First, every winning hand gets 20. Next comes how you won. A concealed hand winning by ron adds 10, and a tsumo adds 2.</p>
+            <p>Now the sets. Runs are worth nothing. A triplet of 2 through 8 is 2 if called and 4 if concealed, and terminals and honors double that. Kans are bigger. An open kan is 8, a concealed kan is 16, and terminals and honors double again.</p>
+            <p>A pair of value tiles adds 2. Some rules give 4 when the pair is both your seat wind and the round wind. A closed wait for the middle of a run, an edge wait for a 3 or a 7, or a pair wait adds 2. A two-sided wait adds nothing. Add it all up and round up to the next ten, so 32 becomes 40.</p>
+            <h2>An example, and two exceptions</h2>
+            <p>Say your hand is concealed, you hold three red dragons, your other sets are runs, your pair is not a value tile, and you win by ron on a closed wait. That is 20, plus 10 for the concealed ron, 8 for the concealed honor triplet and 2 for the wait. Forty fu.</p>
+            <p>There are two exceptions worth memorizing. Seven pairs is always 25 and is not rounded. Pinfu is 20 on a tsumo and 30 on a ron. Try to work those out by adding and you will see the sun come up.</p>
+            <h2>Once you have han and fu, let an app do the rest</h2>
+            <p>Once you can count fu, the rest is a table. I made Tenbo for that part. Choose han and fu, dealer or not, ron or tsumo, and it shows the payment. Three han 30 fu by ron for a non-dealer is 3,900.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/65/fc/e9/65fce916-a64a-cfb4-1906-8007b35be308/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tenbo</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845148454" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/mahjong-point-calculator-app/3.webp" width="440" height="956" alt="Three han, thirty fu" loading="lazy"></div>
+            <p>It also has a quick list of yaku and keeps everyone&#x27;s points during a game. You still count han and fu yourself. It cannot read tiles with the camera or check that a hand is complete.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/mahjong-point-calculator-app/4.webp" width="440" height="956" alt="The yaku list" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How many fu is an open hand with only runs?</dt><dd>It adds up to 20, but on a ron it is normally counted as 30.</dd>
+                <dt>Do I need fu for a mangan?</dt><dd>From five han up, fu does not matter. At three and four han, fu decides whether the hand reaches mangan.</dd>
+                <dt>Is Tenbo free?</dt><dd>No. It&#x27;s a one-time purchase of 150 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Count on your fingers at first. If the table will not wait, that is the table&#x27;s problem 🀄</p>
+            <div class="guide-notes">Features of Tenbo were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

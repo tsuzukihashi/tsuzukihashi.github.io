@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/stair-rise-and-run.json から作る。直すのは JSON のほう -->
+    <title>階段の蹴上と踏面の計算。高さを段数で割る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="階段の蹴上と踏面の計算のしかたを書きました。蹴上は、床から床までの高さ÷段数。踏面は、蹴上×2と足して60cm前後が上りやすい目安です。高さ270cmで14段なら蹴上は約19.3cm。段数を出すアプリも紹介します。">
+    <meta name="title-en" content="Stair Rise and Run Calculation: Divide the Height by Steps - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to do a stair rise and run calculation. Rise is the floor-to-floor height divided by the number of steps. For comfort, twice the rise plus the run is about 60 cm. At 270 cm and 14 steps, the rise is about 19.3 cm. Plus an app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/stair-rise-and-run.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="階段の蹴上と踏面の計算。高さを段数で割る">
+    <meta property="og:description" content="階段の蹴上と踏面の計算のしかたを書きました。蹴上は、床から床までの高さ÷段数。踏面は、蹴上×2と足して60cm前後が上りやすい目安です。高さ270cmで14段なら蹴上は約19.3cm。段数を出すアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/stair-rise-and-run.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/stair-rise-and-run.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/stair-rise-and-run.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "階段の蹴上と踏面の計算。高さを段数で割る",
+      "description": "階段の蹴上と踏面の計算のしかたを書きました。蹴上は、床から床までの高さ÷段数。踏面は、蹴上×2と足して60cm前後が上りやすい目安です。高さ270cmで14段なら蹴上は約19.3cm。段数を出すアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/stair-rise-and-run.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/stair-rise-and-run.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "階段計算機：ささら桁の墨付け",
+          "url": "https://apps.apple.com/jp/app/id6850466942",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "階段計算機：ささら桁の墨付け",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6850466942",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "上りやすい蹴上は、どのくらいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "18から20cmあたりにする家が多いです。低いほど楽ですが、段数と奥行きがふえます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "段数は、どうやって決めますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "高さを、ねらいたい蹴上で割って、近い整数にします。270cmを19cmで割ると14.2なので、14段です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "階段の計算アプリ「階段計算機：ささら桁の墨付け」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "階段計算機：ささら桁の墨付けはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "階段の蹴上と踏面の計算。高さを段数で割る",
+          "item": "https://tsuzukit.com/blog/posts/stair-rise-and-run.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">階段の蹴上と踏面の計算。高さを段数で割る</span><span class="i18n-en">Stair Rise and Run Calculation: Divide the Height by Steps</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/stair-rise-and-run.webp" width="1200" height="800" alt="木の階段の横に立つキャラクター" data-en-alt="The character beside wooden steps" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>蹴上は、下の床から上の床までの高さを段数で割って出します。高さ270cmを14段で上るなら、1段は約19.3cm。踏面は足をのせる板の奥行きで、蹴上×2＋踏面が60cm前後だと上りやすいと言われます。この例なら踏面は約21cm。日本の住宅の基準は、蹴上23cm以下、踏面15cm以上です。全部の段を同じ高さにするのが大事です。段数や寸法を出すアプリ「階段計算機 Stairsaw」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。階段計算機：ささら桁の墨付けの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>階段の蹴上の計算は、高さ÷段数</h2>
+            <p>蹴上は、けあげ、と読みます。階段の1段の高さです。踏面は、ふみづら。足をのせる板の奥行きです。どちらも、読めなくても毎日ふんでいます。</p>
+            <p>蹴上は、下の床から上の床までの高さを、段数で割って出します。高さが270cmで14段なら、270÷14で約19.3cm。13段なら約20.8cm、15段なら18cmです。段をふやすほど、1段は低くなります。</p>
+            <p>大事なのは、全部の段を同じ高さにすることです。体は、最初の数段でリズムを覚えます。1段だけ1cm違うと、そこでつまずきます。あまりは最後の1段におしつけず、割り算で全部にならしてください。</p>
+            <h2>踏面は、蹴上の2倍と足して60cm前後</h2>
+            <p>踏面の目安に、昔から使われる式があります。蹴上×2＋踏面が、60cm前後。人の歩幅に合わせた数字です。蹴上が19.3cmなら、60から38.6を引いて、踏面は約21cmになります。</p>
+            <p>踏面の板の数は、段数より1つ少なくなります。いちばん上の段は、上の床そのものだからです。14段なら13枚。踏面21cmなら、階段の奥行きは21×13で約273cm。けっこう場所をとります。</p>
+            <p>日本の住宅の階段は、蹴上が23cm以下、踏面が15cm以上と決められています。マンションなどの共用の階段は、これとは別の数字です。これは最低のラインで、このままだとかなり急です。国や建物の種類で決まりは違うので、作る前に確かめてください。強さがかかわる所は、専門の方に相談を。</p>
+            <h2>高さから、段数と寸法を出す</h2>
+            <p>僕が作った「階段計算機 Stairsaw」は、下の床から上の床までの高さを入れると、段数、蹴上げ、踏面、総奥行きが出るアプリです。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6b/ea/63/6bea63f6-4e58-57e9-18ad-1eb8c67a094f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">階段計算機：ささら桁の墨付け</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850466942" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/stair-calculator-app/0.webp" width="440" height="956" alt="横から見た階段と蹴上げ・踏面の画面" loading="lazy"></div>
+            <p>日本の住宅かアメリカの基準の数字と、見くらべることもできます。ささら桁に墨を付ける位置と、買う板の長さも分かります。曲がる階段や、板と固定の強さの計算はできません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/stair-calculator-app/2.webp" width="440" height="956" alt="蹴上げや踏面を基準と見くらべる画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>上りやすい蹴上は、どのくらいですか？</dt><dd>18から20cmあたりにする家が多いです。低いほど楽ですが、段数と奥行きがふえます。</dd>
+                <dt>段数は、どうやって決めますか？</dt><dd>高さを、ねらいたい蹴上で割って、近い整数にします。270cmを19cmで割ると14.2なので、14段です。</dd>
+                <dt>階段の計算アプリ「階段計算機：ささら桁の墨付け」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>階段計算機：ささら桁の墨付けはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>いい階段は、上っていることを忘れさせてくれます。割り算1回で、そこに近づきます🪜</p>
+            <div class="guide-notes">階段計算機：ささら桁の墨付けの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Rise is the height from the lower floor to the upper floor divided by the number of steps. Climbing 270 cm in 14 steps makes each one about 19.3 cm. Run is the depth of the tread, and stairs feel comfortable when twice the rise plus the run is around 60 cm. Here that gives a run of about 21 cm. Japan&#x27;s rule for houses is a rise of 23 cm or less and a run of 15 cm or more. Every step must be the same height. The Stairsaw app works out the steps.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Stairsaw.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Stair rise calculation: height divided by steps</h2>
+            <p>Rise is the height of one step. Run is the depth of the board your foot lands on. In Japanese they have names few people can read, though everyone steps on them daily.</p>
+            <p>To get the rise, divide the height from the lower floor to the upper floor by the number of steps. At 270 cm and 14 steps, 270 divided by 14 is about 19.3 cm. With 13 steps it is about 20.8 cm, and with 15 it is 18 cm. More steps means a lower rise.</p>
+            <p>What matters most is that every step is the same height. Your body learns the rhythm in the first few steps. One step that is a centimeter off is where people trip. Do not dump the remainder on the last step. Spread it across all of them by dividing.</p>
+            <h2>Run: twice the rise plus the run is about 60 cm</h2>
+            <p>There is an old rule of thumb for the run. Twice the rise plus the run should be about 60 cm, a figure based on the human stride. With a rise of 19.3 cm, 60 minus 38.6 gives a run of about 21 cm.</p>
+            <p>There is one fewer tread than there are steps, because the top step is the upper floor itself. Fourteen steps means 13 treads. At 21 cm each, the stair runs 21 times 13, about 273 cm. It takes up more room than you would guess.</p>
+            <p>In Japan, stairs in houses must have a rise of 23 cm or less and a run of 15 cm or more. Shared stairs in apartment buildings follow different figures. That is the legal limit, and a stair built right at it is steep. Rules differ by country and building type, so check before you build, and ask a professional about anything structural.</p>
+            <h2>From height to steps and sizes</h2>
+            <p>I made Stairsaw, which takes the height from the lower floor to the upper floor and gives the number of steps, the rise, the run and the total length.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6b/ea/63/6bea63f6-4e58-57e9-18ad-1eb8c67a094f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Stairsaw</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850466942" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/stair-calculator-app/0.webp" width="440" height="956" alt="15 steps, side view" loading="lazy"></div>
+            <p>You can compare your numbers with Japanese residential or US code figures. It also shows where to mark the stringers and what length of board to buy. It cannot do winding stairs or calculate the strength of boards and fixings.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/stair-calculator-app/2.webp" width="440" height="956" alt="All green" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What rise is comfortable?</dt><dd>Many houses use about 18 to 20 cm. Lower is easier, but it adds steps and length.</dd>
+                <dt>How do I choose the number of steps?</dt><dd>Divide the height by the rise you want and take the nearest whole number. 270 cm divided by 19 cm is 14.2, so 14 steps.</dd>
+                <dt>Is Stairsaw free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>A good stair lets you forget you are climbing. One division gets you most of the way 🪜</p>
+            <div class="guide-notes">Features of Stairsaw were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

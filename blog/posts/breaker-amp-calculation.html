@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/breaker-amp-calculation.json から作る。直すのは JSON のほう -->
+    <title>ブレーカーのアンペアの計算。ワットを100で割る - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ブレーカーが落ちるかどうかのアンペアの計算を書きました。家電のワット数を電圧の100で割るとアンペアになります。1200Wのドライヤーは12A。同時に使う家電を足して見るアプリも紹介します。">
+    <meta name="title-en" content="Breaker Amp Calculation: Watts Divided by Volts - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to tell whether a breaker will trip. Divide an appliance&#x27;s watts by your voltage to get amps. In Japan that is 100 V, so a 1,200 W hair dryer draws 12 A. I also show an iPhone app that adds up what you run at once.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/breaker-amp-calculation.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ブレーカーのアンペアの計算。ワットを100で割る">
+    <meta property="og:description" content="ブレーカーが落ちるかどうかのアンペアの計算を書きました。家電のワット数を電圧の100で割るとアンペアになります。1200Wのドライヤーは12A。同時に使う家電を足して見るアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/breaker-amp-calculation.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/breaker-amp-calculation.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/breaker-amp-calculation.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ブレーカーのアンペアの計算。ワットを100で割る",
+      "description": "ブレーカーが落ちるかどうかのアンペアの計算を書きました。家電のワット数を電圧の100で割るとアンペアになります。1200Wのドライヤーは12A。同時に使う家電を足して見るアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/breaker-amp-calculation.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/breaker-amp-calculation.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Tripless",
+          "url": "https://apps.apple.com/jp/app/id6849752647",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Tripless",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6849752647",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "海外では、同じ計算でいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "割る数が変わります。電圧が120Vの国ならワット÷120、230Vの国ならワット÷230です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "延長コードにも上限はありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "あります。日本の家庭用は合計1500Wまでが多いです。コードに書いてある数字を守ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ブレーカー容量チェック「Tripless」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "TriplessはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ブレーカーのアンペアの計算。ワットを100で割る",
+          "item": "https://tsuzukit.com/blog/posts/breaker-amp-calculation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ブレーカーのアンペアの計算。ワットを100で割る</span><span class="i18n-en">Breaker Amp Calculation: Watts Divided by Volts</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/breaker-amp-calculation.webp" width="1200" height="800" alt="大きな黄色い電球を持つキャラクター" data-en-alt="The character holding a big yellow light bulb" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>アンペアは、家電のワット数を電圧で割った数です。日本の家庭のコンセントは100Vなので、1200Wのドライヤーは12A、1300Wの電気ケトルは13A。1つの回路のブレーカーは20Aが多く、同じ回路で合計が20Aを超えると落ちます。よく落ちる時は、電気工事の方へ相談してください。同時に使う家電を足して見るアプリ「Tripless」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Triplessの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>アンペアの計算は、ワット÷100</h2>
+            <p>朝、ドライヤーを使っていたら、家じゅうが静かになる。電子レンジの中では、冷たいままのごはんが回るのをやめています。原因は、足し算です。</p>
+            <p>アンペアは、ワット数を電圧で割ると出ます。日本の家庭のコンセントは100V。だから、ワットを100で割るだけです。1200Wのドライヤーは12A。1300Wの電気ケトルは13A。</p>
+            <p>ワット数は、家電の裏や底のラベルに「消費電力」として書いてあります。電子レンジは、あたための出力ではなく、消費電力のほうを見てください。出力より大きい数字です。</p>
+            <h2>20Aを超えると落ちる、が目安</h2>
+            <p>分電盤には、小さなブレーカーがいくつも並んでいます。これが回路ごとのブレーカーで、1つ20Aが多いです。同じ回路につながったコンセントで、合計が20Aを超えたまま使い続けると落ちます。ドライヤー12Aとケトル13Aで25A。少し超えたくらいならすぐには落ちませんが、続ければ落ちます。</p>
+            <p>家全体にも上限があります。電力会社との契約が30Aなら、全部の回路の合計が30Aを超えた時に、大きいほうのブレーカーが落ちたり、電気のメーターがいったん電気を止めたりします。関西、中国、四国、沖縄のように、アンペアで契約しない地域もあります。</p>
+            <p>家電をたくさん使っていないのに何度も落ちる時や、ブレーカーやコンセントが熱い時は、計算の問題ではありません。使うのをやめて、電気工事の方か電力会社へ相談してください。</p>
+            <h2>同時に使う家電を、足して見る</h2>
+            <p>僕が作った「Tripless」は、同時に使う家電を選ぶと、ブレーカーが落ちるかを計算します。16種類の家電から選べて、消費電力は手元のラベルに合わせて直せます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a8/c2/48/a8c248b3-fed2-8e69-f581-5a166ef8eeff/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Tripless</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849752647" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/circuit-breaker-load-app/0.webp" width="440" height="956" alt="使う家電の合計を針で見る画面" loading="lazy"></div>
+            <p>上限を超える時は、どれを切ればおさまるかも出ます。コンセントや延長コードの上限は見ません。出てくるのは目安です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/circuit-breaker-load-app/1.webp" width="440" height="956" alt="上限を超えて切る家電が出た画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>海外では、同じ計算でいいですか？</dt><dd>割る数が変わります。電圧が120Vの国ならワット÷120、230Vの国ならワット÷230です。</dd>
+                <dt>延長コードにも上限はありますか？</dt><dd>あります。日本の家庭用は合計1500Wまでが多いです。コードに書いてある数字を守ってください。</dd>
+                <dt>ブレーカー容量チェック「Tripless」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>TriplessはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>ドライヤーは、レンジが鳴ってから。それだけで、朝は少し静かになります⚡️</p>
+            <div class="guide-notes">Triplessの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Amps are an appliance&#x27;s watts divided by the voltage. Japanese household outlets are 100 V, so a 1,200 W hair dryer draws 12 A and a 1,300 W kettle draws 13 A. Branch breakers are often 20 A, and one trips when the total on that circuit goes over. If it keeps happening, call an electrician. The Tripless app adds up what you are running at once.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tripless.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Breaker amp calculation: watts divided by volts</h2>
+            <p>It is morning, the hair dryer is on, and suddenly the whole house goes silent. In the microwave, a bowl of cold rice has stopped turning. The cause is addition.</p>
+            <p>Amps are watts divided by volts. Outlets in Japanese homes are 100 V, so you just divide the watts by 100. A 1,200 W hair dryer is 12 A. A 1,300 W electric kettle is 13 A.</p>
+            <p>The wattage is on the label on the back or bottom, listed as power consumption. For a microwave, use that figure, not the cooking output. It is the bigger number.</p>
+            <h2>Over 20 A on one circuit and it trips</h2>
+            <p>Your panel has a row of small breakers, one per circuit, and each is often rated 20 A. When the outlets on one circuit stay above that for a while, it trips. A 12 A dryer plus a 13 A kettle is 25 A. A small overload does not trip it right away, but keep it up and off it goes.</p>
+            <p>The whole house has a limit as well. On a 30 A contract with the power company, going over 30 A in total trips the main breaker, or the smart meter cuts the power for a moment. Some regions of Japan, such as Kansai, Chugoku, Shikoku and Okinawa, do not use amp-based contracts at all.</p>
+            <p>If it trips again and again when you are not running much, or a breaker or outlet feels hot, this is not a math problem. Stop using it and call an electrician or your power company.</p>
+            <h2>Add up what runs together</h2>
+            <p>I made Tripless to do this sum. Choose the appliances you run at the same time and it tells you whether the breaker will trip. There are 16 kinds to pick from, and you can change each wattage to match your own label.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a8/c2/48/a8c248b3-fed2-8e69-f581-5a166ef8eeff/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tripless</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849752647" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/circuit-breaker-load-app/0.webp" width="440" height="956" alt="Room to spare" loading="lazy"></div>
+            <p>When you are over the limit, it shows which one to switch off. It does not check the limits of outlets or extension cords, and the result is an estimate.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/circuit-breaker-load-app/1.webp" width="440" height="956" alt="What to switch off" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does the same math work outside Japan?</dt><dd>You divide by a different number. Use 120 where outlets are 120 V and 230 where they are 230 V.</dd>
+                <dt>Do extension cords have a limit too?</dt><dd>Yes. In Japan most household cords are rated for 1,500 W in total. Go by what is printed on yours.</dd>
+                <dt>Is Tripless free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Wait for the microwave to ding before you start the dryer. Mornings get a little calmer ⚡️</p>
+            <div class="guide-notes">Features of Tripless were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

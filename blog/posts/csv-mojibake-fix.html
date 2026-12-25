@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/csv-mojibake-fix.json から作る。直すのは JSON のほう -->
+    <title>CSVの文字化けの直し方。文字コードを合わせて開く - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="CSVの文字化けの直し方を書きました。原因は、保存した時と開く時で、文字コードがちがうことです。表計算ソフトでは、ダブルクリックで開かず、データの取りこみから文字コードを選びます。BOMつきのUTF-8で保存し直す方法も。アプリも紹介。">
+    <meta name="title-en" content="Fix Garbled Characters in a CSV File: Match the Encoding - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to fix garbled characters in a CSV file. The cause is opening it with a different encoding from the one it was saved in. In a spreadsheet, do not double-click: import the data and choose the encoding. Plus a viewer app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/csv-mojibake-fix.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="CSVの文字化けの直し方。文字コードを合わせて開く">
+    <meta property="og:description" content="CSVの文字化けの直し方を書きました。原因は、保存した時と開く時で、文字コードがちがうことです。表計算ソフトでは、ダブルクリックで開かず、データの取りこみから文字コードを選びます。BOMつきのUTF-8で保存し直す方法も。アプリも紹介。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/csv-mojibake-fix.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/csv-mojibake-fix.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/csv-mojibake-fix.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "CSVの文字化けの直し方。文字コードを合わせて開く",
+      "description": "CSVの文字化けの直し方を書きました。原因は、保存した時と開く時で、文字コードがちがうことです。表計算ソフトでは、ダブルクリックで開かず、データの取りこみから文字コードを選びます。BOMつきのUTF-8で保存し直す方法も。アプリも紹介。",
+      "image": "https://tsuzukit.com/assets/images/posts/csv-mojibake-fix.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/csv-mojibake-fix.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "なかみ",
+          "url": "https://apps.apple.com/jp/app/id6835220967",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "なかみ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220967",
+      "offers": {
+        "@type": "Offer",
+        "price": "350",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "メールでとどいたCSVが化ける時は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "原因は同じです。そえられたファイルを保存してから、文字コードをえらんで開いてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "一部の文字だけが化けます。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "絵文字や、めずらしい漢字の一部は、Shift_JISにない文字です。丸つき数字は、パソコンの種類によって化けることがあります。UTF-8で保存すると、どれも化けません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "CSVとJSONのビューア「なかみ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。350円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "なかみはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで350円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CSVの文字化けの直し方。文字コードを合わせて開く",
+          "item": "https://tsuzukit.com/blog/posts/csv-mojibake-fix.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">CSVの文字化けの直し方。文字コードを合わせて開く</span><span class="i18n-en">Fix Garbled Characters in a CSV File: Match the Encoding</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/csv-mojibake-fix.webp" width="1200" height="800" alt="ます目の表の紙を持つキャラクター" data-en-alt="The character holding a sheet with a grid" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>CSVの文字化けは、保存した時の文字コードと、開く時の文字コードがちがうと起きます。日本語では、UTF-8とShift_JISの取りちがえが、ほとんどです。表計算ソフトでは、ダブルクリックで開かず、データの取りこみで、文字コードを選びます。または、テキストエディタで開いて、BOMつきのUTF-8で保存し直します。化けたまま上書きは、しないでください。CSVを表で開くアプリ「なかみ」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。なかみの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>CSVの文字化けの直し方は、文字コードを合わせる</h2>
+            <p>CSVの文字化けは、保存した時と同じ文字コードをえらんで開き直すと、直ります。ファイルがこわれたわけではありません。読み方が、合っていないだけです。</p>
+            <p>コンピューターは、文字を、番号でおぼえています。どの文字に、どの番号をあてるか、という決まりが、文字コードです。日本語でよく使われるのは、2つ。世界中で使われるUTF-8と、日本で昔から使われてきたShift_JISです。</p>
+            <p>UTF-8で保存したファイルを、Shift_JISのつもりで読むと、番号と文字の対応がずれて、意味のない漢字がならびます。これが、文字化けです。</p>
+            <p>化け方で、見当がつきます。糸へんの、むずかしい漢字がたくさんならぶ時は、UTF-8のファイルを、Shift_JISで開いています。黒いひし形に、はてなのマークがならぶ時は、ぎゃくです。Shift_JISのファイルを、UTF-8で開いています。</p>
+            <p>アルファベットと数字は、どちらの文字コードでも同じ番号なので、化けません。日本語だけが化けるのは、そのためです。</p>
+            <h2>表計算ソフトで開く時と、保存し直す方法</h2>
+            <p>いちばん多いのは、システムやウェブのサービスから出したCSVを、表計算ソフトでダブルクリックして開いた時です。今のサービスは、UTF-8で出すことが多いのに、表計算ソフトによっては、Shift_JISだと思って読んでしまいます。</p>
+            <p>直し方の1つ目。ダブルクリックで開かずに、表計算ソフトの、データを取りこむ機能を使います。テキストやCSVから、という入り口です。ファイルをえらぶと、文字コードをえらぶ所が出るので、UTF-8にします。下に出る見本が、読める日本語になれば、当たりです。まだ化けていたら、Shift_JISに変えてみます。</p>
+            <p>2つ目。文字コードをえらんで保存できる、テキストエディタで開きます。日本語が読めているのをたしかめてから、名前をつけて保存、で、文字コードを、BOMつきのUTF-8にします。BOMは、ファイルの頭につく、これはUTF-8です、という目印です。これがあると、表計算ソフトが、ダブルクリックでも正しく読んでくれます。</p>
+            <p>ぎゃくに、古いシステムに読みこませる時は、Shift_JISで保存し直す必要があることもあります。相手が、どの文字コードを求めているかを、先にたしかめます。</p>
+            <p>気をつけたいことが、1つ。化けたままの画面で、上書き保存をしないでください。化けた文字が、そのまま書きこまれて、もとにもどせなくなります。作業の前に、ファイルのコピーを取っておくと安心です。</p>
+            <p>文字化けとは別に、表計算ソフトで開くと、電話番号の頭の0が消えたり、長い番号が、指数の形に変わったりします。これも、取りこみの時に、その列を文字列に指定すると、ふせげます。</p>
+            <h2>文字コードを自動で見分けて、表で開く</h2>
+            <p>僕が作った「なかみ」は、CSV、JSON、Markdownを、iPhoneとiPadで読むアプリです。Shift_JISなどを自動で見分けるので、文字化けしたCSVも表で開けます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b3/5c/9f/b35c9f05-2481-0905-05a7-872e94ef7cc5/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">なかみ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220967" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.dataviewer" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/json-csv-viewer-app/6.webp" width="440" height="956" alt="Shift_JISの名簿を、表で開いた画面" loading="lazy"></div>
+            <p>行の絞りこみや、合計もできます。編集はできませんが、残した行を別のファイルに保存できます。Android版もあります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/json-csv-viewer-app/0.webp" width="440" height="956" alt="「通販」の行だけに絞った売上の表" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>メールでとどいたCSVが化ける時は？</dt><dd>原因は同じです。そえられたファイルを保存してから、文字コードをえらんで開いてください。</dd>
+                <dt>一部の文字だけが化けます。</dt><dd>絵文字や、めずらしい漢字の一部は、Shift_JISにない文字です。丸つき数字は、パソコンの種類によって化けることがあります。UTF-8で保存すると、どれも化けません。</dd>
+                <dt>CSVとJSONのビューア「なかみ」は無料ですか？</dt><dd>有料です。350円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>なかみはAndroidでも使えますか？</dt><dd>使えます。Google Playで350円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>画面いっぱいのなぞの漢字を見ても、あわてなくて大丈夫。なかみは、ちゃんとそこにあります📄</p>
+            <div class="guide-notes">なかみの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Garbled characters in a CSV appear when the file is opened with a different encoding from the one it was saved in. With Japanese, it is almost always a mix-up between UTF-8 and Shift_JIS. In a spreadsheet, do not double-click it: use the data import function and choose the encoding. Or open it in a text editor and save it again as UTF-8 with a BOM. Never save over the file while it is garbled. The Nakami app opens CSV files as tables.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Nakami.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Fix garbled characters in a CSV file: match the encoding</h2>
+            <p>Garbled characters in a CSV go away when you reopen the file with the same encoding it was saved in. The file is not damaged. It is simply being read the wrong way.</p>
+            <p>A computer stores text as numbers. The scheme deciding which number stands for which character is the encoding. Two are common for Japanese: UTF-8, used worldwide, and Shift_JIS, long used in Japan.</p>
+            <p>Read a file saved in UTF-8 as though it were Shift_JIS and the numbers map onto the wrong characters, producing rows of meaningless kanji. That is what garbling is.</p>
+            <p>The look of the garbling tells you which way round it is. Lots of obscure, complicated kanji means a UTF-8 file opened as Shift_JIS. Black diamonds with question marks mean the reverse: a Shift_JIS file opened as UTF-8.</p>
+            <p>Letters and digits have the same numbers in both encodings, so they never garble. That is why only the Japanese text is affected.</p>
+            <h2>Opening in a spreadsheet, and re-saving</h2>
+            <p>The commonest case is double-clicking a CSV exported from a system or web service to open it in a spreadsheet. Services today mostly export UTF-8, but some spreadsheets assume Shift_JIS.</p>
+            <p>Fix one. Do not double-click. Use the spreadsheet&#x27;s data import function, the one labeled from text or CSV. After you choose the file, there is a place to choose the encoding: set it to UTF-8. When the preview below turns into readable Japanese, you have it. If it is still garbled, try Shift_JIS instead.</p>
+            <p>Fix two. Open the file in a text editor that lets you choose the encoding when saving. Check that the Japanese reads correctly there, then use save as and pick UTF-8 with BOM. The BOM is a marker at the very start of the file saying this is UTF-8. With it, the spreadsheet reads the file correctly even on a double-click.</p>
+            <p>Conversely, loading a file into an older system may require re-saving it as Shift_JIS. Find out first which encoding the receiving side expects.</p>
+            <p>One caution. Do not save over the file while it is displayed garbled. The garbled characters get written in and cannot be recovered. Making a copy of the file before you start is a sensible precaution.</p>
+            <p>Separately from garbling, a spreadsheet may strip the leading zero from phone numbers or turn long numbers into exponent form. That too is prevented by setting those columns to text during import.</p>
+            <h2>Detect the encoding and open as a table</h2>
+            <p>I made Nakami, an app for reading CSV, JSON and Markdown on iPhone and iPad. It detects encodings such as Shift_JIS automatically, so a CSV that came out garbled elsewhere opens as a proper table.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b3/5c/9f/b35c9f05-2481-0905-05a7-872e94ef7cc5/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Nakami</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220967" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.dataviewer" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/json-csv-viewer-app/6.webp" width="440" height="956" alt="A Shift_JIS member list opened as a table" loading="lazy"></div>
+            <p>You can filter rows and total columns. It does not edit, but you can save the rows you kept as a separate file. There is an Android version too.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/json-csv-viewer-app/0.webp" width="440" height="956" alt="A sales table filtered to online orders" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What about a CSV that arrives by email?</dt><dd>The cause is the same. Save the attachment first, then open it choosing the encoding.</dd>
+                <dt>Only some characters are garbled.</dt><dd>Emoji and some rare kanji do not exist in Shift_JIS, and circled numbers can garble between different kinds of computer. Save as UTF-8 and they all survive.</dd>
+                <dt>Is Nakami free?</dt><dd>No. It&#x27;s a one-time purchase of 350 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 350 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>A screen full of mystery kanji is no cause for alarm. The contents are still all there 📄</p>
+            <div class="guide-notes">Features of Nakami were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/low-pressure-hpa.json から作る。直すのは JSON のほう -->
+    <title>気圧が低いのは何ヘクトパスカル？平均は1013 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="気圧が低いのは何ヘクトパスカルからかを書きました。海面の高さでの平均は約1013。低気圧に決まった数字はなく、まわりより低い所をそう呼びます。台風は950前後まで下がります。高い所ほど低く出る理由も。気圧を残すアプリも紹介します。">
+    <meta name="title-en" content="What Is Considered Low Barometric Pressure? The Average Is 1013 hPa - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="What is considered low barometric pressure? The sea-level average is about 1013 hPa. A low has no fixed threshold: it is simply lower than its surroundings. Typhoons fall to around 950. Also why readings drop with height, plus an app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/low-pressure-hpa.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="気圧が低いのは何ヘクトパスカル？平均は1013">
+    <meta property="og:description" content="気圧が低いのは何ヘクトパスカルからかを書きました。海面の高さでの平均は約1013。低気圧に決まった数字はなく、まわりより低い所をそう呼びます。台風は950前後まで下がります。高い所ほど低く出る理由も。気圧を残すアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/low-pressure-hpa.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/low-pressure-hpa.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/low-pressure-hpa.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "気圧が低いのは何ヘクトパスカル？平均は1013",
+      "description": "気圧が低いのは何ヘクトパスカルからかを書きました。海面の高さでの平均は約1013。低気圧に決まった数字はなく、まわりより低い所をそう呼びます。台風は950前後まで下がります。高い所ほど低く出る理由も。気圧を残すアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/low-pressure-hpa.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/low-pressure-hpa.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "そらおもり",
+          "url": "https://apps.apple.com/jp/app/id6835221088",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "そらおもり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "HealthApplication",
+      "url": "https://apps.apple.com/jp/app/id6835221088",
+      "offers": {
+        "@type": "Offer",
+        "price": "480",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ヘクトパスカルとミリバールは、ちがいますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "同じ大きさです。1ヘクトパスカルは1ミリバール。日本では1992年から、ヘクトパスカルを使っています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "飛行機の中の気圧は、どのくらいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "飛んでいる間は、750から800ヘクトパスカルほどに保たれます。標高2000メートル前後の山と同じくらいです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "気圧計アプリ「そらおもり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。480円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "そらおもりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "気圧が低いのは何ヘクトパスカル？平均は1013",
+          "item": "https://tsuzukit.com/blog/posts/low-pressure-hpa.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">気圧が低いのは何ヘクトパスカル？平均は1013</span><span class="i18n-en">What Is Considered Low Barometric Pressure? The Average Is 1013 hPa</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/low-pressure-hpa.webp" width="1200" height="800" alt="丸い気圧計を持つキャラクター" data-en-alt="The character holding a round barometer" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>気圧の平均は、海面の高さで約1013ヘクトパスカルです。ふだんは、990から1030くらいの間を動きます。低気圧に、何ヘクトパスカル以下という決まりはありません。まわりより低い所を、低気圧と呼びます。発達した台風は950前後まで下がります。スマホで測った気圧は、高い場所ほど低く出ます。10メートル上がると、約1.2ヘクトパスカル下がります。気圧と体調を残すアプリ「そらおもり」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。そらおもりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>気圧が低いのは何ヘクトパスカルか。決まった線はない</h2>
+            <p>気圧が低いと言える、決まった数字はありません。平均は、海面の高さで約1013ヘクトパスカル。これより低ければ、低め。高ければ、高め。目安になるのは、この数字です。</p>
+            <p>天気予報の低気圧も、何ヘクトパスカル以下、とは決まっていません。まわりとくらべて気圧が低い所を、低気圧と呼びます。1010の低気圧もあれば、1020の高気圧のとなりにある、1016の低気圧もあります。</p>
+            <p>ふだんの天気では、気圧は990から1030くらいの間を動きます。よく晴れた冬の日は、1030近く。雨の日は、1000前後。発達した低気圧が来ると、980台まで下がります。</p>
+            <p>台風は、けたちがいです。発達した台風の中心の気圧は、950前後。猛烈な台風になると、920より下がることもあります。数字が小さいほど、風が強くなる目安です。</p>
+            <h2>高い所では低く出る。大事なのは変化</h2>
+            <p>スマホや気圧計で測ると、天気予報の数字より低く出ることがあります。こわれているわけではありません。気圧は、高い場所ほど低くなるからです。</p>
+            <p>地面の近くでは、10メートル上がるごとに、約1.2ヘクトパスカル下がります。マンションの30階なら、地上より10ヘクトパスカルほど低い計算です。エレベーターで耳がつんとするのは、このせいです。</p>
+            <p>天気予報の気圧は、海面の高さに直した数字です。場所の高さがちがっても、くらべられるようにしてあります。標高の高い町では、測ったままの数字は、予報の数字よりずっと低くなります。</p>
+            <p>だから、自分で測る時は、数字そのものより、変化を見ます。同じ場所で、数時間のうちにどのくらい下がったか。3時間で3から4ヘクトパスカル下がったら、天気がくずれる合図になります。</p>
+            <p>気圧は、天気と関係なく、1日に2回、小さく上がり下がりもします。午前も午後も、9時から10時ごろに高く、3時から4時ごろに低くなります。空気全体が、ゆっくり呼吸しているようです。</p>
+            <p>気圧が下がると、頭がいたくなる、だるくなる、と感じる人がいます。原因は人によってちがい、気圧だけとはかぎりません。つらい時や続く時は、病院で相談してください。</p>
+            <h2>気圧を測って、体調といっしょに残す</h2>
+            <p>僕が作った「そらおもり」は、気圧を測って、体調といっしょに残すアプリです。センサーで測った気圧と、48時間先までの予報を、1つのグラフで見られます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/27/29/bc/2729bcf4-02ec-eecd-9281-8b29288a966b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">そらおもり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835221088" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/barometer-app/2.webp" width="440" height="956" alt="測った気圧と、これからの予報を重ねたグラフ" loading="lazy"></div>
+            <p>知らせをオンにすると、大きく下がる1時間前に通知します。気圧が不調の原因だと決める物ではなく、診断もしません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/barometer-app/0.webp" width="440" height="956" alt="体調を選んで残すボタンと、いまの気圧" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ヘクトパスカルとミリバールは、ちがいますか？</dt><dd>同じ大きさです。1ヘクトパスカルは1ミリバール。日本では1992年から、ヘクトパスカルを使っています。</dd>
+                <dt>飛行機の中の気圧は、どのくらいですか？</dt><dd>飛んでいる間は、750から800ヘクトパスカルほどに保たれます。標高2000メートル前後の山と同じくらいです。</dd>
+                <dt>気圧計アプリ「そらおもり」は無料ですか？</dt><dd>有料です。480円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>そらおもりはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>空気にも重さがあって、毎日少しずつ変わっています。今日の重さは、どのくらいでしょう🌡️</p>
+            <div class="guide-notes">そらおもりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Average air pressure at sea level is about 1013 hPa. In ordinary weather it moves between roughly 990 and 1030. There is no rule that a low starts below some figure: a low is simply an area where pressure is lower than around it. A well-developed typhoon falls to around 950. Pressure measured on a phone reads lower the higher up you are, by about 1.2 hPa for every 10 meters. The Soraomori app logs pressure alongside how you feel.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Soraomori.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>What is considered low barometric pressure: no fixed line</h2>
+            <p>There is no fixed figure below which pressure counts as low. The sea-level average is about 1013 hPa. Below that is on the low side and above it is on the high side. That number is your reference point.</p>
+            <p>A low on the weather forecast is not defined by a figure either. It is an area where pressure is lower than its surroundings. There are lows of 1010, and there can be a low of 1016 sitting beside a high of 1020.</p>
+            <p>In ordinary weather, pressure moves between about 990 and 1030 hPa. A clear winter day may be near 1030. A rainy day is around 1000. A well-developed low takes it down into the 980s.</p>
+            <p>Typhoons are in another league. A well-developed one has a central pressure of around 950 hPa, and the most violent fall below 920. As a rule, the lower the number, the stronger the winds.</p>
+            <h2>It reads lower higher up, and the change matters most</h2>
+            <p>Measured on a phone or a barometer, pressure may read lower than the forecast figure. Nothing is broken. Pressure falls the higher you go.</p>
+            <p>Near the ground it drops by about 1.2 hPa for every 10 meters you climb. On the 30th floor of a tower block, that works out to around 10 hPa lower than at street level. This is why your ears pop in a lift.</p>
+            <p>Forecast pressure is corrected to sea level, so that places at different heights can be compared. In a town at high altitude, the raw reading is far below the forecast figure.</p>
+            <p>So when you measure it yourself, watch the change rather than the figure. How far has it fallen, in the same spot, over a few hours? A drop of 3 or 4 hPa in three hours is a sign the weather is turning.</p>
+            <p>Pressure also rises and falls slightly twice a day regardless of the weather. Both morning and evening, it peaks around 9 to 10 and dips around 3 to 4. It is as if the whole atmosphere were slowly breathing.</p>
+            <p>Some people find they get headaches or feel sluggish when the pressure falls. Causes differ from person to person and pressure is not necessarily the only one. If it is severe or persistent, see a doctor.</p>
+            <h2>Logging pressure alongside how you feel</h2>
+            <p>I made Soraomori, which measures pressure and logs it alongside how you feel. It shows the sensor readings and a forecast up to 48 hours ahead on a single graph.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/27/29/bc/2729bcf4-02ec-eecd-9281-8b29288a966b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Soraomori</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835221088" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/barometer-app/2.webp" width="440" height="956" alt="Measured pressure with the forecast" loading="lazy"></div>
+            <p>With alerts turned on, it notifies you an hour before a large drop. It does not decide that pressure is the cause of feeling unwell, and it does not diagnose anything.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/barometer-app/0.webp" width="440" height="956" alt="Symptom buttons with the current pressure" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Are hectopascals and millibars different?</dt><dd>They are the same size: 1 hPa equals 1 millibar. Japan has used hectopascals since 1992.</dd>
+                <dt>What is the pressure inside an airliner?</dt><dd>In flight it is kept at around 750 to 800 hPa, similar to a mountain about 2,000 meters high.</dd>
+                <dt>Is Soraomori free?</dt><dd>No. It&#x27;s a one-time purchase of 480 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Air has weight, and it changes a little every day. I wonder what today weighs 🌡️</p>
+            <div class="guide-notes">Features of Soraomori were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

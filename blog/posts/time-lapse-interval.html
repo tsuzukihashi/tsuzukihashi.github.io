@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/time-lapse-interval.json から作る。直すのは JSON のほう -->
+    <title>タイムラプスの撮影間隔。雲は数秒、星は20秒から - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="タイムラプスの撮影間隔を書きました。人や車は1から2秒、雲は2から5秒、夕日は5から10秒、星は20から30秒が目安です。動画の長さから、枚数と撮影時間を出す計算も。間隔を決めて撮るアプリも紹介します。">
+    <meta name="title-en" content="Time Lapse Interval: Seconds for Clouds, 20 and Up for Stars - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to choose a time lapse interval. About 1 to 2 seconds for people and traffic, 2 to 5 for clouds, 5 to 10 for sunsets and 20 to 30 for stars. Also how to work out frames and shooting time from the video length, plus an app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/time-lapse-interval.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="タイムラプスの撮影間隔。雲は数秒、星は20秒から">
+    <meta property="og:description" content="タイムラプスの撮影間隔を書きました。人や車は1から2秒、雲は2から5秒、夕日は5から10秒、星は20から30秒が目安です。動画の長さから、枚数と撮影時間を出す計算も。間隔を決めて撮るアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/time-lapse-interval.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/time-lapse-interval.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/time-lapse-interval.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "タイムラプスの撮影間隔。雲は数秒、星は20秒から",
+      "description": "タイムラプスの撮影間隔を書きました。人や車は1から2秒、雲は2から5秒、夕日は5から10秒、星は20から30秒が目安です。動画の長さから、枚数と撮影時間を出す計算も。間隔を決めて撮るアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/time-lapse-interval.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/time-lapse-interval.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "こまどり",
+          "url": "https://apps.apple.com/jp/app/id6835220213",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "こまどり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "PhotographyApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220213",
+      "offers": {
+        "@type": "Offer",
+        "price": "250",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "スマホの標準のタイムラプスと、何が違いますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "標準の機能は、間隔を自動で決める物が多いです。自分で間隔を決めると、できあがりの長さを計算できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1秒に24コマで作る時は、どう計算しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "動画の秒数に24をかけます。10秒なら240枚です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "タイムラプスアプリ「こまどり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。250円の買い切りで、広告も追加の課金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "こまどりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで250円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "タイムラプスの撮影間隔。雲は数秒、星は20秒から",
+          "item": "https://tsuzukit.com/blog/posts/time-lapse-interval.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">タイムラプスの撮影間隔。雲は数秒、星は20秒から</span><span class="i18n-en">Time Lapse Interval: Seconds for Clouds, 20 and Up for Stars</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/time-lapse-interval.webp" width="1200" height="800" alt="夕日とカメラの横に立つキャラクター" data-en-alt="The character beside a camera at sunset" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>タイムラプスの撮影間隔は、とる物の動く速さで決めます。人や車は1から2秒、雲は2から5秒、夕日や日の出は5から10秒、星空は20から30秒、花が開く様子は数分が目安です。必要な枚数は、作りたい動画の秒数×1秒のコマ数。30コマなら、10秒の動画に300枚。間隔が5秒なら、撮影は25分かかります。間隔が長すぎると、動きがカクカクします。間隔を決めて撮るアプリ「こまどり」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。こまどりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>タイムラプスの撮影間隔は、動く速さで決める</h2>
+            <p>タイムラプスは、決まった間隔で写真をとり、つなげて動画にする方法です。何時間もかかる変化が、数秒で見られます。雲が流れ、日がしずみ、花が開きます。</p>
+            <p>まよう所は、何秒おきにとるか、です。答えは、とる物の動く速さで決まります。速い物は短く、おそい物は長く。</p>
+            <p>目安です。歩く人や車の流れは、1から2秒。流れる雲は、2から5秒。夕日や日の出は、5から10秒。星空の動きは、20から30秒。工事や、花が開く様子は、数分おきです。</p>
+            <p>間隔が長すぎると、コマとコマの間で動きがとんで、カクカクした動画になります。短すぎると、なかなか変化しない、長い動画になります。まよったら、短めにしておくと、あとで早送りにできます。</p>
+            <h2>動画の長さから、枚数と時間を計算する</h2>
+            <p>間隔が決まったら、どのくらいの時間とるかを計算します。先に、できあがりの動画の長さを決めます。</p>
+            <p>動画は、1秒に30コマで作ることが多いです。10秒の動画なら、10×30で300枚。これが必要な枚数です。</p>
+            <p>撮影にかかる時間は、枚数×間隔。300枚を5秒おきにとるなら、1500秒。25分です。10秒の動画のために、25分。夕日なら、ちょうどしずむまでが入ります。</p>
+            <p>星空を30秒おきに300枚とると、2時間半かかります。バッテリーと、自分の体温の心配が必要です。</p>
+            <p>とる時は、カメラを三脚などで動かないようにします。明るさやピントが、コマごとに変わると、動画がちらつきます。固定できる設定があれば、固定します。</p>
+            <h2>間隔と長さを決めて、とる</h2>
+            <p>僕が作った「こまどり」は、決めた間隔で写真を撮り、タイムラプス動画にするアプリです。間隔は1秒から1時間。何秒の動画にしたいかから、決めることもできます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/66/cc/8c/66cc8cb3-c4aa-59ed-4058-cd21f1d80c21/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">こまどり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220213" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.intervalcamera" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-lapse-app/7.webp" width="440" height="956" alt="5秒ごとに10分撮ると、4秒の動画になると分かる画面" loading="lazy"></div>
+            <p>1枚ずつ端末に保存するので、途中で止まっても続きを撮れます。撮影中は、アプリを開いたままにします。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/time-lapse-app/1.webp" width="440" height="956" alt="120枚のうち18枚を撮った、撮影中の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>スマホの標準のタイムラプスと、何が違いますか？</dt><dd>標準の機能は、間隔を自動で決める物が多いです。自分で間隔を決めると、できあがりの長さを計算できます。</dd>
+                <dt>1秒に24コマで作る時は、どう計算しますか？</dt><dd>動画の秒数に24をかけます。10秒なら240枚です。</dd>
+                <dt>タイムラプスアプリ「こまどり」は無料ですか？</dt><dd>有料です。250円の買い切りで、広告も追加の課金もありません。</dd>
+                <dt>こまどりはAndroidでも使えますか？</dt><dd>使えます。Google Playで250円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。</dd>
+            </dl>
+            <p>25分が10秒になると、雲がこんなに急いでいたのかと、おどろきます⏱️</p>
+            <div class="guide-notes">こまどりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Choose a time lapse interval by the subject&#x27;s speed: 1 to 2 seconds for people and traffic, 2 to 5 for clouds, 5 to 10 for sunrise and sunset, 20 to 30 for a starry sky and several minutes for a flower opening. Frames needed are video seconds times frame rate. At 30 frames a second, a 10-second video takes 300 frames. At a 5-second interval, that is 25 minutes of shooting. The Komadori app shoots at the interval you set.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Komadori.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Time lapse interval: match the speed of the subject</h2>
+            <p>A time lapse takes photos at a fixed interval and strings them into a video. Changes that take hours play out in seconds. Clouds race, the sun sinks, a flower opens.</p>
+            <p>The question is how many seconds to leave between shots. The answer depends on how fast the subject moves: short for fast things, long for slow ones.</p>
+            <p>Here are some guides. People walking and traffic: 1 to 2 seconds. Drifting clouds: 2 to 5. Sunset and sunrise: 5 to 10. The movement of the stars: 20 to 30. Construction work or a flower opening: every few minutes.</p>
+            <p>Too long an interval and the motion jumps between frames, giving a jerky video. Too short and you get a long video where little happens. When unsure, go shorter. You can always speed it up afterward.</p>
+            <h2>From video length to frames and shooting time</h2>
+            <p>With the interval chosen, work out how long to shoot. Start from how long you want the finished video to be.</p>
+            <p>Video is often made at 30 frames a second. A 10-second video is 10 times 30, or 300 frames. That is how many photos you need.</p>
+            <p>Shooting time is frames times interval. Three hundred frames at 5 seconds apart is 1,500 seconds, or 25 minutes. Twenty-five minutes for a 10-second video. For a sunset, that neatly covers the sun going down.</p>
+            <p>Three hundred frames of stars at 30 seconds apart takes two and a half hours. You will need to think about the battery, and about keeping yourself warm.</p>
+            <p>While shooting, keep the camera still on a tripod or similar. If brightness or focus changes from frame to frame the video flickers, so lock them if your camera lets you.</p>
+            <h2>Set the interval and length, then shoot</h2>
+            <p>I made Komadori, which takes photos at the interval you set and turns them into a time lapse video. Intervals run from 1 second to 1 hour, and you can also work backward from how long you want the video to be.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/66/cc/8c/66cc8cb3-c4aa-59ed-4058-cd21f1d80c21/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Komadori</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220213" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.intervalcamera" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-lapse-app/7.webp" width="440" height="956" alt="Every 5 seconds for 10 minutes makes a 4-second video" loading="lazy"></div>
+            <p>Each frame is saved to the device as it is taken, so if it stops partway you can carry on. Keep the app open while shooting.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/time-lapse-app/1.webp" width="440" height="956" alt="Shooting, 18 of 120 frames taken" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How is this different from a phone&#x27;s built-in time lapse?</dt><dd>Built-in modes usually pick the interval for you. Setting it yourself lets you calculate the finished length.</dd>
+                <dt>What if I make it at 24 frames a second?</dt><dd>Multiply the video length by 24. Ten seconds is 240 frames.</dd>
+                <dt>Is Komadori free?</dt><dd>No. It&#x27;s a one-time purchase of 250 yen in Japan, and your App Store shows the local price. No ads or extra purchases.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 250 yen in Japan. This article describes the iPhone version, so some screens and features may differ.</dd>
+            </dl>
+            <p>When 25 minutes become 10 seconds, you find out what a hurry the clouds were in ⏱️</p>
+            <div class="guide-notes">Features of Komadori were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

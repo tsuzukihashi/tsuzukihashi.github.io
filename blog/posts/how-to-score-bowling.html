@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/how-to-score-bowling.json から作る。直すのは JSON のほう -->
+    <title>ボウリングのスコアの計算方法。ストライクの次が大事 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ボウリングのスコアの計算方法を、例といっしょに書きました。ストライクは10点と次の2投、スペアは10点と次の1投。自分で数えたくない日は、倒れたピンを押すだけのアプリもあります。">
+    <meta name="title-en" content="How to Score Bowling: Why the Throw After a Strike Matters - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to score bowling, with worked examples. A strike is 10 plus your next two throws, a spare is 10 plus your next one. If you would rather not do the math, there is an iPhone app that does it when you tap the fallen pins.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/how-to-score-bowling.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ボウリングのスコアの計算方法。ストライクの次が大事">
+    <meta property="og:description" content="ボウリングのスコアの計算方法を、例といっしょに書きました。ストライクは10点と次の2投、スペアは10点と次の1投。自分で数えたくない日は、倒れたピンを押すだけのアプリもあります。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/how-to-score-bowling.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/how-to-score-bowling.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/how-to-score-bowling.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ボウリングのスコアの計算方法。ストライクの次が大事",
+      "description": "ボウリングのスコアの計算方法を、例といっしょに書きました。ストライクは10点と次の2投、スペアは10点と次の1投。自分で数えたくない日は、倒れたピンを押すだけのアプリもあります。",
+      "image": "https://tsuzukit.com/assets/images/posts/how-to-score-bowling.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/how-to-score-bowling.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ピンのこり",
+          "url": "https://apps.apple.com/jp/app/id6848448196",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ピンのこり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6848448196",
+      "offers": {
+        "@type": "Offer",
+        "price": "300",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ガターは何点ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "0点です。1投目がガターでも、2投目で10本倒せばスペアになります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ストライクが3回続くと何点ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "最初のフレームが30点になります。10点に、次の2投の10点と10点を足すからです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ボウリングのスコアアプリ「ピンのこり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。300円の買い切りで、広告も追加の課金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ピンのこりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ボウリングのスコアの計算方法。ストライクの次が大事",
+          "item": "https://tsuzukit.com/blog/posts/how-to-score-bowling.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ボウリングのスコアの計算方法。ストライクの次が大事</span><span class="i18n-en">How to Score Bowling: Why the Throw After a Strike Matters</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/how-to-score-bowling.webp" width="1200" height="800" alt="3本のボウリングのピンの横に立つキャラクター" data-en-alt="The character standing beside three bowling pins" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ボウリングは10フレームの合計点です。ストライクは10点に次の2投の本数を足し、スペアは10点に次の1投を足します。どちらでもないフレームは倒した本数だけ。10フレーム目だけは最大3投で、全部ストライクなら300点です。計算をまかせたい時は、倒れたピンを押すと自動で数えるアプリ「ピンのこり」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ピンのこりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>ボウリングのスコアの計算方法は、3つだけ</h2>
+            <p>ボウリングのスコアは、ストライクが10点と次の2投、スペアが10点と次の1投、どちらでもないフレームは倒した本数です。レーンの上の画面が勝手に数えてくれるので、ふだんは困りません。困るのは、子どもに「なんで今の点、空いてるの？」と聞かれた時です。大人の顔をして、この3つだけ覚えておきましょう。</p>
+            <p>1投目で10本ぜんぶ倒すのがストライク、2投目で残りを倒しきるのがスペアです。数え方の1つめ。どちらでもないフレームは、倒した本数がそのまま点です。7本と2本なら9点。2つめ。スペアは、10点に次の1投の本数を足します。3つめ。ストライクは、10点に次の2投の本数を足します。</p>
+            <p>だから、ストライクやスペアのすぐあとは、点がまだ決まりません。空いている箱は、機械がさぼっているのではなく、次の1投を待っているんです。</p>
+            <h2>例で数えてみる</h2>
+            <p>1フレーム目がストライク、2フレーム目が7本と2本だったとします。1フレーム目は10に7と2を足して19点。2フレーム目は9点なので、ここまでの合計は28点です。</p>
+            <p>スペアなら、こうです。6本と4本でスペア、次のフレームの1投目が8本。スペアのフレームは10に8を足して18点になります。次の1投目が大事と言われるのは、点が2回数えられるからです。</p>
+            <p>10フレーム目だけは特別で、ストライクかスペアを取ると3投目が投げられます。ストライクが12回続くと300点。僕は、スコア表の中でしか見たことがありません。</p>
+            <h2>数えるのは、アプリにまかせてもいい</h2>
+            <p>自分で記録を残したい人には、僕が作った「ピンのこり」があります。倒れたピンを1投ずつ押すと、ストライクやスペアのあとの点も自動で計算します。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f7/8a/4d/f78a4d05-9a23-5069-292d-1d0138369f2b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ピンのこり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6848448196" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bowling-score-app/1.webp" width="440" height="956" alt="5フレームの2投目を入れている画面" loading="lazy"></div>
+            <p>点といっしょに、どのピンが残ったかも残ります。よく残るピンや、その形を次の1投で倒せた割合まで出るので、練習する所が分かります。記録できるのは1人分で、点数だけを入れることはできません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bowling-score-app/2.webp" width="440" height="956" alt="ピンごとの残りやすさが出た分析の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ガターは何点ですか？</dt><dd>0点です。1投目がガターでも、2投目で10本倒せばスペアになります。</dd>
+                <dt>ストライクが3回続くと何点ですか？</dt><dd>最初のフレームが30点になります。10点に、次の2投の10点と10点を足すからです。</dd>
+                <dt>ボウリングのスコアアプリ「ピンのこり」は無料ですか？</dt><dd>無料ではありません。300円の買い切りで、広告も追加の課金もありません。</dd>
+                <dt>ピンのこりはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次に空いた箱を見たら、「待ってるんだよ」と教えてあげてください。大人の顔で🎳</p>
+            <div class="guide-notes">ピンのこりの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>A bowling game is ten frames added together. A strike scores 10 plus the pins from your next two throws, and a spare scores 10 plus your next one. Any other frame is just the pins you knocked down. The tenth frame can have up to three throws, and twelve strikes in a row make 300. If you want the math done for you, the Pinnokori app adds it up as you tap the fallen pins.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Pinnokori.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Bowling scoring comes down to three rules</h2>
+            <p>A bowling score follows three rules. A strike is 10 plus your next two throws, a spare is 10 plus your next one, and any other frame is the pins you knocked down. The screen above the lane does the counting, so most days you never think about it. Then a kid asks why that box is still empty. These three rules will keep your grown-up face on.</p>
+            <p>A strike is all ten pins down with your first ball. A spare is clearing the rest with your second. Now the rules. One: a frame with neither is worth the pins you knocked down. Seven and two make 9. Two: a spare is 10 plus the pins from your next throw. Three: a strike is 10 plus the pins from your next two throws.</p>
+            <p>That is why the box stays empty right after a strike or a spare. The machine is not being lazy. It is waiting for your next throw.</p>
+            <h2>A worked example</h2>
+            <p>Say you open with a strike, then throw a 7 and a 2. Frame one is 10 plus 7 plus 2, so 19. Frame two is 9, which brings you to 28.</p>
+            <p>Now a spare. You throw 6 and 4, then open the next frame with an 8. The spare frame is 10 plus 8, so 18. People say the first ball after a spare matters because it counts twice.</p>
+            <p>The tenth frame is special. A strike or a spare there earns you a third throw. Twelve strikes in a row make 300. I have only ever seen that on paper.</p>
+            <h2>Or let an app do the counting</h2>
+            <p>If you want to keep your own record, I made an app called Pinnokori. Tap the pins that fell after each throw and it works out the strike and spare bonuses for you.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f7/8a/4d/f78a4d05-9a23-5069-292d-1d0138369f2b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Pinnokori</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6848448196" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bowling-score-app/1.webp" width="440" height="956" alt="Entering the second ball of the fifth frame" loading="lazy"></div>
+            <p>It also remembers which pins you left. You can see the ones you leave most and how often you picked them up with the next ball, so you know what to practice. It records one bowler, and you cannot enter a score without the pins.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bowling-score-app/2.webp" width="440" height="956" alt="How often each pin is left" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How many points is a gutter ball?</dt><dd>Zero. If your first ball is a gutter and your second knocks down all ten, it is still a spare.</dd>
+                <dt>What do three strikes in a row score?</dt><dd>The first of those frames scores 30. It is 10 plus the next two throws, which are 10 and 10.</dd>
+                <dt>Is Pinnokori free?</dt><dd>No. It is a one-time purchase of 300 yen, with no ads and nothing more to buy.</dd>
+                <dt>Is there an Android version of Pinnokori?</dt><dd>It is only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Next time someone asks about the empty box, tell them it is waiting. Grown-up face on 🎳</p>
+            <div class="guide-notes">Features of Pinnokori were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

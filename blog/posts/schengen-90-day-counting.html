@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/schengen-90-day-counting.json から作る。直すのは JSON のほう -->
+    <title>シェンゲンの90日の計算。その日から180日さかのぼる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="シェンゲン圏の90日の計算のしかたを書きました。どの日から見ても、さかのぼった180日の中の滞在が90日までです。入国の日も出国の日も1日に数えます。残りの日数を出すアプリも紹介します。">
+    <meta name="title-en" content="Schengen 90 Day Calculation: Look Back 180 Days - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How the Schengen 90 day calculation works. On any given day, your stays within the 180 days before it must total 90 or fewer. Arrival and departure days both count. I also show an iPhone app that works out the days you have left.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/schengen-90-day-counting.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="シェンゲンの90日の計算。その日から180日さかのぼる">
+    <meta property="og:description" content="シェンゲン圏の90日の計算のしかたを書きました。どの日から見ても、さかのぼった180日の中の滞在が90日までです。入国の日も出国の日も1日に数えます。残りの日数を出すアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/schengen-90-day-counting.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/schengen-90-day-counting.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/schengen-90-day-counting.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "シェンゲンの90日の計算。その日から180日さかのぼる",
+      "description": "シェンゲン圏の90日の計算のしかたを書きました。どの日から見ても、さかのぼった180日の中の滞在が90日までです。入国の日も出国の日も1日に数えます。残りの日数を出すアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/schengen-90-day-counting.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/schengen-90-day-counting.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Daybank",
+          "url": "https://apps.apple.com/jp/app/id6850028070",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Daybank",
+      "operatingSystem": "iOS",
+      "applicationCategory": "TravelApplication",
+      "url": "https://apps.apple.com/jp/app/id6850028070",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "飛行機の乗りつぎも、1日に数えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入国の審査を通って圏内に入れば数えます。空港の乗りつぎの区域から出ないなら、ふつうは数えません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "90日をこえると、どうなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "罰金や、次に入れなくなることがあります。国で対応が違うので、こえそうな時は早めに公的な窓口へ相談してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "シェンゲンの日数計算アプリ「Daybank」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DaybankはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "シェンゲンの90日の計算。その日から180日さかのぼる",
+          "item": "https://tsuzukit.com/blog/posts/schengen-90-day-counting.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">シェンゲンの90日の計算。その日から180日さかのぼる</span><span class="i18n-en">Schengen 90 Day Calculation: Look Back 180 Days</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/schengen-90-day-counting.webp" width="1200" height="800" alt="パスポートを持つキャラクター" data-en-alt="The character holding a passport" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>シェンゲン圏に短期で滞在できるのは、どの180日の期間でも90日までです。調べたい日からさかのぼった180日の中で、圏内にいた日を全部足します。入国の日も出国の日も数えます。半年ごとにゼロに戻るのではなく、窓が毎日1日ずつ動きます。90日つづけて滞在したら、出国して90日たつと、また90日入れます。決まりは公的な案内でも確かめてください。残りを出すアプリ「Daybank」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Daybankの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>シェンゲンの90日の計算は、180日さかのぼって足す</h2>
+            <p>ヨーロッパの多くの国は、シェンゲン圏という1つの区域になっています。ビザなしの短い滞在は、この区域ぜんぶを合わせて、どの180日の期間でも90日まで。国ごとに90日ではありません。</p>
+            <p>数え方はこうです。調べたい日をえらぶ。その日を1日目にして、さかのぼった180日間を見る。その中で、圏内にいた日を全部足す。90日以内なら大丈夫です。</p>
+            <p>入国した日と出国した日は、どちらも1日に数えます。朝に着いても、夜おそくに着いても1日。月曜に入って金曜に出たら、5日です。</p>
+            <h2>半年ごとのリセットではない</h2>
+            <p>よくあるかんちがいが、半年たったらゼロに戻る、という数え方です。そうではなく、180日の窓が毎日1日ずつ前に動きます。古い滞在が窓の外に出たぶんだけ、使える日がもどってきます。</p>
+            <p>1月1日から3月31日まで90日つづけて滞在したとします。うるう年でなければ、ちょうど90日です。4月1日から6月29日までの90日を圏外ですごすと、6月30日から、1月の滞在が1日ずつ窓の外に出ていきます。出国して90日たてば、また90日つづけて入れます。</p>
+            <p>短い旅を何回もする人は、計算がむずかしくなります。出国する日に90日をこえていないかを、旅の予約の前に確かめておくと安心です。古い搭乗券や予約のメールをほり返していると、だんだん自分が探偵のような気がしてきます。</p>
+            <p>ここに書いたのは、ビザなしの短期滞在の一般的な数え方です。国籍やビザ、国どうしの取り決めで変わることがあり、決まりそのものも変わります。旅の前に、大使館などの公的な案内を確かめてください。</p>
+            <h2>残りの日数と、出国する日を出す</h2>
+            <p>僕が作った「Daybank」は、この90日と180日の計算をするアプリです。入国と出国を押すか、過去の旅の日付を入れると、残りの日数、出国する日、次に入れる日が出ます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/dc/e8/dcdce876-4d56-8840-fef1-202896ee7ba8/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Daybank</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850028070" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/schengen-calculator-app/0.webp" width="440" height="956" alt="残り25日と1月15日までに出国と出た画面" loading="lazy"></div>
+            <p>予約の前に、旅が枠に収まるかも試せます。計算は入れた日付からの目安で、法的な助言ではありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/schengen-calculator-app/3.webp" width="440" height="956" alt="14日の旅が枠に収まると出た画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>飛行機の乗りつぎも、1日に数えますか？</dt><dd>入国の審査を通って圏内に入れば数えます。空港の乗りつぎの区域から出ないなら、ふつうは数えません。</dd>
+                <dt>90日をこえると、どうなりますか？</dt><dd>罰金や、次に入れなくなることがあります。国で対応が違うので、こえそうな時は早めに公的な窓口へ相談してください。</dd>
+                <dt>シェンゲンの日数計算アプリ「Daybank」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>DaybankはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>日数の心配が消えると、旅は景色に集中できます。よい旅を✈️</p>
+            <div class="guide-notes">Daybankの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Short stays in the Schengen area are limited to 90 days in any 180-day period. For any day you want to check, look back 180 days and add up every day you spent inside. Arrival and departure days each count as one. It does not reset every six months. The window slides daily. After 90 days in a row, you can return for 90 more once you have been out for 90. Check official guidance too. The Daybank app works out your remaining days.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Daybank.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Schengen 90 day calculation: look back 180 days</h2>
+            <p>Much of Europe forms a single zone called the Schengen area. Visa-free short stays are limited to 90 days in any 180-day period across the whole zone. It is not 90 days per country.</p>
+            <p>Here is how to count. Pick the day you want to check. Take the 180 days that end on that day, counting the day itself. Add up every day you were inside the area. If it is 90 or fewer, you are fine.</p>
+            <p>The day you arrive and the day you leave both count as one. Morning arrival or late-night arrival, it is a day. In on Monday and out on Friday is five days.</p>
+            <h2>It is not a six-month reset</h2>
+            <p>A common mistake is to think the count goes back to zero after six months. It does not. The 180-day window slides forward one day at a time, and you get days back only as old stays drop out of the window.</p>
+            <p>Say you stay 90 days straight, from January 1 to March 31 in a non-leap year. Stay outside for the 90 days from April 1 to June 29, and from June 30 your January days leave the window one at a time. Once you have been out for 90 days, you can come in for another 90 in a row.</p>
+            <p>It gets harder if you take many short trips. Before you book, check that you will not be past 90 on the day you leave. Dig through old boarding passes and booking emails for long enough and you start to feel like a detective.</p>
+            <p>This is the general rule for visa-free short stays. Your nationality, visa type and agreements between countries can change it, and the rules themselves change. Check official sources such as the embassy before you travel.</p>
+            <h2>Days left and when to leave</h2>
+            <p>I made Daybank to do this count. Tap when you enter and leave, or type in past trips, and it shows the days you have left, the date you need to leave by and when you can next come in.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/dc/e8/dcdce876-4d56-8840-fef1-202896ee7ba8/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Daybank</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850028070" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/schengen-calculator-app/0.webp" width="440" height="956" alt="25 days left" loading="lazy"></div>
+            <p>You can also test whether a trip fits before you book it. The result is an estimate based on the dates you enter and is not legal advice.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/schengen-calculator-app/3.webp" width="440" height="956" alt="Will it fit?" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does a layover count as a day?</dt><dd>If you pass border control and enter the area, yes. If you stay in the international transit zone, usually not.</dd>
+                <dt>What happens if I go over 90 days?</dt><dd>You can face a fine or be barred from returning. Countries handle it differently, so if you are close, contact the authorities early.</dd>
+                <dt>Is Daybank free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>With the day count settled, you can keep your eyes on the scenery. Safe travels ✈️</p>
+            <div class="guide-notes">Features of Daybank were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

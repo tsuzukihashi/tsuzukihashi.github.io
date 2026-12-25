@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/invoice-writing.json から作る。直すのは JSON のほう -->
+    <title>請求書の書き方。だれに、何を、いくら、いつまでに - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="請求書の書き方を書きました。あて名、発行日、自分の名前と連絡先、明細、小計と消費税と合計、支払いの期限、ふりこみ先を書きます。インボイスには、登録番号と、税率ごとの合計と消費税額も必要です。書類を作るアプリも紹介します。">
+    <meta name="title-en" content="How to Write an Invoice: Who, What, How Much, By When - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to write an invoice. Include the recipient, the date, your name and contact details, the line items, subtotal, tax and total, the due date and bank details. In Japan, a qualified invoice also needs a registration number. Plus an app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/invoice-writing.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="請求書の書き方。だれに、何を、いくら、いつまでに">
+    <meta property="og:description" content="請求書の書き方を書きました。あて名、発行日、自分の名前と連絡先、明細、小計と消費税と合計、支払いの期限、ふりこみ先を書きます。インボイスには、登録番号と、税率ごとの合計と消費税額も必要です。書類を作るアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/invoice-writing.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/invoice-writing.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/invoice-writing.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "請求書の書き方。だれに、何を、いくら、いつまでに",
+      "description": "請求書の書き方を書きました。あて名、発行日、自分の名前と連絡先、明細、小計と消費税と合計、支払いの期限、ふりこみ先を書きます。インボイスには、登録番号と、税率ごとの合計と消費税額も必要です。書類を作るアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/invoice-writing.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/invoice-writing.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "かきつけ",
+          "url": "https://apps.apple.com/jp/app/id6835219829",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "かきつけ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://apps.apple.com/jp/app/id6835219829",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "請求書は、いつ出しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "仕事や納品が終わった後、相手のしめ日に間に合うように出します。月末じめの会社が多いです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ふりこみの手数料は、どちらが払いますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "決まりがなければ、払うがわが持つことが多いです。請求書に、手数料はご負担ください、と書いておくと、行きちがいがへります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "無料で使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。400円の買い切りで全部の機能が使えます。アプリ内課金もサブスクも広告もありません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "請求書の書き方。だれに、何を、いくら、いつまでに",
+          "item": "https://tsuzukit.com/blog/posts/invoice-writing.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">請求書の書き方。だれに、何を、いくら、いつまでに</span><span class="i18n-en">How to Write an Invoice: Who, What, How Much, By When</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/invoice-writing.webp" width="1200" height="800" alt="書類とペンを持つキャラクター" data-en-alt="The character holding a document and a pen" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>請求書には、相手がまよわず払えるだけの情報を書きます。あて名、発行日、請求書の番号、自分の名前と住所と連絡先。何をいくつ、いくらで、という明細。小計、消費税、合計。支払いの期限と、ふりこみ先の口座。インボイスとして出す時は、登録番号と、税率ごとに分けた合計と消費税額も入れます。はんこは、法律では必要ありません。出す前に、合計と口座番号をもう一度見ます。書類を作るアプリ「かきつけ」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。かきつけの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>請求書の書き方は、払うのに要る情報をそろえる</h2>
+            <p>請求書には、あて名、日付、自分の情報、明細、合計、期限、ふりこみ先を書きます。決まった形はありませんが、相手がまよわず払えるように、この7つをそろえます。</p>
+            <p>上から順に見ていきます。いちばん上に、請求書、と題を書きます。左上に、あて名。会社あてなら、会社名の後に、御中。人あてなら、名前の後に、様。御中と様は、いっしょには使いません。</p>
+            <p>右上に、発行日と、請求書の番号。番号は、後で問い合わせがあった時に、どの請求書かをすぐ見つけるための物です。年と月と通し番号を組み合わせると、かぶりません。</p>
+            <p>その下に、自分の名前や屋号、住所、電話番号、メール。そして、まん中に、明細です。品名や作業の内容、数量、単価、金額を、1行ずつ書きます。一式、とだけ書くより、内容が分かるように書くと、相手の確認が早くなります。</p>
+            <p>明細の下に、小計、消費税、合計。合計は、目立つように大きく書きます。最後に、支払いの期限と、ふりこみ先。銀行名、支店名、口座の種類、口座番号、口座の名義。名義は、カタカナも書いておくと親切です。</p>
+            <h2>インボイスに要る項目と、出す前の確かめ</h2>
+            <p>消費税のしくみの中で、インボイスとしてみとめられる請求書には、決まった項目があります。インボイスは、正しくは、適格請求書と言います。</p>
+            <p>必要なのは、6つです。出す人の名前と、登録番号。取引をした日。取引の内容。税率ごとに分けて合計した金額と、その税率。税率ごとの消費税の額。受け取る人の名前。</p>
+            <p>登録番号は、Tの後に、13けたの数字がつづきます。税務署に登録した人だけが、持っています。食べ物などの、8パーセントの品物がまざる時は、その印もつけます。</p>
+            <p>消費税の1円未満のはんぱは、1まいの請求書につき、税率ごとに1回だけ、まとめて処理します。1行ごとに切りすてたり、四捨五入したりは、しません。</p>
+            <p>はんこは、法律では、なくてもかまいません。ただ、相手の会社の決まりで、求められることはあります。支払いの期限も、月末じめの次の月末払い、のように、相手の決まりがあるので、先に聞いておきます。</p>
+            <p>出す前に、3つ見ます。あて名の会社名に、まちがいがないか。合計が、明細を足した数と合っているか。口座番号が正しいか。ここをまちがえると、入金がおくれて、いちばんこまるのは自分です。</p>
+            <p>税のあつかいは、仕事の内容や、登録しているかどうかで変わります。まよう時は、税務署や税理士にたしかめてください。</p>
+            <h2>同じ明細から、4つの書類を作る</h2>
+            <p>僕が作った「かきつけ」は、見積書、納品書、請求書、領収書を同じ明細から作り、A4のPDFにして送れるiPhoneとiPadのアプリです。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/7a/ad/d37aad35-61b3-73d8-26c2-49f28a9b2fc4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">かきつけ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835219829" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/invoice-maker-app/4.webp" width="440" height="956" alt="見出しと小計の入った請求書の明細の編集画面" loading="lazy"></div>
+            <p>登録番号と、税率ごとの合計と消費税額も入ります。400円の買い切りで、広告もアカウント登録もありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/invoice-maker-app/5.webp" width="440" height="956" alt="見積書から次の書類を作る画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>請求書は、いつ出しますか？</dt><dd>仕事や納品が終わった後、相手のしめ日に間に合うように出します。月末じめの会社が多いです。</dd>
+                <dt>ふりこみの手数料は、どちらが払いますか？</dt><dd>決まりがなければ、払うがわが持つことが多いです。請求書に、手数料はご負担ください、と書いておくと、行きちがいがへります。</dd>
+                <dt>無料で使えますか？</dt><dd>無料ではありません。400円の買い切りで全部の機能が使えます。アプリ内課金もサブスクも広告もありません。</dd>
+            </dl>
+            <p>ていねいな請求書は、次の仕事のあいさつにもなります。口座番号だけは、3回見てください🧾</p>
+            <div class="guide-notes">かきつけの機能は2026年12月23日にApp Storeの説明文と画面と作者の手元のコードで、料金と対応OSは同じ日の掲載情報で確かめました。制度の内容は国税庁のタックスアンサーNo.6625、6498、6371、2795とインボイスQ&amp;Aを参照しています。税務の助言ではありません。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>An invoice should let the other side pay without asking. Give the recipient, the issue date, an invoice number and your own details. List what, how many and at what price. Subtotal, consumption tax and total. The due date and the bank account to pay into. For a qualified invoice in Japan, add your registration number and the totals and tax amounts by tax rate. A seal is not legally required. The Kakitsuke app makes these documents.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kakitsuke.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to write an invoice: everything needed to pay it</h2>
+            <p>An invoice needs the recipient, the date, your details, the line items, the total, the due date and where to pay. There is no fixed format, but these seven things let the other side pay without having to ask.</p>
+            <p>Taking it from the top. Head it Invoice. At upper left goes the recipient. In Japanese, a company name is followed by 御中 (onchu) and a person&#x27;s name by 様 (sama). The two are never used together.</p>
+            <p>At upper right go the issue date and the invoice number. The number is there so that when a query comes in later, you can find the invoice at once. Combining year, month and a serial number avoids duplicates.</p>
+            <p>Below that come your own name or trading name, address, phone number and email. Then, in the middle, the line items: description of goods or work, quantity, unit price and amount, one per line. Spelling out what was done, not just writing a lump sum, speeds up checking at the other end.</p>
+            <p>Under the items come the subtotal, consumption tax and total. Make the total large and obvious. Last, the due date and where to pay: bank, branch, account type, account number and account name.</p>
+            <h2>What a qualified invoice needs, and checks before sending</h2>
+            <p>Within Japan&#x27;s consumption tax system, an invoice has to contain certain items to count as a qualified invoice.</p>
+            <p>Six things are required. The issuer&#x27;s name and registration number. The date of the transaction. What the transaction was. The totals grouped by tax rate, with each rate. The consumption tax amount for each rate. The name of the recipient.</p>
+            <p>The registration number is a T followed by 13 digits, held only by businesses registered with the tax office. Where items at the reduced 8 percent rate are included, they must be marked as such.</p>
+            <p>Fractions of a yen in the tax are rounded once per invoice for each tax rate. You do not round line by line.</p>
+            <p>A seal is not legally required, though the other company&#x27;s own rules may ask for one. Payment terms also often follow the client&#x27;s rules, such as end of the following month, so ask in advance.</p>
+            <p>Check three things before sending. Is the company name right? Does the total match the sum of the items? Is the account number correct? Get these wrong and the payment is late, and the person that hurts most is you.</p>
+            <p>Tax treatment varies with the kind of work and whether you are registered. If unsure, check with the tax office or a tax accountant.</p>
+            <h2>Four documents from one set of line items</h2>
+            <p>I made Kakitsuke, an iPhone and iPad app that creates estimates, delivery notes, invoices and receipts from the same line items and sends them as A4 PDFs.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/7a/ad/d37aad35-61b3-73d8-26c2-49f28a9b2fc4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kakitsuke</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835219829" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/invoice-maker-app/4.webp" width="440" height="956" alt="Editing invoice lines with headings and subtotals" loading="lazy"></div>
+            <p>It includes the registration number and the totals and tax amounts by rate. It costs 400 yen once, with no ads and no account.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/invoice-maker-app/5.webp" width="440" height="956" alt="Screen for making the next document from an estimate" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>When should I send an invoice?</dt><dd>After the work or delivery is done, in time for the client&#x27;s cut-off date. Many companies close at month end.</dd>
+                <dt>Who pays the bank transfer fee?</dt><dd>Unless agreed otherwise, the payer usually bears it. A line on the invoice asking them to cover the fee avoids misunderstandings.</dd>
+                <dt>Is it free?</dt><dd>No. 400 yen once unlocks everything, with no in-app purchases, subscription or ads.</dd>
+            </dl>
+            <p>A careful invoice doubles as a greeting for the next job. As for the account number, look at it three times 🧾</p>
+            <div class="guide-notes">Features were checked on December 23, 2026 against the App Store description, screenshots and the developer&#x27;s code, and price and OS against the listing. Rules refer to National Tax Agency Tax Answer No. 6625, 6498, 6371 and 2795 and its invoice Q&amp;A. This is not tax advice.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

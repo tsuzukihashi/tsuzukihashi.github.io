@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/g-force-calculation.json から作る。直すのは JSON のほう -->
+    <title>加速度からGの計算。速さの変化を時間でわり、9.8でわる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="Gの計算のしかたを書きました。速さの変化を秒速のメートルに直し、かかった時間でわると、加速度です。それを9.8でわると、Gになります。時速60キロから3秒で止まると、約0.57G。カーブでかかるGの式と、身近な目安も。アプリも紹介します。">
+    <meta name="title-en" content="How to Calculate G-Force: Change in Speed Over Time, Then Over 9.8 - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to calculate g-force. Convert the change in speed to meters per second and divide by the time taken: that is the acceleration. Divide by 9.8 to get g. Stopping from 60 km/h in three seconds is about 0.57 g. Plus an app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/g-force-calculation.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="加速度からGの計算。速さの変化を時間でわり、9.8でわる">
+    <meta property="og:description" content="Gの計算のしかたを書きました。速さの変化を秒速のメートルに直し、かかった時間でわると、加速度です。それを9.8でわると、Gになります。時速60キロから3秒で止まると、約0.57G。カーブでかかるGの式と、身近な目安も。アプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/g-force-calculation.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/g-force-calculation.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/g-force-calculation.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "加速度からGの計算。速さの変化を時間でわり、9.8でわる",
+      "description": "Gの計算のしかたを書きました。速さの変化を秒速のメートルに直し、かかった時間でわると、加速度です。それを9.8でわると、Gになります。時速60キロから3秒で止まると、約0.57G。カーブでかかるGの式と、身近な目安も。アプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/g-force-calculation.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/g-force-calculation.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "そろり",
+          "url": "https://apps.apple.com/jp/app/id6835221084",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "そろり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6835221084",
+      "offers": {
+        "@type": "Offer",
+        "price": "480",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "止まっている時も、1Gがかかっていますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "かかっています。地球の重力が、いつも下向きに1Gで引いています。車の話で言うGは、前後や左右にかかる分です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gが強いと、なぜ、よいやすいのですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "体がゆさぶられる向きと強さが、何度も変わるからです。Gの変化を小さく、ゆっくりにすると、よいにくくなります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gメーターアプリ「そろり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。480円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "そろりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "加速度からGの計算。速さの変化を時間でわり、9.8でわる",
+          "item": "https://tsuzukit.com/blog/posts/g-force-calculation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">加速度からGの計算。速さの変化を時間でわり、9.8でわる</span><span class="i18n-en">How to Calculate G-Force: Change in Speed Over Time, Then Over 9.8</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/g-force-calculation.webp" width="1200" height="800" alt="頭にコップをのせたキャラクター" data-en-alt="The character balancing a glass on its head" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Gは、加速度を、地球の重力の何倍かで表した数です。1Gは、1秒ごとに、秒速9.8メートルずつ速くなる加速度。計算は、速さの変化を秒速のメートルに直して、かかった秒数でわり、9.8でわります。時速60キロから3秒で止まると、16.7÷3÷9.8で、約0.57G。カーブでは、速さの2乗を、カーブの半径でわります。乗る人が楽なのは、0.2Gくらいまでです。運転のゆれを測るアプリ「そろり」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。そろりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>Gの計算は、加速度を9.8でわる</h2>
+            <p>Gは、速さの変化を、かかった時間でわって加速度を出し、それを9.8でわると計算できます。</p>
+            <p>加速度は、速さが変わるいきおいです。1秒で、どれだけ速さが変わるか。単位は、メートル毎秒毎秒。秒速が、1秒ごとに何メートルずつふえるか、という意味です。</p>
+            <p>物を落とすと、1秒ごとに、秒速9.8メートルずつ速くなります。これが、地球の重力の加速度。これを、1Gと決めています。</p>
+            <p>計算の手順です。1つ目。速さの変化を、秒速のメートルに直します。時速のキロは、3.6でわります。2つ目。かかった秒数でわります。これが加速度。3つ目。9.8でわります。これが、Gです。</p>
+            <p>例です。止まった車が、10秒で時速100キロになる。100÷3.6で、秒速27.8メートル。10でわって、2.78。9.8でわって、約0.28G。体が、体重の3わり近い力で、シートにおしつけられます。</p>
+            <h2>ブレーキ、カーブ、身近な目安</h2>
+            <p>ブレーキも、同じ計算です。時速60キロから、3秒で止まる。60÷3.6で、秒速16.7メートル。3でわって、5.6。9.8でわって、約0.57G。体が前にのめって、荷物がゆかに落ちるくらいの、強いブレーキです。</p>
+            <p>同じ速さから、6秒かけて止まれば、半分の約0.28G。止まるまでの時間を2倍にすると、Gは半分になります。早めに、じんわりふむと楽なのは、このためです。</p>
+            <p>カーブでは、横にGがかかります。式は、速さの2乗を、カーブの半径でわります。速さは秒速のメートル、半径もメートルです。出た加速度を、9.8でわります。</p>
+            <p>時速40キロで、半径50メートルのカーブを曲がる。秒速11.1メートル。2乗して、123。50でわって、2.47。9.8でわって、約0.25G。同じカーブを時速60キロで曲がると、約0.57G。速さが1.5倍で、Gは2倍以上です。カーブの手前で速さを落とすのが、いちばんききます。</p>
+            <p>身近な目安です。電車やバスの、ふつうの加速やブレーキは、0.1G前後。乗っている人が楽にすごせるのは、0.2Gくらいまでと言われます。それより強くなると、立っている人は、つり革や手すりがないと、ふらつきやすくなります。</p>
+            <p>車の急ブレーキは、0.8Gから1Gほど。ジェットコースターは、3Gから5Gになる所があります。なめらかな運転とは、この数字を小さくおさえる運転です。数字をたしかめるために、道で急ブレーキや急ハンドルをためすのは、やめてください。</p>
+            <h2>運転の前後と左右のゆれを、後から見る</h2>
+            <p>僕が作った「そろり」は、運転の前後と左右の揺れ（G）を測って、なめらかな運転の練習に使うアプリです。走っているあいだは画面を暗くし、強い揺れを音で知らせます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/93/c0/cd/93c0cd9b-1bee-2a82-84c5-1c56f199284e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">そろり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835221084" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/g-force-app/1.webp" width="440" height="956" alt="前後と左右の揺れを、点の広がりで見る画面" loading="lazy"></div>
+            <p>どこで何回揺れたかは、運転を終えて、車を停めてから見ます。走りながら数字を見る物や、速さを測る物ではありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/g-force-app/6.webp" width="440" height="956" alt="強い揺れの内訳と、地図の印" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>止まっている時も、1Gがかかっていますか？</dt><dd>かかっています。地球の重力が、いつも下向きに1Gで引いています。車の話で言うGは、前後や左右にかかる分です。</dd>
+                <dt>Gが強いと、なぜ、よいやすいのですか？</dt><dd>体がゆさぶられる向きと強さが、何度も変わるからです。Gの変化を小さく、ゆっくりにすると、よいにくくなります。</dd>
+                <dt>Gメーターアプリ「そろり」は無料ですか？</dt><dd>有料です。480円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>そろりはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>後ろの席のコップの水が、ゆれない運転。0.2Gの中におさめる、小さなゲームです🚗</p>
+            <div class="guide-notes">そろりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>G-force expresses acceleration as a multiple of Earth&#x27;s gravity. One g is gaining 9.8 meters per second of speed every second. Convert the change in speed to meters per second, divide by the seconds taken, then by 9.8. Stopping from 60 km/h in three seconds gives 16.7 over 3 over 9.8, about 0.57 g. In a corner, divide the speed squared by the radius of the bend. Passengers stay comfortable up to about 0.2 g. The Sorori app measures jolts.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Sorori.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to calculate g-force: acceleration over 9.8</h2>
+            <p>To calculate g-force, divide the change in speed by the time it took to get the acceleration, then divide that by 9.8.</p>
+            <p>Acceleration is how hard the speed is changing: how much it changes in one second. The unit is meters per second per second, meaning how many meters per second are gained each second.</p>
+            <p>Drop something and it gains 9.8 meters per second of speed every second. That is the acceleration of Earth&#x27;s gravity, and it is defined as one g.</p>
+            <p>The steps. One: convert the change in speed to meters per second, dividing km/h by 3.6. Two: divide by the number of seconds it took. That is the acceleration. Three: divide by 9.8. That is the g-force.</p>
+            <p>An example. A car goes from rest to 100 km/h in 10 seconds. 100 over 3.6 is 27.8 m/s. Divided by 10: 2.78. Divided by 9.8: about 0.28 g. Your body is pressed into the seat with a force of nearly 30 percent of your weight.</p>
+            <h2>Braking, cornering and everyday figures</h2>
+            <p>Braking works the same way. Stopping from 60 km/h in three seconds: 60 over 3.6 is 16.7 m/s. Divided by 3: 5.6. Divided by 9.8: about 0.57 g. That is hard braking, enough to pitch you forward and send bags to the floor.</p>
+            <p>Take six seconds to stop from the same speed and it halves to about 0.28 g. Double the stopping time and the g-force halves. That is why braking early and gently is so much more comfortable.</p>
+            <p>In a corner the g-force acts sideways. The formula is the speed squared divided by the radius of the bend, with speed in meters per second and radius in meters. Divide the resulting acceleration by 9.8.</p>
+            <p>Take a bend of 50 meters radius at 40 km/h. That is 11.1 m/s. Squared: 123. Over 50: 2.47. Over 9.8: about 0.25 g. Take the same bend at 60 km/h and it is about 0.57 g. One and a half times the speed gives more than twice the g-force. Slowing before the bend is what helps most.</p>
+            <p>Everyday figures. Ordinary acceleration and braking on a train or bus is around 0.1 g. Passengers are said to stay comfortable up to about 0.2 g. Beyond that, anyone standing is likely to sway without a strap or rail to hold.</p>
+            <p>Emergency braking in a car is about 0.8 to 1 g. Roller coasters reach 3 to 5 g in places. Smooth driving simply means keeping this number small. Please do not try hard braking or sharp turns on the road just to check the numbers.</p>
+            <h2>Review the fore-aft and sideways jolts afterward</h2>
+            <p>I made Sorori, which measures the fore-aft and sideways jolts of driving, in g, for practicing smooth driving. While you are moving the screen stays dark and strong jolts are signaled by sound.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/93/c0/cd/93c0cd9b-1bee-2a82-84c5-1c56f199284e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Sorori</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835221084" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/g-force-app/1.webp" width="440" height="956" alt="Front-back and side-to-side forces as dots" loading="lazy"></div>
+            <p>Where and how often the car jolted is something you look at after the drive, once you have parked. It is not for watching numbers on the move, nor for measuring speed.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/g-force-app/6.webp" width="440" height="956" alt="Jolts by type with marks on a map" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is there 1 g on me when I am standing still?</dt><dd>Yes. Earth&#x27;s gravity always pulls downward at 1 g. The g-force discussed for cars is what acts forward, backward and sideways.</dd>
+                <dt>Why does strong g-force cause motion sickness?</dt><dd>Because the direction and strength of the push on the body keep changing. Keeping changes in g small and slow makes sickness less likely.</dd>
+                <dt>Is Sorori free?</dt><dd>No. It&#x27;s a one-time purchase of 480 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Driving so that a cup of water in the back seat stays still. A small game of keeping it under 0.2 g 🚗</p>
+            <div class="guide-notes">Features of Sorori were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/circle-schedule-how-to.json から作る。直すのは JSON のほう -->
+    <title>円グラフのスケジュールの作り方。1時間は15度 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="1日のスケジュールを、円グラフでかく作り方です。円を24に分けると、1時間は15度。上を0時にして、時計回りに進みます。ねる時間から先にかき、次に食事、学校や仕事、残りが自由な時間です。夏休みの計画表にも使えます。">
+    <meta name="title-en" content="How to Draw a 24-Hour Circle Schedule: One Hour Is 15 Degrees - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to draw a 24-hour circle schedule. Divide a circle into 24 and each hour is 15 degrees. Put midnight at the top and go clockwise. Draw sleep first, then meals, then school or work: what remains is free time.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/circle-schedule-how-to.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="円グラフのスケジュールの作り方。1時間は15度">
+    <meta property="og:description" content="1日のスケジュールを、円グラフでかく作り方です。円を24に分けると、1時間は15度。上を0時にして、時計回りに進みます。ねる時間から先にかき、次に食事、学校や仕事、残りが自由な時間です。夏休みの計画表にも使えます。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/circle-schedule-how-to.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/circle-schedule-how-to.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/circle-schedule-how-to.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "円グラフのスケジュールの作り方。1時間は15度",
+      "description": "1日のスケジュールを、円グラフでかく作り方です。円を24に分けると、1時間は15度。上を0時にして、時計回りに進みます。ねる時間から先にかき、次に食事、学校や仕事、残りが自由な時間です。夏休みの計画表にも使えます。",
+      "image": "https://tsuzukit.com/assets/images/posts/circle-schedule-how-to.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/circle-schedule-how-to.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ひのわ",
+          "url": "https://apps.apple.com/jp/app/id6849478714",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ひのわ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "ProductivityApplication",
+      "url": "https://apps.apple.com/jp/app/id6849478714",
+      "offers": {
+        "@type": "Offer",
+        "price": "200",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "0時を、下にしてもいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "かまいません。上を12時にすると、昼が上、夜が下になります。どちらかに決めて、数字を書いておきます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "分度器がない時は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "円を4つに分けてから、それぞれを、目で見て6つに分けます。少しずれても、計画表としては十分です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "円グラフのスケジュールアプリ「ひのわ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。200円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ひのわはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "円グラフのスケジュールの作り方。1時間は15度",
+          "item": "https://tsuzukit.com/blog/posts/circle-schedule-how-to.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">円グラフのスケジュールの作り方。1時間は15度</span><span class="i18n-en">How to Draw a 24-Hour Circle Schedule: One Hour Is 15 Degrees</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/circle-schedule-how-to.webp" width="1200" height="800" alt="色分けされた円グラフを持つキャラクター" data-en-alt="The character holding a color-coded circle chart" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>1日のスケジュールを円グラフでかく時は、円を24に分けます。360度を24でわって、1時間は15度。いちばん上を0時にして、時計回りに、右が6時、下が12時、左が18時です。かく順番は、ねる時間、食事、学校や仕事、おふろ。残った所が、自由な時間です。ふつうの時計とは、1周の時間がちがうので、気をつけます。全部をうめず、空きも作ります。アプリ「ひのわ」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ひのわの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>円グラフのスケジュールは、円を24に分ける</h2>
+            <p>1日のスケジュールを円グラフでかく時は、円を24に分けます。1時間が15度で、1周すると、ちょうど24時間です。</p>
+            <p>用意する物は、紙、コンパス、分度器、定規、色えんぴつ。コンパスがなければ、おさらや、テープのしんをなぞっても、円がかけます。</p>
+            <p>まず、円をかいて、中心にしるしをつけます。いちばん上に、0時。そこから時計回りに進んで、右が6時、いちばん下が12時、左が18時。1周して、上にもどると、24時です。</p>
+            <p>この4つの点を先にうつと、かんたんです。中心から、上下左右に線を引くと、円が4つに分かれます。1つが、6時間。それぞれを、分度器で15度ずつ、6つに分けます。</p>
+            <p>30分は、7.5度です。こまかくてむずかしい時は、1時間の目もりのまん中に、目で見てしるしをつければ十分です。</p>
+            <p>気をつける所が、1つ。ふつうの時計は、1周が12時間。このグラフは、1周が24時間です。時計の3の場所が、6時になります。時計と同じつもりでかくと、1日が半分になってしまいます。</p>
+            <h2>かく順番と、守れる計画にするこつ</h2>
+            <p>予定は、動かせない物から、先にかきます。1つ目は、ねる時間。夜9時にねて、朝6時に起きるなら、9時間。15度×9で、135度です。円の3分の1より、少し大きくなります。いちばん上の0時をまたいで、ひとつづきにぬります。</p>
+            <p>2つ目は、食事。朝、昼、夜の3回。3つ目は、学校や習いごと、仕事のように、時間が決まっている物。4つ目は、おふろ、歯みがき、したく。</p>
+            <p>ここまでかくと、残った所が見えます。そこが、自分で決められる時間です。宿題、読書、あそび、お手つだい。思ったより少なくて、おどろく人が多いです。</p>
+            <p>色は、種類ごとに決めます。ねる時間は青、食事はオレンジ、勉強は緑、あそびは黄色。色を見るだけで、1日のかたよりが分かります。</p>
+            <p>守れる計画にするこつは、つめこまないことです。全部をうめると、1つがずれただけで、後ろが全部くずれます。何もしない時間を、わざと入れておきます。そこが、ずれを受け止めます。</p>
+            <p>夏休みの計画表なら、勉強は、午前のすずしい時間に入れるのが、昔からのおすすめです。平日と休みの日で、べつの円を作ってもかまいません。</p>
+            <p>かいた円は、かべにはります。1週間やってみて、合わない所を直します。計画は、守るための物というより、直すための物です。最初の円が、いちばんうそつきです。</p>
+            <h2>24時間の円グラフで、1日を組む</h2>
+            <p>僕が作った「ひのわ」は、1日のスケジュールを24時間の円グラフで組むアプリです。円のふちを指でなぞると予定ができ、平日や休日などの型を曜日に付けられます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7e/92/3e/7e923eb2-bf3c-3407-157e-cb0bf4680e54/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ひのわ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849478714" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/day-planner-circle-app/1.webp" width="440" height="956" alt="円のふちをなぞって予定を作る画面" loading="lazy"></div>
+            <p>円の上を太陽が進み、いまと次の予定が分かります。印刷すれば、夏休みの計画表にもなります。日付ごとの用事は入れられず、ほかのカレンダーともつながりません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/day-planner-circle-app/5.webp" width="440" height="956" alt="印刷用の計画表の画像" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>0時を、下にしてもいいですか？</dt><dd>かまいません。上を12時にすると、昼が上、夜が下になります。どちらかに決めて、数字を書いておきます。</dd>
+                <dt>分度器がない時は？</dt><dd>円を4つに分けてから、それぞれを、目で見て6つに分けます。少しずれても、計画表としては十分です。</dd>
+                <dt>円グラフのスケジュールアプリ「ひのわ」は無料ですか？</dt><dd>有料です。200円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ひのわはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>ねる時間を先にぬると、1日は思ったより短い。その分、黄色の所が、かがやいて見えます🌞</p>
+            <div class="guide-notes">ひのわの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>To draw a day as a circle schedule, divide the circle into 24. 360 degrees over 24 makes each hour 15 degrees. Put midnight at the top and go clockwise: 6 a.m. on the right, noon at the bottom, 6 p.m. on the left. Draw sleep first, then meals, school or work, and bath. What remains is free time. Note that one lap is 24 hours, unlike a clock face. Leave some gaps. The Hourwheel app draws one.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hourwheel.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>A 24-hour circle schedule divides the circle into 24</h2>
+            <p>A 24-hour circle schedule divides a circle into 24. Each hour is 15 degrees and one full turn is exactly 24 hours.</p>
+            <p>You need paper, compasses, a protractor, a ruler and colored pencils. Without compasses, trace round a plate or a roll of tape.</p>
+            <p>First draw the circle and mark the center. Midnight goes at the top. Going clockwise, 6 a.m. is on the right, noon at the bottom and 6 p.m. on the left. Back at the top is midnight again.</p>
+            <p>Marking those four points first makes it easy. Lines from the center up, down, left and right split the circle into four, each six hours. Divide each quarter into six with the protractor, 15 degrees at a time.</p>
+            <p>Half an hour is 7.5 degrees. If that is too fiddly, a mark by eye halfway between two hour lines is good enough.</p>
+            <p>One thing to watch. An ordinary clock face goes round in 12 hours. This chart goes round in 24. Where a clock has its 3, this has 6 a.m. Draw it as a clock and your day comes out half the length.</p>
+            <h2>What to draw first, and making a plan you can keep</h2>
+            <p>Draw the fixed things first. Sleep comes first. Bed at 9 p.m. and up at 6 a.m. is nine hours: 15 degrees times 9 is 135 degrees, a little over a third of the circle. Color it as one block that runs across midnight at the top.</p>
+            <p>Second, meals: morning, noon and evening. Third, anything with a set time, such as school, lessons or work. Fourth, bath, teeth and getting ready.</p>
+            <p>Once those are in, what remains shows clearly. That is the time you get to decide: homework, reading, play, helping at home. Many people are surprised how little there is.</p>
+            <p>Give each kind of activity a color. Sleep blue, meals orange, study green, play yellow. The colors alone show how the day is balanced.</p>
+            <p>The trick to a plan you can keep is not to cram it. Fill every minute and one slip wrecks everything after it. Put in some time for nothing on purpose. That is what absorbs the slips.</p>
+            <p>For a summer holiday timetable, the long-standing advice is to put study in the cool of the morning. Separate circles for weekdays and days off are fine.</p>
+            <p>Put the finished circle on the wall. Try it for a week and fix what does not fit. A plan is less something to obey than something to revise. The first circle is always the biggest liar.</p>
+            <h2>Lay out your day on a 24-hour circle</h2>
+            <p>I made Hourwheel, an app for laying out a day&#x27;s schedule on a 24-hour circle. Trace along the rim with a finger to make a block, and assign patterns such as weekday or day off to days of the week.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7e/92/3e/7e923eb2-bf3c-3407-157e-cb0bf4680e54/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hourwheel</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849478714" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/day-planner-circle-app/1.webp" width="440" height="956" alt="Tracing the edge" loading="lazy"></div>
+            <p>A sun moves round the circle, showing what is on now and next. Printed, it serves as a summer holiday timetable. It does not take one-off dated appointments and does not connect to other calendars.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/day-planner-circle-app/5.webp" width="440" height="956" alt="A printable schedule" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can midnight go at the bottom?</dt><dd>Yes. Put noon at the top and day is above, night below. Choose one and write the numbers on.</dd>
+                <dt>What if I have no protractor?</dt><dd>Split the circle into four, then each quarter into six by eye. Slight errors do not matter for a timetable.</dd>
+                <dt>Is Hourwheel free?</dt><dd>No. It&#x27;s a one-time purchase of 200 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Color in sleep first and the day turns out shorter than you thought. The yellow part shines all the more 🌞</p>
+            <div class="guide-notes">Features of Hourwheel were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

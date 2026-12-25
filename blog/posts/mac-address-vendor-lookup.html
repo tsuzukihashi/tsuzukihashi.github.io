@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/mac-address-vendor-lookup.json から作る。直すのは JSON のほう -->
+    <title>MACアドレスでメーカーを確認。見るのは先頭の6けた - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="MACアドレスからメーカーを確認する方法を書きました。12けたのうち、先頭の6けたが、メーカーごとにわりふられた番号です。この6けたを、公開されている表で引きます。スマホは、でたらめの番号を使うので、出ないことも。クイズも紹介します。">
+    <meta name="title-en" content="MAC Address Vendor Lookup: Look at the First Six Digits - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="MAC address vendor lookup explained. Of the twelve hex digits, the first six are a number assigned to each manufacturer. Look those six up in the public registry. Phones often use randomized addresses, so a lookup can fail. Plus a quiz app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/mac-address-vendor-lookup.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="MACアドレスでメーカーを確認。見るのは先頭の6けた">
+    <meta property="og:description" content="MACアドレスからメーカーを確認する方法を書きました。12けたのうち、先頭の6けたが、メーカーごとにわりふられた番号です。この6けたを、公開されている表で引きます。スマホは、でたらめの番号を使うので、出ないことも。クイズも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/mac-address-vendor-lookup.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/mac-address-vendor-lookup.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/mac-address-vendor-lookup.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "MACアドレスでメーカーを確認。見るのは先頭の6けた",
+      "description": "MACアドレスからメーカーを確認する方法を書きました。12けたのうち、先頭の6けたが、メーカーごとにわりふられた番号です。この6けたを、公開されている表で引きます。スマホは、でたらめの番号を使うので、出ないことも。クイズも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/mac-address-vendor-lookup.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/mac-address-vendor-lookup.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "MacAddressQuiz",
+          "url": "https://apps.apple.com/jp/app/id1372561966",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "MacAddressQuiz",
+      "operatingSystem": "iOS",
+      "applicationCategory": "GameApplication",
+      "url": "https://apps.apple.com/jp/app/id1372561966",
+      "offers": {
+        "@type": "Offer",
+        "price": "100",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "MACアドレスとIPアドレスは、どうちがいますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MACアドレスは、部品についた番号です。IPアドレスは、つないだネットワークからもらう番号で、場所が変わると変わります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MACアドレスを人に教えても、大丈夫ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "それだけで機器に入られることは、ふつうありません。ただ、機器を見分ける番号なので、広く公開するのはさけたほうが安心です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "メーカー当てのクイズ「MacAddressQuiz」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。100円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MacAddressQuizはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "MACアドレスでメーカーを確認。見るのは先頭の6けた",
+          "item": "https://tsuzukit.com/blog/posts/mac-address-vendor-lookup.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">MACアドレスでメーカーを確認。見るのは先頭の6けた</span><span class="i18n-en">MAC Address Vendor Lookup: Look at the First Six Digits</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/mac-address-vendor-lookup.webp" width="1200" height="800" alt="ルーターの横に立つキャラクター" data-en-alt="The character beside a router" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>MACアドレスは、機器の通信の部品についた、12けたの番号です。先頭の6けたは、メーカーごとにわりふられた番号で、OUIと言います。この6けたを、公開されている登録の表で調べると、メーカーが分かります。ただ、スマホやパソコンは、Wi-Fiごとにでたらめの番号を使うことがあり、その時はメーカーは出ません。メーカーを当てるクイズ「MacAddressQuiz」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。MacAddressQuizの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>MACアドレスのメーカー確認は、先頭の6けたで</h2>
+            <p>MACアドレスからメーカーを確認するには、12けたのうち、先頭の6けたを見ます。この6けたが、メーカーごとにわりふられた番号だからです。</p>
+            <p>MACアドレスは、Wi-Fiや有線LANの部品に、1つずつついている番号です。16進数で12けた。2けたずつ、コロンやハイフンで区切って書きます。たとえば、00:1A:2B:3C:4D:5E、という形です。</p>
+            <p>前の6けた、この例なら00:1A:2Bが、メーカーの番号です。OUIと言います。アメリカの、IEEEという団体が、メーカーにわりふっています。後ろの6けたは、メーカーが、1台ずつ、かぶらないようにつけます。</p>
+            <p>メーカーを調べるには、IEEEが公開している登録の表で、この6けたを引きます。6けたを入れると会社名が出る検索のページも、たくさんあります。</p>
+            <p>大きなメーカーは、番号をいくつも持っています。何百も持っている会社もあります。そして、出てくるのは、ネットワークの部品を作った会社です。機器のブランドとは、ちがう名前のこともあります。</p>
+            <h2>アドレスの見つけ方と、メーカーが出ない時</h2>
+            <p>自分の機器のMACアドレスは、設定の画面で見られます。スマホなら、設定の、端末の情報や、Wi-Fiのくわしい画面。パソコンなら、ネットワークの設定の、くわしい情報。Wi-Fiアドレス、物理アドレス、と書かれていることもあります。</p>
+            <p>家のWi-Fiにつながっている機器は、ルーターの管理の画面で、一覧になっています。見おぼえのない機器があった時に、メーカーが分かると、ああ、あのテレビか、と見当がつきます。</p>
+            <p>調べても、メーカーが出ないことがあります。いちばん多い理由は、でたらめのアドレスです。今のスマホは、行き先を追いかけられないように、Wi-Fiごとに、自分で作ったアドレスを使うのがふつうです。パソコンも、設定によっては、そうします。</p>
+            <p>見分け方があります。先頭から2けた目の字が、2、6、A、Eのどれかなら、機器が自分で作ったアドレスです。メーカーの番号ではないので、表を引いても出ません。</p>
+            <p>この時は、家のスマホやパソコンを1台ずつ見ていきます。Wi-Fiの設定に、プライベートアドレスという項目があり、今使っているアドレスが出ています。ルーターの一覧と同じ物が見つかれば、それがその機器です。</p>
+            <p>MACアドレスは、書きかえることもできる番号です。だから、メーカーが分かっても、その機器が本物だという証明にはなりません。見当をつけるための手がかり、と考えてください。知らない機器がつながっていて心配な時は、Wi-Fiのパスワードを変えるのが、たしかな対策です。</p>
+            <h2>先頭6けたから、メーカーを当てる</h2>
+            <p>僕が作った「MacAddressQuiz」は、MACアドレスの先頭6桁から、機器を作ったメーカーを4択で当てるクイズです。19,800以上の番号から10問ずつ出て、正解数と秒数が残ります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/46/a2/45/46a245c1-817e-0483-b112-c86e2d975a4f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">MacAddressQuiz</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 1件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id1372561966" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/mac-address-quiz-app/0.webp" width="440" height="956" alt="先頭6桁からメーカーを選ぶクイズの画面" loading="lazy"></div>
+            <p>間違えた問題は見返せます。番号を打って調べる検索はできません。番号の表は、前の版のアプリから変えていないので、今の割り当てと違うことがあります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/mac-address-quiz-app/2.webp" width="440" height="956" alt="間違えた問題を見返す結果の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>MACアドレスとIPアドレスは、どうちがいますか？</dt><dd>MACアドレスは、部品についた番号です。IPアドレスは、つないだネットワークからもらう番号で、場所が変わると変わります。</dd>
+                <dt>MACアドレスを人に教えても、大丈夫ですか？</dt><dd>それだけで機器に入られることは、ふつうありません。ただ、機器を見分ける番号なので、広く公開するのはさけたほうが安心です。</dd>
+                <dt>メーカー当てのクイズ「MacAddressQuiz」は無料ですか？</dt><dd>有料です。100円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>MacAddressQuizはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>ルーターの一覧にならぶ、なぞの機器。たいていは、わすれていた自分の家電です📡</p>
+            <div class="guide-notes">MacAddressQuizの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>A MAC address is a twelve-digit hexadecimal number attached to the network hardware in a device. The first six digits are a number assigned to each manufacturer, called the OUI. Look those six up in the public registry and you have the maker. Phones and computers, though, often use a randomized address for each Wi-Fi network, and then no maker is found. The MacAddressQuiz app is a quiz on these prefixes.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made MacAddressQuiz.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>MAC address vendor lookup: the first six digits</h2>
+            <p>To find the manufacturer from a MAC address, look at the first six of its twelve digits. Those six are the number assigned to each manufacturer.</p>
+            <p>A MAC address is a number given to each Wi-Fi or wired network interface. It is twelve hexadecimal digits long, written in pairs separated by colons or hyphens, in a form such as 00:1A:2B:3C:4D:5E.</p>
+            <p>The first six digits, 00:1A:2B in this example, are the manufacturer&#x27;s number, called the OUI. It is assigned to makers by the IEEE, a standards body based in the United States. The last six are given by the maker to each unit so that none repeat.</p>
+            <p>To find the maker, look up those six digits in the registry the IEEE publishes. There are also many web pages where you type in the six digits and get a company name.</p>
+            <p>Large manufacturers hold many prefixes, some of them hundreds. And what comes up is the company that made the network component, which may not be the brand on the device.</p>
+            <h2>Finding the address, and when no maker comes up</h2>
+            <p>You can see your own device&#x27;s MAC address in its settings. On a phone, look under about this device or in the details of the Wi-Fi network. On a computer, look in the advanced network details. It may be labeled Wi-Fi address or physical address.</p>
+            <p>Devices connected to your home Wi-Fi are listed in the router&#x27;s admin page. When there is one you do not recognize, knowing the maker lets you work out that it is, say, the television.</p>
+            <p>Sometimes the lookup finds no maker. The commonest reason is a randomized address. Phones today normally use an address they make up for each Wi-Fi network, so that their movements cannot be tracked, and computers do too when set that way.</p>
+            <p>There is a way to tell. If the second digit from the start is 2, 6, A or E, the address was generated by the device itself. It is not a manufacturer&#x27;s number, so the registry has nothing for it.</p>
+            <p>In that case, go through your phones and computers one at a time. In each one&#x27;s Wi-Fi settings, the private address option shows the address it is currently using. When one matches the entry in the router&#x27;s list, you have found the device.</p>
+            <p>A MAC address can be rewritten. So knowing the maker does not prove a device is what it claims to be. Treat it as a clue. If an unknown device is connected and it worries you, changing the Wi-Fi password is the dependable remedy.</p>
+            <h2>Guess the maker from the first six digits</h2>
+            <p>I made MacAddressQuiz, a four-choice quiz where you guess the device maker from the first six digits of a MAC address. Ten questions at a time are drawn from more than 19,800 prefixes, and your score and time are kept.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/46/a2/45/46a245c1-817e-0483-b112-c86e2d975a4f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">MacAddressQuiz</h3>
+                    <p class="guide-app-meta">TsuzuKit · 1 App Store rating</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id1372561966" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/mac-address-quiz-app/0.webp" width="440" height="956" alt="Which maker is it?" loading="lazy"></div>
+            <p>You can review the ones you got wrong. It has no search for looking up a number you type in. The prefix table has not been changed since an earlier version of the app, so it may differ from current assignments.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/mac-address-quiz-app/2.webp" width="440" height="956" alt="Your misses" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How do MAC and IP addresses differ?</dt><dd>A MAC address belongs to the hardware. An IP address is handed out by the network you join and changes when you move.</dd>
+                <dt>Is it safe to share a MAC address?</dt><dd>On its own it does not normally let anyone into the device. But it identifies the device, so it is wiser not to publish it widely.</dd>
+                <dt>Is MacAddressQuiz free?</dt><dd>No. It&#x27;s a one-time purchase of 100 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>That mystery device in the router list is, most of the time, an appliance of your own that you forgot about 📡</p>
+            <div class="guide-notes">Features of MacAddressQuiz were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

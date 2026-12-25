@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/night-shift-pay-calculation.json から作る。直すのは JSON のほう -->
+    <title>深夜手当の計算方法。22時から5時は25%増し - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="深夜手当の計算方法を書きました。22時から朝5時までに働いた時間は、時給の25%以上が上乗せされます。時給1200円なら1時間300円。残業と重なる時の割合も。給料の見込みを出すアプリも紹介します。">
+    <meta name="title-en" content="Night Shift Pay Calculation in Japan: 25% Extra, 10 pm to 5 am - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How night shift pay calculation works in Japan. Hours worked between 10 pm and 5 am earn at least 25% extra. At 1,200 yen an hour, that is 300 yen more per hour. Also what happens when it overlaps with overtime, plus an app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/night-shift-pay-calculation.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="深夜手当の計算方法。22時から5時は25%増し">
+    <meta property="og:description" content="深夜手当の計算方法を書きました。22時から朝5時までに働いた時間は、時給の25%以上が上乗せされます。時給1200円なら1時間300円。残業と重なる時の割合も。給料の見込みを出すアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/night-shift-pay-calculation.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/night-shift-pay-calculation.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/night-shift-pay-calculation.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "深夜手当の計算方法。22時から5時は25%増し",
+      "description": "深夜手当の計算方法を書きました。22時から朝5時までに働いた時間は、時給の25%以上が上乗せされます。時給1200円なら1時間300円。残業と重なる時の割合も。給料の見込みを出すアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/night-shift-pay-calculation.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/night-shift-pay-calculation.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "よていシフト",
+          "url": "https://apps.apple.com/jp/app/id6835220655",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "よていシフト",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FinanceApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220655",
+      "offers": {
+        "@type": "Offer",
+        "price": "1200",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "深夜手当は、休けい時間にもつきますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "つきません。割増がつくのは、実際に働いた時間です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "休日の深夜に働くと、どうなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "法定の休日の割増35%以上に、深夜の25%以上が足されて、60%以上になります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "給料計算アプリ「よていシフト」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。1,200円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "よていシフトはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで1,200円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "深夜手当の計算方法。22時から5時は25%増し",
+          "item": "https://tsuzukit.com/blog/posts/night-shift-pay-calculation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">深夜手当の計算方法。22時から5時は25%増し</span><span class="i18n-en">Night Shift Pay Calculation in Japan: 25% Extra, 10 pm to 5 am</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/night-shift-pay-calculation.webp" width="1200" height="800" alt="ランタンを持つキャラクター" data-en-alt="The character holding a lantern" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>深夜手当は、22時から朝5時までに働いた時間につく割増です。割合は、通常の賃金の25%以上。時給1200円なら、1時間あたり300円が上乗せされて1500円になります。22時から5時まで、休けい1時間をのぞいて6時間働いたら、上乗せは1800円。1日8時間をこえる残業と重なった時間は、合わせて50%以上です。もっと高い会社もあります。給料の見込みを出すアプリ「よていシフト」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。よていシフトの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>深夜手当の計算方法は、時給×0.25×時間</h2>
+            <p>日本では、22時から朝5時までに働いた時間に、割増の賃金がつきます。法律で決まっている割合は、通常の賃金の25%以上。アルバイトやパートでも同じです。</p>
+            <p>計算は、時給×0.25×深夜に働いた時間。時給1200円なら、1時間あたり300円の上乗せで、その時間は1500円になります。</p>
+            <p>22時から朝5時まで、休けいを1時間はさんで働いたとします。深夜の時間は6時間。上乗せは300×6で1800円。もとの賃金7200円と合わせて、9000円です。みんながねている時間のぶんです。</p>
+            <h2>残業と重なると、割合は足される</h2>
+            <p>1日8時間をこえて働くと、時間外の割増が25%以上つきます。この残業が深夜と重なった時間は、2つを足して50%以上。時給1200円なら、その時間は1800円です。</p>
+            <p>17時から深夜1時まで、休けい1時間で7時間働いた日は、8時間をこえていません。深夜は22時から1時の3時間で、上乗せは900円。同じ日に朝から働いていて8時間をこえた分は、さらに残業の割増も足されます。</p>
+            <p>月給の人は、月給を1か月の決まった労働時間で割って、1時間あたりの額に直してから計算します。割合は法律の最低ラインで、会社の決まりでもっと高いこともあります。くわしくは、就業規則や給与明細で確かめてください。</p>
+            <h2>夜勤を足すと、いくら増えるか</h2>
+            <p>僕が作った「よていシフト」は、これからのシフトを並べて、給料の見込みを出すアプリです。夜勤を1回足すといくら増えるかが分かります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ac/4c/de/ac4cde76-69fb-5f22-eede-6130ade62740/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">よていシフト</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220655" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.overtimepay" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shift-pay-app/1.webp" width="440" height="956" alt="12月5日に置ける勤務と、増える手取りが並んだ画面" loading="lazy"></div>
+            <p>扶養などの年の上限まで、あといくらかも見られます。手取りは、自分で入れた割合を引いた目安です。打刻や勤務の記録はしません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shift-pay-app/5.webp" width="440" height="956" alt="夜勤の回数ごとに、手取りの見込みが並んだ画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>深夜手当は、休けい時間にもつきますか？</dt><dd>つきません。割増がつくのは、実際に働いた時間です。</dd>
+                <dt>休日の深夜に働くと、どうなりますか？</dt><dd>法定の休日の割増35%以上に、深夜の25%以上が足されて、60%以上になります。</dd>
+                <dt>給料計算アプリ「よていシフト」は無料ですか？</dt><dd>有料です。1,200円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>よていシフトはAndroidでも使えますか？</dt><dd>使えます。Google Playで1,200円です。この記事はiPhone版で書いているので、画面や機能がちがう所があるかもしれません。</dd>
+            </dl>
+            <p>夜に働く人のおかげで、朝のコンビニにおにぎりがならびます。明細の深夜の欄、ぜひ見てみてください🌙</p>
+            <div class="guide-notes">よていシフトの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>In Japan, night pay is a premium on hours worked between 10 pm and 5 am. The rate is at least 25% of normal wages. At 1,200 yen an hour, that adds 300 yen for 1,500 yen. Work 10 pm to 5 am with an hour&#x27;s break and the six hours earn 1,800 yen extra. Hours that are also overtime beyond eight in a day earn at least 50% in total. Some employers pay more. The Yotei Shift app estimates your pay.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Yotei Shift.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Night shift pay calculation: wage times 0.25 times hours</h2>
+            <p>In Japan, hours worked between 10 pm and 5 am earn premium pay. The law sets the rate at 25% or more of normal wages, and it applies to part-time workers too.</p>
+            <p>The math is hourly wage times 0.25 times night hours. At 1,200 yen an hour, each night hour adds 300 yen and pays 1,500.</p>
+            <p>Say you work 10 pm to 5 am with a one-hour break. That is six night hours. The premium is 300 times 6, or 1,800 yen. With the base 7,200 yen, you earn 9,000. That is for being up while everyone else sleeps.</p>
+            <h2>Overtime stacks on top</h2>
+            <p>Work more than eight hours in a day and overtime adds 25% or more. Where that overtime falls in night hours, the two add up to at least 50%. At 1,200 yen an hour, those hours pay 1,800.</p>
+            <p>On a day you work 5 pm to 1 am with an hour&#x27;s break, seven hours in all, you have not passed eight. The night hours are 10 pm to 1 am, three of them, for 900 yen extra. If you also worked that morning and went past eight hours, overtime is added on top.</p>
+            <p>If you are on a monthly salary, divide it by your scheduled monthly hours to get an hourly figure first. The rates here are legal minimums, and some employers pay more. Check your work rules or payslip for the details.</p>
+            <h2>What one more night shift adds</h2>
+            <p>I made Yotei Shift, which lines up your coming shifts and estimates your pay. You can see how much one more night shift would add.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ac/4c/de/ac4cde76-69fb-5f22-eede-6130ade62740/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Yotei Shift</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220655" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.overtimepay" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shift-pay-app/1.webp" width="440" height="956" alt="Shift types for December 5, with the take-home each would add" loading="lazy"></div>
+            <p>It also shows how far you are from a yearly cap, such as a dependent threshold. Take-home pay is an estimate using a deduction rate you enter. It does not clock you in or record hours worked.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shift-pay-app/5.webp" width="440" height="956" alt="Estimated take-home for each number of night shifts" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Is night pay given for break time?</dt><dd>No. The premium applies to time actually worked.</dd>
+                <dt>What about night work on a legal day off?</dt><dd>The legal holiday premium of at least 35% and the night premium of at least 25% add up to at least 60%.</dd>
+                <dt>Is Yotei Shift free?</dt><dd>No. It&#x27;s a one-time purchase of 1,200 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 1,200 yen in Japan. This article describes the iPhone version, so some screens and features may differ.</dd>
+            </dl>
+            <p>People who work nights are why there are rice balls on the shelf in the morning. Have a look at the night line on your payslip 🌙</p>
+            <div class="guide-notes">Features of Yotei Shift were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

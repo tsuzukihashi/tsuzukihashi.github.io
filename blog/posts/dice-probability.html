@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/dice-probability.json から作る。直すのは JSON のほう -->
+    <title>サイコロの確率。2つふって、いちばん出やすいのは7 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="サイコロの確率を書きました。1つふって、決まった目が出る確率は、6分の1。2つふると、組み合わせは36通りで、合計が7になるのが6通りと、いちばん多くなります。少なくとも1つが6になる確率の出し方も。サイコロをふるアプリも紹介します。">
+    <meta name="title-en" content="Dice Probability: With Two Dice, Seven Comes Up Most - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Dice probability explained. One die shows a given face one time in six. Two dice give 36 combinations, and a total of 7 comes up in six of them, more than any other. Also the chance of at least one six. Plus a dice app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/dice-probability.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="サイコロの確率。2つふって、いちばん出やすいのは7">
+    <meta property="og:description" content="サイコロの確率を書きました。1つふって、決まった目が出る確率は、6分の1。2つふると、組み合わせは36通りで、合計が7になるのが6通りと、いちばん多くなります。少なくとも1つが6になる確率の出し方も。サイコロをふるアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/dice-probability.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/dice-probability.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/dice-probability.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "サイコロの確率。2つふって、いちばん出やすいのは7",
+      "description": "サイコロの確率を書きました。1つふって、決まった目が出る確率は、6分の1。2つふると、組み合わせは36通りで、合計が7になるのが6通りと、いちばん多くなります。少なくとも1つが6になる確率の出し方も。サイコロをふるアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/dice-probability.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/dice-probability.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "さいのめ",
+          "url": "https://apps.apple.com/jp/app/id6835219958",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "さいのめ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "GameApplication",
+      "url": "https://apps.apple.com/jp/app/id6835219958",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "サイコロの目の平均は、いくつですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1から6を足して、6でわると、3.5です。2つの合計の平均は、7になります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2つふって、同じ目がそろう確率は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1と1から6と6まで、6通り。36分の6で、6分の1です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "サイコロアプリ「さいのめ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。400円の買い切りで、全部の機能が最初から使えます。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "サイコロの確率。2つふって、いちばん出やすいのは7",
+          "item": "https://tsuzukit.com/blog/posts/dice-probability.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">3分で読める</span><span class="i18n-en">3 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">サイコロの確率。2つふって、いちばん出やすいのは7</span><span class="i18n-en">Dice Probability: With Two Dice, Seven Comes Up Most</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/dice-probability.webp" width="1200" height="800" alt="2つのサイコロを持つキャラクター" data-en-alt="The character holding two dice" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>サイコロを1つふって、ある目が出る確率は、6分の1です。2つふると、目の出方は、6×6で36通り。合計が7になる組み合わせは、6通りで、いちばん多く、確率は6分の1。合計が2や12は、1通りずつで、36分の1です。少なくとも1つが6になる確率は、1から、どちらも6でない確率を引いて、36分の11。約31パーセントです。前に出た目は、次の目に関係しません。サイコロのアプリ「さいのめ」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。さいのめの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>サイコロの確率は、出方を全部数える</h2>
+            <p>サイコロの確率は、起こりうる出方を全部数えて、そのうち、当てはまる出方がいくつあるかで出します。1つふって、3が出る確率は、6通りのうちの1通りで、6分の1です。</p>
+            <p>パーセントで言うと、約16.7パーセント。ぐう数が出る確率は、2、4、6の3通りで、6分の3。つまり、2分の1。5以上が出る確率は、5と6の2通りで、3分の1です。</p>
+            <p>2つふる時は、出方がふえます。1つ目が6通り、2つ目も6通り。組み合わせは、6×6で、36通りです。</p>
+            <p>ここで、まちがえやすい所があります。1と2が出るのと、2と1が出るのは、べつの出方として数えます。サイコロを、赤と青に色分けして考えると、分かりやすいです。赤が1で青が2と、赤が2で青が1は、ちがいます。</p>
+            <p>だから、2つとも1が出るのは、1通りで、36分の1。1と2の組が出るのは、2通りで、36分の2。同じに見えて、2倍ちがいます。</p>
+            <h2>合計の出やすさ。少なくとも1つ、の計算</h2>
+            <p>2つの目の合計は、2から12まで。出やすさは、同じではありません。合計が7になる組み合わせは、1と6、2と5、3と4、4と3、5と2、6と1の、6通り。いちばん多く、確率は36分の6、つまり6分の1です。</p>
+            <p>7からはなれるほど、へっていきます。6と8が、5通りずつ。5と9が、4通りずつ。4と10が、3通りずつ。3と11が、2通りずつ。2と12が、1通りずつ。全部足すと、36になります。</p>
+            <p>すごろくで、2つふって進むゲームでは、7マス先が、いちばん止まりやすいマスです。2マス先や、12マス先には、めったに止まりません。</p>
+            <p>少なくとも1つ、という確率は、ぎゃくから考えます。2つふって、少なくとも1つが6になる確率。まず、どちらも6でない確率を出します。1つが6でない確率は、6分の5。2つともなら、6分の5×6分の5で、36分の25。</p>
+            <p>これを、1から引きます。36分の11。約31パーセントです。6分の1を2回足して、3分の1、としたくなりますが、両方6の場合を2回数えてしまうので、少しちがいます。</p>
+            <p>4回ふって、少なくとも1回、6が出る確率は、1から、6分の5を4回かけた数を引いて、約52パーセント。半分を、少しこえます。</p>
+            <p>最後に、大事なこと。サイコロは、前に出た目をおぼえていません。6が3回つづいても、次に6が出る確率は、やはり6分の1。そろそろ出るはず、も、もう出ないはず、も、どちらも思いこみです。</p>
+            <h2>机の上で、3Dのサイコロをふる</h2>
+            <p>僕が作った「さいのめ」は、3Dのサイコロを机の上で振れるアプリです。2面から100面、式での指定、1d100判定、成功の確率、自作のサイコロに対応します。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e6/42/53/e6425363-f221-722e-a567-ad9bfd141738/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">さいのめ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835219958" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/dice-roller-app/1.webp" width="440" height="956" alt="机の上で2つのサイコロを振った画面" loading="lazy"></div>
+            <p>400円の買い切りで、広告も登録もありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/dice-roller-app/5.webp" width="440" height="956" alt="成功する確率のグラフ" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>サイコロの目の平均は、いくつですか？</dt><dd>1から6を足して、6でわると、3.5です。2つの合計の平均は、7になります。</dd>
+                <dt>2つふって、同じ目がそろう確率は？</dt><dd>1と1から6と6まで、6通り。36分の6で、6分の1です。</dd>
+                <dt>サイコロアプリ「さいのめ」は無料ですか？</dt><dd>無料ではありません。400円の買い切りで、全部の機能が最初から使えます。</dd>
+            </dl>
+            <p>ここぞ、という時にかぎって、1が出る。それは確率ではなく、思い出に残りやすいだけです🎲</p>
+            <div class="guide-notes">さいのめの機能は2026年12月23日にApp Storeの説明文と画面で、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Roll one die and any given face has a one in six chance. Roll two and there are 6 times 6, or 36, outcomes. A total of 7 has six combinations, more than any other, for a probability of one in six. Totals of 2 and 12 have one each: one in 36. The chance that at least one of two dice shows a six is 1 minus the chance that neither does, which is 11 in 36, about 31 percent. What came up before has no effect on the next roll. Sainome is a dice app.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Sainome.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Dice probability: count every outcome</h2>
+            <p>Dice probability comes from counting every possible outcome and seeing how many of them fit. Rolling one die, a 3 is one outcome out of six: a probability of one in six.</p>
+            <p>As a percentage that is about 16.7. The chance of an even number is three outcomes, 2, 4 and 6: three in six, or one in two. The chance of 5 or more is two outcomes, 5 and 6: one in three.</p>
+            <p>With two dice the outcomes multiply. Six for the first and six for the second: 6 times 6, or 36 combinations.</p>
+            <p>There is a trap here. A 1 and a 2 is counted as a different outcome from a 2 and a 1. Imagine the dice colored red and blue. Red 1 with blue 2 is not the same as red 2 with blue 1.</p>
+            <p>So double 1 is one outcome, one in 36, while a 1 and a 2 in either order is two outcomes, two in 36. They look alike and differ by a factor of two.</p>
+            <h2>How likely each total is, and at least one</h2>
+            <p>The total of two dice runs from 2 to 12, and the totals are not equally likely. A total of 7 can be made six ways: 1 and 6, 2 and 5, 3 and 4, 4 and 3, 5 and 2, 6 and 1. That is the most, for a probability of six in 36, or one in six.</p>
+            <p>The further from 7, the fewer the ways. Six and 8 have five each. Five and 9 have four each. Four and 10 have three each. Three and 11 have two each. Two and 12 have one each. Together they make 36.</p>
+            <p>In a board game where you roll two dice to move, the square seven ahead is the one you are most likely to land on. You will rarely land two or twelve ahead.</p>
+            <p>The chance of at least one is found by working backward. Take the chance that at least one of two dice shows a 6. First find the chance that neither does. One die avoiding 6 is five in six. Both doing so is five sixths times five sixths, or 25 in 36.</p>
+            <p>Subtract that from 1 and you get 11 in 36, about 31 percent. It is tempting to add one sixth twice and say one third, but that counts double 6 twice, so it is slightly off.</p>
+            <p>The chance of at least one 6 in four rolls is 1 minus five sixths multiplied four times, about 52 percent: just over half.</p>
+            <p>One last important point. A die has no memory of what it showed before. After three 6s in a row, the chance of another 6 is still one in six. Thinking a 6 is due, or that it cannot come again, is an illusion either way.</p>
+            <h2>Roll 3D dice on a tabletop</h2>
+            <p>I made Sainome, where you roll 3D dice on a tabletop. It handles dice from 2 to 100 sides, dice formulas, percentile checks, the probability of success and dice you design yourself.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e6/42/53/e6425363-f221-722e-a567-ad9bfd141738/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Sainome</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835219958" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/dice-roller-app/1.webp" width="440" height="956" alt="Two dice on the table" loading="lazy"></div>
+            <p>It costs 400 yen once, with no ads and no sign-up.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/dice-roller-app/5.webp" width="440" height="956" alt="Success probability" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What is the average roll of a die?</dt><dd>Add 1 to 6 and divide by 6: 3.5. The average total of two dice is 7.</dd>
+                <dt>What is the chance of rolling doubles?</dt><dd>Six ways, from double 1 to double 6. Six in 36, or one in six.</dd>
+                <dt>Is the Sainome dice roller free?</dt><dd>No. It is 400 yen once, with everything included.</dd>
+            </dl>
+            <p>A 1 always seems to come at the crucial moment. That is not probability, only memory playing favorites 🎲</p>
+            <div class="guide-notes">Features were checked against the App Store description and screenshots, and price and OS against the listing, on December 23, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

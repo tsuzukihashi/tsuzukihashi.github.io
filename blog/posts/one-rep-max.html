@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/one-rep-max.json から作る。直すのは JSON のほう -->
+    <title>1RMの計算。重さ×（1＋回数÷30）で出す - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="1RMの計算を書きました。1回だけ上げられる最大の重さを、ふだんの重さと回数から出します。式は、重さ×（1＋回数÷30）。60キロを10回なら、80キロです。回数ごとの目安の表と、当てにならなくなる条件も。筋トレの記録アプリも紹介します。">
+    <meta name="title-en" content="1RM Calculator Formula: Weight Times One Plus Reps Over 30 - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="The 1RM calculator formula. It estimates the most you could lift once from a weight and the reps you did: weight times one plus reps over 30. Ten reps at 60 kg gives 80 kg. Also a table of percentages, plus a training log app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/one-rep-max.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="1RMの計算。重さ×（1＋回数÷30）で出す">
+    <meta property="og:description" content="1RMの計算を書きました。1回だけ上げられる最大の重さを、ふだんの重さと回数から出します。式は、重さ×（1＋回数÷30）。60キロを10回なら、80キロです。回数ごとの目安の表と、当てにならなくなる条件も。筋トレの記録アプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/one-rep-max.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/one-rep-max.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/one-rep-max.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "1RMの計算。重さ×（1＋回数÷30）で出す",
+      "description": "1RMの計算を書きました。1回だけ上げられる最大の重さを、ふだんの重さと回数から出します。式は、重さ×（1＋回数÷30）。60キロを10回なら、80キロです。回数ごとの目安の表と、当てにならなくなる条件も。筋トレの記録アプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/one-rep-max.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/one-rep-max.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "まえかい",
+          "url": "https://apps.apple.com/jp/app/id6835220475",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "まえかい",
+      "operatingSystem": "iOS",
+      "applicationCategory": "HealthApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220475",
+      "offers": {
+        "@type": "Offer",
+        "price": "400",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "RMとは、何の略ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "レペティション・マキシマムの略です。10RMなら、ぎりぎり10回上げられる重さのことです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "自重のトレーニングでも、計算できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "けんすいなら、体重を重さとして入れれば目安が出ます。うで立てふせは、かかる重さがはっきりしないので、向きません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "無料で使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。400円の買い切りで、広告はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Androidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google PlayにまえかいのAndroid版があります。この記事で紹介した画面と対応OSはiPhone版のものです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "1RMの計算。重さ×（1＋回数÷30）で出す",
+          "item": "https://tsuzukit.com/blog/posts/one-rep-max.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">3分で読める</span><span class="i18n-en">3 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">1RMの計算。重さ×（1＋回数÷30）で出す</span><span class="i18n-en">1RM Calculator Formula: Weight Times One Plus Reps Over 30</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/one-rep-max.webp" width="1200" height="800" alt="バーベルを持ち上げるキャラクター" data-en-alt="The character lifting a barbell" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>1RMは、1回だけ上げられる最大の重さです。ふだんの重さと回数から計算できます。式は、重さ×（1＋回数÷30）。60キロを10回なら、80キロです。回数が10回をこえると、ずれが大きくなります。1RMが分かると、80%なら8回ほど、のように、目的に合う重さを決められます。計算は目安で、限界の重さを1人でためすのはさけてください。記録アプリ「まえかい」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。まえかいの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>1RMの計算は、重さ×（1＋回数÷30）</h2>
+            <p>1RMは、重さ×（1＋回数÷30）で計算できます。1RMは、1回だけ上げられる、最大の重さのこと。じっさいにためすのはあぶないので、ふだんの重さと回数から、計算で出します。</p>
+            <p>例です。ベンチプレスで、60キロを10回上げられたとします。10÷30は、約0.33。1を足して、1.33。60×1.33で、約80キロ。これが、計算で出した1RMです。</p>
+            <p>もう1つ。80キロを5回なら、5÷30は約0.17。80×1.17で、約93キロです。</p>
+            <p>使う回数は、これ以上は上がらない、という所までやった回数です。まだ3回できそうな所でやめた回数を入れると、1RMは低く出ます。</p>
+            <p>式は、ほかにもいくつかあります。どれを使っても、10回までなら、答えは近くなります。10回をこえると、式によるちがいも、じっさいとのずれも、大きくなります。計算に使うのは、3回から10回のセットがおすすめです。</p>
+            <h2>1RMから、今日の重さを決める</h2>
+            <p>1RMが分かると、何キロで何回やるかを、決めやすくなります。重さを、1RMの何パーセントか、で考えます。</p>
+            <p>目安です。1RMの90%は、3回ほど。85%は、5回ほど。80%は、8回ほど。75%は、10回ほど。70%は、12回ほど。1RMが80キロの人なら、80%は64キロ。これを8回が、目安になります。</p>
+            <p>目的によって、使う所が変わります。力を強くしたいなら、85%以上の重さで、少ない回数。筋肉を大きくしたいなら、70%から85%ほどで、6回から12回。よく使われる分け方です。</p>
+            <p>計算は、目安です。種目によって、当たり方がちがいます。同じ人でも、その日の体調で、上がる回数は変わります。数字にしばられすぎず、フォームがくずれない重さをえらんでください。</p>
+            <p>じっさいに限界の重さをためす時は、1人でやらないでください。ベンチプレスやスクワットは、つぶれた時にとても危険です。補助の人についてもらうか、セーフティバーを正しい高さに合わせます。</p>
+            <p>計算で出した1RMは、記録しておくと、のびが見えます。60キロなら、回数が1回ふえただけでも、1RMは2キロ上がります。地味ですが、ちゃんと前に進んでいます。</p>
+            <h2>前回のセットを、横に見ながら記録する</h2>
+            <p>前回より1回多く、を続けるには、前回の数字が見えている必要があります。僕が作った「まえかい」は、前回の同じ種目のセットを横に見ながら、今日のセットを記録する、iPhoneの筋トレアプリです。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e8/bd/b3/e8bdb32d-5c73-e2e5-6c55-0a38ebaa28df/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">まえかい</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220475" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.workoutnote" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/strength-training-log-app/1.webp" width="440" height="956" alt="前回のセットと今日のセットが左右に並び、下に休憩タイマーが出ている画面" loading="lazy"></div>
+            <p>400円の買い切りで、広告とアカウント登録はありません。記録は、端末の中だけに保存します。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/strength-training-log-app/2.webp" width="440" height="956" alt="部位ごとの前回からの日数とメニューが並ぶ画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>RMとは、何の略ですか？</dt><dd>レペティション・マキシマムの略です。10RMなら、ぎりぎり10回上げられる重さのことです。</dd>
+                <dt>自重のトレーニングでも、計算できますか？</dt><dd>けんすいなら、体重を重さとして入れれば目安が出ます。うで立てふせは、かかる重さがはっきりしないので、向きません。</dd>
+                <dt>無料で使えますか？</dt><dd>無料ではありません。400円の買い切りで、広告はありません。</dd>
+                <dt>Androidでも使えますか？</dt><dd>Google PlayにまえかいのAndroid版があります。この記事で紹介した画面と対応OSはiPhone版のものです。</dd>
+            </dl>
+            <p>まだ上げたことのない重さが、計算の上では、もう自分の物です。あとは、少しずつ🏋️</p>
+            <div class="guide-notes">まえかいの機能は2026年12月23日にApp Storeの説明文と画面で、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Your 1RM is the heaviest weight you can lift once. You can estimate it from a working weight and the reps you managed. The formula is weight times one plus reps divided by 30. If you can lift 60 kg ten times, that is 80 kg. Above ten reps the estimate drifts. Knowing your 1RM lets you choose loads, such as 80 percent for about eight reps. It is an estimate, and do not test a true maximum alone. The Maekai app logs your sets.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Maekai.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>The 1RM calculator formula: weight times one plus reps over 30</h2>
+            <p>You can calculate your 1RM as weight times one plus reps divided by 30. The 1RM, or one-rep max, is the heaviest weight you can lift a single time. Testing it for real is risky, so it is estimated from a normal weight and the reps you did.</p>
+            <p>An example. Say you bench pressed 60 kg for ten reps. Ten divided by 30 is about 0.33. Add one to get 1.33. Sixty times 1.33 is about 80 kg. That is your estimated 1RM.</p>
+            <p>Another. Five reps at 80 kg: five over 30 is about 0.17, and 80 times 1.17 is about 93 kg.</p>
+            <p>The reps to use are the number you reached when you truly could not do another. Enter a set you stopped with three reps still in hand and the 1RM comes out low.</p>
+            <p>There are several other formulas. Up to ten reps they all give similar answers. Beyond ten, they diverge from each other and from reality. Sets of three to ten reps are the ones to calculate from.</p>
+            <h2>From your 1RM to today&#x27;s weight</h2>
+            <p>Once you know your 1RM, deciding how much to lift for how many reps gets easier. You think of the load as a percentage of it.</p>
+            <p>As a guide: 90 percent of 1RM is good for about three reps. 85 percent, about five. 80 percent, about eight. 75 percent, about ten. 70 percent, about twelve. If your 1RM is 80 kg, 80 percent is 64 kg, and eight reps at that is the target.</p>
+            <p>Which zone you use depends on your goal. For strength, 85 percent and above for low reps. For muscle size, around 70 to 85 percent for six to twelve reps. This is the commonly used division.</p>
+            <p>The calculation is a guide. It fits some lifts better than others, and the same person manages different reps from day to day. Do not be ruled by the number. Choose a weight your form can hold.</p>
+            <p>If you do test a true maximum, never do it alone. A failed bench press or squat is very dangerous. Have a spotter, or set the safety bars at the right height.</p>
+            <p>Keep a record of your estimated 1RM and you can watch it grow. One extra rep at 60 kg lifts the estimate by 2 kg. It is undramatic, but it is real progress.</p>
+            <h2>Log today&#x27;s sets beside last time&#x27;s</h2>
+            <p>To keep doing one more rep than last time, you need last time&#x27;s numbers in front of you. I made Maekai, an iPhone training log that shows your previous sets of the same exercise beside the ones you are recording today.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e8/bd/b3/e8bdb32d-5c73-e2e5-6c55-0a38ebaa28df/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Maekai</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220475" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.workoutnote" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/strength-training-log-app/1.webp" width="440" height="956" alt="Last sets and today&#x27;s sets side by side, with the rest timer below" loading="lazy"></div>
+            <p>It costs 400 yen once, with no ads and no account. Records are stored only on the device.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/strength-training-log-app/2.webp" width="440" height="956" alt="Days since each body part, with saved menus" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What does RM stand for?</dt><dd>Repetition maximum. A 10RM is the weight you can only just lift ten times.</dd>
+                <dt>Does it work for bodyweight exercises?</dt><dd>For pull-ups, use your body weight as the load and you get a rough figure. Push-ups do not suit it, since the load is unclear.</dd>
+                <dt>Is it free?</dt><dd>No. It is 400 yen once, with no ads.</dd>
+                <dt>Is there an Android version?</dt><dd>There is an Android version of Maekai on Google Play. The screens and OS requirements here are for the iPhone version.</dd>
+            </dl>
+            <p>A weight you have never lifted is, on paper, already yours. The rest comes a little at a time 🏋️</p>
+            <div class="guide-notes">Features were checked against the App Store description and screenshots, and price and OS against the listing, on December 23, 2026. They may change with updates. The screenshots show the Japanese version.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

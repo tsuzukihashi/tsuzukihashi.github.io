@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/shogi-notation-reading.json から作る。直すのは JSON のほう -->
+    <title>棋譜の読み方。筋の数字、段の漢数字、駒の名前の順 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="将棋の棋譜の読み方を書きました。7六歩は、7筋の六段目に歩を動かす、という意味です。筋は、右から1、2、3。段は、上から一、二、三。黒い三角が先手、白い三角が後手。同、成、打などの言葉の意味も。棋譜を見直すアプリも紹介します。">
+    <meta name="title-en" content="How to Read Shogi Notation: File Number, Rank, Then the Piece - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to read shogi notation. A move gives the file, then the rank, then the piece that goes there. Files are numbered 1 to 9 from the right and ranks one to nine from the top. A black triangle marks the first player. Plus an app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/shogi-notation-reading.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="棋譜の読み方。筋の数字、段の漢数字、駒の名前の順">
+    <meta property="og:description" content="将棋の棋譜の読み方を書きました。7六歩は、7筋の六段目に歩を動かす、という意味です。筋は、右から1、2、3。段は、上から一、二、三。黒い三角が先手、白い三角が後手。同、成、打などの言葉の意味も。棋譜を見直すアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/shogi-notation-reading.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/shogi-notation-reading.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/shogi-notation-reading.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "棋譜の読み方。筋の数字、段の漢数字、駒の名前の順",
+      "description": "将棋の棋譜の読み方を書きました。7六歩は、7筋の六段目に歩を動かす、という意味です。筋は、右から1、2、3。段は、上から一、二、三。黒い三角が先手、白い三角が後手。同、成、打などの言葉の意味も。棋譜を見直すアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/shogi-notation-reading.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/shogi-notation-reading.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "かんそうせん",
+          "url": "https://apps.apple.com/jp/app/id6843012536",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "かんそうせん",
+      "operatingSystem": "iOS",
+      "applicationCategory": "GameApplication",
+      "url": "https://apps.apple.com/jp/app/id6843012536",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "英語の棋譜は、どう書きますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "駒をアルファベット1文字、マスを数字2つで書く方法がよく使われます。7六歩は、P-76です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "棋譜は、どこで手に入りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "新聞の将棋のらんや、将棋の本、対局サイトの自分の対局の記録などにあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "将棋の棋譜アプリ「かんそうせん」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。600円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "かんそうせんはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "棋譜の読み方。筋の数字、段の漢数字、駒の名前の順",
+          "item": "https://tsuzukit.com/blog/posts/shogi-notation-reading.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">棋譜の読み方。筋の数字、段の漢数字、駒の名前の順</span><span class="i18n-en">How to Read Shogi Notation: File Number, Rank, Then the Piece</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/shogi-notation-reading.webp" width="1200" height="800" alt="将棋盤の前で駒を持つキャラクター" data-en-alt="The character holding a piece at a shogi board" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>将棋の棋譜は、1手を、筋、段、駒の名前の順に書きます。筋は、たての列で、先手から見て右から、1から9の数字。段は、横の列で、上から、一から九の漢数字。7六歩は、7筋の六段目のマスに、歩を動かす、という意味です。黒い三角は先手、白い三角は後手。同は、前の手と同じマス。成は、駒をうら返して強くすること。打は、持ち駒を盤に置くことです。棋譜を1手ずつ見直すアプリ「かんそうせん」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。かんそうせんの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>棋譜の読み方は、筋、段、駒の順</h2>
+            <p>将棋の棋譜は、筋の数字、段の漢数字、駒の名前の順に読みます。7六歩なら、7筋の六段目に、歩が動いた、という意味です。</p>
+            <p>棋譜は、将棋の対局の、1手1手を書きとめた記録です。これが読めると、プロの対局を、自分の盤でならべ直したり、自分の対局を、後からふり返ったりできます。</p>
+            <p>将棋の盤は、たて9マス、横9マス。たての列を、筋と言います。先手、つまり先にさす人から見て、いちばん右が1筋。左へ、2、3と数えて、いちばん左が9筋です。算用数字で書きます。</p>
+            <p>横の列を、段と言います。先手から見て、いちばんおく、相手がわが一段目。手前へ、二、三と数えて、自分のいちばん手前が九段目。こちらは、漢数字で書きます。数字と漢数字で、筋と段を見分けられます。</p>
+            <p>棋譜に書かれるのは、駒の行き先のマスです。どこから動いたかは、ふつう、書きません。7六歩と書かれたら、7筋の六段目に行ける歩をさがします。はじめの形なら、7筋の七段目にいる歩が、1つ前へ進んだ、と分かります。</p>
+            <h2>三角の印と、同、成、打の意味</h2>
+            <p>手の頭には、三角の印がつきます。黒くぬった三角が、先手。白い三角が、後手。先手の7六歩、後手の3四歩、と、こうごに書かれます。</p>
+            <p>駒の名前は、1文字で書きます。歩、香、桂、銀、金、角、飛、玉。成った駒にも、名前があります。歩は「と」、角は「馬」、飛は「竜」。香、桂、銀は、成香、成桂、成銀と書きます。</p>
+            <p>同、という字が出てきたら、前の手と同じマス、という意味です。相手が8八に角を動かして、それを自分の銀で取るなら、同銀。マスの数字を、くり返さずに書きます。取り合いの場面で、よく出ます。</p>
+            <p>成、は、相手の陣地に入った駒や、陣地の中から動いた駒を、うら返して、強い駒にすること。2三歩成、と書きます。成れるのに、成らない時は、不成。打、は、取って持っている駒を、盤に置くこと。ふつうは何も付けず、5五角とだけ書きます。盤の上の同じ種類の駒も、そのマスへ行ける時だけ、5五角打と書いて区別します。</p>
+            <p>同じ種類の駒が2枚、同じマスに行ける時は、どちらが動いたかを、言葉で足します。右、左は、動く前の位置。上は前へ進む、引は後ろへ下がる、寄は横へ動く、直はまっすぐ前へ進む。5八金右、なら、右にいた金が動いた、という意味です。</p>
+            <p>右と左は、さした人から見た向きです。後手の手を読む時は、盤をひっくり返した気持ちで考えます。</p>
+            <p>はじめは、短い棋譜を、じっさいの盤か、アプリの盤で、1手ずつならべてみます。10手もならべれば、筋と段の読み方は、体でおぼえられます。</p>
+            <h2>棋譜をしまって、盤で1手ずつ見直す</h2>
+            <p>僕が作った「かんそうせん」は、将棋の棋譜をしまって、盤で1手ずつ見直すアプリです。駒を押せば別の手を並べられ、分かれた手順も残ります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/75/e4/75/75e47592-57cc-27b1-2690-a81c61d0d86e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">かんそうせん</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843012536" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shogi-kifu-app/4.webp" width="440" height="956" alt="棋譜の文を貼りつけて、棚に入れる画面" loading="lazy"></div>
+            <p>局面ごとの書きこみと、しおりも付けられます。どの手が良かったかを考えるAIの解析や、対局の機能はありません。600円の買い切りで、広告はありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/shogi-kifu-app/1.webp" width="440" height="956" alt="駒を押して、動ける所が出た盤" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>英語の棋譜は、どう書きますか？</dt><dd>駒をアルファベット1文字、マスを数字2つで書く方法がよく使われます。7六歩は、P-76です。</dd>
+                <dt>棋譜は、どこで手に入りますか？</dt><dd>新聞の将棋のらんや、将棋の本、対局サイトの自分の対局の記録などにあります。</dd>
+                <dt>将棋の棋譜アプリ「かんそうせん」は無料ですか？</dt><dd>有料です。600円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>かんそうせんはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>数字と漢字のならびから、盤の上の戦いが見えてくる。楽ふが読めるようになるのと、にています☗</p>
+            <div class="guide-notes">かんそうせんの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Shogi notation writes each move as file, rank, then the piece name. Files are the vertical columns, numbered 1 to 9 from the right for the first player. Ranks are the horizontal rows, one to nine in kanji numerals from the top. Pawn to 7-six means a pawn goes to file 7, rank six. A black triangle is the first player and a white one the second. There are also short words for same square, promote and drop. Kansousen replays game records.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kansousen.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to read shogi notation: file, rank, piece</h2>
+            <p>Shogi notation reads as file number, rank in kanji numerals, then the name of the piece. A move written 7-six-pawn means a pawn moved to file 7, rank six.</p>
+            <p>A game record notes every move of a game of shogi. Being able to read one lets you replay professional games on your own board and look back over your own.</p>
+            <p>A shogi board is nine squares by nine. The vertical columns are files. From the point of view of the first player, the rightmost is file 1, counting leftward 2, 3 and so on to file 9 at the far left. They are written in ordinary digits.</p>
+            <p>The horizontal rows are ranks. From the first player&#x27;s side, the farthest row, on the opponent&#x27;s side, is rank one, counting toward you two, three and so on to rank nine nearest you. These are written in kanji numerals. Digits and kanji numerals let you tell file from rank.</p>
+            <p>What the record gives is the destination square. Where the piece came from is normally not stated. On reading pawn to 7-six, you look for a pawn that can reach file 7, rank six. From the starting position, that is the pawn on file 7, rank seven, moving one square forward.</p>
+            <h2>The triangles, and the words for same, promote and drop</h2>
+            <p>Each move begins with a triangle. A solid black triangle is the first player and a hollow white one the second. The moves alternate: first player pawn to 7-six, second player pawn to 3-four, and so on.</p>
+            <p>Piece names are written with one character each: pawn, lance, knight, silver, gold, bishop, rook and king. Promoted pieces have their own names: the promoted pawn is the tokin, the promoted bishop the horse and the promoted rook the dragon. Promoted lance, knight and silver are written with a prefix meaning promoted.</p>
+            <p>A character meaning same indicates the same square as the previous move. If the opponent moves a bishop to 8-eight and you take it with your silver, the move is written same silver, without repeating the square. It appears constantly in exchanges.</p>
+            <p>A character meaning promote records that a piece moving into, within or out of the opponent&#x27;s camp has been turned over into a stronger piece. When a piece could promote and does not, the record says not promoted. A drop, placing a captured piece in hand on the board, is normally written with nothing added. The character meaning drop is added only when a piece of the same kind on the board could also move to that square, to tell the two apart.</p>
+            <p>When two pieces of the same kind could reach the same square, a word is added to say which moved. Right and left refer to where the piece stood. Other words mean moving forward, pulling back, sliding sideways and going straight ahead. Gold to 5-eight right means the gold that was on the right moved.</p>
+            <p>Right and left are from the mover&#x27;s own point of view. When reading the second player&#x27;s moves, imagine the board turned round.</p>
+            <p>Start by playing through a short record, a move at a time, on a real board or in an app. Ten moves in, reading files and ranks will already be second nature.</p>
+            <h2>Store game records and replay them move by move</h2>
+            <p>I made Kansousen, an app for storing shogi game records and replaying them move by move on a board. Tap a piece to try a different move, and the variation is kept.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/75/e4/75/75e47592-57cc-27b1-2690-a81c61d0d86e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kansousen</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843012536" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shogi-kifu-app/4.webp" width="440" height="956" alt="Pasting a kifu to add it to the shelf" loading="lazy"></div>
+            <p>You can attach notes and bookmarks to positions. It has no AI analysis to judge moves and no way to play a game. It costs 600 yen once, with no ads.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/shogi-kifu-app/1.webp" width="440" height="956" alt="Tapping a piece to see where it can move" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How is shogi notation written in English?</dt><dd>A common system uses one letter for the piece and two digits for the square. Pawn to 7-six is P-76.</dd>
+                <dt>Where can I find game records?</dt><dd>In newspaper shogi columns, shogi books and the records of your own games on online playing sites.</dd>
+                <dt>Is Kansousen free?</dt><dd>No. It&#x27;s a one-time purchase of 600 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>From a row of digits and characters, a battle on the board comes into view. It is rather like learning to read music ☗</p>
+            <div class="guide-notes">Features of Kansousen were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

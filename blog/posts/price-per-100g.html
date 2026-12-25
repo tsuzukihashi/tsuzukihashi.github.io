@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/price-per-100g.json から作る。直すのは JSON のほう -->
+    <title>100gあたりの値段の計算。値段÷グラム×100 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="100gあたりの値段の計算のしかたを書きました。値段をグラム数で割って100をかけます。350gで298円なら約85円、500gで398円なら約80円。飲み物の100mLあたりも同じ式です。底値を残すアプリも紹介します。">
+    <meta name="title-en" content="Price per 100g Calculation: Price Divided by Grams, Times 100 - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to do a price per 100g calculation. Divide the price by the grams and multiply by 100. 298 yen for 350 g is about 85 yen, and 398 yen for 500 g is about 80. Drinks per 100 mL work the same way. Plus an app that keeps your best price.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/price-per-100g.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="100gあたりの値段の計算。値段÷グラム×100">
+    <meta property="og:description" content="100gあたりの値段の計算のしかたを書きました。値段をグラム数で割って100をかけます。350gで298円なら約85円、500gで398円なら約80円。飲み物の100mLあたりも同じ式です。底値を残すアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/price-per-100g.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/price-per-100g.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/price-per-100g.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "100gあたりの値段の計算。値段÷グラム×100",
+      "description": "100gあたりの値段の計算のしかたを書きました。値段をグラム数で割って100をかけます。350gで298円なら約85円、500gで398円なら約80円。飲み物の100mLあたりも同じ式です。底値を残すアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/price-per-100g.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/price-per-100g.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ねふだちょう",
+          "url": "https://apps.apple.com/jp/app/id6835220652",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ねふだちょう",
+      "operatingSystem": "iOS",
+      "applicationCategory": "ShoppingApplication",
+      "url": "https://apps.apple.com/jp/app/id6835220652",
+      "offers": {
+        "@type": "Offer",
+        "price": "700",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1kgあたりにしたい時は、どうしますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "値段÷グラム数×1000です。100gあたりの値段を10倍しても同じです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "グラムとmLがまざる時は、くらべられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "そのままではくらべられません。同じ単位で書かれた品どうしでくらべてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "底値アプリ「ねふだちょう」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。700円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ねふだちょうはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。Google Playで700円です。画面や機能は、この記事のiPhone版とちがうことがあります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "100gあたりの値段の計算。値段÷グラム×100",
+          "item": "https://tsuzukit.com/blog/posts/price-per-100g.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">100gあたりの値段の計算。値段÷グラム×100</span><span class="i18n-en">Price per 100g Calculation: Price Divided by Grams, Times 100</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/price-per-100g.webp" width="1200" height="800" alt="買い物ぶくろを持つキャラクター" data-en-alt="The character holding a shopping bag" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>100gあたりの値段は、値段÷グラム数×100で出します。350gで298円の肉は、298÷350×100で約85円。500gで398円なら約80円で、こちらが安いです。飲み物は100mLあたりで同じ式。2リットルで198円なら約10円、500mLが6本で498円なら約17円です。税込と税抜は、そろえてくらべます。値札から単価を出して底値を残すアプリ「ねふだちょう」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ねふだちょうの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>100gあたりの計算は、値段÷グラム×100</h2>
+            <p>350gで298円のパックと、500gで398円のパック。どちらが安いか、売り場で3秒で分かる人は少ないと思います。僕は、とりあえず大きいほうをカゴに入れていました。</p>
+            <p>式は、値段÷グラム数×100。298÷350×100で、約85円。398÷500×100で、約80円。500gのほうが、100gあたり5円ほど安いです。</p>
+            <p>スマホの電卓なら、値段、わる、グラム、かける、100の順に打つだけです。値札に100gあたりが書いてある店もありますが、まとめ売りや値引きシールの品は、自分で計算することになります。</p>
+            <h2>飲み物や、個数で売る物も同じ</h2>
+            <p>飲み物は、100mLあたりでくらべます。2リットルは2000mL。198円なら、198÷2000×100で約10円。500mLが6本で498円なら、合わせて3000mLなので、約17円です。</p>
+            <p>トイレットペーパーのように個数で売る物は、1個あたりや1mあたりで見ます。ロールの長さが違う品は、個数だけでくらべると逆の答えになることがあります。</p>
+            <p>気をつけたいのは、税込と税抜です。値札の大きい数字がどちらかは、店で違います。同じ側にそろえてからくらべてください。</p>
+            <p>単価が安くても、使いきれずにすてたら高くつきます。食べきれる量かどうかは、計算のあとで自分の胃ぶくろに聞いてください。</p>
+            <h2>値札から単価を出して、底値を残す</h2>
+            <p>僕が作った「ねふだちょう」は、値札を撮って単価を出し、商品ごとの底値を残すアプリです。前より安いか高いかが、棚の前で分かります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3d/5a/5f/3d5a5f9e-cbfa-7f7e-3df9-08e48afe6700/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ねふだちょう</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835220652" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.unitprice" target="_blank" rel="noopener noreferrer">Google Play版</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/unit-price-app/1.webp" width="440" height="956" alt="値札を読んで、底値より高いと出た画面" loading="lazy"></div>
+            <p>値札の読み取りはまちがえることもあるので、保存の前に直せます。店の値段やチラシを調べる機能はなく、自分が記録した分だけとくらべます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/unit-price-app/4.webp" width="440" height="956" alt="2Lと500ml6本を、100mlあたりで比べた画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>1kgあたりにしたい時は、どうしますか？</dt><dd>値段÷グラム数×1000です。100gあたりの値段を10倍しても同じです。</dd>
+                <dt>グラムとmLがまざる時は、くらべられますか？</dt><dd>そのままではくらべられません。同じ単位で書かれた品どうしでくらべてください。</dd>
+                <dt>底値アプリ「ねふだちょう」は無料ですか？</dt><dd>有料です。700円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ねふだちょうはAndroidでも使えますか？</dt><dd>使えます。Google Playで700円です。画面や機能は、この記事のiPhone版とちがうことがあります。</dd>
+            </dl>
+            <p>5円の差でも、当てるとちょっとうれしいです。買い物の小さな楽しみに🛒</p>
+            <div class="guide-notes">ねふだちょうの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Price per 100 g is the price divided by the grams, times 100. Meat at 298 yen for 350 g is about 85 yen per 100 g. At 398 yen for 500 g it is about 80, which is cheaper. Drinks work the same way per 100 mL. Two liters for 198 yen is about 10 yen, and six 500 mL bottles for 498 yen is about 17. Compare with tax either in or out for both. The Nefudacho app reads price tags and keeps your lowest price.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Nefudacho.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Price per 100g calculation: price over grams, times 100</h2>
+            <p>A 350 g pack for 298 yen, or a 500 g pack for 398. Few people can tell which is cheaper in three seconds at the shelf. I used to just put the bigger one in the basket.</p>
+            <p>The formula is price divided by grams, times 100. 298 divided by 350, times 100, is about 85 yen. 398 divided by 500, times 100, is about 80. The 500 g pack is about 5 yen cheaper per 100 g.</p>
+            <p>On a phone calculator, type the price, divide, the grams, multiply, 100. Some shops print the price per 100 g on the tag, but for multipacks and discount stickers you are on your own.</p>
+            <h2>Drinks and items sold by count</h2>
+            <p>Compare drinks per 100 mL. Two liters is 2,000 mL. At 198 yen, 198 divided by 2,000, times 100, is about 10 yen. Six 500 mL bottles for 498 yen is 3,000 mL in all, about 17 yen.</p>
+            <p>For things sold by count, like toilet paper, look at the price per roll or per meter. When roll lengths differ, counting rolls alone can give you the opposite answer.</p>
+            <p>Watch out for tax. Whether the big number on the tag includes tax depends on the shop. Put both prices on the same basis before you compare.</p>
+            <p>A low unit price is no bargain if half of it goes in the bin. After the math, ask your stomach whether you will really finish it.</p>
+            <h2>From price tag to your lowest price</h2>
+            <p>I made Nefudacho, which photographs a price tag, works out the unit price and keeps the lowest price you have seen for each item. You can tell at the shelf whether today is cheaper or dearer than before.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3d/5a/5f/3d5a5f9e-cbfa-7f7e-3df9-08e48afe6700/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Nefudacho</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835220652" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        <a class="guide-app-android" href="https://play.google.com/store/apps/details?id=com.tsuzukit.unitprice" target="_blank" rel="noopener noreferrer">Android version on Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/unit-price-app/1.webp" width="440" height="956" alt="A tag read and compared with your lowest price" loading="lazy"></div>
+            <p>It can misread a tag, so you can correct it before saving. It does not look up shop prices or flyers. It compares only against what you have recorded yourself.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/unit-price-app/4.webp" width="440" height="956" alt="2 L and six 500 ml bottles compared per 100 ml" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What about price per kilogram?</dt><dd>Price divided by grams, times 1,000. Or multiply the price per 100 g by ten.</dd>
+                <dt>Can I compare grams with milliliters?</dt><dd>Not directly. Compare items that are labeled in the same unit.</dd>
+                <dt>Is Nefudacho free?</dt><dd>No. It&#x27;s a one-time purchase of 700 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>Yes, it&#x27;s on Google Play for 700 yen in Japan. Some screens and features may differ from the iPhone version described here.</dd>
+            </dl>
+            <p>Even a 5 yen difference feels good when you call it right. A small joy for the shopping trip 🛒</p>
+            <div class="guide-notes">Features of Nefudacho were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

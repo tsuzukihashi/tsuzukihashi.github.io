@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/mechanical-watch-accuracy.json から作る。直すのは JSON のほう -->
+    <title>機械式時計の日差の許容範囲。1日に数秒から数十秒 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="機械式時計の日差の許容範囲は、時計によってちがいます。1日に、マイナス10秒からプラス20秒ほどなら、ふつうの中に入る物が多いです。きびしい検定を通った時計は、マイナス4秒からプラス6秒。測り方と、ずれの原因も書きます。">
+    <meta name="title-en" content="Mechanical Watch Accuracy: A Few Seconds to a Few Tens a Day - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Mechanical watch accuracy varies by watch. Many fall within normal at around minus 10 to plus 20 seconds a day. Watches certified as chronometers are held to minus 4 to plus 6. Also how to measure and what causes drift.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/mechanical-watch-accuracy.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="機械式時計の日差の許容範囲。1日に数秒から数十秒">
+    <meta property="og:description" content="機械式時計の日差の許容範囲は、時計によってちがいます。1日に、マイナス10秒からプラス20秒ほどなら、ふつうの中に入る物が多いです。きびしい検定を通った時計は、マイナス4秒からプラス6秒。測り方と、ずれの原因も書きます。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/mechanical-watch-accuracy.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/mechanical-watch-accuracy.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/mechanical-watch-accuracy.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "機械式時計の日差の許容範囲。1日に数秒から数十秒",
+      "description": "機械式時計の日差の許容範囲は、時計によってちがいます。1日に、マイナス10秒からプラス20秒ほどなら、ふつうの中に入る物が多いです。きびしい検定を通った時計は、マイナス4秒からプラス6秒。測り方と、ずれの原因も書きます。",
+      "image": "https://tsuzukit.com/assets/images/posts/mechanical-watch-accuracy.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/mechanical-watch-accuracy.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "日差帳",
+          "url": "https://apps.apple.com/jp/app/id6849510356",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "日差帳",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6849510356",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "許される範囲をこえていたら？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "磁気を帯びていないかを、先に時計店で見てもらいます。それでも直らなければ、調整や手入れを相談します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "自動巻きは、毎日つけないと止まりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "多くは、外して1日半から2日ほどで止まります。止まったら、りゅうずを巻いて、時刻を合わせ直します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "時計の日差の記録アプリ「日差帳」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "日差帳はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "機械式時計の日差の許容範囲。1日に数秒から数十秒",
+          "item": "https://tsuzukit.com/blog/posts/mechanical-watch-accuracy.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">機械式時計の日差の許容範囲。1日に数秒から数十秒</span><span class="i18n-en">Mechanical Watch Accuracy: A Few Seconds to a Few Tens a Day</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/mechanical-watch-accuracy.webp" width="1200" height="800" alt="大きなうで時計を持つキャラクター" data-en-alt="The character holding a large wristwatch" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>機械式時計が、1日に進む、または遅れる秒数を、日差と言います。許される範囲は、時計の説明書に書いてあり、物によってちがいます。1日に、マイナス10秒からプラス20秒ほどなら、ふつうの中に入る物が多いです。スイスのクロノメーター検定の基準は、マイナス4秒からプラス6秒。日差は、置く向き、ぜんまいの巻きぐあい、気温で変わります。急に大きくずれたら、磁気かもしれません。アプリ「日差帳」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。日差帳の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>機械式時計の日差の許容範囲は、1日に数秒から数十秒</h2>
+            <p>機械式時計の日差の許容範囲は、時計ごとに決められています。1日に、マイナス10秒からプラス20秒ほどなら、ふつうの中に入る物が多いです。</p>
+            <p>日差は、1日に、時計が何秒進むか、遅れるかです。プラスは進み、マイナスは遅れ。プラス8秒なら、1日で8秒進みます。</p>
+            <p>機械式時計は、電池ではなく、ぜんまいの力で動きます。中の小さな輪が、1秒に何回も、行ったり来たりして、時をきざみます。金ぞくの部品なので、ゆれ、向き、温度のえいきょうを受けます。電池で動くクオーツの時計が、1か月に15秒ほどなのにくらべると、ずっと大きくずれます。</p>
+            <p>それでも、1日は、86400秒。10秒のずれは、約0.01パーセントです。ぜんまいと歯車だけで、ここまで合うのは、かなりの物です。</p>
+            <p>許される範囲は、時計の説明書や、メーカーの案内に書いてあります。手ごろな機械式では、マイナス20秒からプラス40秒ほど、と広く取ってある物もあります。高い時計には、もっとせまく決めてある物が多いです。</p>
+            <p>きびしい基準の1つが、スイスの公式なクロノメーター検定です。いくつかの向きと温度で、15日間ためして、平均の日差が、マイナス4秒からプラス6秒に入る物だけが、合かくします。</p>
+            <h2>日差の測り方と、ずれる原因</h2>
+            <p>日差は、自分で測れます。正しい時刻を出す時計を、用意します。電波時計や、スマホの時計です。</p>
+            <p>1日目。正しい時計とくらべて、今、何秒ずれているかを、書きとめます。プラス3秒。次の日の、同じ時間に、もう一度くらべます。プラス11秒。11−3で、プラス8秒。これが、日差です。</p>
+            <p>1日だけでは、ばらつきます。何日かつづけて、平均を見ます。うでにつけている日と、置いたままの日でも、変わります。</p>
+            <p>ずれが変わる原因の、1つ目は、向きです。文字ばんを上にして置く。りゅうずを上にして、立てて置く。向きで、重力のかかり方が変わり、日差が何秒か変わります。</p>
+            <p>これを、うまく使えます。夜、置く向きをためして、進む向きと、遅れる向きを見つけます。昼に進む時計なら、夜は、遅れる向きに置く。1日の合計が、ゼロに近づきます。</p>
+            <p>2つ目は、ぜんまいの巻きぐあい。ほどけてくると、力が弱まり、日差が変わります。3つ目は、温度。4つ目は、時間。中の油は、年月でかわきます。何年かに1回、分かいしてそうじする手入れが、すすめられています。</p>
+            <p>急に、1日に何分も進むようになったら、磁気を帯びた、ということが多いです。スマホのスピーカー、かばんの磁石のとめ具、タブレットのカバー。こういう物の近くに、長く置かないようにします。磁気ぬきは、時計店でしてもらえます。</p>
+            <p>進むのと遅れるのでは、少し進むほうが、こまりません。遅れる時計は、電車に乗りおくれますが、進む時計は、早く着くだけです。</p>
+            <h2>1日に何秒進むか、遅れるかを記録する</h2>
+            <p>僕が作った「日差帳」は、機械式時計が1日に何秒進むか、遅れるかを記録するアプリです。基準の時計と見比べて、秒針が12に来た瞬間にタップすると、ずれが0.1秒単位で出ます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/51/67/89/5167896e-e5bd-ab41-3e04-96a6ce134443/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">日差帳</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849510356" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/watch-accuracy-app/1.webp" width="440" height="956" alt="タップしてずれが出た画面" loading="lazy"></div>
+            <p>1日以上あけてもう一度測ると、日差が分かります。置き方ごとの違いも見られます。測る正確さはタップ次第で、音で時計の調子を調べる機能はありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/watch-accuracy-app/0.webp" width="440" height="956" alt="日差のメーターとグラフの画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>許される範囲をこえていたら？</dt><dd>磁気を帯びていないかを、先に時計店で見てもらいます。それでも直らなければ、調整や手入れを相談します。</dd>
+                <dt>自動巻きは、毎日つけないと止まりますか？</dt><dd>多くは、外して1日半から2日ほどで止まります。止まったら、りゅうずを巻いて、時刻を合わせ直します。</dd>
+                <dt>時計の日差の記録アプリ「日差帳」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>日差帳はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>1日に8秒進む時計は、8秒だけ、未来を生きています。そう思うと、少しかわいく見えてきます⌚</p>
+            <div class="guide-notes">日差帳の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>The seconds a mechanical watch gains or loses in a day is its daily rate. The permitted range is in the watch&#x27;s manual and varies by model. Around minus 10 to plus 20 seconds a day is within normal for many. The Swiss chronometer standard is minus 4 to plus 6. The rate changes with resting position, how fully the mainspring is wound and temperature. A sudden large error may mean the watch has been magnetized. The Daydrift app logs rates.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Daydrift.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Mechanical watch accuracy: a few to a few tens of seconds a day</h2>
+            <p>Mechanical watch accuracy has a permitted range set for each watch. Around minus 10 to plus 20 seconds a day is within normal for many.</p>
+            <p>The daily rate is how many seconds a watch gains or loses in a day. Plus is fast, minus is slow. Plus 8 means it gains eight seconds a day.</p>
+            <p>A mechanical watch runs not on a battery but on a mainspring. A small wheel inside swings back and forth several times a second to mark time. Being metal parts, they respond to shocks, position and temperature. Compared with a battery quartz watch at about 15 seconds a month, the drift is far larger.</p>
+            <p>Even so, a day is 86,400 seconds. Ten seconds out is about 0.01 percent. For springs and gears alone, that is considerable.</p>
+            <p>The permitted range is given in the manual or the maker&#x27;s guidance. Some affordable mechanical watches allow a wide band of around minus 20 to plus 40 seconds. More expensive watches often have a narrower one.</p>
+            <p>One strict benchmark is the official Swiss chronometer test. Movements are tested for 15 days in several positions and temperatures, and only those whose average daily rate falls between minus 4 and plus 6 seconds pass.</p>
+            <h2>Measuring the rate, and what causes drift</h2>
+            <p>You can measure the rate yourself. Have a reference showing the correct time: a radio-controlled clock or a phone.</p>
+            <p>Day one. Compare with the reference and note how many seconds out the watch is now. Plus 3. At the same time the next day, compare again. Plus 11. Eleven minus 3 is plus 8: that is the daily rate.</p>
+            <p>One day alone is noisy. Carry on for several days and look at the average. The rate also differs between days on the wrist and days left lying.</p>
+            <p>The first thing that changes the rate is position. Lying dial up. Standing with the crown up. Gravity acts differently in each, and the rate shifts by a few seconds.</p>
+            <p>You can put that to use. Try different resting positions overnight to find which gains and which loses. If the watch runs fast by day, rest it at night in the position that loses. The daily total moves toward zero.</p>
+            <p>Second, how fully the mainspring is wound: as it runs down the force weakens and the rate changes. Third, temperature. Fourth, time: the oils inside dry out over the years. A full service every few years is recommended.</p>
+            <p>If a watch suddenly starts gaining minutes a day, it has very often been magnetized. Phone speakers, magnetic bag clasps, tablet covers: avoid leaving it near these for long. A watch shop can demagnetize it.</p>
+            <p>Between fast and slow, slightly fast is the lesser problem. A slow watch makes you miss the train. A fast one only gets you there early.</p>
+            <h2>Log how many seconds a day it gains or loses</h2>
+            <p>I made Daydrift, an app for logging how many seconds a day a mechanical watch gains or loses. Watching against a reference clock, tap the moment the second hand reaches 12 and it gives the offset to 0.1 second.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/51/67/89/5167896e-e5bd-ab41-3e04-96a6ce134443/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Daydrift</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849510356" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/watch-accuracy-app/1.webp" width="440" height="956" alt="The result of a tap" loading="lazy"></div>
+            <p>Measure again a day or more later and you have the daily rate. You can compare resting positions too. Accuracy depends on your tap, and it does not analyze the watch by sound.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/watch-accuracy-app/0.webp" width="440" height="956" alt="The rate and drift graph" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What if it is outside the permitted range?</dt><dd>Have a watch shop check for magnetism first. If that is not it, ask about regulation or a service.</dd>
+                <dt>Does an automatic stop if not worn daily?</dt><dd>Most stop about a day and a half to two days after you take them off. Wind the crown and reset the time.</dd>
+                <dt>Is Daydrift free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>A watch that gains eight seconds a day is living eight seconds in the future. Seen that way it is rather endearing ⌚</p>
+            <div class="guide-notes">Features of Daydrift were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

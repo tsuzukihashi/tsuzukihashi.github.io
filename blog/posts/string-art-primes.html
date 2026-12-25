@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/string-art-primes.json から作る。直すのは JSON のほう -->
+    <title>糸かけと素数。全部のくぎを通って、もとにもどる数 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="糸かけ曼荼羅で素数を使う理由を書きました。くぎを円にならべ、同じ数ずつ飛ばして糸をかけます。飛ばす数とくぎの数に、共通のわる数がないと、糸は全部のくぎを通って、もとにもどります。64本なら、31、29、23、19。図案のアプリも紹介します。">
+    <meta name="title-en" content="String Art and Prime Numbers: The Skips That Visit Every Nail - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Why string art mandalas use prime numbers. Nails stand in a circle and the thread skips the same count each time. When the skip and the nail count share no divisor, the thread visits every nail before returning. For 64 nails: 31, 29, 23.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/string-art-primes.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="糸かけと素数。全部のくぎを通って、もとにもどる数">
+    <meta property="og:description" content="糸かけ曼荼羅で素数を使う理由を書きました。くぎを円にならべ、同じ数ずつ飛ばして糸をかけます。飛ばす数とくぎの数に、共通のわる数がないと、糸は全部のくぎを通って、もとにもどります。64本なら、31、29、23、19。図案のアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/string-art-primes.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/string-art-primes.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/string-art-primes.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "糸かけと素数。全部のくぎを通って、もとにもどる数",
+      "description": "糸かけ曼荼羅で素数を使う理由を書きました。くぎを円にならべ、同じ数ずつ飛ばして糸をかけます。飛ばす数とくぎの数に、共通のわる数がないと、糸は全部のくぎを通って、もとにもどります。64本なら、31、29、23、19。図案のアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/string-art-primes.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/string-art-primes.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "糸かけアート",
+          "url": "https://apps.apple.com/jp/app/id6845421571",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "糸かけアート",
+      "operatingSystem": "iOS",
+      "applicationCategory": "DesignApplication",
+      "url": "https://apps.apple.com/jp/app/id6845421571",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "くぎの数は、何本がよいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はじめは、48本か64本が作りやすいです。多いほど、細かいもようになりますが、打つのも、かけるのも、時間がかかります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "飛ばす数が、半分より大きいと、どうなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "反対回りに、小さい数で飛ばしたのと同じ形になります。64本で33ずつは、31ずつと同じもようです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "糸かけの図案アプリ「糸かけアート」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。150円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "糸かけアートはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "糸かけと素数。全部のくぎを通って、もとにもどる数",
+          "item": "https://tsuzukit.com/blog/posts/string-art-primes.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">糸かけと素数。全部のくぎを通って、もとにもどる数</span><span class="i18n-en">String Art and Prime Numbers: The Skips That Visit Every Nail</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/string-art-primes.webp" width="1200" height="800" alt="糸かけのもようの板を持つキャラクター" data-en-alt="The character holding a string art board" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>糸かけ曼荼羅は、円にならべたくぎに、同じ数ずつ飛ばして糸をかけます。飛ばす数と、くぎの数に、1のほかに共通のわる数がなければ、糸は全部のくぎを1回ずつ通って、はじめのくぎにもどります。素数は、この条件に合いやすい数です。64本のくぎでは、31、29、23、19、17、13と、大きい素数から小さい素数へ、色をかえて重ねます。図案アプリ「糸かけアート」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。糸かけアートの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>糸かけと素数。共通のわる数がないと、全部通る</h2>
+            <p>糸かけで素数を使うのは、素数が、くぎの数と共通のわる数を持ちにくいからです。共通のわる数がないと、糸は全部のくぎを通って、もとにもどります。</p>
+            <p>糸かけ曼荼羅は、板の上に、くぎを円の形にならべて、糸をかけていく手芸です。くぎの数は、64本や48本が多いです。</p>
+            <p>かけ方は、かんたんです。はじめのくぎに糸をむすび、決めた数だけ先のくぎに、糸をかけます。そこからまた、同じ数だけ先へ。これを、くり返します。たとえば、31番目ごと。0番、31番、62番、次は93から64を引いて、29番。</p>
+            <p>ここで、数の性質が出てきます。飛ばす数と、くぎの数に、1のほかに共通のわる数がない時、糸は、全部のくぎを1回ずつ通って、ちょうどはじめのくぎにもどります。31と64には、共通のわる数がありません。だから、64回かけると、全部のくぎを通りおえて、はじめのくぎで終わります。</p>
+            <p>共通のわる数がある時は、とちゅうで、はじめのくぎにもどってしまいます。64本で、24ずつ飛ばすと、どちらも8でわれるので、8本のくぎだけを通って終わり。できるのは、8つの角の星です。</p>
+            <h2>素数をえらぶ理由と、重ねた時の形</h2>
+            <p>素数は、1と自分自身でしかわれない数です。2、3、5、7、11、13、17、19、23、29、31。わる数が少ないので、くぎの数と、共通のわる数を持ちにくい。だから、うまくいきやすい数です。ただ、くぎの数をわり切る素数は、べつです。64本なら2、48本なら2と3は、とちゅうでもどります。</p>
+            <p>ただ、素数でなくても、うまくいく数はあります。64は、2を6回かけた数です。わる数は、2のなかまだけ。だから、64本のくぎなら、奇数は、どれでも全部のくぎを通ります。27でも、21でも。</p>
+            <p>48本のくぎでは、少し気をつけます。48は、2と3でわれます。だから、3でわれる数、たとえば21や15は、とちゅうでもどります。素数の23、19、17、13、11、7、5なら、どれも大丈夫です。</p>
+            <p>飛ばす数で、形が変わります。飛ばす数が、くぎの数の半分に近いほど、糸は円のまん中近くを通ります。まん中にできるあなは、小さくなります。飛ばす数が小さいと、糸は外がわを通って、大きなあなができます。</p>
+            <p>そこで、大きい数から、じゅんに重ねます。64本なら、31、29、23、19、17、13。色をかえながら、1そうずつ。まん中の小さな星から、だんだん外がわへ、輪が広がっていきます。花のような、あの形ができます。</p>
+            <p>数えまちがえると、もようがくずれます。くぎに、番号を書いた紙をはっておくと、まよいません。かなづちを使う時は、指を打たないよう、くぎをラジオペンチなどではさんで持つと安心です。</p>
+            <h2>図案を作って、次の釘の番号を案内する</h2>
+            <p>僕が作った「糸かけアート」は、写真を1本の糸で描く図案に変えて、作る間は、次の釘の番号を案内するアプリです。釘の間に色の糸を重ねる、糸かけ曼荼羅も作れます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f2/06/37/f20637e8-1750-ea77-5f23-d60a793c3797/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">糸かけアート</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845421571" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/string-art-app/2.webp" width="440" height="956" alt="色を重ねる糸かけ曼荼羅の画面" loading="lazy"></div>
+            <p>釘を打つ位置の型紙を、実際の大きさのPDFで印刷できます。板、釘、糸は別に用意してください。写真の図案は、何時間もかかることがあります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/string-art-app/1.webp" width="440" height="956" alt="次の釘の番号が大きく出る画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>くぎの数は、何本がよいですか？</dt><dd>はじめは、48本か64本が作りやすいです。多いほど、細かいもようになりますが、打つのも、かけるのも、時間がかかります。</dd>
+                <dt>飛ばす数が、半分より大きいと、どうなりますか？</dt><dd>反対回りに、小さい数で飛ばしたのと同じ形になります。64本で33ずつは、31ずつと同じもようです。</dd>
+                <dt>糸かけの図案アプリ「糸かけアート」は無料ですか？</dt><dd>有料です。150円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>糸かけアートはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>最後の1本が、はじめのくぎに、ぴたりともどる。算数が、目の前で、花になります🧵</p>
+            <div class="guide-notes">糸かけアートの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>In a string art mandala, nails stand in a circle and the thread skips the same number of nails each time. If the skip and the nail count share no divisor other than 1, the thread visits every nail once and returns to the start. Primes have few divisors, so they usually meet that condition. With 64 nails, layers are added in different colors from large primes to small: 31, 29, 23, 19, 17, 13. The Itokake app makes string art patterns.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Itokake.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>String art and prime numbers: no shared divisor, every nail</h2>
+            <p>String art uses prime numbers because a prime rarely shares a divisor with the nail count. When the skip and the nail count share no divisor, the thread passes every nail and comes back to where it began.</p>
+            <p>A string art mandala is a craft in which nails are set in a circle on a board and thread is wound between them. Sixty-four or 48 nails are common.</p>
+            <p>The method is simple. Tie the thread to the first nail and take it to the nail a set number further on. From there, the same number on again, and so on. Say every 31st nail: nail 0, nail 31, nail 62, then 93 minus 64, which is nail 29.</p>
+            <p>Here a property of numbers comes in. When the skip and the nail count have no common divisor other than 1, the thread visits every nail exactly once and arrives back at the first. Thirty-one and 64 share no divisor. So after 64 moves, the thread has gone round neatly and stops.</p>
+            <p>When there is a common divisor, the thread gets back to the first nail early. With 64 nails and a skip of 24, both divide by 8, so the thread touches only 8 nails and stops. The result is an eight-pointed star.</p>
+            <h2>Why primes are chosen, and what layering does</h2>
+            <p>A prime is a number divisible only by 1 and itself: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31. Having so few divisors, it rarely shares one with the nail count, so it tends to work. The exception is a prime that divides the nail count: with 64 nails 2 comes back early, and with 48 nails so do 2 and 3.</p>
+            <p>Numbers that are not prime can work too, though. Sixty-four is 2 multiplied six times. Its divisors are all powers of 2. So with 64 nails, any odd number visits every nail: 27 would do, and so would 21.</p>
+            <p>With 48 nails, take a little more care. Forty-eight divides by 2 and by 3. So numbers divisible by 3, such as 21 or 15, come back early. The primes 23, 19, 17, 13, 11, 7 and 5 are all fine.</p>
+            <p>The skip changes the shape. The closer the skip is to half the nail count, the nearer the center the thread passes, and the smaller the hole left in the middle. With a small skip the thread stays near the outside and leaves a large hole.</p>
+            <p>So the layers are added from the largest number down. For 64 nails: 31, 29, 23, 19, 17, 13, changing color for each layer. From a small star in the center, rings spread outward step by step, and that flower-like shape appears.</p>
+            <p>Miscount and the pattern breaks. A paper ring with numbers by the nails keeps you on track. When hammering, holding each nail with long-nose pliers keeps your fingers safe.</p>
+            <h2>Make a pattern and follow the next nail number</h2>
+            <p>I made Itokake, which turns a photo into a pattern drawn with a single thread and tells you the next nail number as you work. It also makes string art mandalas, with layers of colored thread.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f2/06/37/f20637e8-1750-ea77-5f23-d60a793c3797/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Itokake</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845421571" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/string-art-app/2.webp" width="440" height="956" alt="Designing a mandala" loading="lazy"></div>
+            <p>It prints a full-size PDF template of the nail positions. You supply the board, nails and thread. Photo patterns can take many hours.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/string-art-app/1.webp" width="440" height="956" alt="The next nail in big numbers" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How many nails should I use?</dt><dd>Forty-eight or 64 is manageable to begin with. More nails give a finer pattern but take longer to hammer and to thread.</dd>
+                <dt>What if the skip is more than half the nail count?</dt><dd>It gives the same shape as a smaller skip in the opposite direction. With 64 nails, skipping 33 makes the same pattern as skipping 31.</dd>
+                <dt>Is Itokake free?</dt><dd>No. It&#x27;s a one-time purchase of 150 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>The last strand lands exactly on the first nail. Arithmetic turns into a flower in front of you 🧵</p>
+            <div class="guide-notes">Features of Itokake were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

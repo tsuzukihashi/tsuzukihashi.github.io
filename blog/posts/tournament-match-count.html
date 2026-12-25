@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/tournament-match-count.json から作る。直すのは JSON のほう -->
+    <title>トーナメントの試合数の計算。チーム数から1を引く - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="トーナメントの試合数の計算を書きました。勝ち抜き戦は、チーム数から1を引いた数。16チームなら15試合です。総当たりは、チーム数×1つ少ない数÷2。不戦勝の数と、何回戦まであるかの出し方も。トーナメント表を作るアプリも紹介します。">
+    <meta name="title-en" content="How Many Games in a Tournament? Teams Minus One - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How many games in a tournament? Single elimination takes one fewer than the number of teams: 15 games for 16 teams. Round robin is teams times one fewer, divided by two. Also byes and rounds, plus a bracket-making app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/tournament-match-count.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="トーナメントの試合数の計算。チーム数から1を引く">
+    <meta property="og:description" content="トーナメントの試合数の計算を書きました。勝ち抜き戦は、チーム数から1を引いた数。16チームなら15試合です。総当たりは、チーム数×1つ少ない数÷2。不戦勝の数と、何回戦まであるかの出し方も。トーナメント表を作るアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/tournament-match-count.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/tournament-match-count.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/tournament-match-count.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "トーナメントの試合数の計算。チーム数から1を引く",
+      "description": "トーナメントの試合数の計算を書きました。勝ち抜き戦は、チーム数から1を引いた数。16チームなら15試合です。総当たりは、チーム数×1つ少ない数÷2。不戦勝の数と、何回戦まであるかの出し方も。トーナメント表を作るアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/tournament-match-count.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/tournament-match-count.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "勝ち上がり",
+          "url": "https://apps.apple.com/jp/app/id6850446931",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "勝ち上がり",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6850446931",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "敗者復活戦があると、試合数はどうなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "全チームが2回負けるまでたたかう形だと、チーム数×2から2を引いた数か、それより1つ多い数になります。1つ多くなるのは、決勝で、まだ負けていないチームが負けた時です。どちらも1回負けになるので、もう1試合やります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "不戦勝は、どのチームにしますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "強いチームや前の大会の上位に与えることが多いです。決まりがなければ、くじで決めると公平です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "トーナメント表の作成アプリ「勝ち上がり」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "勝ち上がりはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "トーナメントの試合数の計算。チーム数から1を引く",
+          "item": "https://tsuzukit.com/blog/posts/tournament-match-count.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">トーナメントの試合数の計算。チーム数から1を引く</span><span class="i18n-en">How Many Games in a Tournament? Teams Minus One</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/tournament-match-count.webp" width="1200" height="800" alt="優勝カップを持つキャラクター" data-en-alt="The character holding a trophy" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>勝ち抜きのトーナメントの試合数は、チーム数から1を引いた数です。1試合で1チームが消えるからです。16チームなら15試合、13チームなら12試合。総当たりのリーグ戦は、チーム数×1つ少ない数÷2。6チームなら15試合です。不戦勝の数は、チーム数以上でいちばん近い、2をかけ続けた数から、チーム数を引きます。13チームなら3つ。トーナメント表を作るアプリ「勝ち上がり」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。勝ち上がりの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>トーナメントの試合数の計算は、チーム数引く1</h2>
+            <p>勝ち抜きのトーナメントの試合数は、チーム数から1を引くと出ます。8チームなら7試合。16チームなら15試合。32チームなら31試合です。</p>
+            <p>理由は、負けたチームを数えると分かります。1試合で、かならず1チームが負けて、いなくなります。優勝するのは、1チーム。つまり、優勝チームのほかの全部が、1回ずつ負ける必要があります。負けの数が、試合の数です。</p>
+            <p>この計算は、チーム数が半ぱでも変わりません。13チームなら、12試合。不戦勝があっても、シードがあっても、同じです。表をかいて数える前に、引き算1回で答えが出ます。</p>
+            <p>3位決定戦をやるなら、1試合足します。16チームで3位決定戦ありなら、16試合です。</p>
+            <h2>不戦勝の数と、総当たりの試合数</h2>
+            <p>チーム数が、2、4、8、16、32のように、2をかけ続けた数なら、表はきれいにうまります。それ以外の時は、1回戦をたたかわないチームが出ます。不戦勝です。</p>
+            <p>不戦勝の数は、こう出します。チーム数より大きい、いちばん近い2をかけ続けた数から、チーム数を引きます。13チームなら、16引く13で、3。3チームが不戦勝で、のこり10チームが1回戦を5試合たたかいます。2回戦は、5チームと3チームで、ちょうど8チームです。</p>
+            <p>何回戦まであるかは、表のわくの数から分かります。わくが8なら3回戦、16なら4回戦、32なら5回戦まで。13チームは16のわくを使うので、優勝まで4回戦です。不戦勝のチームは、3回勝てば優勝です。少しうらやましい立場です。</p>
+            <p>全部のチームが、ほかの全部と1回ずつ当たるのが、総当たりのリーグ戦です。試合数は、チーム数×1つ少ない数÷2。6チームなら、6×5÷2で、15試合。4チームなら6試合。8チームなら28試合です。</p>
+            <p>総当たりは、チームがふえると、試合数が急にふえます。10チームで45試合、16チームで120試合。コートと時間がたりるかを、先に計算しておきます。1試合の時間に、入れかえの時間も足してください。</p>
+            <h2>名前を入れて、表を作る</h2>
+            <p>僕が作った「勝ち上がり」は、名前を入れるとトーナメント表ができるアプリです。勝ち抜きは2組から64組、総当たりのリーグ戦は16組までです。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4f/e7/b8/4fe7b8ea-d4de-e1b7-8168-c14bc1a3ceb4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">勝ち上がり</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850446931" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/tournament-bracket-app/1.webp" width="440" height="956" alt="名前を入れて表を作る画面" loading="lazy"></div>
+            <p>勝った側を選ぶと、線が次へ伸びます。表は画像にして送ったり、印刷したりできます。敗者復活戦はありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/tournament-bracket-app/0.webp" width="440" height="956" alt="勝った側が次へ進む表の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>敗者復活戦があると、試合数はどうなりますか？</dt><dd>全チームが2回負けるまでたたかう形だと、チーム数×2から2を引いた数か、それより1つ多い数になります。1つ多くなるのは、決勝で、まだ負けていないチームが負けた時です。どちらも1回負けになるので、もう1試合やります。</dd>
+                <dt>不戦勝は、どのチームにしますか？</dt><dd>強いチームや前の大会の上位に与えることが多いです。決まりがなければ、くじで決めると公平です。</dd>
+                <dt>トーナメント表の作成アプリ「勝ち上がり」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>勝ち上がりはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>100チームでも、99試合。大会の準備の最初の計算が、5秒で終わります🏆</p>
+            <div class="guide-notes">勝ち上がりの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>A single-elimination tournament takes one fewer game than there are teams. Each game knocks out one team. Sixteen teams need 15 games and 13 teams need 12. A round robin takes teams times one fewer, divided by two: 15 games for 6 teams. For byes, take the smallest power of two that is at least the number of teams and subtract the teams. With 13 teams that is 16 minus 13, or 3. The Winpath app builds the bracket.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Winpath.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How many games in a tournament: teams minus one</h2>
+            <p>For a single-elimination tournament, subtract one from the number of teams. Eight teams means 7 games. Sixteen means 15. Thirty-two means 31.</p>
+            <p>Count the losers and you see why. Every game sends exactly one team home. One team wins the title. So every team except the champion has to lose once. The number of losses is the number of games.</p>
+            <p>The sum works for awkward numbers too. Thirteen teams means 12 games. Byes and seeds make no difference. Before you draw a bracket and start counting, one subtraction gives the answer.</p>
+            <p>If you hold a third-place match, add one. Sixteen teams with a third-place match makes 16 games.</p>
+            <h2>Byes, rounds and round robins</h2>
+            <p>If the number of teams is 2, 4, 8, 16, 32 and so on, a power of two, the bracket fills neatly. Otherwise some teams skip the first round. Those are byes.</p>
+            <p>Here is how to find the number of byes. Take the next power of two above the number of teams and subtract the teams. For 13 teams, 16 minus 13 is 3. Three teams get byes and the other ten play five first-round games. The second round then has five plus three, exactly eight teams.</p>
+            <p>The number of rounds comes from the size of the bracket. A bracket of 8 has 3 rounds, 16 has 4 and 32 has 5. Thirteen teams use a bracket of 16, so the title takes four rounds. A team with a bye needs only three wins. An enviable position.</p>
+            <p>When every team plays every other team once, that is a round robin. The number of games is teams times one fewer, divided by two. Six teams: 6 times 5 divided by 2, or 15 games. Four teams: 6. Eight teams: 28.</p>
+            <p>In a round robin the number of games climbs quickly as teams are added. Ten teams means 45 games and sixteen means 120. Work out first whether you have the courts and the time, and add changeover time to the length of each game.</p>
+            <h2>Type in the names and get a bracket</h2>
+            <p>I made Winpath, which builds a tournament bracket from the names you enter. Single elimination runs from 2 to 64 entries, and round robin up to 16.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4f/e7/b8/4fe7b8ea-d4de-e1b7-8168-c14bc1a3ceb4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Winpath</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850446931" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/tournament-bracket-app/1.webp" width="440" height="956" alt="Entering names" loading="lazy"></div>
+            <p>Choose the winner and the line extends to the next round. The bracket can be sent as an image or printed. There is no losers&#x27; bracket.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/tournament-bracket-app/0.webp" width="440" height="956" alt="Moving forward" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How many games does a double-elimination tournament take?</dt><dd>When every team plays until it has lost twice, the total is twice the number of teams minus two, or one more than that. The extra game happens when the team that has not lost yet loses the final. Both finalists then have one loss, so they play once more.</dd>
+                <dt>Which teams should get the byes?</dt><dd>They usually go to strong teams or top finishers from the last event. With no such basis, drawing lots is fair.</dd>
+                <dt>Is Winpath free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Even with 100 teams, it is 99 games. The first sum of planning a tournament takes five seconds 🏆</p>
+            <div class="guide-notes">Features of Winpath were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

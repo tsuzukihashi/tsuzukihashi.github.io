@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/roof-pitch-sun-to-degrees.json から作る。直すのは JSON のほう -->
+    <title>屋根勾配の寸を角度に直す。5寸は約26.6度 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="屋根勾配の寸を角度に直す表を書きました。3寸は約16.7度、4寸は約21.8度、5寸は約26.6度、6寸は約31.0度、10寸は45度。寸は、横に10進んで何寸上がるかです。垂木の長さを出すアプリも紹介します。">
+    <meta name="title-en" content="Roof Pitch to Degrees: A 5-in-10 Pitch Is About 26.6 - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Roof pitch to degrees, for the Japanese sun system. 3 in 10 is about 16.7 degrees, 4 is 21.8, 5 is 26.6, 6 is 31.0 and 10 is 45. The number is how far the roof rises for every 10 across. Plus an iPhone app that gives rafter lengths.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/roof-pitch-sun-to-degrees.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="屋根勾配の寸を角度に直す。5寸は約26.6度">
+    <meta property="og:description" content="屋根勾配の寸を角度に直す表を書きました。3寸は約16.7度、4寸は約21.8度、5寸は約26.6度、6寸は約31.0度、10寸は45度。寸は、横に10進んで何寸上がるかです。垂木の長さを出すアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/roof-pitch-sun-to-degrees.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/roof-pitch-sun-to-degrees.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/roof-pitch-sun-to-degrees.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "屋根勾配の寸を角度に直す。5寸は約26.6度",
+      "description": "屋根勾配の寸を角度に直す表を書きました。3寸は約16.7度、4寸は約21.8度、5寸は約26.6度、6寸は約31.0度、10寸は45度。寸は、横に10進んで何寸上がるかです。垂木の長さを出すアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/roof-pitch-sun-to-degrees.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/roof-pitch-sun-to-degrees.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "屋根勾配・垂木の計算",
+          "url": "https://apps.apple.com/jp/app/id6851123787",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "屋根勾配・垂木の計算",
+      "operatingSystem": "iOS",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://apps.apple.com/jp/app/id6851123787",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "矩勾配とは、何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "10寸勾配のことで、角度は45度です。かねこうばい、と読みます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "勾配を%で言うと、どうなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "寸に10をかけます。5寸勾配は50%です。角度の50度とは別の物です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "屋根の勾配の計算アプリ「屋根勾配・垂木の計算」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "屋根勾配・垂木の計算はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "屋根勾配の寸を角度に直す。5寸は約26.6度",
+          "item": "https://tsuzukit.com/blog/posts/roof-pitch-sun-to-degrees.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">屋根勾配の寸を角度に直す。5寸は約26.6度</span><span class="i18n-en">Roof Pitch to Degrees: A 5-in-10 Pitch Is About 26.6</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/roof-pitch-sun-to-degrees.webp" width="1200" height="800" alt="三角屋根の家の横に立つキャラクター" data-en-alt="The character beside a little house with a steep roof" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>屋根勾配の寸は、横に10寸進むあいだに何寸上がるかを表します。5寸勾配は、10進んで5上がるかたむきです。角度に直すと、3寸は約16.7度、4寸は約21.8度、5寸は約26.6度、6寸は約31.0度、10寸は45度。寸の数字と角度は、比例しません。屋根の面の長さは、5寸なら横の長さの約1.118倍です。垂木の長さを出すアプリ「屋根勾配・垂木の計算 Seatcut」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。屋根勾配・垂木の計算の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>屋根勾配の寸を角度に直すと、5寸は約26.6度</h2>
+            <p>屋根のかたむきは、日本では寸で表します。横に10寸進むあいだに、何寸上がるか。5寸勾配なら、10進んで5上がります。寸は長さの単位ですが、ここでは比なので、cmで考えても同じです。100cm進んで50cm上がる。</p>
+            <p>角度に直すと、こうなります。3寸は約16.7度。4寸は約21.8度。4.5寸は約24.2度。5寸は約26.6度。6寸は約31.0度。10寸は、ちょうど45度です。</p>
+            <p>5寸が45度の半分の22.5度にならないのが、ややこしい所です。寸の数字と角度は、比例しません。電卓で出すなら、寸を10で割って、アークタンジェントを取ります。久しぶりに聞く名前だと思います。</p>
+            <h2>屋根の面の長さも、勾配で決まる</h2>
+            <p>勾配が分かると、屋根の面にそった長さも出せます。横に10、上に5の直角三角形のななめの辺なので、5寸なら横の長さの約1.118倍。横に3m進む屋根なら、面の長さは約3.35mです。</p>
+            <p>4寸なら約1.077倍、6寸なら約1.166倍。屋根の面積や、屋根材の量を出す時にも、この倍率を使います。</p>
+            <p>勾配がゆるいほど雨は流れにくくなるので、屋根材ごとに使える勾配が決まっています。えらぶ時は、屋根材の説明を確かめてください。屋根の上の作業は落ちる危険があるので、むりをせず専門の方に。</p>
+            <h2>勾配から、垂木の長さを出す</h2>
+            <p>僕が作った「屋根勾配・垂木の計算: Seatcut」は、屋根の絵の棟を上げ下げして勾配を決めると、垂木の長さ、棟の高さ、屋根面積が出るアプリです。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4b/b4/87/4bb4877b-094f-71a0-7999-78c7a7b6903b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">屋根勾配・垂木の計算</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6851123787" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/roof-pitch-calculator-app/1.webp" width="440" height="956" alt="5寸勾配で垂木1,656mmと出た画面" loading="lazy"></div>
+            <p>墨を付ける線と巻き尺の目盛りが、木材の絵の上に1本ずつ出ます。切妻、寄棟、片流れ用で、どの面も同じ勾配の屋根だけです。強度や、雪と風の重さは確かめません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/roof-pitch-calculator-app/0.webp" width="440" height="956" alt="巻き尺の1,320mmに赤い印が付いた画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>矩勾配とは、何ですか？</dt><dd>10寸勾配のことで、角度は45度です。かねこうばい、と読みます。</dd>
+                <dt>勾配を%で言うと、どうなりますか？</dt><dd>寸に10をかけます。5寸勾配は50%です。角度の50度とは別の物です。</dd>
+                <dt>屋根の勾配の計算アプリ「屋根勾配・垂木の計算」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>屋根勾配・垂木の計算はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>アークタンジェントに、また出番が来るとは。学校の勉強も、屋根の上で役に立ちます📐</p>
+            <div class="guide-notes">屋根勾配・垂木の計算の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>In the Japanese system, roof pitch is how many sun the roof rises over a run of 10 sun. A 5 pitch rises 5 for every 10 across. In degrees, 3 is about 16.7, 4 is 21.8, 5 is 26.6, 6 is 31.0 and 10 is 45. The number and the angle are not proportional. The sloped length at a 5 pitch is about 1.118 times the run. The Seatcut app works out rafter lengths.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Seatcut.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Roof pitch to degrees: a 5 pitch is about 26.6</h2>
+            <p>In Japan, roof slope is given in sun. It is how many sun the roof rises over a run of 10. A 5 pitch rises 5 for every 10 across. The sun is a unit of length, but here it is a ratio, so centimeters work just as well: 50 cm up for every 100 cm across.</p>
+            <p>In degrees, it comes out like this. A 3 pitch is about 16.7. A 4 is about 21.8. A 4.5 is about 24.2. A 5 is about 26.6. A 6 is about 31.0. A 10 is exactly 45.</p>
+            <p>The catch is that a 5 pitch is not half of 45, which would be 22.5. Pitch and angle are not proportional. On a calculator, divide the pitch by 10 and take the arctangent. A word you may not have heard in a while.</p>
+            <h2>Pitch also sets the sloped length</h2>
+            <p>Once you know the pitch, you can find the length along the slope. It is the long side of a right triangle 10 across and 5 up, so at a 5 pitch it is about 1.118 times the run. A roof that runs 3 m across is about 3.35 m along the slope.</p>
+            <p>At a 4 pitch it is about 1.077 times, and at 6 about 1.166. The same multiplier gives you roof area and the amount of roofing to buy.</p>
+            <p>Water drains more slowly on a shallow roof, so each roofing material has a minimum pitch. Check the product information when you choose. Working on a roof carries a real risk of falling, so leave it to a professional if in doubt.</p>
+            <h2>From pitch to rafter length</h2>
+            <p>I made Seatcut, where you raise or lower the ridge on a drawing of the roof to set the pitch, and it gives the rafter length, the ridge height and the roof area.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4b/b4/87/4bb4877b-094f-71a0-7999-78c7a7b6903b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Seatcut</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6851123787" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/roof-pitch-calculator-app/1.webp" width="440" height="956" alt="Raise the ridge" loading="lazy"></div>
+            <p>It shows each layout line and the tape-measure reading on a drawing of the timber, one at a time. It is for gable, hip and shed roofs where every face has the same pitch. It does not check strength or snow and wind loads.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/roof-pitch-calculator-app/0.webp" width="440" height="956" alt="Mark it here" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What is a kane pitch?</dt><dd>It is the name for a 10-in-10 pitch, which is 45 degrees.</dd>
+                <dt>What is the pitch as a percentage?</dt><dd>Multiply by 10. A 5 pitch is a 50% slope, which is not the same as 50 degrees.</dd>
+                <dt>Is Seatcut free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Who knew arctangent would get another turn. School math comes in handy on a roof 📐</p>
+            <div class="guide-notes">Features of Seatcut were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

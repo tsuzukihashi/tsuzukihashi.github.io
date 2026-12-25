@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/electric-meter-reading.json から作る。直すのは JSON のほう -->
+    <title>電気メーターの見方。今の数字から、前の数字を引く - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="電気メーターの見方です。メーターの数字は、取りつけてからの、使った電気の合計。単位はキロワット時です。今の数字から、前に見た数字を引くと、その間に使った量になります。小数の位は読みません。数字を写すアプリも紹介します。">
+    <meta name="title-en" content="How to Read an Electric Meter: Subtract the Last Reading - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to read an electric meter. The figure is the total electricity used since it was installed, in kilowatt-hours. Subtract the last reading from the current one to get what you used in between. Ignore the decimal place. Plus an app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/electric-meter-reading.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="電気メーターの見方。今の数字から、前の数字を引く">
+    <meta property="og:description" content="電気メーターの見方です。メーターの数字は、取りつけてからの、使った電気の合計。単位はキロワット時です。今の数字から、前に見た数字を引くと、その間に使った量になります。小数の位は読みません。数字を写すアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/electric-meter-reading.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/electric-meter-reading.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/electric-meter-reading.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "電気メーターの見方。今の数字から、前の数字を引く",
+      "description": "電気メーターの見方です。メーターの数字は、取りつけてからの、使った電気の合計。単位はキロワット時です。今の数字から、前に見た数字を引くと、その間に使った量になります。小数の位は読みません。数字を写すアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/electric-meter-reading.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/electric-meter-reading.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "検針ノート",
+          "url": "https://apps.apple.com/jp/app/id6849540376",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "検針ノート",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6849540376",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ガスや水道のメーターも、同じ見方ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "同じです。数字は合計で、前の数字を引きます。単位は立方メートルで、小数の位は色で分けてあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "数字が、けたの最後まで行ったら？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "0にもどって、また数えます。その時は、今の数字の左に1を足して考えて、引き算をします。前が9990、今が0012なら、10012から9990を引いて、22です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "メーターの記録アプリ「検針ノート」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "検針ノートはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "電気メーターの見方。今の数字から、前の数字を引く",
+          "item": "https://tsuzukit.com/blog/posts/electric-meter-reading.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">電気メーターの見方。今の数字から、前の数字を引く</span><span class="i18n-en">How to Read an Electric Meter: Subtract the Last Reading</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/electric-meter-reading.webp" width="1200" height="800" alt="かべのメーターを指さすキャラクター" data-en-alt="The character pointing at a meter on the wall" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>電気メーターの数字は、取りつけた時からの、使った電気の合計です。単位は、キロワット時。月ごとにゼロにはもどりません。使った量は、今の数字から、前の数字を引いて出します。先月が4321、今月が4587なら、266キロワット時。小数の位は、色や区切りで分けてあり、ふつうは読みません。新しい形のメーターは、えきしょうに数字が出て、表示が切りかわる物もあります。数字を写すアプリ「検針ノート」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。検針ノートの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>電気メーターの見方は、今の数字から前の数字を引く</h2>
+            <p>電気メーターは、今の数字から、前に見た時の数字を引くと、その間に使った電気の量が分かります。</p>
+            <p>メーターの数字は、取りつけた時からの、合計です。車の走ったきょりのメーターと、同じ考え方です。月が変わっても、ゼロにはもどりません。ずっと、ふえつづけます。</p>
+            <p>単位は、キロワット時。記号は、kWhです。1キロワットの電気を、1時間使った量。1000ワットのドライヤーを、1時間つけっぱなしにすると、1キロワット時です。</p>
+            <p>計算の例です。先月の検針の日の数字が、4321。今月が、4587。4587−4321で、266。この1か月に、266キロワット時を使いました。</p>
+            <p>30日でわると、1日あたり約8.9キロワット時。毎日同じ時間に数字を見ると、きのう1日で使った量が分かります。エアコンをつけた日と、つけない日のちがいが、数字で見えます。</p>
+            <p>料金の目安は、使った量に、1キロワット時あたりのねだんをかけて、基本料金を足します。ねだんは、けいやくでちがいます。じっさいの料金には、ねんりょうのねだんによる調整なども入るので、ぴったりにはなりません。</p>
+            <h2>メーターの種類と、数字の読み方</h2>
+            <p>メーターには、大きく2つの種類があります。1つは、新しい形の、通信ができるメーター。えきしょうに、数字が出ます。もう1つは、昔からある、中で円ばんが回る形です。数字の書かれた輪が、少しずつ回ります。</p>
+            <p>どちらも、読むのは、ならんだ数字です。左から右へ、ふつうに読みます。</p>
+            <p>小数の位に、気をつけます。昔からある形では、いちばん右の1けたが、色がちがったり、わくでかこまれたりしています。これは、0.1の位です。検針では、ふつう、ここは読まず、整数までを使います。</p>
+            <p>数字の輪が、2つの数字のとちゅうで止まっている時は、小さいほうの数字を読みます。7と8のあいだなら、7。まだ、8には、なりきっていません。</p>
+            <p>新しい形のメーターは、えきしょうの数字に小数点がある時、点の右は読みません。表示が何秒かごとに切りかわる物もあります。太陽光発電がある家では、買った電気の合計と、売った電気の合計が、べつに出ます。どちらの数字かは、メーターの表示や、電力会社の案内でたしかめます。</p>
+            <p>メーターは、家の外のかべや、げんかんの横、マンションなら、とびらの横の小さなとびらの中にあります。メーターは、自分の物ではなく、電気を送る送配電の会社の持ち物です。ふたを開けたり、さわったりは、しないでください。数字を見るだけにします。</p>
+            <p>新しい形のメーターでは、検針の人が来なくても、数字が自動で送られます。毎月の使った量は、電力会社のサイトでも見られます。自分でメーターを見るのは、もっと細かく、日ごとの使い方を知りたい時です。</p>
+            <h2>メーターの数字を写して、使った量を見る</h2>
+            <p>僕が作った「検針ノート」は、電気、ガス、水道のメーターの数字を自分で写し、使った量を見るアプリです。ドラムを回して、メーターと同じ数字にします。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9c/de/75/9cde7534-4286-bdde-8b0f-e9e03d4ca5e2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">検針ノート</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849540376" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/meter-reading-app/0.webp" width="440" height="956" alt="ドラムを回して数字を合わせる画面" loading="lazy"></div>
+            <p>日ごとの使用量、1日の平均、月末までの見込みが出ます。単価と基本料金を入れれば、料金の目安も分かります。カメラでの読み取りや、電力会社との連携はできません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/meter-reading-app/1.webp" width="440" height="956" alt="電気の使用量と今月の見込みの画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ガスや水道のメーターも、同じ見方ですか？</dt><dd>同じです。数字は合計で、前の数字を引きます。単位は立方メートルで、小数の位は色で分けてあります。</dd>
+                <dt>数字が、けたの最後まで行ったら？</dt><dd>0にもどって、また数えます。その時は、今の数字の左に1を足して考えて、引き算をします。前が9990、今が0012なら、10012から9990を引いて、22です。</dd>
+                <dt>メーターの記録アプリ「検針ノート」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>検針ノートはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>ドライヤーをつけて、メーターを見に行く。数字が動くのを見ると、電気が、急に身近になります⚡</p>
+            <div class="guide-notes">検針ノートの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>The figure on an electric meter is the total electricity used since it was installed, in kilowatt-hours. It does not reset each month. To find your usage, subtract the previous reading from the current one: 4321 last month and 4587 this month is 266 kWh. The decimal place is set apart by color or a divider and is normally ignored. Newer meters show the figure on a liquid crystal display, and some cycle between readings. Dialnote logs readings.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Dialnote.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to read an electric meter: current minus previous</h2>
+            <p>To read an electric meter, subtract the figure from last time from the figure now. The difference is the electricity used in between.</p>
+            <p>The figure on the meter is a running total since installation, like the odometer in a car. It does not go back to zero when the month changes. It only ever climbs.</p>
+            <p>The unit is the kilowatt-hour, written kWh: one kilowatt used for one hour. A 1,000-watt hair dryer left running for an hour uses one kilowatt-hour.</p>
+            <p>An example. The figure on last month&#x27;s reading day was 4321. This month it is 4587. 4587 minus 4321 is 266: you used 266 kWh over the month.</p>
+            <p>Divided by 30 days that is about 8.9 kWh a day. Reading the figure at the same time each day shows what you used in the past day. The difference between days with and without the air conditioner shows up in numbers.</p>
+            <p>For a rough cost, multiply the usage by the price per kilowatt-hour and add the standing charge. The price depends on your contract. Actual bills include fuel cost adjustments and the like, so it will not match exactly.</p>
+            <h2>Types of meter, and reading the digits</h2>
+            <p>There are broadly two kinds of meter. One is the newer type that communicates remotely and shows figures on a liquid crystal display. The other is the older type with a disc turning inside, where numbered wheels creep round.</p>
+            <p>In both, what you read is the row of digits, left to right in the ordinary way.</p>
+            <p>Watch the decimal place. On the older type the rightmost digit is often a different color or boxed off. That is the tenths place. Meter readers normally ignore it and use the whole number.</p>
+            <p>When a wheel sits between two digits, read the lower one. Between 7 and 8, read 7. It has not quite become 8 yet.</p>
+            <p>On newer meters, if the figure on the display has a decimal point, ignore what comes after it. Some switch their display every few seconds. In homes with solar panels, the total bought and the total sold are shown separately. Check which figure is which from the display markings or your supplier&#x27;s guidance.</p>
+            <p>The meter is on an outside wall, beside the front door or, in a block of flats, behind a small hatch next to the door. It is not yours: it belongs to the grid company that delivers the power. Do not open it or touch it. Just read the figures.</p>
+            <p>With the newer type, readings are sent automatically without a visit, and monthly usage can be seen on the supplier&#x27;s website. Reading the meter yourself is for when you want finer detail: how you use power day by day.</p>
+            <h2>Copy the meter figures and see your usage</h2>
+            <p>I made Dialnote, an app for copying down your electricity, gas and water meter figures and seeing what you used. You spin drums to match the digits on the meter.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9c/de/75/9cde7534-4286-bdde-8b0f-e9e03d4ca5e2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Dialnote</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849540376" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/meter-reading-app/0.webp" width="440" height="956" alt="Turning the drums" loading="lazy"></div>
+            <p>It shows daily usage, the daily average and a projection to the end of the month. Enter a unit price and standing charge for a rough cost. It cannot read meters by camera or connect to an electricity company.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/meter-reading-app/1.webp" width="440" height="956" alt="Electricity usage and forecast" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Do gas and water meters work the same way?</dt><dd>Yes. The figure is a total and you subtract the previous one. The unit is cubic meters and decimals are set apart by color.</dd>
+                <dt>What happens when the digits run out?</dt><dd>It rolls over to zero and carries on. Imagine a 1 in front of the current figure and subtract as usual. If it was 9990 and now reads 0012, take 9990 from 10012 and you get 22.</dd>
+                <dt>Is Dialnote free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Switch on the hair dryer and go look at the meter. Watching the figure move makes electricity feel suddenly close ⚡</p>
+            <div class="guide-notes">Features of Dialnote were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/swim-pace.json から作る。直すのは JSON のほう -->
+    <title>水泳のタイムの計算。100mあたりのペースを出す - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="水泳のタイムの計算を書きました。100mあたりのペースは、タイムを秒に直し、きょりで割って100をかけます。400mを7分20秒なら、1分50秒。自己ベストとの差の出し方と、短水路と長水路のちがいも。大会の記録アプリも紹介します。">
+    <meta name="title-en" content="Swim Pace Calculator: Working Out Your Time per 100 m - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How a swim pace calculator works. For pace per 100 m, convert your time to seconds, divide by the distance and multiply by 100. 400 m in 7:20 is 1:50 per 100. Also comparing with a personal best, plus a meet-record app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/swim-pace.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="水泳のタイムの計算。100mあたりのペースを出す">
+    <meta property="og:description" content="水泳のタイムの計算を書きました。100mあたりのペースは、タイムを秒に直し、きょりで割って100をかけます。400mを7分20秒なら、1分50秒。自己ベストとの差の出し方と、短水路と長水路のちがいも。大会の記録アプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/swim-pace.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/swim-pace.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/swim-pace.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "水泳のタイムの計算。100mあたりのペースを出す",
+      "description": "水泳のタイムの計算を書きました。100mあたりのペースは、タイムを秒に直し、きょりで割って100をかけます。400mを7分20秒なら、1分50秒。自己ベストとの差の出し方と、短水路と長水路のちがいも。大会の記録アプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/swim-pace.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/swim-pace.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Tenthdrop",
+          "url": "https://apps.apple.com/jp/app/id6850520669",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Tenthdrop",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6850520669",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ペースは、なぜ100mあたりで表すのですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "練習のメニューが、100mを何秒で回るか、という形で組まれることが多いからです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ヤードのプールのタイムは、どう直しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1ヤードは約0.914mなので、同じ本数でもきょりが短くなります。ターンの数もちがうので、換算は目安と考えてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "水泳のタイム記録アプリ「Tenthdrop」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "TenthdropはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "水泳のタイムの計算。100mあたりのペースを出す",
+          "item": "https://tsuzukit.com/blog/posts/swim-pace.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">水泳のタイムの計算。100mあたりのペースを出す</span><span class="i18n-en">Swim Pace Calculator: Working Out Your Time per 100 m</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/swim-pace.webp" width="1200" height="800" alt="ゴーグルをつけてストップウォッチを持つキャラクター" data-en-alt="The character in goggles holding a stopwatch" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>水泳のペースは、100mあたりの時間で表します。タイムを秒に直し、きょりで割って、100をかけます。400mを7分20秒なら、440秒÷400×100で110秒。1分50秒です。差を出す時も、先に秒に直します。1分12秒45から1分10秒98なら、1秒47ちぢんだことになります。短水路と長水路は、記録を分けて考えます。大会の記録アプリ「Tenthdrop」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Tenthdropの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>水泳のタイムの計算は、秒に直してから</h2>
+            <p>水泳のタイムの計算は、先に全部を秒に直すと、まちがえません。100mあたりのペースは、秒に直したタイムを、きょりで割って、100をかけます。</p>
+            <p>例です。400mを、7分20秒で泳いだとします。7分は420秒なので、合わせて440秒。440÷400は、1.1。100をかけて、110秒。1分50秒が、100mあたりのペースです。</p>
+            <p>1500mを30分なら、1800秒÷1500×100で、120秒。100mあたり、ちょうど2分です。</p>
+            <p>ぎゃくの計算もできます。100mを1分45秒のペースで、1000m泳ぐと、何分かかるか。105秒×10で、1050秒。17分30秒です。練習のメニューが、時間内に終わるかどうかが分かります。</p>
+            <p>競泳のタイムは、1:05.32のように書きます。1分5秒32。最後の2けたは、100分の1秒です。秒に直すと、65.32秒になります。</p>
+            <h2>自己ベストとの差。ラップ。プールの長さ</h2>
+            <p>自己ベストから何秒ちぢんだかも、秒に直して引き算します。前が1分12秒45、今回が1分10秒98。72.45引く70.98で、1.47秒。分をまたぐ時に、そのまま引くと、まちがえやすいです。1分00秒20と59秒80も、秒に直してから引けば、差は0.40秒だとすぐ分かります。</p>
+            <p>レースの中身は、ラップで見ます。50mごとのタイムです。100mを1分10秒00で泳いで、前半の50mが33秒50なら、後半は36秒50。差は3秒です。</p>
+            <p>前半は、とびこみがあるので、もともと速くなります。それをこえて後半が大きく落ちているなら、前半のとばしすぎか、後半の体力が課題です。数字にすると、次の練習で何をするかが見えてきます。</p>
+            <p>プールの長さにも、気をつけます。25mプールを短水路、50mプールを長水路と言います。同じ100mでも、短水路はターンが多く、かべをけって進む回数がふえるので、タイムが速くなります。</p>
+            <p>だから、短水路の自己ベストと、長水路のタイムを、そのままくらべません。記録も、別べつにあつかわれます。大会の要項で、どちらのプールかをたしかめておきます。</p>
+            <p>0.01秒ちぢめるために、何か月も練習する。水泳は、そういうスポーツです。だからこそ、ちぢんだ1.47秒を、ちゃんと数字で見たいのです。</p>
+            <h2>タイムを入れて、ちぢんだ秒数を見る</h2>
+            <p>僕が作った「Tenthdrop」は、競泳の選手と家族のための、大会のタイム記録帳です。レースのタイムを入れると、自己ベストから何秒縮んだかが出ます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/54/e1/82/54e182ea-1c87-b920-acf2-515e3959ee0b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Tenthdrop</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850520669" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/swim-times-app/1.webp" width="440" height="956" alt="縮んだ秒数が出た画面" loading="lazy"></div>
+            <p>種目ごとの自己ベスト表、目標まであと何秒か、大会ごとの記録も見られます。短水路と長水路は別々に記録します。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/swim-times-app/0.webp" width="440" height="956" alt="泳法と距離が並ぶ自己ベストの表の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ペースは、なぜ100mあたりで表すのですか？</dt><dd>練習のメニューが、100mを何秒で回るか、という形で組まれることが多いからです。</dd>
+                <dt>ヤードのプールのタイムは、どう直しますか？</dt><dd>1ヤードは約0.914mなので、同じ本数でもきょりが短くなります。ターンの数もちがうので、換算は目安と考えてください。</dd>
+                <dt>水泳のタイム記録アプリ「Tenthdrop」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>TenthdropはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>かべをタッチして、電光けいじ板を見上げる。あの一瞬のための、計算です🏊</p>
+            <div class="guide-notes">Tenthdropの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Swimming pace is given as time per 100 m. Convert the whole time to seconds, divide by the distance swum and multiply by 100. For 400 m in 7:20, that is 440 seconds over 400 times 100, or 110 seconds: 1:50. Converting to seconds first also keeps time differences right. From 1:12.45 to 1:10.98 is a drop of 1.47 seconds. Short course in a 25 m pool and long course in a 50 m pool are recorded separately. The Tenthdrop app keeps meet records.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tenthdrop.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How a swim pace calculator works: seconds first</h2>
+            <p>With swimming times, convert everything to seconds first and you will not go wrong. For pace per 100 m, divide the time in seconds by the distance and multiply by 100.</p>
+            <p>An example. You swim 400 m in 7 minutes 20 seconds. Seven minutes is 420 seconds, so 440 in all. 440 divided by 400 is 1.1. Times 100 is 110 seconds. Your pace is 1:50 per 100 m.</p>
+            <p>For 1,500 m in 30 minutes: 1,800 seconds over 1,500 times 100 is 120 seconds, exactly 2:00 per 100 m.</p>
+            <p>You can run it backward too. At 1:45 per 100 m, how long does 1,000 m take? 105 seconds times 10 is 1,050 seconds, or 17:30. That tells you whether a training set will fit in the time you have.</p>
+            <p>Race times are written like 1:05.32, meaning 1 minute 5.32 seconds. The last two digits are hundredths of a second. In seconds, that is 65.32.</p>
+            <h2>Gaps to your best, splits and pool length</h2>
+            <p>To see how much you have dropped from a personal best, convert to seconds and subtract. Before: 1:12.45. Now: 1:10.98. 72.45 minus 70.98 is 1.47 seconds. Subtracting straight across a minute boundary is where mistakes happen. Take 1:00.20 and 59.80: once both are in seconds, the gap is plainly 0.40 seconds.</p>
+            <p>To look inside a race, use splits, the times for each 50 m. If you swim 100 m in 1:10.00 and the first 50 was 33.50, the second was 36.50. The difference is 3 seconds.</p>
+            <p>The first half is naturally quicker because of the dive. If the second half drops by much more than that, either you went out too fast or your endurance needs work. Put it in numbers and the next training goal comes into view.</p>
+            <p>Mind the length of the pool as well. A 25 m pool is short course and a 50 m pool is long course. Over the same 100 m, short course has more turns and more push-offs from the wall, so times are faster.</p>
+            <p>So you do not compare a short course best directly with a long course time. Records are kept separately too. Check the meet information for which pool it is.</p>
+            <p>Months of training to take off a hundredth of a second: that is swimming. Which is exactly why you want to see the 1.47 you dropped written down in numbers.</p>
+            <h2>Enter a time and see what you dropped</h2>
+            <p>I made Tenthdrop, a meet time log for competitive swimmers and their families. Enter a race time and it shows how many seconds you took off your personal best.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/54/e1/82/54e182ea-1c87-b920-acf2-515e3959ee0b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tenthdrop</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850520669" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/swim-times-app/1.webp" width="440" height="956" alt="A new best" loading="lazy"></div>
+            <p>It also shows a table of personal bests by event, how many seconds remain to your goal and the results from each meet. Short course and long course are recorded separately.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/swim-times-app/0.webp" width="440" height="956" alt="The board" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Why is pace given per 100 m?</dt><dd>Because training sets are usually built around how many seconds each 100 m is swum on.</dd>
+                <dt>How do I convert times from a yard pool?</dt><dd>A yard is about 0.914 m, so the same number of lengths is a shorter distance. Turns differ as well, so treat any conversion as approximate.</dd>
+                <dt>Is Tenthdrop free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>You touch the wall and look up at the scoreboard. All this arithmetic is for that one moment 🏊</p>
+            <div class="guide-notes">Features of Tenthdrop were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

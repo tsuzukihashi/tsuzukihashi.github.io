@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/metar-reading.json から作る。直すのは JSON のほう -->
+    <title>METARの読み方。左から、空港、時刻、風、雲の順 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="METARの読み方を書きました。空港の天気を伝える決まった形の文で、左から空港、日時、風、見える距離、雲、気温、気圧の順にならびます。例の1行を区切って説明します。雨やきりの記号も。絵とやさしい言葉に直すアプリも紹介します。">
+    <meta name="title-en" content="How to Read a METAR: Airport, Time, Wind, Clouds, Left to Right - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to read a METAR. It is a fixed-format airport weather report that runs left to right: airport, time, wind, visibility, clouds, temperature, pressure. One example line is decoded piece by piece. Plus an app that turns it into pictures.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/metar-reading.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="METARの読み方。左から、空港、時刻、風、雲の順">
+    <meta property="og:description" content="METARの読み方を書きました。空港の天気を伝える決まった形の文で、左から空港、日時、風、見える距離、雲、気温、気圧の順にならびます。例の1行を区切って説明します。雨やきりの記号も。絵とやさしい言葉に直すアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/metar-reading.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/metar-reading.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/metar-reading.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "METARの読み方。左から、空港、時刻、風、雲の順",
+      "description": "METARの読み方を書きました。空港の天気を伝える決まった形の文で、左から空港、日時、風、見える距離、雲、気温、気圧の順にならびます。例の1行を区切って説明します。雨やきりの記号も。絵とやさしい言葉に直すアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/metar-reading.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/metar-reading.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "風見鶏",
+          "url": "https://apps.apple.com/jp/app/id6846441465",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "風見鶏",
+      "operatingSystem": "iOS",
+      "applicationCategory": "ReferenceApplication",
+      "url": "https://apps.apple.com/jp/app/id6846441465",
+      "offers": {
+        "@type": "Offer",
+        "price": "1000",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "CAVOKは、どういう意味ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "見える距離が10キロ以上で、ふつう5000フィートより下に雲がなく、積乱雲や気になる天気もない、という意味です。見える距離と雲のかわりに書かれます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "METARは、どのくらいの間かくで出ますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "多くの空港で、1時間か30分ごとです。天気が急に変わった時は、臨時の報告が出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "METARのアプリ「風見鶏」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。1,000円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "風見鶏はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "METARの読み方。左から、空港、時刻、風、雲の順",
+          "item": "https://tsuzukit.com/blog/posts/metar-reading.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">METARの読み方。左から、空港、時刻、風、雲の順</span><span class="i18n-en">How to Read a METAR: Airport, Time, Wind, Clouds, Left to Right</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/metar-reading.webp" width="1200" height="800" alt="吹き流しの横に立つキャラクター" data-en-alt="The character beside a windsock" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>METARは、空港のいまの天気を伝える文です。左から、空港の4文字、日と時刻、風、見える距離、雲、気温と露点、気圧の順にならびます。34010KTは、340度の方角から10ノットの風。9999は、10キロ以上見えること。FEW030は、3000フィートに少しの雲。時刻は世界共通の時刻です。TAFは、同じ形で書いた予報です。絵とやさしい言葉に直して読むアプリ「風見鶏」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。風見鶏の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>METARの読み方は、左から順に区切る</h2>
+            <p>METARは、左から順に、空港、日時、風、見える距離、雲、気温、気圧と区切って読みます。空港のいまの天気を伝える文で、世界じゅうで同じ形です。ならぶ順番が決まっているので、区切り方が分かれば読めます。</p>
+            <p>例で見ます。RJTT 250300Z 34010KT 9999 FEW030 SCT100 12/03 Q1018 NOSIG。これを、空白で区切って読んでいきます。</p>
+            <p>RJTTは、空港の名前です。4文字で表し、これは東京の羽田空港。250300Zは、日と時刻。25日の03時00分です。最後のZは、世界共通の時刻のしるし。日本の時刻にするには、9時間足して、正午です。</p>
+            <p>34010KTは、風です。前の3けたが方角で、340度。北が360度なので、北から少し西よりの風です。後ろの2けたが速さで、10ノット。1ノットは、時速約1.85キロです。</p>
+            <p>9999は、見える距離です。メートルで書き、9999は10キロ以上のこと。0800なら、800メートルしか見えません。アメリカなどでは、10SMのようにマイルで書きます。</p>
+            <h2>雲、気温、気圧。天気の記号</h2>
+            <p>FEW030とSCT100は、雲です。前の3文字が雲の量で、後ろの数字が雲の底の高さ。高さは100フィート単位なので、030は3000フィート、約900メートルです。</p>
+            <p>雲の量は、空を8つに分けて表します。FEWは、8分の1から2。SCTは、3から4。BKNは、5から7。OVCは、8、つまり空全体です。</p>
+            <p>12/03は、気温と露点です。気温12度、露点3度。露点は、空気を冷やしていった時に、水てきができはじめる温度。気温と露点が近いと、きりが出やすくなります。0度より低い時は、数字の頭にMをつけます。</p>
+            <p>Q1018は、気圧。1018ヘクトパスカルです。アメリカでは、Aで始まる別の単位で書きます。NOSIGは、このあと大きな変化はない見こみ、という意味です。</p>
+            <p>雨や雪がある時は、見える距離のあとに記号が入ります。RAは雨、SNは雪、FGはきり、TSはかみなり。頭のマイナスは弱い、プラスは強い。+RAなら、強い雨です。風の強い日は、34010G25KTのようにGが入り、25ノットの突風を表します。</p>
+            <p>同じ形で書いた予報を、TAFと言います。これから先の、およそ1日分です。じっさいの飛行に使う天気は、かならず公式の情報でたしかめてください。</p>
+            <h2>電文を、絵とやさしい言葉に直す</h2>
+            <p>僕が作った「風見鶏」は、METARとTAFを、絵とやさしい言葉に直して読むアプリです。風、見える距離、雲の高さを図で見られ、滑走路を選ぶと横風も計算します。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/a5/cb/33a5cbc7-2870-4a21-4083-7370a7229d41/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">風見鶏</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6846441465" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/metar-taf-app/3.webp" width="440" height="956" alt="霧の空港の天気を絵で見た画面" loading="lazy"></div>
+            <p>最新の電文の取得には通信が必要です。手元の電文を貼って読むなら、通信はいりません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/metar-taf-app/5.webp" width="440" height="956" alt="手元の電文を貼って読む画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>CAVOKは、どういう意味ですか？</dt><dd>見える距離が10キロ以上で、ふつう5000フィートより下に雲がなく、積乱雲や気になる天気もない、という意味です。見える距離と雲のかわりに書かれます。</dd>
+                <dt>METARは、どのくらいの間かくで出ますか？</dt><dd>多くの空港で、1時間か30分ごとです。天気が急に変わった時は、臨時の報告が出ます。</dd>
+                <dt>METARのアプリ「風見鶏」は無料ですか？</dt><dd>有料です。1,000円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>風見鶏はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>1行が読めると、空港の空が目にうかびます。旅行の前の、ちょっとした楽しみになります✈️</p>
+            <div class="guide-notes">風見鶏の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>A METAR is a fixed-format report of the current weather at an airport. From left to right it gives the four-letter airport code, the day and time, wind, visibility, clouds, temperature and dew point, and pressure. 34010KT means wind from 340 degrees at 10 knots. 9999 means visibility of 10 km or more. FEW030 means a few clouds at 3,000 feet. A TAF is a forecast in the same format. The Kazamidori app turns them into pictures and plain words.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kazamidori.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to read a METAR: split it left to right</h2>
+            <p>You read a METAR by splitting it from the left: airport, time, wind, visibility, clouds, temperature, pressure. It reports the current weather at an airport in a format used all over the world. Because the order is fixed, once you know where to cut, you can read it.</p>
+            <p>Take an example: RJTT 250300Z 34010KT 9999 FEW030 SCT100 12/03 Q1018 NOSIG. Read it one space-separated group at a time.</p>
+            <p>RJTT is the airport, a four-letter code, in this case Tokyo Haneda. 250300Z is the day and time: the 25th at 03:00. The Z at the end marks it as UTC. For Japan time add nine hours, which makes it noon.</p>
+            <p>34010KT is the wind. The first three digits are the direction, 340 degrees. North is 360, so this is from slightly west of north. The next two are the speed, 10 knots. A knot is about 1.85 km an hour.</p>
+            <p>9999 is the visibility in meters, and 9999 means 10 km or more. 0800 would mean you can see only 800 meters. In the United States and a few other countries it is written in miles instead, as in 10SM.</p>
+            <h2>Clouds, temperature, pressure and weather codes</h2>
+            <p>FEW030 and SCT100 are clouds. The letters give the amount and the digits give the height of the cloud base in hundreds of feet. So 030 is 3,000 feet, about 900 meters.</p>
+            <p>Cloud amount is counted in eighths of the sky. FEW is one to two eighths. SCT, scattered, is three to four. BKN, broken, is five to seven. OVC, overcast, is all eight.</p>
+            <p>12/03 is temperature and dew point: 12 degrees and 3 degrees. The dew point is the temperature at which the air, if cooled, starts to form droplets. When the two are close, fog is likely. Temperatures below zero are written with an M in front of the number.</p>
+            <p>Q1018 is the pressure, 1018 hPa. In the United States it is written in a different unit, starting with A. NOSIG means no significant change is expected.</p>
+            <p>When there is rain or snow, a code appears after the visibility. RA is rain, SN is snow, FG is fog, TS is thunderstorm. A minus in front means light and a plus means heavy, so +RA is heavy rain. On gusty days a G appears, as in 34010G25KT: gusts to 25 knots.</p>
+            <p>A forecast written in the same format is called a TAF, covering roughly the next day. For any actual flying, always check the weather from official sources.</p>
+            <h2>Turning the report into pictures and plain words</h2>
+            <p>I made Kazamidori, which turns METARs and TAFs into pictures and plain words. It draws the wind, visibility and cloud heights, and works out the crosswind when you choose a runway.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/a5/cb/33a5cbc7-2870-4a21-4083-7370a7229d41/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kazamidori</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6846441465" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/metar-taf-app/3.webp" width="440" height="956" alt="A foggy airport" loading="lazy"></div>
+            <p>Fetching the latest reports needs a connection. Pasting in a report you already have does not.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/metar-taf-app/5.webp" width="440" height="956" alt="Pasting a report" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What does CAVOK mean?</dt><dd>It means visibility of 10 km or more, no cloud below 5,000 feet as a rule, no cumulonimbus and no significant weather. It replaces the visibility and cloud groups.</dd>
+                <dt>How often is a METAR issued?</dt><dd>At most airports, every hour or half hour. When the weather changes suddenly, a special report is issued.</dd>
+                <dt>Is Kazamidori free?</dt><dd>No. It&#x27;s a one-time purchase of 1,000 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Once you can read a line, you can picture the sky over the airport. It makes a small pleasure before a trip ✈️</p>
+            <div class="guide-notes">Features of Kazamidori were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/doubles-rotation.json から作る。直すのは JSON のほう -->
+    <title>ダブルスの組み合わせ表。8人なら7回で全員と組める - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ダブルスの組み合わせ表を書きました。8人でコート2面なら、7回で全員が全員と1回ずつ組めます。番号をふって回す作り方と、その7回分の組。人数が4の倍数でない時の、休む人の回し方も。ペアと休む人を決めるアプリも紹介します。">
+    <meta name="title-en" content="Doubles Rotation Chart: 8 Players Partner Everyone in 7 Rounds - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="A doubles rotation chart. With 8 players on 2 courts, 7 rounds let everyone partner everyone else once. Here is how to build it by rotating numbers, with all seven rounds, and how to rotate who sits out. Plus a pairing app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/doubles-rotation.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ダブルスの組み合わせ表。8人なら7回で全員と組める">
+    <meta property="og:description" content="ダブルスの組み合わせ表を書きました。8人でコート2面なら、7回で全員が全員と1回ずつ組めます。番号をふって回す作り方と、その7回分の組。人数が4の倍数でない時の、休む人の回し方も。ペアと休む人を決めるアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/doubles-rotation.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/doubles-rotation.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/doubles-rotation.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ダブルスの組み合わせ表。8人なら7回で全員と組める",
+      "description": "ダブルスの組み合わせ表を書きました。8人でコート2面なら、7回で全員が全員と1回ずつ組めます。番号をふって回す作り方と、その7回分の組。人数が4の倍数でない時の、休む人の回し方も。ペアと休む人を決めるアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/doubles-rotation.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/doubles-rotation.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "くみわけ",
+          "url": "https://apps.apple.com/jp/app/id6835221182",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "くみわけ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/jp/app/id6835221182",
+      "offers": {
+        "@type": "Offer",
+        "price": "580",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "8人で、全部の組み合わせは何通りありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ペアは28通りです。8×7÷2で出ます。7回で4組ずつ作ると、28組をちょうど使い切ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "4人だけの時は、どう回しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "組み方は3通りです。1と2、1と3、1と4を順に組むと、3回で全員と組めます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "無料で使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。580円の買い切りで、アプリ内課金も広告もありません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ダブルスの組み合わせ表。8人なら7回で全員と組める",
+          "item": "https://tsuzukit.com/blog/posts/doubles-rotation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">3分で読める</span><span class="i18n-en">3 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ダブルスの組み合わせ表。8人なら7回で全員と組める</span><span class="i18n-en">Doubles Rotation Chart: 8 Players Partner Everyone in 7 Rounds</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/doubles-rotation.webp" width="1200" height="800" alt="ラケットとシャトルを持つキャラクター" data-en-alt="The character holding a racket and shuttlecock" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ダブルスの組み合わせは、全員に番号をふり、1番だけ動かさず、ほかの人を1つずつ回すと作れます。8人でコート2面なら、7回で、全員が全員と1回ずつ組めます。1回目は、1と8、2と7、3と6、4と5。次の回は、1番以外を1つずらします。人数が4の倍数でない時は、休む人が出ます。休みは、番号の順に回すと公平です。ペアと休む人を決めるアプリ「くみわけ」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。くみわけの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>ダブルスの組み合わせ表は、1番を止めて回す</h2>
+            <p>ダブルスの組み合わせ表は、全員に番号をふり、1番だけ動かさずに、ほかの人を1つずつ回して作ります。8人なら、7回で、全員が全員と1回ずつ組めます。</p>
+            <p>やり方です。8人を、4人ずつ2列にならべます。上の列は、左から1、2、3、4。下の列は、左から8、7、6、5。上と下で向かい合った2人が、ペアです。1回目は、1と8、2と7、3と6、4と5になります。</p>
+            <p>次の回は、1番をその場にのこして、ほかの7人が、時計回りに1つずつ動きます。上の列の人は右へ、下の列の人は左へ。列のはしまで来た人は、もう1つの列にうつります。これを7回くり返すと、同じ人と2回組むことなく、ひとまわりします。</p>
+            <p>7回分の組です。1回目は、1と8、2と7、3と6、4と5。2回目は、1と7、8と6、2と5、3と4。3回目は、1と6、7と5、8と4、2と3。4回目は、1と5、6と4、7と3、8と2。</p>
+            <p>5回目は、1と4、5と3、6と2、7と8。6回目は、1と3、4と2、5と8、6と7。7回目は、1と2、3と8、4と7、5と6。はじめの2組が1番コート、あとの2組が2番コートで対戦します。</p>
+            <h2>人数が半ぱな時は、休みを順に回す</h2>
+            <p>コート1面で、同時にプレーできるのは4人です。人数が、コートの数×4より多い時は、休む人が出ます。10人でコート2面なら、プレーするのは8人。毎回2人が休みます。</p>
+            <p>休みは、番号の順に回すと公平です。1回目は1と2が休み、2回目は3と4が休み、と進めます。10人なら、5回でひとまわり。全員が1回ずつ休んだことになります。</p>
+            <p>人数が奇数の時も、同じ考え方です。9人でコート2面なら、毎回1人が休みで、9回でひとまわりします。5人でコート1面なら、毎回1人が休み、5回で全員が1回ずつ休みます。</p>
+            <p>紙の表でむずかしいのは、とちゅうで人がふえたり、帰ったりした時です。表は作り直しになります。ふえた人には、いちばん後ろの番号をつけて、次の回から入ってもらうのが、いちばん混乱しません。</p>
+            <p>うでの差が大きい時は、強い人どうしが組まないように、番号を強い順につけず、まぜてふります。じゃんけんで番号を決めれば、だれからも文句が出ません。たぶん。</p>
+            <h2>ペアと休む人を、まかせる</h2>
+            <p>僕が作った「くみわけ」は、ダブルスの練習会で、ペア、コート、休む人を決めるアプリです。テニス、バドミントン、卓球、ピックルボールに対応します。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4e/e8/59/4ee85903-7f50-34bc-d6a2-9095521997ec/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">くみわけ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6835221182" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/doubles-pairing-app/1.webp" width="440" height="956" alt="コートごとのペアと休む人、次の回のボタンが並ぶ画面" loading="lazy"></div>
+            <p>途中参加の人も、名簿から足せます。組と休みを大きな字で出す、掲示の画面もあります。580円の買い切りで、広告はありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/doubles-pairing-app/3.webp" width="440" height="956" alt="組と休みと次の回を大きな字で出す掲示の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>8人で、全部の組み合わせは何通りありますか？</dt><dd>ペアは28通りです。8×7÷2で出ます。7回で4組ずつ作ると、28組をちょうど使い切ります。</dd>
+                <dt>4人だけの時は、どう回しますか？</dt><dd>組み方は3通りです。1と2、1と3、1と4を順に組むと、3回で全員と組めます。</dd>
+                <dt>無料で使えますか？</dt><dd>無料ではありません。580円の買い切りで、アプリ内課金も広告もありません。</dd>
+            </dl>
+            <p>1番の人は、7回ずっと動かなくてすみます。ちょっと得した気分になれる番号です🏸</p>
+            <div class="guide-notes">くみわけの機能は2026年12月23日にApp Storeの説明文と画面で、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>To build a doubles rotation, number everyone, keep number 1 fixed and move everyone else round one place each time. With 8 players on 2 courts, 7 rounds let everyone partner everyone else once. Round one is 1 with 8, 2 with 7, 3 with 6 and 4 with 5. When the number of players is not a multiple of four, some sit out. Rotate the rest in number order to keep it fair. The Kumiwake app sorts pairs and rests.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kumiwake.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>A doubles rotation chart: fix number 1 and rotate</h2>
+            <p>You build a doubles rotation chart by numbering everyone, keeping number 1 fixed and moving the others round one place each time. With 8 players, 7 rounds let everyone partner everyone else exactly once.</p>
+            <p>Here is the method. Line the 8 players up in two rows of four. Top row, left to right: 1, 2, 3, 4. Bottom row, left to right: 8, 7, 6, 5. Each player partners the one facing them. Round one is 1 with 8, 2 with 7, 3 with 6 and 4 with 5.</p>
+            <p>For the next round, number 1 stays put and the other seven each move one place clockwise. Players in the top row move right and players in the bottom row move left. Whoever reaches the end of a row crosses to the other row. Do this seven times and you go right round without anyone having the same partner twice.</p>
+            <p>Here are all seven rounds. Round 1: 1 and 8, 2 and 7, 3 and 6, 4 and 5. Round 2: 1 and 7, 8 and 6, 2 and 5, 3 and 4. Round 3: 1 and 6, 7 and 5, 8 and 4, 2 and 3. Round 4: 1 and 5, 6 and 4, 7 and 3, 8 and 2.</p>
+            <p>Round 5: 1 and 4, 5 and 3, 6 and 2, 7 and 8. Round 6: 1 and 3, 4 and 2, 5 and 8, 6 and 7. Round 7: 1 and 2, 3 and 8, 4 and 7, 5 and 6. The first two pairs play each other on court 1 and the last two on court 2.</p>
+            <h2>When the numbers don&#x27;t fit the courts, rotate who sits out</h2>
+            <p>One court holds four players at a time. When there are more players than four times the number of courts, some sit out. With 10 players and 2 courts, eight play and two rest each round.</p>
+            <p>Rotating the rest in number order keeps it fair. Round one, players 1 and 2 sit out. Round two, 3 and 4. With 10 players, five rounds complete the cycle and everyone has rested once.</p>
+            <p>The same idea works for odd numbers. With 9 players and 2 courts, one rests each round and the cycle takes nine rounds. With 5 players and 1 court, one rests each round and after five rounds everyone has rested once.</p>
+            <p>Where a paper chart struggles is when someone arrives late or leaves early, and the whole thing has to be redone. The least confusing fix is to give the newcomer the last number and bring them in from the next round.</p>
+            <p>When ability varies a lot, do not number people in order of strength. Mix the numbers so strong players are not always paired. Decide the numbers by rock-paper-scissors and nobody can complain. Probably.</p>
+            <h2>Hand over the pairs and the rests</h2>
+            <p>I made Kumiwake, which decides the pairs, courts and who sits out at a doubles practice session. It supports tennis, badminton, table tennis and pickleball.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4e/e8/59/4ee85903-7f50-34bc-d6a2-9095521997ec/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kumiwake</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6835221182" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/doubles-pairing-app/1.webp" width="440" height="956" alt="A round with pairs per court, sit-outs and the Next Round button" loading="lazy"></div>
+            <p>Late arrivals can be added from the roster. There is also a notice-board screen that shows the pairs and rests in large type. It costs 580 yen once, with no ads.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/doubles-pairing-app/3.webp" width="440" height="956" alt="Board view with large pairs, sit-outs and the next round" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How many possible pairs are there with 8 players?</dt><dd>There are 28 pairs: 8 times 7 divided by 2. Seven rounds of four pairs use all 28 exactly.</dd>
+                <dt>What about just four players?</dt><dd>There are three ways to pair up. Partner 1 with 2, then 3, then 4, and three rounds cover everyone.</dd>
+                <dt>Is it free?</dt><dd>No. It is 580 yen once on the Japanese App Store, with no in-app purchases and no ads.</dd>
+            </dl>
+            <p>Number 1 never has to move for all seven rounds. It is a number that feels like a small win 🏸</p>
+            <div class="guide-notes">Features were checked against the App Store description and screenshots, and price and OS against the listing, on December 23, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

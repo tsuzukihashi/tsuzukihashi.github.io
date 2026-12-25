@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/cash-book-writing.json から作る。直すのは JSON のほう -->
+    <title>現金出納帳の書き方。1行に1つ、残高まで書く - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="現金出納帳の書き方を書きました。日付、内容、入ったお金、出たお金、残高を、1行に1つずつ書きます。残高は、前の残高に足して、引くだけ。帳面の残高と、手もとの現金が合うかをたしかめるのが、いちばん大事です。アプリも紹介します。">
+    <meta name="title-en" content="How to Keep a Cash Book: One Line Each, Balance Every Time - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to keep a cash book. Write the date, the details, money in, money out and the balance, one transaction per line. The balance is the previous one plus what came in, minus what went out. Checking it against the cash in hand matters most.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/cash-book-writing.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="現金出納帳の書き方。1行に1つ、残高まで書く">
+    <meta property="og:description" content="現金出納帳の書き方を書きました。日付、内容、入ったお金、出たお金、残高を、1行に1つずつ書きます。残高は、前の残高に足して、引くだけ。帳面の残高と、手もとの現金が合うかをたしかめるのが、いちばん大事です。アプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/cash-book-writing.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/cash-book-writing.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/cash-book-writing.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "現金出納帳の書き方。1行に1つ、残高まで書く",
+      "description": "現金出納帳の書き方を書きました。日付、内容、入ったお金、出たお金、残高を、1行に1つずつ書きます。残高は、前の残高に足して、引くだけ。帳面の残高と、手もとの現金が合うかをたしかめるのが、いちばん大事です。アプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/cash-book-writing.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/cash-book-writing.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "すいとうちょう",
+          "url": "https://apps.apple.com/jp/app/id6843188277",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "すいとうちょう",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FinanceApplication",
+      "url": "https://apps.apple.com/jp/app/id6843188277",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "通帳のお金も、現金出納帳に書きますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "現金出納帳は、手もとの現金だけの帳面です。口座は、べつの帳面で書きます。口座から下ろした時は、現金の収入として1行書きます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "残高が合わない時は、どうしますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "最後に合っていた日からの行を、領収書と1つずつ照らします。差の金額と同じ数字の取引がないかも見ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "現金出納帳アプリ「すいとうちょう」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。600円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "すいとうちょうはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "現金出納帳の書き方。1行に1つ、残高まで書く",
+          "item": "https://tsuzukit.com/blog/posts/cash-book-writing.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">現金出納帳の書き方。1行に1つ、残高まで書く</span><span class="i18n-en">How to Keep a Cash Book: One Line Each, Balance Every Time</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/cash-book-writing.webp" width="1200" height="800" alt="帳面と金庫のキャラクター" data-en-alt="The character with a ledger and a cash box" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>現金出納帳は、現金の出入りを、日づけの順に書く帳面です。らんは、日付、科目、内容、収入、支出、残高。お金が動いたら、1行に1つずつ書きます。残高は、前の行の残高に、入った分を足し、出た分を引きます。月のはじめには、前の月からのくりこしを書きます。大事なのは、帳面の残高と、手もとの現金を、こまめに数えて合わせることです。領収書は、番号をつけてとっておきます。アプリ「すいとうちょう」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。すいとうちょうの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>現金出納帳の書き方は、1行に1つずつ</h2>
+            <p>現金出納帳は、日付、内容、入った金額、出た金額、残高を、1行に1つの取引で書きます。PTAや部活、町内会の会計係になったら、まず用意する帳面です。</p>
+            <p>らんは、左から、日付。科目。内容。収入。支出。残高。科目は、会費、文ぼう具、交通費のような、お金の種類の名前です。内容には、だれからもらったか、だれに払ったかと、何のためかを書きます。</p>
+            <p>最初の行は、前の月や前の年からの、くりこしです。内容に、前月くりこし、と書き、残高のらんに、その金額を書きます。はじめての時は、あずかった金額が、ここに入ります。</p>
+            <p>そこから、お金が動くたびに、1行ずつ書きます。例です。くりこしが、1万円。4月5日に、会費を3万円あつめました。収入に3万円。残高は、4万円。</p>
+            <p>4月8日に、文ぼう具を1200円で買いました。支出に1200円。残高は、3万8800円。残高は、いつも、前の行の残高に、収入を足して、支出を引いた数です。</p>
+            <h2>手もとの現金と合わせる。続けるこつ</h2>
+            <p>いちばん大事なのは、帳面の残高と、手もとの現金が合っていることです。金庫や集金ぶくろの中を数えて、帳面の最後の残高とくらべます。合っていれば、書きもれも、計算のまちがいもありません。</p>
+            <p>数える時は、お札とこうかの種類ごとに、まい数を書き出します。1万円が3まい、千円が8まい、100円が8まい、というふうに。これを、金種表と言います。</p>
+            <p>合わせるのは、お金が動いた日ごとが理想です。少なくとも、週に1回。1か月分をまとめて合わせると、合わなかった時に、どこでずれたのかが、さがせなくなります。</p>
+            <p>続けるこつです。その日のうちに書く。後でまとめて、は、わすれるもとです。領収書やレシートには、帳面と同じ番号をふって、日づけの順にはっておきます。</p>
+            <p>自分のさいふと、会のお金は、かならず分けます。立てかえた時は、その日のうちに、会のお金から自分にもどして、1行書きます。まざると、合わなくなった時に、自分でも分からなくなります。</p>
+            <p>まちがえた時は、消しゴムや修正えきで消さずに、2本の線を引いて、上に正しい数字を書きます。直したあとが見えるほうが、信用されます。月の終わりには、収入と支出の合計を出し、残高を次の月へくりこします。</p>
+            <h2>入金と出金を入れて、残高を出す</h2>
+            <p>僕が作った「すいとうちょう」は、PTAや部活、町内会の会計係や、小さなお店のための、現金出納帳アプリです。入金と出金を入れると残高が出て、領収書の写真も付けられます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/46/75/fa/4675fa27-6c2e-45a2-c1d4-271a9ae8f2db/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">すいとうちょう</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6843188277" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cash-book-app/1.webp" width="440" height="956" alt="出金の金額と科目を入れる画面" loading="lazy"></div>
+            <p>会計報告と出納帳は、PDFにできます。お札と硬貨の枚数も入れられます。複式簿記や確定申告の書類は作れません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cash-book-app/4.webp" width="440" height="956" alt="お札と硬貨の枚数を入れた画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>通帳のお金も、現金出納帳に書きますか？</dt><dd>現金出納帳は、手もとの現金だけの帳面です。口座は、べつの帳面で書きます。口座から下ろした時は、現金の収入として1行書きます。</dd>
+                <dt>残高が合わない時は、どうしますか？</dt><dd>最後に合っていた日からの行を、領収書と1つずつ照らします。差の金額と同じ数字の取引がないかも見ます。</dd>
+                <dt>現金出納帳アプリ「すいとうちょう」は無料ですか？</dt><dd>有料です。600円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>すいとうちょうはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>帳面と現金が、1円まで合った時の気持ちよさは、会計係だけのごほうびです📒</p>
+            <div class="guide-notes">すいとうちょうの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>A cash book records cash coming in and going out, in date order. The columns are date, category, details, income, expenditure and balance. Each time money moves, write one line. The balance is the previous balance plus money in, minus money out. At the start of a month, enter the amount brought forward. The key habit is counting the cash in hand often and matching it to the book. Number and keep your receipts. The Suitocho app is a cash book.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Suitocho.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to keep a cash book: one line per transaction</h2>
+            <p>In a cash book you write the date, the details, the amount in, the amount out and the balance, one transaction to a line. It is the first book to set up when you become treasurer of a parents&#x27; association, a club or a neighborhood group.</p>
+            <p>The columns, from the left: date, category, details, income, expenditure, balance. The category is the kind of money, such as membership fees, stationery or travel. In details, write who it came from or who it was paid to, and what it was for.</p>
+            <p>The first line is the balance brought forward from the previous month or year. Write brought forward in details and the amount in the balance column. The very first time, this is the sum you were handed.</p>
+            <p>From there, write a line every time money moves. An example. Brought forward: 10,000 yen. On April 5 you collect 30,000 in fees. Income 30,000. Balance 40,000.</p>
+            <p>On April 8 you buy stationery for 1,200 yen. Expenditure 1,200. Balance 38,800. The balance is always the previous line&#x27;s balance, plus income, minus expenditure.</p>
+            <h2>Matching the cash in hand, and keeping it up</h2>
+            <p>What matters most is that the balance in the book matches the cash you actually hold. Count what is in the cash box or collection pouch and compare it with the last balance in the book. If they agree, nothing has been missed or miscalculated.</p>
+            <p>When counting, list how many you have of each note and coin: three 10,000 yen notes, eight 1,000 yen notes, eight 100 yen coins and so on. That list is a cash count sheet.</p>
+            <p>Ideally, reconcile on every day money moves. At the least, once a week. Leave it for a month and when it does not match, you can no longer find where it went wrong.</p>
+            <p>Tips for keeping it up. Write it the same day. Doing it later in a batch is how things get forgotten. Give each receipt the same number as its line in the book and paste them up in date order.</p>
+            <p>Always keep the group&#x27;s money separate from your own wallet. If you pay out of pocket, reimburse yourself from the group&#x27;s cash the same day and write a line for it. Once they mix, even you cannot tell what happened when it stops matching.</p>
+            <p>When you make a mistake, do not erase or white it out. Rule two lines through it and write the correct figure above. A visible correction earns more trust. At month end, total the income and expenditure and carry the balance forward.</p>
+            <h2>Enter money in and out, get the balance</h2>
+            <p>I made Suitocho, a cash book app for treasurers of parents&#x27; associations, clubs and neighborhood groups, and for small shops. Enter money in and out and it gives the balance, and you can attach photos of receipts.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/46/75/fa/4675fa27-6c2e-45a2-c1d4-271a9ae8f2db/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Suitocho</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6843188277" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cash-book-app/1.webp" width="440" height="956" alt="Entering an expense and category" loading="lazy"></div>
+            <p>The financial report and the cash book can be exported as PDFs, and you can enter note and coin counts. It does not do double-entry bookkeeping or produce tax return documents.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cash-book-app/4.webp" width="440" height="956" alt="Counting notes and coins" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Do bank account movements go in the cash book?</dt><dd>The cash book covers only cash in hand. The bank account gets its own book. When you withdraw from the account, write it as cash income.</dd>
+                <dt>What if the balance does not match?</dt><dd>Check each line since the last day it matched against the receipts. Also look for a transaction of exactly the missing amount.</dd>
+                <dt>Is Suitocho free?</dt><dd>No. It&#x27;s a one-time purchase of 600 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>The satisfaction when book and cash agree to the last yen is a reward only treasurers get 📒</p>
+            <div class="guide-notes">Features of Suitocho were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

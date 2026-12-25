@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/bpm-how-to-measure.json から作る。直すのは JSON のほう -->
+    <title>BPMの測り方。15秒かぞえて、4をかける - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="BPMの測り方を書きました。BPMは1分間の拍の数です。曲に合わせて15秒間かぞえ、4をかけます。30回なら120。拍を指で叩いて測るやり方と、倍や半分に出た時の考え方も。テンポを推定するアプリも紹介します。">
+    <meta name="title-en" content="How to Find the BPM of a Song: Count 15 Seconds, Times Four - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to find the BPM of a song. BPM is beats per minute. Count the beats for 15 seconds and multiply by four: 30 beats is 120. Also tapping along to measure, and what to do when you get double or half. Plus an app that estimates tempo.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/bpm-how-to-measure.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="BPMの測り方。15秒かぞえて、4をかける">
+    <meta property="og:description" content="BPMの測り方を書きました。BPMは1分間の拍の数です。曲に合わせて15秒間かぞえ、4をかけます。30回なら120。拍を指で叩いて測るやり方と、倍や半分に出た時の考え方も。テンポを推定するアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/bpm-how-to-measure.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/bpm-how-to-measure.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/bpm-how-to-measure.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "BPMの測り方。15秒かぞえて、4をかける",
+      "description": "BPMの測り方を書きました。BPMは1分間の拍の数です。曲に合わせて15秒間かぞえ、4をかけます。30回なら120。拍を指で叩いて測るやり方と、倍や半分に出た時の考え方も。テンポを推定するアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/bpm-how-to-measure.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/bpm-how-to-measure.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "はくみ",
+          "url": "https://apps.apple.com/jp/app/id6845271198",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "はくみ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "MusicApplication",
+      "url": "https://apps.apple.com/jp/app/id6845271198",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "BPMとテンポは、同じ意味ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "テンポは曲の速さのことで、BPMはそれを数字で表す単位です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "よくある曲のBPMは、どのくらいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ゆったりしたバラードで60から80、ポップスで100から130くらいが多いです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BPM測定アプリ「はくみ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無料ではありません。150円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "はくみはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "BPMの測り方。15秒かぞえて、4をかける",
+          "item": "https://tsuzukit.com/blog/posts/bpm-how-to-measure.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">BPMの測り方。15秒かぞえて、4をかける</span><span class="i18n-en">How to Find the BPM of a Song: Count 15 Seconds, Times Four</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/bpm-how-to-measure.webp" width="1200" height="800" alt="ヘッドホンをつけたキャラクター" data-en-alt="The character wearing headphones" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>BPMは、1分間の拍の数で、曲の速さを表します。測り方は、曲に合わせて手や足で拍を取り、15秒間かぞえて4をかけます。30回なら120BPM。30秒かぞえて2をかけると、もっと正確です。倍や半分の数字が出ることがありますが、どちらもまちがいではなく、拍の取り方の違いです。歩く速さがだいたい100から120です。マイクや指で叩いてテンポを推定するアプリ「はくみ」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。はくみの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>BPMの測り方は、15秒かぞえて4をかける</h2>
+            <p>BPMは、1分間に拍がいくつあるか、という数字です。60なら1秒に1拍。120なら1秒に2拍。数字が大きいほど、速い曲です。</p>
+            <p>測り方は、かんたんです。曲をかけて、手を叩くか、足で拍を取ります。時計を見ながら、15秒間に何回叩いたかを数えます。その数に4をかけると、BPMです。30回なら、30×4で120。</p>
+            <p>15秒だと、1回の数えちがいで4ずれます。30秒かぞえて2をかけるか、1分まるごと数えると、もっと正確になります。1分間じっと数え続けるのは、思ったより長い修行です。</p>
+            <h2>倍や半分に出ても、まちがいではない</h2>
+            <p>同じ曲を2人で測ると、70と140のように、倍ちがう数字になることがあります。どちらもまちがいではありません。大きく体をゆらす拍で取ったか、細かい拍で取ったかの違いです。</p>
+            <p>目安として、ドラムのドン、タン、ドン、タンの1つずつを1拍と数えると、楽譜に書かれるBPMに近くなることが多いです。まよったら、歩く速さを物さしにします。ふつうに歩くと、1分に100歩から120歩くらい。その曲が歩くより速いか、おそいかで、どちらの数字かの見当がつきます。</p>
+            <p>生の演奏は、テンポがゆれます。サビで少し速くなったり、終わりでおそくなったり。曲のはじめと中ほどで測って、数字が違っても、それがその演奏のふつうです。</p>
+            <p>BPMが分かると、メトロノームを同じ速さにして練習できます。ランニングで、足の運びに合う曲をさがす人もいます。</p>
+            <h2>聴かせるか、叩くかで測る</h2>
+            <p>数えるのが面倒な時は、道具にまかせます。僕が作った「はくみ」は、曲のテンポとキーを推定するアプリです。マイクで聴かせる、拍を指で叩く、音声ファイルを選ぶ、の3つの測り方があります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/80/54/f3/8054f36c-4762-dbbc-c093-9f8c07d73375/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">はくみ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845271198" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bpm-detector-app/0.webp" width="440" height="956" alt="124 BPMと、Aマイナーのキーが出ている画面" loading="lazy"></div>
+            <p>倍や半分に出た時は、1回押せば直せます。配信サービスの曲は、別のスピーカーや端末から流せば測れます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bpm-detector-app/2.webp" width="440" height="956" alt="拍を叩いて124 BPMと出た画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>BPMとテンポは、同じ意味ですか？</dt><dd>テンポは曲の速さのことで、BPMはそれを数字で表す単位です。</dd>
+                <dt>よくある曲のBPMは、どのくらいですか？</dt><dd>ゆったりしたバラードで60から80、ポップスで100から130くらいが多いです。</dd>
+                <dt>BPM測定アプリ「はくみ」は無料ですか？</dt><dd>無料ではありません。150円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>はくみはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>好きな曲の数字を知ると、なぜその曲で歩きたくなるのかが、少し分かります👟</p>
+            <div class="guide-notes">はくみの機能は2026年12月24日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>BPM is beats per minute, the speed of a piece of music. To measure it, tap along with your hand or foot, count the beats for 15 seconds and multiply by four. Thirty beats is 120 BPM. Counting for 30 seconds and doubling is more accurate. You may land on double or half the figure. Neither is wrong: it is a matter of which pulse you followed. Walking pace is roughly 100 to 120. The Hakumi app estimates tempo by listening or by your taps.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hakumi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to find the BPM of a song: count 15 seconds, times four</h2>
+            <p>BPM is the number of beats in a minute. 60 is one beat a second and 120 is two. The bigger the number, the faster the music.</p>
+            <p>Measuring it is simple. Put the song on and clap or tap your foot to the beat. Watching a clock, count how many beats fall in 15 seconds. Multiply by four and you have the BPM. Thirty beats is 30 times 4, or 120.</p>
+            <p>With 15 seconds, one miscount puts you off by four. Counting 30 seconds and doubling, or a whole minute, is more accurate. Counting steadily for a full minute is a longer meditation than you would think.</p>
+            <h2>Double or half is not wrong</h2>
+            <p>Two people measuring the same song sometimes get figures a factor of two apart, such as 70 and 140. Neither is wrong. One followed the big sway and the other the smaller pulse.</p>
+            <p>As a guide, counting each hit of the kick and snare, boom, crack, boom, crack, as one beat usually lands near the BPM written on the score. If in doubt, use walking as a yardstick. A normal walk is roughly 100 to 120 steps a minute. Whether the song feels faster or slower than a walk tells you which figure is closer.</p>
+            <p>Live performances drift. They push a little in the chorus and slow at the end. If the start and the middle give you different numbers, that is just how that performance goes.</p>
+            <p>Once you know the BPM you can set a metronome to match and practice with it. Some runners use it to find songs that fit their stride.</p>
+            <h2>Measure by listening or by tapping</h2>
+            <p>When counting is a chore, hand it to a tool. I made Hakumi, which estimates a song&#x27;s tempo and key. There are three ways to measure: let it listen through the microphone, tap the beat with your finger, or choose an audio file.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/80/54/f3/8054f36c-4762-dbbc-c093-9f8c07d73375/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hakumi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845271198" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bpm-detector-app/0.webp" width="440" height="956" alt="124 BPM and the key of A minor" loading="lazy"></div>
+            <p>If it comes out double or half, one tap fixes it. For songs on streaming services, play them from another speaker or device and it can measure them.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bpm-detector-app/2.webp" width="440" height="956" alt="Tapping the beat and getting 124 BPM" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Are BPM and tempo the same thing?</dt><dd>Tempo is the speed of the music, and BPM is the unit that puts a number on it.</dd>
+                <dt>What BPM are typical songs?</dt><dd>Slow ballads are often 60 to 80, and pop songs around 100 to 130.</dd>
+                <dt>Is Hakumi free?</dt><dd>No. It is a one-time purchase of 150 yen, with no ads and no subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It is only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Learn the number behind a favorite song and you start to see why it makes you want to walk 👟</p>
+            <div class="guide-notes">Features of Hakumi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 24, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

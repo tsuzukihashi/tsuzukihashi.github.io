@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/paint-area-calculation.json から作る。直すのは JSON のほう -->
+    <title>ペンキの必要量の計算。塗る面積÷缶の数字×回数 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ペンキの必要量の計算のしかたを書きました。壁の面積からドアと窓を引き、缶の塗れる広さで割って、塗る回数をかけます。1リットルで8平米の塗料で6畳の壁を2回塗るなら約6.5リットル。缶の数を出すアプリも紹介します。">
+    <meta name="title-en" content="How Much Paint Do I Need? Area, the Can, and Coats - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How much paint do I need? Take the wall area minus doors and windows, divide by the coverage on the can and multiply by the coats. About 26 square meters, two coats at 8 square meters per liter, is about 6.5 liters. Plus an iPhone app.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/paint-area-calculation.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ペンキの必要量の計算。塗る面積÷缶の数字×回数">
+    <meta property="og:description" content="ペンキの必要量の計算のしかたを書きました。壁の面積からドアと窓を引き、缶の塗れる広さで割って、塗る回数をかけます。1リットルで8平米の塗料で6畳の壁を2回塗るなら約6.5リットル。缶の数を出すアプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/paint-area-calculation.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/paint-area-calculation.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/paint-area-calculation.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ペンキの必要量の計算。塗る面積÷缶の数字×回数",
+      "description": "ペンキの必要量の計算のしかたを書きました。壁の面積からドアと窓を引き、缶の塗れる広さで割って、塗る回数をかけます。1リットルで8平米の塗料で6畳の壁を2回塗るなら約6.5リットル。缶の数を出すアプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/paint-area-calculation.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/paint-area-calculation.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Tintwall",
+          "url": "https://apps.apple.com/jp/app/id6849774245",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Tintwall",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6849774245",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "天井も塗る時は、どう足しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "天井の面積は、部屋のたて×よこです。壁の面積に足してから、同じ式で計算します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "あまったペンキは、どうすればいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ふたをしっかり閉めれば、補修用に取っておけます。捨てる時は、住んでいる所の決まりにしたがってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "塗料の計算アプリ「Tintwall」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "TintwallはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ペンキの必要量の計算。塗る面積÷缶の数字×回数",
+          "item": "https://tsuzukit.com/blog/posts/paint-area-calculation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ペンキの必要量の計算。塗る面積÷缶の数字×回数</span><span class="i18n-en">How Much Paint Do I Need? Area, the Can, and Coats</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/paint-area-calculation.webp" width="1200" height="800" alt="ペンキのローラーを持つキャラクター" data-en-alt="The character holding a paint roller" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ペンキの必要量は、塗る面積÷1リットルで塗れる広さ×塗る回数で出します。壁の面積は、部屋のまわりの長さ×天井の高さ。そこからドアと窓を引きます。まわり12.6m、高さ2.4mの6畳なら約30平米、ドアと窓を引いて約26平米。1リットルで8平米塗れる塗料を2回塗るなら、約6.5リットルです。塗れる広さは塗料で違うので、缶の数字を見てください。缶の数を出すアプリ「Tintwall」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Tintwallの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>ペンキの必要量は、面積÷缶の数字×回数</h2>
+            <p>ペンキは、足りないと作業が止まります。あまると、物置きに缶がふえます。どちらもくやしいので、買う前に計算します。</p>
+            <p>式は、塗る面積÷1リットルで塗れる広さ×塗る回数。1リットルで塗れる広さは、缶に書いてあります。塗料によってかなり違うので、かならず手元の缶の数字を使ってください。2回塗りでの広さが書かれた缶もあります。その時は、回数をもう1度かけません。</p>
+            <p>壁の面積は、部屋のまわりの長さに天井の高さをかけます。そこから、塗らないドアと窓の広さを引きます。</p>
+            <h2>6畳の部屋で、計算してみる</h2>
+            <p>たて2.7m、よこ3.6mの6畳の部屋。たてとよこを足して2倍すると、まわりは12.6mです。天井の高さが2.4mなら、壁は12.6×2.4で約30平米。ドアが約1.6平米、窓が約3平米なら、引いて約26平米です。</p>
+            <p>1リットルで8平米塗れる塗料を、2回塗るとします。26×2÷8で、6.5リットル。色をきれいに出すには、2回塗りがふつうです。濃い色の上に明るい色を塗る時は、もう1回要ることもあります。</p>
+            <p>でこぼこの壁や、塗料を吸いこむ壁は、計算より多く使います。少しだけ多めに買うと安心です。同じ色でも、買う時期が違うとわずかに色が変わることがあるので、あとで買い足すより、最初にまとめて買うほうが安心です。</p>
+            <p>塗る時は、窓をあけて風を通してください。</p>
+            <h2>部屋の寸法から、缶の数を出す</h2>
+            <p>僕が作った「Tintwall」は、部屋の縦、横、天井の高さから、壁と天井に塗るペンキの量と、買う缶の組み合わせを計算します。ドアと窓の分は引き、塗る回数も選べます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b2/00/e8/b200e84c-86ab-d484-03f2-2ab9fef74d7e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Tintwall</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849774245" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/paint-calculator-app/1.webp" width="440" height="956" alt="壁にドアと窓を置いた部屋の画面" loading="lazy"></div>
+            <p>全部の部屋を色ごとにまとめた買い物の一覧も出ます。結果は目安で、缶に書かれた塗れる広さは設定で入れます。カメラでは測れず、外壁は計算できません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/paint-calculator-app/2.webp" width="440" height="956" alt="色ごとにまとめた買い物の一覧の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>天井も塗る時は、どう足しますか？</dt><dd>天井の面積は、部屋のたて×よこです。壁の面積に足してから、同じ式で計算します。</dd>
+                <dt>あまったペンキは、どうすればいいですか？</dt><dd>ふたをしっかり閉めれば、補修用に取っておけます。捨てる時は、住んでいる所の決まりにしたがってください。</dd>
+                <dt>塗料の計算アプリ「Tintwall」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>TintwallはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>壁の色が変わると、同じ部屋が別の部屋になります。缶の数字を見てから買い物へ🎨</p>
+            <div class="guide-notes">Tintwallの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Paint needed is the area to cover, divided by the coverage per liter, times the number of coats. Wall area is the distance around the room times the ceiling height, minus doors and windows. A room 12.6 m around and 2.4 m high has about 30 square meters of wall, or about 26 after openings. With paint that covers 8 square meters per liter and two coats, you need about 6.5 liters. Coverage varies, so read your can. The Tintwall app does the math.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Tintwall.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How much paint do I need? Area divided by coverage, times coats</h2>
+            <p>Run out of paint and the job stops. Buy too much and the cans pile up in the shed. Both hurt, so do the math before you shop.</p>
+            <p>The formula is area to cover, divided by coverage per liter, times the number of coats. Coverage per liter is printed on the can. It varies a lot between paints, so always use the figure on yours. Some cans give the area for two coats. If yours does, do not multiply by coats again.</p>
+            <p>For wall area, multiply the distance around the room by the ceiling height. Then subtract the doors and windows you will not paint.</p>
+            <h2>A worked example</h2>
+            <p>Take a room 2.7 m by 3.6 m. Add the two sides and double it, and that is 12.6 m around. With a 2.4 m ceiling, the walls come to 12.6 x 2.4, about 30 square meters. Take off about 1.6 for a door and 3 for a window and you have about 26.</p>
+            <p>Say the paint covers 8 square meters per liter and you want two coats. That is 26 x 2 divided by 8, or 6.5 liters. Two coats is normal for an even color. Painting a light color over a dark one can take a third.</p>
+            <p>Textured walls and thirsty surfaces use more than the math says, so buy a little extra. The same color bought at a different time can come out slightly different, so getting it all at once is safer than topping up later.</p>
+            <p>Keep the windows open and the air moving while you paint.</p>
+            <h2>From room size to cans</h2>
+            <p>I made Tintwall for this. From a room&#x27;s length, width and ceiling height it works out the paint for walls and ceiling and which cans to buy. It subtracts doors and windows and lets you choose the number of coats.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b2/00/e8/b200e84c-86ab-d484-03f2-2ab9fef74d7e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Tintwall</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849774245" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/paint-calculator-app/1.webp" width="440" height="956" alt="Doors and windows on the walls" loading="lazy"></div>
+            <p>It also builds a shopping list for all your rooms, grouped by color. Results are estimates, and you enter the coverage from your can in settings. It cannot measure with the camera or handle exterior walls.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/paint-calculator-app/2.webp" width="440" height="956" alt="The shopping list" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>What if I paint the ceiling too?</dt><dd>Ceiling area is the room&#x27;s length times width. Add it to the wall area and use the same formula.</dd>
+                <dt>What do I do with leftover paint?</dt><dd>Sealed tightly, it keeps for touch-ups. To throw it away, follow your local rules.</dd>
+                <dt>Is Tintwall free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>New color, new room. Read the can before you shop 🎨</p>
+            <div class="guide-notes">Features of Tintwall were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

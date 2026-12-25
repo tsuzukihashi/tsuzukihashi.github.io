@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/cube-nets.json から作る。直すのは JSON のほう -->
+    <title>立方体の展開図は11種類。4つの型に分けておぼえる - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="立方体の展開図の11種類を書きました。4つの型に分けられます。4つならんだ列の上下に1つずつつく型が6種類、3つの列を使う型が3種類、2つずつ3段の型が1種類、3つずつ2段の型が1種類。向かい合う面の見つけ方も。アプリも紹介します。">
+    <meta name="title-en" content="The 11 Nets of a Cube: Learn Them as Four Families - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="The 11 nets of a cube, sorted into four families. Six have a row of four squares with one above and one below. Three use a row of three. One is three steps of two. One is two rows of three. Also how to find opposite faces.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/cube-nets.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="立方体の展開図は11種類。4つの型に分けておぼえる">
+    <meta property="og:description" content="立方体の展開図の11種類を書きました。4つの型に分けられます。4つならんだ列の上下に1つずつつく型が6種類、3つの列を使う型が3種類、2つずつ3段の型が1種類、3つずつ2段の型が1種類。向かい合う面の見つけ方も。アプリも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/cube-nets.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/cube-nets.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/cube-nets.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "立方体の展開図は11種類。4つの型に分けておぼえる",
+      "description": "立方体の展開図の11種類を書きました。4つの型に分けられます。4つならんだ列の上下に1つずつつく型が6種類、3つの列を使う型が3種類、2つずつ3段の型が1種類、3つずつ2段の型が1種類。向かい合う面の見つけ方も。アプリも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/cube-nets.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/cube-nets.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "きりくち",
+          "url": "https://apps.apple.com/jp/app/id6845307761",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "きりくち",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://apps.apple.com/jp/app/id6845307761",
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "直方体の展開図は、何種類ありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3つの辺の長さが全部ちがう直方体では、54種類になります。面の形がちがうので、立方体より多くなります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "展開図を組み立てる時、のりしろは、どこにつけますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "外がわの辺のうち、1つおきにつけると、ちょうど足ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "展開図と切断のアプリ「きりくち」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。150円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "きりくちはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "立方体の展開図は11種類。4つの型に分けておぼえる",
+          "item": "https://tsuzukit.com/blog/posts/cube-nets.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">立方体の展開図は11種類。4つの型に分けておぼえる</span><span class="i18n-en">The 11 Nets of a Cube: Learn Them as Four Families</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/cube-nets.webp" width="1200" height="800" alt="十字の展開図と立方体のキャラクター" data-en-alt="The character with a cross-shaped net and a cube" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>立方体の展開図は、全部で11種類あります。うら返しや、回して同じになる物は、1つと数えます。4つの型に分けると、おぼえやすいです。まん中に4つならび、上と下に1つずつつく型が、6種類。まん中に3つならぶ型が、3種類。2つずつ、3段の階だんの型が、1種類。3つずつ、2段の型が、1種類。1列にならんだ面では、1つとばしの面どうしが、向かい合います。展開図を動かして見られるアプリ「きりくち」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。きりくちの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>立方体の展開図の11種類は、4つの型に分かれる</h2>
+            <p>立方体の展開図は、全部で11種類あり、4つの型に分けられます。数は、6種類、3種類、1種類、1種類です。</p>
+            <p>展開図は、立体を、辺にそって切り開いて、平らに広げた図です。立方体は、正方形の面が6つ。だから、展開図は、正方形が6つつながった形です。うら返したり、回したりして重なる物は、同じ1種類と数えます。</p>
+            <p>1つ目の型。まん中に、正方形が4つ、1列にならびます。その上に1つ、下に1つ。まん中の4つが、ぐるりと巻いて、横の面になります。上と下の1つずつが、ふたと底です。</p>
+            <p>上の1つと、下の1つを、4つのどこにつけるかで、形が変わります。組み合わせは、6通り。十字の形も、このなかまです。これで、6種類。</p>
+            <p>2つ目の型。まん中に、3つならびます。その上に、2つが横にならんだ段が、1つだけ外へはみ出してつきます。下には、1つ。これが、3種類。3つ目は、2つずつが、1つずつずれて3段になった、階だんの形。1種類。4つ目は、3つの列が2本、2つずれて、はしの1つだけでつながる形。1種類。6＋3＋1＋1で、11です。</p>
+            <h2>展開図にならない形。向かい合う面の見つけ方</h2>
+            <p>正方形を6つつなげた形は、全部で35種類あります。そのうち、立方体になるのは、11種類だけ。残りの24種類は、折ると、面が重なったり、すき間があいたりします。</p>
+            <p>見分ける手がかりです。1列に、5つ以上ならんだ形は、できません。巻くと、4つで1周するので、5つ目が重なります。正方形が、2×2の田の字にかたまった所がある形も、できません。1つの角に、面が4つ集まってしまうからです。</p>
+            <p>よく出る問題が、向かい合う面をさがす問題です。立方体では、向かい合う面は、3組あります。となり合う面どうしは、向かい合いません。</p>
+            <p>見つけ方の、1つ目。1列にならんだ面では、1つとばした面どうしが、向かい合います。4つならんだ列なら、1番目と3番目、2番目と4番目。間に1つはさんだ面は、折ると、反対がわに回ります。</p>
+            <p>1つ目の型なら、かんたんです。まん中の4つで、2組。残った、上の1つと下の1つが、3組目です。</p>
+            <p>サイコロは、向かい合う面の数を足すと、7になります。1のうらは6、2のうらは5、3のうらは4。展開図に数字を書く問題では、この決まりを使います。</p>
+            <p>頭の中で折るのがむずかしい時は、紙に書いて、切って、じっさいに折ってみます。1回、手でたしかめると、次からは、頭の中でも折れるようになります。</p>
+            <h2>展開図が、折りたたまれるようすを見る</h2>
+            <p>僕が作った「きりくち」は、立体の展開図と切断を、指で動かして確かめるアプリです。立方体なら、11通りの展開図が、折りたたまれて立体になる様子を見られます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ed/9a/6b/ed9a6ba5-198f-c58d-7388-2ecf82009e84/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">きりくち</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6845307761" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/solid-geometry-net-app/1.webp" width="440" height="956" alt="立方体を切って正六角形の切り口が出た画面" loading="lazy"></div>
+            <p>平面で切れば、切り口の形と辺の長さ、面積も出ます。立体は9種で、円柱や球はありません。問題集は入っていません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/solid-geometry-net-app/3.webp" width="440" height="956" alt="四角すいの三面図" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>直方体の展開図は、何種類ありますか？</dt><dd>3つの辺の長さが全部ちがう直方体では、54種類になります。面の形がちがうので、立方体より多くなります。</dd>
+                <dt>展開図を組み立てる時、のりしろは、どこにつけますか？</dt><dd>外がわの辺のうち、1つおきにつけると、ちょうど足ります。</dd>
+                <dt>展開図と切断のアプリ「きりくち」は無料ですか？</dt><dd>有料です。150円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>きりくちはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>十字のほかに、10種類もある。知ってから箱を開くと、つい、何番目の形かをさがします📦</p>
+            <div class="guide-notes">きりくちの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>A cube has 11 nets in all, counting mirror images and rotations as the same. Sorting them into four families makes them easy to learn. Six have a row of four squares in the middle with one square above and one below. Three have a row of three in the middle. One is a staircase of three steps of two. One is two rows of three. Among faces in a straight row, the ones that are one apart end up opposite each other. Kirikuchi shows the nets folding.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Kirikuchi.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>The 11 nets of a cube fall into four families</h2>
+            <p>A cube has 11 nets in all, and they fall into four families of six, three, one and one.</p>
+            <p>A net is a solid cut open along its edges and laid flat. A cube has six square faces, so its net is six squares joined together. Nets that match when flipped or rotated count as one.</p>
+            <p>The first family. Four squares run in a row down the middle, with one square above and one below. The four in the row wrap round to form the sides. The single squares above and below are the lid and the base.</p>
+            <p>The shape changes with where along the row of four the upper and lower squares attach. There are six combinations, and the familiar cross shape is one of them. That makes six nets.</p>
+            <p>The second family has three squares in a row in the middle. Above it sits a row of two, shifted so that one of the two sticks out past the end, and below it a single square. There are three of these. The third is a staircase: pairs of squares stepped one along each time, three steps. One net. The fourth is two rows of three, offset by two so that they join only at their end squares. One net. Six plus three plus one plus one makes eleven.</p>
+            <h2>Shapes that fail, and finding opposite faces</h2>
+            <p>There are 35 ways in all to join six squares edge to edge. Only 11 of them fold into a cube. The other 24 leave faces overlapping or a gap when folded.</p>
+            <p>Some clues for telling them apart. A shape with five or more squares in one row cannot work: four wrap all the way round, so the fifth overlaps. A shape containing a 2 by 2 block of squares cannot work either, because four faces would meet at a single corner.</p>
+            <p>A common exercise is finding which faces end up opposite each other. A cube has three pairs of opposite faces. Faces that are adjacent are never opposite.</p>
+            <p>The first way to find them. Among faces in a straight row, those one apart are opposite. In a row of four, the first and third, and the second and fourth. A face with one square between it and another swings round to the far side when folded.</p>
+            <p>In the first family it is easy. The four in the middle give two pairs. The remaining single squares above and below are the third pair.</p>
+            <p>On a die, opposite faces add up to 7. One is opposite six, two opposite five, three opposite four. Problems that ask you to write numbers on a net rely on this rule.</p>
+            <p>When folding in your head is hard, draw the net on paper, cut it out and actually fold it. Check once with your hands and next time you will manage it in your head.</p>
+            <h2>Watch the nets fold up</h2>
+            <p>I made Kirikuchi, where you check the nets and cross-sections of solids by moving them with a finger. For a cube you can watch all 11 nets fold up into the solid.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ed/9a/6b/ed9a6ba5-198f-c58d-7388-2ecf82009e84/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Kirikuchi</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6845307761" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/solid-geometry-net-app/1.webp" width="440" height="956" alt="A cube cut into a regular hexagon" loading="lazy"></div>
+            <p>Cut a solid with a plane and it shows the shape of the cross-section with its edge lengths and area. There are nine solids, with no cylinder or sphere. It contains no problem sets.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/solid-geometry-net-app/3.webp" width="440" height="956" alt="Three views of a pyramid" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How many nets does a rectangular box have?</dt><dd>A box with three different edge lengths has 54. Because its faces differ in shape, there are more than for a cube.</dd>
+                <dt>Where do the glue tabs go on a net?</dt><dd>On every other outer edge. That gives exactly enough.</dd>
+                <dt>Is Kirikuchi free?</dt><dd>No. It&#x27;s a one-time purchase of 150 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Ten more besides the cross. Once you know, you find yourself checking which one it is every time you flatten a box 📦</p>
+            <div class="guide-notes">Features of Kirikuchi were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

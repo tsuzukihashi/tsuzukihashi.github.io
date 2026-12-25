@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/binary-counting.json から作る。直すのは JSON のほう -->
+    <title>2進数の数え方。けたは右から1、2、4、8 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="2進数の数え方を書きました。2進数は、0と1だけで数を表します。けたは、右から1、2、4、8、16と、2倍ずつ。1のあるけたの数を足すと、ふだんの数になります。1101は、8＋4＋1で13。指で31まで数える方法も。ゲームも紹介します。">
+    <meta name="title-en" content="How to Count in Binary: The Places Are 1, 2, 4, 8 - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="How to count in binary. Binary writes numbers with only 0 and 1. The places from the right are 1, 2, 4, 8, 16, doubling each time. Add the places that hold a 1. 1101 is 8 plus 4 plus 1, or 13. Plus a game that uses binary.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/binary-counting.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="2進数の数え方。けたは右から1、2、4、8">
+    <meta property="og:description" content="2進数の数え方を書きました。2進数は、0と1だけで数を表します。けたは、右から1、2、4、8、16と、2倍ずつ。1のあるけたの数を足すと、ふだんの数になります。1101は、8＋4＋1で13。指で31まで数える方法も。ゲームも紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/binary-counting.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/binary-counting.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/binary-counting.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "2進数の数え方。けたは右から1、2、4、8",
+      "description": "2進数の数え方を書きました。2進数は、0と1だけで数を表します。けたは、右から1、2、4、8、16と、2倍ずつ。1のあるけたの数を足すと、ふだんの数になります。1101は、8＋4＋1で13。指で31まで数える方法も。ゲームも紹介します。",
+      "image": "https://tsuzukit.com/assets/images/posts/binary-counting.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/binary-counting.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "FightAction",
+          "url": "https://apps.apple.com/jp/app/id1439434489",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "FightAction",
+      "operatingSystem": "iOS",
+      "applicationCategory": "GameApplication",
+      "url": "https://apps.apple.com/jp/app/id1439434489",
+      "offers": {
+        "@type": "Offer",
+        "price": "100",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2進数の足し算は、どうしますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ふつうの筆算と同じです。1＋1は、0を書いて、1くり上げます。1＋1＋1は、1を書いて、1くり上げます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2進数の読み方に、決まりはありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1けたずつ、いち、ぜろ、と読みます。101は、いち、ぜろ、いち。ひゃくいち、とは読みません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2進数のアクションゲーム「FightAction」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。100円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "FightActionはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "2進数の数え方。けたは右から1、2、4、8",
+          "item": "https://tsuzukit.com/blog/posts/binary-counting.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">やり方</span><span class="i18n-en">How-to</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">2進数の数え方。けたは右から1、2、4、8</span><span class="i18n-en">How to Count in Binary: The Places Are 1, 2, 4, 8</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/binary-counting.webp" width="1200" height="800" alt="電球の下に立つキャラクター" data-en-alt="The character under light bulbs" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>2進数は、0と1の2種類だけで数を表します。数え方は、0、1、10、11、100。けたは、右から1、2、4、8、16と、2倍ずつ大きくなります。1のあるけたの数だけを足すと、ふだんの数です。1101は、8＋4＋0＋1で、13。ぎゃくに直す時は、大きいけたから、引けるかを見ます。片手の指5本で、31まで数えられます。2進数の爆弾が出るゲーム「FightAction」もあります。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。FightActionの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>2進数の数え方は、右から1、2、4、8</h2>
+            <p>2進数は、右のけたから、1、2、4、8と2倍ずつ大きくなり、1のあるけたの数を足すと、ふだんの数になります。</p>
+            <p>ふだんの10進数は、0から9の10種類の字を使います。9の次で、字が足りなくなって、けたが上がり、10になります。2進数は、0と1の2種類だけ。1の次で、もう字が足りなくなって、10になります。</p>
+            <p>順に数えてみます。0、1、10、11、100、101、110、111、1000。ふだんの数の、0から8です。2進数の10は、じゅう、ではなく、いち、ぜろ、と読みます。</p>
+            <p>けたの重さは、右から、1、2、4、8、16、32、64、128。前の数の2倍、とおぼえます。2進数を読む時は、1が立っているけたの重さだけを、足します。</p>
+            <p>例です。1101。左から、8の位に1、4の位に1、2の位に0、1の位に1。8＋4＋1で、13。もう1つ。10110。16＋4＋2で、22です。</p>
+            <h2>ふだんの数を2進数に。指で数える</h2>
+            <p>ふだんの数を2進数に直す時は、その数をこえない、いちばん大きい重さから順に、引けるかを見ます。引けたら1、引けなければ0を書きます。</p>
+            <p>22でやってみます。16は、引ける。1を書いて、残りは6。8は、引けない。0。4は、引ける。1を書いて、残りは2。2は、引ける。1を書いて、残りは0。1は、引けない。0。ならべて、10110です。</p>
+            <p>2で割っていく方法もあります。22÷2は、11あまり0。11÷2は、5あまり1。5÷2は、2あまり1。2÷2は、1あまり0。1÷2は、0あまり1。あまりを下から読んで、10110。同じ答えになります。</p>
+            <p>指でも数えられます。指を1本ずつ、2進数のけたにします。おや指が1、人さし指が2、中指が4、くすり指が8、小指が16。立てた指の数を足します。全部立てると、31。片手で、0から31まで数えられます。</p>
+            <p>両手を使うと、10本で、1023まで。ふつうに数えると10までなので、100倍以上です。ただし、4を出す時は、中指だけが立ちます。人前では、手の向きに気をつけてください。</p>
+            <p>コンピューターが2進数を使うのは、電気が流れているか、いないか、の2つで表せるからです。1けたを、1ビットと言います。8ビットで、0から255まで。これが、1バイトです。</p>
+            <h2>2進数の爆弾を、板に乗って止める</h2>
+            <p>僕が作った「FightAction」は、走って撃つ横スクロールのアクションゲームです。2進数の爆弾が出るのは、練習の面と5面だけ。式の答えになるように、8、4、2、1などと書かれた板に乗って、0と1を切りかえます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/20/08/06/200806cf-e8df-7ec5-7fff-12f5d05e069c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">FightAction</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 2件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id1439434489" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/binary-action-game-app/1.webp" width="956" height="440" alt="式の答えを2進数でそろえて爆弾を止める画面" loading="lazy"></div>
+            <p>全6面とボス、隠し面があります。横画面専用で、難しさは選べません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/binary-action-game-app/0.webp" width="956" height="440" alt="走って撃つ横スクロールの画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>2進数の足し算は、どうしますか？</dt><dd>ふつうの筆算と同じです。1＋1は、0を書いて、1くり上げます。1＋1＋1は、1を書いて、1くり上げます。</dd>
+                <dt>2進数の読み方に、決まりはありますか？</dt><dd>1けたずつ、いち、ぜろ、と読みます。101は、いち、ぜろ、いち。ひゃくいち、とは読みません。</dd>
+                <dt>2進数のアクションゲーム「FightAction」は無料ですか？</dt><dd>有料です。100円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>FightActionはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>世の中には10種類の人がいます。2進数が分かる人と、分からない人です。今日から、前のほうです💡</p>
+            <div class="guide-notes">FightActionの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Binary writes numbers with just two symbols, 0 and 1. Counting goes 0, 1, 10, 11, 100: after 1 the number already rolls over. The places from the right are 1, 2, 4, 8, 16, doubling each time. Add only the places holding a 1 to get the ordinary number. 1101 is 8 plus 4 plus 0 plus 1, or 13. Going the other way, start from the biggest place and see whether it can be subtracted. Five fingers can count to 31. The FightAction game has binary bombs.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made FightAction.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to count in binary: 1, 2, 4, 8 from the right</h2>
+            <p>In binary the places from the right are 1, 2, 4 and 8, doubling each time, and adding up the places that hold a 1 gives the ordinary number.</p>
+            <p>Ordinary decimal uses ten symbols, 0 to 9. After 9 the symbols run out, a new place opens and you get 10. Binary has only 0 and 1. After 1 the symbols have already run out, so you get 10.</p>
+            <p>Count in order: 0, 1, 10, 11, 100, 101, 110, 111, 1000. Those are ordinary 0 to 8. Binary 10 is read one zero, not ten.</p>
+            <p>The weights of the places from the right are 1, 2, 4, 8, 16, 32, 64 and 128. Just remember each is double the one before. To read a binary number, add the weights of the places where a 1 stands.</p>
+            <p>An example: 1101. From the left, a 1 in the eights, a 1 in the fours, a 0 in the twos and a 1 in the ones. 8 plus 4 plus 1 is 13. Another: 10110. 16 plus 4 plus 2 is 22.</p>
+            <h2>Decimal to binary, and counting on fingers</h2>
+            <p>To turn an ordinary number into binary, start at the biggest place weight that is not larger than the number and see whether each weight in turn can be subtracted. If it can, write 1. If not, write 0.</p>
+            <p>Try 22. 16 can be subtracted: write 1, leaving 6. 8 cannot: write 0. 4 can: write 1, leaving 2. 2 can: write 1, leaving 0. 1 cannot: write 0. In a row: 10110.</p>
+            <p>There is also the divide-by-two method. 22 over 2 is 11 remainder 0. 11 over 2 is 5 remainder 1. 5 over 2 is 2 remainder 1. 2 over 2 is 1 remainder 0. 1 over 2 is 0 remainder 1. Reading the remainders upward gives 10110, the same answer.</p>
+            <p>You can count on your fingers too. Each finger becomes a binary place: thumb 1, index 2, middle 4, ring 8, little finger 16. Add up the raised fingers. All five up is 31. One hand counts from 0 to 31.</p>
+            <p>With both hands, ten fingers reach 1023. Counting the usual way gets you to 10, so that is over a hundred times more. Do note that 4 is the middle finger alone. Mind which way your hand faces in company.</p>
+            <p>Computers use binary because it maps onto two states: current flowing or not. One binary digit is one bit. Eight bits cover 0 to 255, and that is one byte.</p>
+            <h2>Stop binary bombs by standing on the plates</h2>
+            <p>I made FightAction, a side-scrolling run-and-shoot action game. Binary bombs appear only in the practice stage and stage 5. You stand on plates marked 8, 4, 2, 1 and so on to switch between 0 and 1 until they match the answer to the sum.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/20/08/06/200806cf-e8df-7ec5-7fff-12f5d05e069c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">FightAction</h3>
+                    <p class="guide-app-meta">TsuzuKit · 2 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id1439434489" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/binary-action-game-app/1.webp" width="956" height="440" alt="Defusing in binary" loading="lazy"></div>
+            <p>There are six stages, a boss and a hidden stage. It is landscape only, and the difficulty cannot be changed.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/binary-action-game-app/0.webp" width="956" height="440" alt="Run and shoot" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>How do you add in binary?</dt><dd>Just like ordinary column addition. 1 plus 1: write 0 and carry 1. 1 plus 1 plus 1: write 1 and carry 1.</dd>
+                <dt>Is there a set way to read binary aloud?</dt><dd>Read it digit by digit. 101 is one zero one, not a hundred and one.</dd>
+                <dt>Is FightAction free?</dt><dd>No. It&#x27;s a one-time purchase of 100 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>There are 10 kinds of people in the world: those who understand binary and those who do not. From today you are the first kind 💡</p>
+            <div class="guide-notes">Features of FightAction were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
