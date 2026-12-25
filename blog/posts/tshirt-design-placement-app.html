@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/tshirt-design-placement-app.json から作る。直すのは JSON のほう -->
+    <title>アイロンプリントの位置と温度が分かる「Collarline」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="Tシャツのアイロンプリントを貼る位置と、温度・時間が分かるアプリ「Collarline」。サイズごとの幅と襟からの距離を見て、手順ごとに時間を計れます。数字は目安で、プレス機は動かせません。広告なし、300円の買い切り。">
+    <meta name="title-en" content="T-Shirt Design Placement App: Collarline - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Collarline is a T-shirt design placement app for iPhone and iPad. See the width and distance from the collar by size, plus heat press settings and step timers. Numbers are guides, and it can&#x27;t run a press. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/tshirt-design-placement-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="アイロンプリントの位置と温度が分かる「Collarline」">
+    <meta property="og:description" content="Tシャツのアイロンプリントを貼る位置と、温度・時間が分かるアプリ「Collarline」。サイズごとの幅と襟からの距離を見て、手順ごとに時間を計れます。数字は目安で、プレス機は動かせません。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/tshirt-design-placement-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/tshirt-design-placement-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/tshirt-design-placement-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "アイロンプリントの位置と温度が分かる「Collarline」",
+      "description": "Tシャツのアイロンプリントを貼る位置と、温度・時間が分かるアプリ「Collarline」。サイズごとの幅と襟からの距離を見て、手順ごとに時間を計れます。数字は目安で、プレス機は動かせません。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/tshirt-design-placement-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/tshirt-design-placement-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Tシャツデザインの位置と温度帳",
+          "url": "https://apps.apple.com/jp/app/id6850557893",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Tシャツデザインの位置と温度帳",
+      "operatingSystem": "iOS",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://apps.apple.com/jp/app/id6850557893",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "デザインの画像を作れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "作れません。位置と時間のためのアプリです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bluetoothのプレス機とつながりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "つながりません。温度は機械で合わせます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "パーカーやトートバッグでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "絵と寸法はTシャツ用です。時間を計るのと素材の設定は使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "素材を自分で足せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "足せます。温度も秒数も直せます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "アイロンプリントの位置のアプリ「Tシャツデザインの位置と温度帳」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tシャツデザインの位置と温度帳はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "アイロンプリントの位置と温度が分かる「Collarline」",
+          "item": "https://tsuzukit.com/blog/posts/tshirt-design-placement-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">アイロンプリントの位置と温度が分かる「Collarline」</span><span class="i18n-en">T-Shirt Design Placement App: Collarline</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/tshirt-design-placement-app.webp" width="1200" height="800" alt="赤いハートの大きな白いTシャツを持つキャラクター" data-en-alt="The character holding a big white T-shirt with a red heart" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Tシャツデザインの位置と温度帳 Collarlineは、サイズと貼る場所を選ぶと、デザインの幅と襟から何cmかを絵で見せるアプリです。DTFなど7種の素材の温度と秒数を見ながら、下プレスから順に時間を計れます。注文ごとに仕上げた枚数も数えます。数字は目安で、デザインの作成やプレス機の操作はできません。300円の買い切りで広告なし、iOS 18.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Tシャツデザインの位置と温度帳の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>Tシャツのプリント位置は、襟から何cmかで決める</h2>
+            <p>Tシャツを机に広げて、まん中に置く。きれいです。着てみると、ロゴがなぜか、おへその上。机の上のTシャツには、首も胸もありませんでした。</p>
+            <p>Collarlineでは、サイズと、胸の中央、左胸、背中、首の下を選ぶと、デザインの幅と襟からの距離が巻き尺で出ます。大人のMで胸の中央なら、幅28cm、襟から7.5cm。まずはここから始められます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7c/b1/13/7cb113a1-f055-f5bd-9a20-02f487866ac5/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Tシャツデザインの位置と温度帳</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850557893" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/tshirt-design-placement-app/0.webp" width="440" height="956" alt="Mサイズの胸の中央の幅と位置の画面" loading="lazy"></div>
+            <p>シャツの形はメーカーでちがいます。印刷した紙を同じ大きさに切って、着た人の胸に当ててみるのがいちばん確実です。鏡の前で、1回だけ。貼ったあとでは、おへそから胸へは引っ越せません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/tshirt-design-placement-app/2.webp" width="440" height="956" alt="子ども用YLの背中の位置を決める画面" loading="lazy"></div>
+            <p>子ども用のSから大人の3XLまで選べます。ただ、出てくる寸法は1サイズずつではなく、子ども用、S、MからXL、2XLと3XLの4組。同じ組なら同じ数字なので、XLで小さく見える時は「寸法を直す」で広げてください。</p>
+            <h2>アイロンプリントの温度と時間は、素材ごとに見る</h2>
+            <p>アイロンシート、グリッター、発泡、フロッキー、DTF、昇華、シルク転写。温度も秒数も、はがすタイミングもちがいます。熱いうちか、冷めてからか。ここをまちがえると、台紙と一緒に全部ついてきます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/tshirt-design-placement-app/4.webp" width="440" height="956" alt="素材ごとの温度と秒数の一覧の画面" loading="lazy"></div>
+            <p>入っているのは、よくある目安の値です。買ったシートの説明書の数字に直して使ってください。生地も大事で、ポリエステルは高い温度で色が移ったり、てかったりします。はぎれか、見えない所で先に1回。</p>
+            <h2>下プレスから、1段ずつ時間を計る</h2>
+            <p>まず何も貼らずに1回はさんで、湿気としわを取る。次に置いて、当て紙をして、圧着。素材に合わせて冷まして、はがす。DTFとシルク転写は、もう一度押さえます。手順ごとに時間を計り、終わると音と、iPhoneなら振動でも知らせます。ほかのアプリに切り替えると知らせは来ないので、画面は開いたままで。「たぶん15秒」は、だいたい9秒です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/tshirt-design-placement-app/1.webp" width="440" height="956" alt="圧着の残り時間が大きく出た画面" loading="lazy"></div>
+            <p>家庭用アイロンでは、温度の数字は出ないことが多く、面全体に同じ力もかかりません。素材の説明書にあるアイロン用の目もりと秒数に合わせて、スチームは切ってください。すべらせずに上からぎゅっと押さえて、時間が来たら持ち上げて、となりへ。これをくり返します。</p>
+            <p>プレス機もアイロンも、切ったあとしばらくは熱いままです。貼ったばかりのシャツや台紙も熱いので、熱いうちにはがす素材は、耐熱の手袋をして。手をはさまない、子どもとペットを近づけない。熱い面を布や紙に当てたまま離れると、火事になることがあります。離れる時は必ず電源を切ってください。換気もしてください。学校で使う時は、先生や大人と一緒に。着たままの服には、絶対に当てないで。</p>
+            <h2>注文の枚数は、1枚ごとに数える</h2>
+            <p>ダンス部の12枚。いま7枚目か、8枚目か。数え直すと、なぜか11枚ある。「注文」の「次の1枚をプレス」から始めて、最後の手順まで計ると1枚と数えます。タイマーを使わずに仕上げたぶんは入らず、枚数をあとから手で直すこともできません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/tshirt-design-placement-app/3.webp" width="440" height="956" alt="注文ごとに残りの枚数が出た画面" loading="lazy"></div>
+            <p>人の描いた絵やキャラクター、チームのロゴを使ったシャツを売ったり配ったりするには、許可が要ります。注文を受けた絵が本人の物かも、先に聞いておくと安心です。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>デザインの画像を作れますか？</dt><dd>作れません。位置と時間のためのアプリです。</dd>
+                <dt>Bluetoothのプレス機とつながりますか？</dt><dd>つながりません。温度は機械で合わせます。</dd>
+                <dt>パーカーやトートバッグでも使えますか？</dt><dd>絵と寸法はTシャツ用です。時間を計るのと素材の設定は使えます。</dd>
+                <dt>素材を自分で足せますか？</dt><dd>足せます。温度も秒数も直せます。</dd>
+                <dt>アイロンプリントの位置のアプリ「Tシャツデザインの位置と温度帳」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>Tシャツデザインの位置と温度帳はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは持っているいちばん好きなTシャツで、襟から何cmかを測ってみてください。答えは、もう着ています👕</p>
+            <div class="guide-notes">Tシャツデザインの位置と温度帳の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Collarline (Heat Press Timer: Collarline on the App Store) is a T-shirt design placement app. Choose a size and spot to see how wide the design should be and how far below the collar it goes. Then follow temperature, pressure and time for seven materials, with a timer for each step, and count shirts per order. Numbers are guides. It doesn&#x27;t make designs or control a press. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 18.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Collarline.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>T-shirt design placement: measure down from the collar</h2>
+            <p>You lay the shirt on the table and center the design. Beautiful. Then you put it on and the logo&#x27;s greeting people from your stomach. The table doesn&#x27;t have a chest.</p>
+            <p>In Collarline, choose a size and a spot: center chest, left chest, back or below the neck. A tape measure on the drawing shows the width and the distance from the collar. For an adult medium, center chest, that&#x27;s 28 cm wide and 7.5 cm down.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7c/b1/13/7cb113a1-f055-f5bd-9a20-02f487866ac5/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Collarline</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850557893" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/tshirt-design-placement-app/0.webp" width="440" height="956" alt="Center chest, medium" loading="lazy"></div>
+            <p>Shirts vary by brand. Cut a piece of paper to size and hold it up on whoever&#x27;s wearing it, in front of a mirror. Once it&#x27;s pressed, it isn&#x27;t moving back up.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/tshirt-design-placement-app/2.webp" width="440" height="956" alt="Kids&#x27; back" loading="lazy"></div>
+            <p>It covers kids&#x27; small to adult 3XL. The suggested numbers come in four groups, though: kids, S, M to XL, and 2XL to 3XL. Sizes in the same group get the same numbers, so if the design looks small on an XL, widen it with Fine-tune.</p>
+            <h2>Heat press settings: temperature and time by material</h2>
+            <p>Vinyl, glitter, puff, flock, DTF, sublimation and screen transfers all want different heat, time and peeling. Hot or cold? Guess wrong and the whole design comes off with the backing.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/tshirt-design-placement-app/4.webp" width="440" height="956" alt="Seven materials" loading="lazy"></div>
+            <p>These are common starting points, so change them to match your material&#x27;s instructions. The fabric matters, too. Polyester can shine or bleed color at high heat. Test on a scrap or somewhere hidden first.</p>
+            <h2>A timer for every step</h2>
+            <p>Press once with nothing on it to remove moisture and wrinkles. Place the design, cover it, press, let it cool if the material needs it, and peel. DTF and screen transfers get a second press. Each step is timed and ends with a sound, plus a buzz on iPhone. There&#x27;s no alert if you switch to another app, so keep it open. &quot;About fifteen seconds&quot; is usually nine.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/tshirt-design-placement-app/1.webp" width="440" height="956" alt="11 seconds" loading="lazy"></div>
+            <p>Most home irons don&#x27;t show degrees or press evenly. Use the iron setting and time in the material&#x27;s instructions, and turn steam off. Press straight down without sliding, then lift the iron and move to the next section.</p>
+            <p>Presses and irons stay hot after you switch them off, and so do the shirt and backing you&#x27;ve just pressed. Wear heat-resistant gloves for anything you peel hot. Watch your hands, keep children and pets away and open a window. A hot iron or press left on fabric or paper can start a fire, so always switch it off before you walk away. At school, have a teacher or another adult with you. Never iron a shirt someone&#x27;s wearing.</p>
+            <h2>Count every shirt in the order</h2>
+            <p>Twelve for the dance club. Is this number seven or eight? You count again and somehow there are eleven. Start from Press next shirt on the Orders tab, run the timer to the last step, and the app counts one. Shirts you finish without the timer aren&#x27;t counted, and you can&#x27;t correct the number by hand.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/tshirt-design-placement-app/3.webp" width="440" height="956" alt="11 to go" loading="lazy"></div>
+            <p>You need permission to sell or hand out shirts with someone else&#x27;s art, characters or logos. When you take an order, ask whether the design is really theirs to use.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I make designs in it?</dt><dd>No. It&#x27;s for placement and timing.</dd>
+                <dt>Does it connect to my heat press?</dt><dd>No. Set the temperature on the machine.</dd>
+                <dt>Can I use it for hoodies or totes?</dt><dd>The sizes are for T-shirts, but you can use the timer and material settings.</dd>
+                <dt>Can I add my own material?</dt><dd>Yes, and edit any temperature or time.</dd>
+                <dt>Is Collarline free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Measure the design on your favorite T-shirt. You&#x27;ve been wearing the answer all along 👕</p>
+            <div class="guide-notes">Features of Collarline were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

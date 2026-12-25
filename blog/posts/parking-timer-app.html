@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/parking-timer-app.json から作る。直すのは JSON のほう -->
+    <title>駐車の時間から戻る時刻を出すアプリ「Walkback」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="駐車メーターが切れる前に、歩き始める時刻を出すアプリ「Walkback」。車までの距離と歩く速さから計算します。通知は停めた時の時刻のまま。距離は直線の目安。支払いはできません。標識が優先です。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Parking Timer App: Walkback Says When to Head Back - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Walkback is a parking timer app for iPhone and iPad. It tells you when to start walking back to beat the meter or posted limit. Distance is a straight line, and it can&#x27;t pay the meter. Signs come first. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/parking-timer-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="駐車の時間から戻る時刻を出すアプリ「Walkback」">
+    <meta property="og:description" content="駐車メーターが切れる前に、歩き始める時刻を出すアプリ「Walkback」。車までの距離と歩く速さから計算します。通知は停めた時の時刻のまま。距離は直線の目安。支払いはできません。標識が優先です。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/parking-timer-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/parking-timer-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/parking-timer-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "駐車の時間から戻る時刻を出すアプリ「Walkback」",
+      "description": "駐車メーターが切れる前に、歩き始める時刻を出すアプリ「Walkback」。車までの距離と歩く速さから計算します。通知は停めた時の時刻のまま。距離は直線の目安。支払いはできません。標識が優先です。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/parking-timer-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/parking-timer-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Walkback",
+          "url": "https://apps.apple.com/jp/app/id6850108143",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Walkback",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6850108143",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "アプリからメーターを延長できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。メーターで払い足したら、アプリの時刻も直せます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "立体駐車場の階も残せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "停めた場所の名前の欄に、「3階のB」のように書けます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "位置情報をオフにしても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。車まで歩く時間を自分で入れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "時間内なら違反になりませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "約束はできません。標識と、その場所の決まりが優先です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "駐車の時間アプリ「Walkback」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "WalkbackはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "駐車の時間から戻る時刻を出すアプリ「Walkback」",
+          "item": "https://tsuzukit.com/blog/posts/parking-timer-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">駐車の時間から戻る時刻を出すアプリ「Walkback」</span><span class="i18n-en">Parking Timer App: Walkback Says When to Head Back</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/parking-timer-app.webp" width="1200" height="800" alt="赤いおもちゃの車を持つキャラクター" data-en-alt="The character holding a red toy car" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Walkbackは、車へ歩き始める時刻を出すアプリです。払った時間、最大駐車時間、道路清掃のうち早いものから、歩く時間と余裕を引きます。通知もありますが、時刻は停めた時のままで、離れた分は入りません。着いた先で画面の時刻を見てください。距離は直線の目安で、支払いはできません。標識が優先です。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Walkbackの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>駐車の時間は、「切れる時刻」より「戻り始める時刻」</h2>
+            <p>メーターは14時55分まで。14時50分にお店を出て、間に合うつもりで歩きはじめる。5分後、車はまだ見えません。信号だけが、よく見えます。</p>
+            <p>Walkbackが大きく出すのは、戻り始める時刻です。車までの距離を歩く速さで割って、余裕を足して、逆算します。14時38分と出たら、デザートは14時37分まで。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bf/99/7f/bf997f28-9fb1-9991-cb43-0d734363d36c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Walkback</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850108143" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/parking-timer-app/0.webp" width="440" height="956" alt="戻り始めが14時38分と出た画面" loading="lazy"></div>
+            <h2>停めたら、払った時間を選ぶだけ</h2>
+            <p>「ここに停めた」を押す前に選ぶのは、払った時間です。30分、1時間、2時間、その他。標識に最大駐車時間や道路清掃の時間が書いてあれば、それも足しておきます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/parking-timer-app/2.webp" width="440" height="956" alt="払った時間と清掃の時間を入れる画面" loading="lazy"></div>
+            <p>払った時間より先に清掃が始まる時は、早いほうに合わせてくれます。ただ、標識を読むのは人間の係です。柱についている標識は、いちばん上の小さいものまで全部見ておいてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/parking-timer-app/1.webp" width="440" height="956" alt="道路清掃の開始に合わせた戻り時刻の画面" loading="lazy"></div>
+            <h2>歩く速さと、余裕の分は自分で決める</h2>
+            <p>歩く速さは、ゆっくり、ふつう、速いの3つ。距離は地図の直線なので、信号や坂、遠回りの分は入っていません。子どもと一緒の日、荷物が多い日、知らない町では、余裕を多めにしてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/parking-timer-app/4.webp" width="440" height="956" alt="歩く速さと余裕の分を決める設定の画面" loading="lazy"></div>
+            <p>通知は、戻り始める時刻と、時間が切れる5分前の2回です。ここは大事なところで、通知の時刻は停めた時に決まり、車から離れても自動では変わりません。車のそばで設定すると、歩く時間が入らないままです。用事の場所に着いたらアプリを開き、画面に出た「戻り始め」の時刻で、時計のアラームもかけてください。スマホの音を切っている日も、これで安心です。</p>
+            <h2>間に合ったか、遅れたかも残る</h2>
+            <p>車へ向かう時に「戻り始める」を押すと、間に合いそうか、何分遅れそうかを歩く時間から計算して、履歴に残します。着いた時刻を計るわけではありません。押すと残りの通知は止まり、地図の車のピンも消えるので、場所を確かめてから押してください。3回のうち2回。反省の材料としては、駐車違反の紙よりだいぶ安いです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/parking-timer-app/3.webp" width="440" height="956" alt="間に合った回と遅れた回の履歴の画面" loading="lazy"></div>
+            <p>急いでいても、道路は横断歩道で。走って間に合わせるより、少し早く出るほうが、アイスも落とさずに済みます。運転中の操作もしないでください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>アプリからメーターを延長できますか？</dt><dd>できません。メーターで払い足したら、アプリの時刻も直せます。</dd>
+                <dt>立体駐車場の階も残せますか？</dt><dd>停めた場所の名前の欄に、「3階のB」のように書けます。</dd>
+                <dt>位置情報をオフにしても使えますか？</dt><dd>使えます。車まで歩く時間を自分で入れます。</dd>
+                <dt>時間内なら違反になりませんか？</dt><dd>約束はできません。標識と、その場所の決まりが優先です。</dd>
+                <dt>駐車の時間アプリ「Walkback」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>WalkbackはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次に車を停めたら、離れる前に1回だけ。帰り道が、早歩きから散歩に変わります🅿️</p>
+            <div class="guide-notes">Walkbackの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Walkback (Walkback: Parking Leave-By on the App Store) is a parking timer app that shows when to start walking. It takes the earliest of your meter, posted limit and street cleaning, then subtracts the walk and a margin. Notifications are set when you park and don&#x27;t adjust as you walk, so check the screen. Distance is a straight line, and it can&#x27;t pay the meter. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Walkback.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Know when to leave, not when it ends</h2>
+            <p>The meter runs until 2:55. You leave the shop at 2:50, feeling good about it. Five minutes later, you can&#x27;t even see the car. You can see a red light very clearly.</p>
+            <p>Walkback shows the time to start walking in big numbers. It divides the distance to the car by your pace, adds a little extra and counts backward. If it says 2:38, dessert ends at 2:37.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bf/99/7f/bf997f28-9fb1-9991-cb43-0d734363d36c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Walkback</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850108143" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/parking-timer-app/0.webp" width="440" height="956" alt="Leave at 2:38 p.m." loading="lazy"></div>
+            <h2>Park, choose the time, walk away</h2>
+            <p>Choose how long you paid for: 30 minutes, 1 hour, 2 hours or something else. If the sign gives a maximum stay or street cleaning hours, add those too.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/parking-timer-app/2.webp" width="440" height="956" alt="What did you pay for?" loading="lazy"></div>
+            <p>If cleaning begins before your time is up, it uses the earlier one. You still have to spot the sign. Read every one on the pole, even the small one at the top.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/parking-timer-app/1.webp" width="440" height="956" alt="Street cleaning comes first" loading="lazy"></div>
+            <h2>Your pace, your safety margin</h2>
+            <p>Pick slow, normal or fast. The distance is a straight line, so it doesn&#x27;t include lights, hills or detours. With kids, heavy bags or a town you don&#x27;t know, add more margin.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/parking-timer-app/4.webp" width="440" height="956" alt="Set your pace" loading="lazy"></div>
+            <p>You get two notifications: one when it&#x27;s time to go and one 5 minutes before time runs out. Here&#x27;s the important part. Their times are set when you park and don&#x27;t update as you walk away, so if you set it beside the car, the walk isn&#x27;t included. When you get where you&#x27;re going, open the app, check the Leave by time on screen and set an alarm for it. That helps if your phone is on silent, too.</p>
+            <h2>Made it, or didn&#x27;t</h2>
+            <p>Tap I&#x27;m walking back when you set off. Your history shows whether you made it or how late you were, worked out from the walking time, not your actual arrival. Tapping also stops the notifications and clears the car&#x27;s pin from the map, so check where you parked first. Two out of three. As lessons go, it&#x27;s cheaper than a ticket.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/parking-timer-app/3.webp" width="440" height="956" alt="Two out of three" loading="lazy"></div>
+            <p>However late you are, cross at the crosswalk. And set it up before you walk away, never while driving.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can it extend my meter?</dt><dd>No. If you add time at the meter, you can update it in the app.</dd>
+                <dt>Can I note the garage level?</dt><dd>Yes. Type something like &quot;Level 3, B&quot; as the place.</dd>
+                <dt>Does it work with location off?</dt><dd>Yes. Enter the walking time yourself.</dd>
+                <dt>Will it keep me from getting a ticket?</dt><dd>It can&#x27;t promise that. The signs and local rules come first.</dd>
+                <dt>Is Walkback free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Next time you park, set it before you walk away. The trip back might even count as a stroll 🅿️</p>
+            <div class="guide-notes">Features of Walkback were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

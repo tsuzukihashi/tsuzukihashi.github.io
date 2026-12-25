@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/telescope-eyepiece-app.json から作る。直すのは JSON のほう -->
+    <title>望遠鏡の倍率計算アプリ「フィールドリング」。どう見える？ - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="望遠鏡と接眼レンズの組み合わせで、倍率と、月や木星が視野にどう収まるかを絵で見るアプリ「フィールドリング」。対象は10個です。星の位置を探す機能はありません。広告なし、500円の買い切りです。">
+    <meta name="title-en" content="Telescope Eyepiece Calculator App: Fieldring - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Fieldring is a telescope eyepiece calculator app for iPhone and iPad. See the magnification, true field and how the Moon, Jupiter or Andromeda fits in the view. It covers 10 objects and isn&#x27;t a star map. No ads, 500 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/telescope-eyepiece-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="望遠鏡の倍率計算アプリ「フィールドリング」。どう見える？">
+    <meta property="og:description" content="望遠鏡と接眼レンズの組み合わせで、倍率と、月や木星が視野にどう収まるかを絵で見るアプリ「フィールドリング」。対象は10個です。星の位置を探す機能はありません。広告なし、500円の買い切りです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/telescope-eyepiece-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/telescope-eyepiece-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/telescope-eyepiece-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "望遠鏡の倍率計算アプリ「フィールドリング」。どう見える？",
+      "description": "望遠鏡と接眼レンズの組み合わせで、倍率と、月や木星が視野にどう収まるかを絵で見るアプリ「フィールドリング」。対象は10個です。星の位置を探す機能はありません。広告なし、500円の買い切りです。",
+      "image": "https://tsuzukit.com/assets/images/posts/telescope-eyepiece-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/telescope-eyepiece-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "フィールドリング",
+          "url": "https://apps.apple.com/jp/app/id6849867331",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "フィールドリング",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://apps.apple.com/jp/app/id6849867331",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "どの天体を選べますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "月、木星、土星、火星、オリオン大星雲、アンドロメダ銀河、プレアデス星団、M13、リング星雲、アルビレオの10個です。自分で対象を足すことはできません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "星の位置を教えてくれますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "教えません。星図の機能は無いので、探す時は星座早見などを使ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "双眼鏡にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "望遠鏡と接眼レンズの組み合わせのための計算です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "カメラをつけた時の写る範囲も分かりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分かりません。目でのぞく時の計算だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "接眼レンズの早見アプリ「フィールドリング」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "フィールドリングはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "望遠鏡の倍率計算アプリ「フィールドリング」。どう見える？",
+          "item": "https://tsuzukit.com/blog/posts/telescope-eyepiece-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">望遠鏡の倍率計算アプリ「フィールドリング」。どう見える？</span><span class="i18n-en">Telescope Eyepiece Calculator App: Fieldring</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/telescope-eyepiece-app.webp" width="1200" height="800" alt="大きな望遠鏡を抱えるキャラクター" data-en-alt="The character hugging a big telescope" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>フィールドリングは、持っている望遠鏡と接眼レンズから、倍率、実視界、射出瞳を計算し、対象が視野にどう収まるかを描くアプリです。月、木星、アンドロメダ銀河など10個から選べ、手持ちの中で合う1本に星印がつきます。星図や自動導入はありません。500円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。フィールドリングの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>望遠鏡の倍率は、焦点距離の割り算で決まる</h2>
+            <p>倍率は、望遠鏡の焦点距離を、接眼レンズの焦点距離で割った数です。1200mmの望遠鏡に25mmなら48倍、6mmなら200倍。計算はこれだけ。むずかしいのは、寒い暗闇の中で、手袋をしたままやることです。</p>
+            <p>フィールドリングには、望遠鏡の口径と焦点距離、接眼レンズの焦点距離と見かけ視界を、一度だけ入れます。あとは選ぶたびに、倍率、見える空の広さ、射出瞳が変わります。射出瞳は、接眼レンズから目に届く光の束の太さです。倍率を上げるバローレンズの2倍と3倍も選べます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/0c/69/380c6976-9c46-75df-4004-64cf75c6bcbb/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">フィールドリング</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849867331" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/telescope-eyepiece-app/3.webp" width="440" height="956" alt="望遠鏡と接眼レンズを登録した箱の画面" loading="lazy"></div>
+            <h2>月や木星が、視野の円の中にどう見えるか</h2>
+            <p>対象を選ぶと、丸い視野の中に、本当の大きさの割合で描かれます。32mmで見る月は、視野の37％。まわりに空が残って、気持ちのいい眺めです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/telescope-eyepiece-app/0.webp" width="440" height="956" alt="視野の円に月が収まっている画面" loading="lazy"></div>
+            <p>木星は、200倍にしても視野の4％です。写真集の木星を思い浮かべてのぞくと、最初の一言は「ちっさ」になりがちです。先に画面で知っておくと、小さな点のそばにならぶ衛星を、ちゃんと喜べます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/telescope-eyepiece-app/2.webp" width="440" height="956" alt="木星が視野の4パーセントに見える画面" loading="lazy"></div>
+            <h2>接眼レンズの選び方は、対象が視野に収まるかで</h2>
+            <p>接眼レンズは、見たい対象が視野に収まるかで選びます。アンドロメダ銀河のように大きな対象は、倍率を上げるとはみ出します。フィールドリングは、収まる、ぎりぎり、はみ出すを言葉で出して、手持ちの中でいちばん合う接眼レンズに星印をつけます。どれを使っても収まらない時は、いちばん倍率の低い1本に星がつきます。星印だけでなく、収まるかどうかの言葉も見てください。新しい1本を買う前に、箱の中の1本を見直せます。お財布も、ほっとするはずです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/telescope-eyepiece-app/1.webp" width="440" height="956" alt="アンドロメダ銀河が視野からはみ出す画面" loading="lazy"></div>
+            <p>口径に対して倍率が高すぎる時や低すぎる時も、一言で知らせます。計算は標準の式、大きさは代表的な値なので、目安として使ってください。見え方は、空の暗さや空気のゆらぎでも変わります。</p>
+            <h2>見えた夜を「この見え方を記録」で残す</h2>
+            <p>いい見え方だった夜は、対象と望遠鏡と接眼レンズ、倍率を記録できます。日付はボタンを押した日になり、メモや写真は付けられません。のぞいたその夜のうちに押しておくのがおすすめです。次に木星を見る時、あの夜の1本をすぐ箱から出せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/telescope-eyepiece-app/4.webp" width="440" height="956" alt="見た対象と倍率が日付順に並ぶ記録の画面" loading="lazy"></div>
+            <p>望遠鏡やファインダーを、絶対に太陽へ向けないでください。一瞬で目を傷めて、見えなくなることがあります。太陽を見るには、筒の先にかぶせる専用の太陽フィルターが要ります。ファインダーにも同じ備えが必要です。昼は両方にふたをして、お子さんだけで触れない所に置いてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>どの天体を選べますか？</dt><dd>月、木星、土星、火星、オリオン大星雲、アンドロメダ銀河、プレアデス星団、M13、リング星雲、アルビレオの10個です。自分で対象を足すことはできません。</dd>
+                <dt>星の位置を教えてくれますか？</dt><dd>教えません。星図の機能は無いので、探す時は星座早見などを使ってください。</dd>
+                <dt>双眼鏡にも使えますか？</dt><dd>望遠鏡と接眼レンズの組み合わせのための計算です。</dd>
+                <dt>カメラをつけた時の写る範囲も分かりますか？</dt><dd>分かりません。目でのぞく時の計算だけです。</dd>
+                <dt>接眼レンズの早見アプリ「フィールドリング」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>フィールドリングはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>今夜が晴れなら、のぞく前に1分だけ画面の中で。木星が小さくても、もうがっかりしません🔭</p>
+            <div class="guide-notes">フィールドリングの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Fieldring (Fieldring: Eyepiece Planner on the App Store) is a telescope eyepiece calculator app. From your telescope and eyepieces it works out magnification, true field and exit pupil, and draws how the object fits in the view. There are 10 objects, from the Moon to Andromeda, and the best eyepiece in your kit gets a star. There&#x27;s no star map or telescope control. 500 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Fieldring.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How to calculate telescope magnification</h2>
+            <p>Divide the telescope&#x27;s focal length by the eyepiece&#x27;s. A 1200 mm scope with a 25 mm eyepiece gives 48x, and with a 6 mm it&#x27;s 200x. That&#x27;s all the math there is. The hard part is doing it in the dark, in gloves.</p>
+            <p>In Fieldring, enter your telescope&#x27;s aperture and focal length, and each eyepiece&#x27;s focal length and apparent field, just once. After that, magnification, true field and exit pupil change as you choose. True field is how much sky you see, and exit pupil is the width of the beam of light reaching your eye. There&#x27;s a 2x and 3x Barlow, too, which boosts the magnification.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/0c/69/380c6976-9c46-75df-4004-64cf75c6bcbb/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Fieldring</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849867331" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/telescope-eyepiece-app/3.webp" width="440" height="956" alt="Your kit" loading="lazy"></div>
+            <h2>How the Moon and Jupiter fit in the view</h2>
+            <p>Choose an object and it&#x27;s drawn to scale inside the round field. With a 32 mm eyepiece the Moon takes up 37 percent of the view, with a nice margin of sky around it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/telescope-eyepiece-app/0.webp" width="440" height="956" alt="The Moon with room to spare" loading="lazy"></div>
+            <p>Jupiter at 200x fills just 4 percent. If you&#x27;re expecting the picture in the book, your first word may be &quot;tiny.&quot; See it here first, and you&#x27;ll be free to enjoy the little moons lined up beside it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/telescope-eyepiece-app/2.webp" width="440" height="956" alt="Jupiter at 200x" loading="lazy"></div>
+            <h2>How to choose a telescope eyepiece for each object</h2>
+            <p>Start with whether the object fits in the view. Something as wide as the Andromeda Galaxy spills over the edge when you magnify it. Fieldring tells you whether it fits, just fits or is too big, and stars the eyepiece in your kit that suits it best. If none of them can fit it all in, the star goes to the one with the lowest power, so read the verdict as well as the star. It might even save you from buying another one.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/telescope-eyepiece-app/1.webp" width="440" height="956" alt="Too big for this one" loading="lazy"></div>
+            <p>It also speaks up when the power is too high or too low for your aperture. The formulas are standard and the sizes are typical values, so treat them as a guide. Dark skies and steady air matter just as much.</p>
+            <h2>Log the views worth keeping</h2>
+            <p>On a good night, log the object with the telescope, eyepiece and power you used. The date is the day you tap the button, and there&#x27;s no room for notes or photos, so log it that same night. Next time Jupiter&#x27;s up, you&#x27;ll know which one to reach for.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/telescope-eyepiece-app/4.webp" width="440" height="956" alt="Your viewing log" loading="lazy"></div>
+            <p>Never point a telescope or its finder at the Sun. It can blind you in an instant. Looking at the Sun takes a proper solar filter fitted over the front of the telescope, and the finder needs one too. In the daytime, keep both capped and out of reach of children on their own.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Which objects are included?</dt><dd>The Moon, Jupiter, Saturn, Mars, the Orion Nebula, the Andromeda Galaxy, the Pleiades, M13, the Ring Nebula and Albireo. You can&#x27;t add your own.</dd>
+                <dt>Will it show me where to look?</dt><dd>No. There&#x27;s no star map, so use a star chart to find things.</dd>
+                <dt>Does it work for binoculars?</dt><dd>It&#x27;s made for a telescope and its eyepieces.</dd>
+                <dt>Can it show a camera&#x27;s field of view?</dt><dd>No, only what you see by eye.</dd>
+                <dt>Is Fieldring free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>If it&#x27;s clear tonight, take a minute with the screen first. Jupiter will still be tiny, but you&#x27;ll have made your peace with it 🔭</p>
+            <div class="guide-notes">Features of Fieldring were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

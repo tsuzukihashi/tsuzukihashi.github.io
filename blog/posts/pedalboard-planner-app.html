@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/pedalboard-planner-app.json から作る。直すのは JSON のほう -->
+    <title>エフェクターボードの配置と電源を試す「Stompline」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="エフェクターボードの配置を実寸で試すアプリ「Stompline」。つなぎ順の配線、電源の足り具合、曲ごとのつまみも残せます。機種の一覧は無く、音は出ません。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Pedalboard Planner App: Stompline Plans the Fit - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Stompline is a pedalboard planner app for iPhone and iPad. Arrange pedals to scale, check cables and power, and save knob settings per song. No product database and no sound. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/pedalboard-planner-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="エフェクターボードの配置と電源を試す「Stompline」">
+    <meta property="og:description" content="エフェクターボードの配置を実寸で試すアプリ「Stompline」。つなぎ順の配線、電源の足り具合、曲ごとのつまみも残せます。機種の一覧は無く、音は出ません。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/pedalboard-planner-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/pedalboard-planner-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/pedalboard-planner-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "エフェクターボードの配置と電源を試す「Stompline」",
+      "description": "エフェクターボードの配置を実寸で試すアプリ「Stompline」。つなぎ順の配線、電源の足り具合、曲ごとのつまみも残せます。機種の一覧は無く、音は出ません。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/pedalboard-planner-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/pedalboard-planner-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "エフェクターボード設計",
+          "url": "https://apps.apple.com/jp/app/id6850537708",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "エフェクターボード設計",
+      "operatingSystem": "iOS",
+      "applicationCategory": "MusicApplication",
+      "url": "https://apps.apple.com/jp/app/id6850537708",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "自分のペダルを検索して足せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。種類を選んで、大きさと電流を自分で入れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "音を鳴らして試せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "鳴りません。配置と電源と、つまみの記録です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ベースでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ボードの大きさは変えられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "変えられます。寸法を自分で入れられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "エフェクターボードのアプリ「エフェクターボード設計」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "エフェクターボード設計はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "エフェクターボードの配置と電源を試す「Stompline」",
+          "item": "https://tsuzukit.com/blog/posts/pedalboard-planner-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">エフェクターボードの配置と電源を試す「Stompline」</span><span class="i18n-en">Pedalboard Planner App: Stompline Plans the Fit</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/pedalboard-planner-app.webp" width="1200" height="800" alt="大きなオレンジ色のエフェクターを持つキャラクター" data-en-alt="The character holding a big orange effects pedal" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>エフェクターボード設計 Stomplineは、手持ちのペダルを実寸の比率でボードに並べるアプリです。重なりやはみ出しは赤で知らせ、つなぎ順どおりにケーブルも描きます。電源は出力ごとの電流と電圧を見られ、曲ごとのつまみも残せます。製品の一覧は無いので大きさと電流は自分で入れます。音は出ません。300円の買い切りで広告なし、iOS 18.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。エフェクターボード設計の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>エフェクターボードの配置を、買う前に試す</h2>
+            <p>床に全部ならべて、上からながめる。あと1台、入る気がする。縦にすれば。いや、これを横にすれば。気がつくと夜中の1時で、まだ1音も弾いていません。</p>
+            <p>Stomplineでは、ペダルの幅と奥行きを入れると、実物と同じ比率でボードに乗ります。重なったり、はみ出したりすると赤。回すボタンは無いので、横向きに置く時は幅と奥行きの数字を入れ替えてください。買う前の1台も、寸法だけで置いてみられます。床に正座する時間が減ります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/20/cf/f1/20cff14c-0365-9a0a-cdf1-ffa925f1ef26/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">エフェクターボード設計</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850537708" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/pedalboard-planner-app/0.webp" width="440" height="956" alt="ボードに7台のペダルを並べた画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/pedalboard-planner-app/4.webp" width="440" height="956" alt="ペダルの大きさと電流を入れる画面" loading="lazy"></div>
+            <p>プラグの出っ張りも忘れずに。ペダルどうしをぴったりくっつけると、画面では入るのに、ケーブルが入りません。横に2cmほど、はみ出すぶんを見ておくと安心です。</p>
+            <h2>つなぎ順を変えると、ケーブルも引き直す</h2>
+            <p>右のギターから左のアンプまで、パッチケーブルがつなぎ順に引かれます。順番を前後に入れ替えると、線も動く。上の段と下の段を3回も行き来していたら、置き場所を変える合図です。</p>
+            <p>どの順番が正しいかは、出したい音しだい。よくある並びはチューナー、ひずみ、揺れもの、ディレイ、リバーブですが、逆にして好きになることもあります。画面で決めたら、本物で弾いて決めてください。</p>
+            <h2>エフェクターボードの電源は、出力ごとに足りるか見る</h2>
+            <p>電流の合計が足りていても、1つの出力に大食いのディレイを差すと足りません。出力ごとに電流と電圧を入れておくと、超えた所とちがう電圧が赤になります。選べる電圧は9V、12V、18Vの3つ。それ以外のペダルは、ここでは確かめられません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/pedalboard-planner-app/2.webp" width="440" height="956" alt="電源の出力ごとの電流を確かめる画面" loading="lazy"></div>
+            <p>ただし、見ているのは入れた数字だけです。差す前に、ペダルと電源の両方の説明書で、電圧、電流、プラグの極性、直流か交流かを確かめてください。極性はアプリでは分かりません。まちがえると、ペダルや電源が壊れることがあります。</p>
+            <h2>曲ごとのつまみの位置を残しておく</h2>
+            <p>先週のリハで、最高の音が出た。つまみの位置は、だれも覚えていない。片づけの時に、ケースの中で全部まわりました。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/pedalboard-planner-app/1.webp" width="440" height="956" alt="曲ごとのペダルのつまみを残す画面" loading="lazy"></div>
+            <p>画面のつまみを本物と同じ向きに回しておけば、次も同じ所に戻せます。つまみは種類ごとに決まっていて、多くて3つ。数や名前は変えられないので、足りないぶんはメモへ。踏まないペダルはオフで残せます。ペダルをボードから外すと、どの曲からもつまみの記録が消えます。確認は出ないので気をつけて。アンプや部屋で音は変わるので、最後は少しだけ耳で直してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/pedalboard-planner-app/3.webp" width="440" height="956" alt="曲ごとに使うペダルがならぶ画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>自分のペダルを検索して足せますか？</dt><dd>できません。種類を選んで、大きさと電流を自分で入れます。</dd>
+                <dt>音を鳴らして試せますか？</dt><dd>鳴りません。配置と電源と、つまみの記録です。</dd>
+                <dt>ベースでも使えますか？</dt><dd>使えます。</dd>
+                <dt>ボードの大きさは変えられますか？</dt><dd>変えられます。寸法を自分で入れられます。</dd>
+                <dt>エフェクターボードのアプリ「エフェクターボード設計」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>エフェクターボード設計はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは今のボードをそのまま入れてみてください。空いている場所が見えるのは、危険なことでもあります🎸</p>
+            <div class="guide-notes">エフェクターボード設計の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Stompline (Pedalboard Planner: Stompline on the App Store) is a pedalboard planner app. Place pedals to scale on your board; overlaps turn red and patch cables follow your signal order. Check current and voltage for every power output, and save knob positions per song. There&#x27;s no product database, so you enter sizes and mA yourself, and it doesn&#x27;t make sound. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 18.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Stompline.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Plan your pedalboard before you buy</h2>
+            <p>You lay everything on the floor and stare. One more would fit. If you turn that one. Or move this one. Suddenly it&#x27;s 1 a.m. and you haven&#x27;t played a note.</p>
+            <p>In Stompline, enter a pedal&#x27;s width and depth and it goes on the board to scale. Overlaps and overhangs turn red. There&#x27;s no rotate button, so to turn a pedal sideways, swap its width and depth. You can even place a pedal you haven&#x27;t bought yet. Your knees will thank you.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/20/cf/f1/20cff14c-0365-9a0a-cdf1-ffa925f1ef26/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Stompline</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850537708" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/pedalboard-planner-app/0.webp" width="440" height="956" alt="They all fit" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/pedalboard-planner-app/4.webp" width="440" height="956" alt="Add a pedal" loading="lazy"></div>
+            <p>Remember the plugs. Push pedals right up against each other and they&#x27;ll fit on screen, but the cables won&#x27;t. Leave an inch or so on each side.</p>
+            <h2>Change the order and the cables follow</h2>
+            <p>Patch cables run from the guitar on the right to the amp on the left, in order. Swap two pedals and the lines move. If a cable crosses the board three times, it&#x27;s time to rearrange.</p>
+            <p>There&#x27;s no correct order, only the sound you want. Tuner, drive, modulation, delay, reverb is common, and turning it around can be wonderful. Plan it on screen, then let your ears decide.</p>
+            <h2>Check your pedalboard power, one output at a time</h2>
+            <p>The total can be fine while one hungry delay overloads a single output. Enter current and voltage for each and any mismatch turns red. You can choose 9, 12 or 18 volts, so pedals that need anything else can&#x27;t be checked here.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/pedalboard-planner-app/2.webp" width="440" height="956" alt="535 of 1,600 mA" loading="lazy"></div>
+            <p>It only adds up what you type. Before you plug in, check voltage, current, polarity and AC or DC in both manuals. The app doesn&#x27;t check polarity, and getting any of these wrong can damage your pedal or power supply.</p>
+            <h2>Save the knobs for every song</h2>
+            <p>Last week&#x27;s rehearsal had the perfect sound. Nobody remembers the knobs. They all turned in the case on the way home.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/pedalboard-planner-app/1.webp" width="440" height="956" alt="Set the knobs" loading="lazy"></div>
+            <p>Turn the knobs on screen to match the real ones and you can go back to them, with unused pedals switched off. Each pedal type has a fixed set of up to three knobs that you can&#x27;t add to or rename, so put anything extra in the notes. Careful: removing a pedal from the board also erases its knobs from every song, without asking first. Rooms and amps change the sound, so trust your ears for the last little turn.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/pedalboard-planner-app/3.webp" width="440" height="956" alt="Two songs" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I search for my pedals?</dt><dd>No. Choose a type and enter the size and current.</dd>
+                <dt>Does it play sounds?</dt><dd>No. It handles layout, power and knob settings.</dd>
+                <dt>Can I use it for bass?</dt><dd>Yes.</dd>
+                <dt>Can I set my board&#x27;s size?</dt><dd>Yes. Enter your own dimensions.</dd>
+                <dt>Is Stompline free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start by entering the board you have. Seeing the empty space may be dangerous 🎸</p>
+            <div class="guide-notes">Features of Stompline were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

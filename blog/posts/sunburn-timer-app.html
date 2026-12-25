@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/sunburn-timer-app.json から作る。直すのは JSON のほう -->
+    <title>日焼け止めの塗り直しが分かるアプリ「Burnline」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="日焼け止めの塗り直しまでの残り時間と、肌が赤くなるまでの目安を見るアプリ「Burnline」。UV指数、肌のタイプ、SPFは自分で選びます。通知は来ません。見積もりで、医療の助言ではありません。300円の買い切り、広告なし。">
+    <meta name="title-en" content="Sunscreen Reminder App: Burnline Times Your Sun - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Burnline is a sunscreen reminder app and sunburn timer for iPhone and iPad. See time left to reapply and an estimate of when you&#x27;ll burn. No notifications; you enter the UV index. Not medical advice. 300 yen once in Japan, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/sunburn-timer-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="日焼け止めの塗り直しが分かるアプリ「Burnline」">
+    <meta property="og:description" content="日焼け止めの塗り直しまでの残り時間と、肌が赤くなるまでの目安を見るアプリ「Burnline」。UV指数、肌のタイプ、SPFは自分で選びます。通知は来ません。見積もりで、医療の助言ではありません。300円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/sunburn-timer-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/sunburn-timer-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/sunburn-timer-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "日焼け止めの塗り直しが分かるアプリ「Burnline」",
+      "description": "日焼け止めの塗り直しまでの残り時間と、肌が赤くなるまでの目安を見るアプリ「Burnline」。UV指数、肌のタイプ、SPFは自分で選びます。通知は来ません。見積もりで、医療の助言ではありません。300円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/sunburn-timer-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/sunburn-timer-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Burnline",
+          "url": "https://apps.apple.com/jp/app/id6849736157",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Burnline",
+      "operatingSystem": "iOS",
+      "applicationCategory": "HealthApplication",
+      "url": "https://apps.apple.com/jp/app/id6849736157",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "塗り直しの時間に通知は来ますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "来ません。残り時間と切れた合図は、アプリの画面で見ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "UV指数を自動で取れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "取れません。天気アプリなどで見て、自分で選びます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "子どもの日焼け対策にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "子ども用の計算はありません。大人の針や残り時間を、お子さんに当てはめないでください。小さなお子さんは、時間を計るより、日陰と帽子と服で守ってあげてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記録はどこに保存されますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "端末の中だけです。登録は要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "日焼けタイマー「Burnline」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BurnlineはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "日焼け止めの塗り直しが分かるアプリ「Burnline」",
+          "item": "https://tsuzukit.com/blog/posts/sunburn-timer-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">日焼け止めの塗り直しが分かるアプリ「Burnline」</span><span class="i18n-en">Sunscreen Reminder App: Burnline Times Your Sun</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/sunburn-timer-app.webp" width="1200" height="800" alt="大きな日焼け止めを持つキャラクター" data-en-alt="The character holding a big bottle of sunscreen" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Burnlineは、日焼け止めの塗り直しまでの残り時間と、肌が赤くなるまでの目安を見せるアプリです。日焼け止めは2時間、水や汗の場面は80分で切れたと数えます。通知は来ないので、画面で確かめます。UV指数、肌のタイプ、SPFは自分で選びます。針は見積もりで、医療の助言ではありません。300円の買い切り、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Burnlineの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>日焼け止めは、2時間たったら塗り直しの合図</h2>
+            <p>朝きっちり塗ったから、今日はもう安心。そう思っていた日の夕方の鏡が、いちばん赤いです。日焼け止めは、塗った瞬間から少しずつ落ちていきます。</p>
+            <p>Burnlineでは、塗ったら「日焼け止めを塗った」を押します。ふだんは2時間で切れたと数えて、塗り直しまでの残り時間を出します。泳いだり汗をかいたりする日は、塗ったボタンを押す前に、設定の「水泳・汗をかく場面」を入れてください。80分に変わります。タオルでふいた時は、時間が残っていても塗り直してください。切れたことは画面に出るので、外にいる間はときどき開いて見てください。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b0/a9/d0/b0a9d027-ca84-cc54-c338-585fa6d1b1c9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Burnline</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849736157" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sunburn-timer-app/1.webp" width="440" height="956" alt="外にいる時間と塗り直しまでの残りが出た画面" loading="lazy"></div>
+            <h2>肌が赤くなるまでの目安を、針で見る</h2>
+            <p>外に出る時に「外に出る」、戻ったら「屋内に戻った」。あいだの時間を、UV指数と肌のタイプ、日焼け止めに合わせて数え、針が少しずつ進みます。100％が、肌が赤くなり始める目安で、そこまでは平気という意味ではありません。塗りむらを考えて、SPFは表示の半分の効きで数えます。画面に出る残り時間は、日焼け止めが途中で切れることを入れていないので、長めに出ます。塗り直しの時間を先に見てください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sunburn-timer-app/0.webp" width="440" height="956" alt="今日使った日差しの量と針が出た画面" loading="lazy"></div>
+            <p>途中でUV指数が変わったら、その場で選び直せます。日陰に入る時は、いったん「屋内に戻った」を押し、「外に出る」を押し直してから「日陰にいる」を入れてください。途中で切りかえるだけだと、日なたにいた時間まで日陰として数え、針が少なめに出ます。日なたに戻る時も同じです。針はあくまで見積もりで、雲や標高、水や雪の照り返しで本当の日差しは変わります。残り時間は、ぎりぎりまで浴びていい時間ではありません。帽子や長そで、日陰もいっしょに使ってください。</p>
+            <h2>UV指数は、天気アプリで見て自分で入れる</h2>
+            <p>その日のUV指数は、天気アプリなどで見て、1から11+の中から選びます。自動では入りません。そのかわり、位置情報も通信も使わないので、電波の弱い浜辺でも同じように動きます。</p>
+            <p>肌のタイプは、日に当たった時の焼け方で6つに分かれています。いちばん近い物を最初に一度選ぶだけ。あとから設定で変えられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sunburn-timer-app/3.webp" width="440" height="956" alt="肌のタイプを6つから選ぶ画面" loading="lazy"></div>
+            <h2>14日分の日差しを、あとから見返す</h2>
+            <p>直近14日の日差しは、赤くなる目安の線といっしょに棒で並びます。1日ごとの帯には、外にいた時間と、日焼け止めが効いていた時間が重なります。帯がはみ出している所が、塗り忘れの犯行現場です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/sunburn-timer-app/2.webp" width="440" height="956" alt="14日分の日差しを棒と帯で見る画面" loading="lazy"></div>
+            <p>このアプリは病気を見つけたり、治療をすすめたりしません。強く焼けて水ぶくれができた時や、熱っぽさやめまいがある時は、記録より先に医療機関へ相談してください。日光に注意が必要な病気や薬がある方は、外に出る前に医師の指示を確かめてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>塗り直しの時間に通知は来ますか？</dt><dd>来ません。残り時間と切れた合図は、アプリの画面で見ます。</dd>
+                <dt>UV指数を自動で取れますか？</dt><dd>取れません。天気アプリなどで見て、自分で選びます。</dd>
+                <dt>子どもの日焼け対策にも使えますか？</dt><dd>子ども用の計算はありません。大人の針や残り時間を、お子さんに当てはめないでください。小さなお子さんは、時間を計るより、日陰と帽子と服で守ってあげてください。</dd>
+                <dt>記録はどこに保存されますか？</dt><dd>端末の中だけです。登録は要りません。</dd>
+                <dt>日焼けタイマー「Burnline」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>BurnlineはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次に出かける日は、玄関でUV指数をひとつ選んでから。帽子も忘れずにどうぞ☀️</p>
+            <div class="guide-notes">Burnlineの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Burnline (Burnline: Sun Exposure Timer on the App Store) is a sunscreen reminder app and sunburn timer. It counts sunscreen as worn off after two hours, or 80 minutes with water or sweat, and a gauge shows roughly how close you are to burning. It sends no notifications, so check the screen. You enter the UV index, skin type and SPF. It&#x27;s an estimate, not medical advice. 300 yen once in Japan. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Burnline.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>When to reapply sunscreen: after two hours, or 80 minutes if you&#x27;re wet</h2>
+            <p>You put on sunscreen this morning, so you&#x27;re covered all day. Then you meet the lobster in the bathroom mirror. Sunscreen starts wearing off the moment you apply it.</p>
+            <p>In Burnline, tap Put on sunscreen when you apply it. It normally counts down two hours and shows the time left. If you&#x27;ll be swimming or sweating, turn on Swimming or sweating in Settings before you tap, and it counts 80 minutes instead. If you towel off, put more on even if there&#x27;s time left. The screen tells you when it has run out, so open the app now and then while you&#x27;re outside.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b0/a9/d0/b0a9d027-ca84-cc54-c338-585fa6d1b1c9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Burnline</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849736157" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sunburn-timer-app/1.webp" width="440" height="956" alt="Time outside and time left" loading="lazy"></div>
+            <h2>A gauge for how close you are to burning</h2>
+            <p>Tap Go outside when you leave and Back inside when you return. The app counts the time with your UV index, skin type and sunscreen, and the needle creeps forward. At 100 percent, your skin is expected to turn red. Anything below that isn&#x27;t a safe zone, either. Because nobody applies sunscreen perfectly, SPF counts at half its label value. The time left on screen assumes your sunscreen never wears off, so it runs long. Go by the reapply time first.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sunburn-timer-app/0.webp" width="440" height="956" alt="Today&#x27;s sun so far" loading="lazy"></div>
+            <p>If the UV index changes partway through, just pick the new one. When you move into the shade, tap Back inside, then Go outside again, and turn on In the shade. If you only flip the switch, the time you already spent in the sun is counted as shade too, and the gauge reads too low. Do the same when you go back into the sun. The gauge is only an estimate. Clouds, altitude and light bouncing off water or snow all change the real dose. The minutes left aren&#x27;t minutes to use up. Wear a hat and sleeves, and find some shade.</p>
+            <h2>Look up the UV index and enter it yourself</h2>
+            <p>Check today&#x27;s UV index in a weather app and pick it from 1 to 11+. Burnline doesn&#x27;t fetch it for you. On the other hand, it uses no location and no connection, so it works the same on a beach with one bar of signal.</p>
+            <p>Skin types come in six levels, based on how your skin reacts to the sun. Choose the closest one at the start, and change it in Settings if you like.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sunburn-timer-app/3.webp" width="440" height="956" alt="Six skin types" loading="lazy"></div>
+            <h2>Look back over 14 days of sun</h2>
+            <p>The last 14 days appear as bars against the burn line. Each day also has a strip showing when you were outside and when your sunscreen was working. Where the two don&#x27;t overlap, you have your culprit.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/sunburn-timer-app/2.webp" width="440" height="956" alt="Two weeks of sun" loading="lazy"></div>
+            <p>Burnline doesn&#x27;t diagnose or treat anything. If a burn blisters, or you feel feverish or dizzy, get medical advice first and log later. If a condition or medication makes you sensitive to sunlight, follow your doctor&#x27;s advice before going out.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it send a notification to reapply?</dt><dd>No. The time left and the reapply message appear inside the app.</dd>
+                <dt>Can it fetch the UV index?</dt><dd>No. Look it up in a weather app and pick it yourself.</dd>
+                <dt>Can I use it for my child?</dt><dd>It has no calculation for children, so please don&#x27;t use your own gauge or minutes left for them. For little ones, rely on shade, hats and clothing rather than a timer.</dd>
+                <dt>Where is my data stored?</dt><dd>Only on your device, with no account.</dd>
+                <dt>Is Burnline free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Next time you head out, pick the UV index at the door. And take the hat ☀️</p>
+            <div class="guide-notes">Features of Burnline were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

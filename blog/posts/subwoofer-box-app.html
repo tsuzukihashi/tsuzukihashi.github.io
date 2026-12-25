@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/subwoofer-box-app.json から作る。直すのは JSON のほう -->
+    <title>サブウーファーの箱を設計するアプリ「Boomply」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="サブウーファーの箱を設計するアプリ「Boomply」。容量、ポートの長さ、低音の曲線、切る板の一覧が出ます。バスレフと密閉に対応。車内の実際の音は計算できません。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Subwoofer Box Calculator App: Boomply - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Boomply is a subwoofer box calculator app for iPhone and iPad. Design a ported or sealed box, see volume, port length and response, and export a cut list. It can&#x27;t predict in-car sound. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/subwoofer-box-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="サブウーファーの箱を設計するアプリ「Boomply」">
+    <meta property="og:description" content="サブウーファーの箱を設計するアプリ「Boomply」。容量、ポートの長さ、低音の曲線、切る板の一覧が出ます。バスレフと密閉に対応。車内の実際の音は計算できません。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/subwoofer-box-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/subwoofer-box-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/subwoofer-box-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "サブウーファーの箱を設計するアプリ「Boomply」",
+      "description": "サブウーファーの箱を設計するアプリ「Boomply」。容量、ポートの長さ、低音の曲線、切る板の一覧が出ます。バスレフと密閉に対応。車内の実際の音は計算できません。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/subwoofer-box-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/subwoofer-box-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "サブウーファーの箱設計",
+          "url": "https://apps.apple.com/jp/app/id6850537522",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "サブウーファーの箱設計",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6850537522",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "スピーカーの機種を検索できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。仕様書の数値を自分で入れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "車の中の実際の音が分かりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分かりません。箱だけの目安です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "家のオーディオ用の箱も作れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "四角い箱かくさび形なら設計できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "バンドパス型もできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。バスレフと密閉です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "サブウーファーの箱設計アプリ「サブウーファーの箱設計」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "サブウーファーの箱設計はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "サブウーファーの箱を設計するアプリ「Boomply」",
+          "item": "https://tsuzukit.com/blog/posts/subwoofer-box-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">サブウーファーの箱を設計するアプリ「Boomply」</span><span class="i18n-en">Subwoofer Box Calculator App: Boomply</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/subwoofer-box-app.webp" width="1200" height="800" alt="大きなスピーカーの箱を抱えるキャラクター" data-en-alt="The character hugging a big speaker box" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>サブウーファーの箱設計 Boomplyは、ウーファーボックスの幅、高さ、奥行きを決めると、実容量とポートの長さ、低音の曲線が出るアプリです。バスレフと密閉、背の傾いたくさび形に対応し、板ごとの寸法と合板への並べ方も分かります。スピーカーの数値は自分で入れます。車内の実際の音は計算できません。300円の買い切りで広告なし、iOS 18.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。サブウーファーの箱設計の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>サブウーファーの箱は、荷室を測るところから</h2>
+            <p>いい音の箱ができた。ねじも接着剤も完ぺき。そして車の前で気づく。入らない。家の中では、だれも教えてくれませんでした。</p>
+            <p>Boomplyには、置く場所の寸法を入れる所があります。箱がはみ出すと知らせるので、板を切る前に分かります。荷室の入り口の高さと、ドアを通る向きも一緒に測っておきましょう。箱は奥に入ってからでは回せません。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/18/65/61/18656174-8e12-359c-8dc2-25e6bfc7e924/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">サブウーファーの箱設計</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850537522" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/subwoofer-box-app/2.webp" width="440" height="956" alt="荷室の寸法と箱をくらべる画面" loading="lazy"></div>
+            <h2>容量とポートの長さが、箱を動かすたびに変わる</h2>
+            <p>定規をなぞって幅や高さを変えると、実容量とポートの長さ、低音の曲線が一緒に動きます。実容量は、スピーカー本体とポートの体積を引いた、箱の中の本当の広さ。作ってから「思ったより狭い」とあわてずに済みます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/subwoofer-box-app/0.webp" width="440" height="956" alt="箱の絵と容量とポートの長さの画面" loading="lazy"></div>
+            <p>最初に、スピーカーの仕様書を見て、Fs、Qts、Vasを入れてください。何の呪文かと思いますが、ユニットの性格を表す3つの数字です。取り付け穴の直径、奥行き、本体の体積も、容量や「入りません」の知らせに使うので一緒に。初めに入っているのは見本の値なので、そのまま作ると、よその子の部屋ができてしまいます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/subwoofer-box-app/3.webp" width="440" height="956" alt="スピーカーの数値を入れる画面" loading="lazy"></div>
+            <p>ポートが細いと、風の音が出ることがあります。長すぎたり、穴が収まらなかったりする時も知らせてくれるので、曲線の見た目だけで決めないでください。曲げないと入らない長さのポートも、板の一覧では真っすぐな1枚のまま。丸ポートの筒と中の補強の板は一覧に出ないので、自分で足してください。</p>
+            <h2>切る板が、1枚の合板にならぶ</h2>
+            <p>板ごとの寸法と、斜めに切る角度まで一覧になります。合板への並べ方は、122×244cmの板に、のこ刃の幅も入れた絵で出ます。書き出すPDFとCSVに入るのは寸法の一覧だけなので、並べ方の絵は画面を撮っておくと、ホームセンターで指させます。お店の板が小さい時は、寸法の一覧を見せて相談を。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/subwoofer-box-app/1.webp" width="440" height="956" alt="板の寸法と合板への並べ方の画面" loading="lazy"></div>
+            <p>自分で切る時は、保護めがねと防じんマスクを。のこぎりの前に指を置かず、板は固定して。スピーカーの穴は、計算の数字だけでなく、メーカーの型紙と本物を当ててから。直径は、足すのは大変ですが、けずるのは簡単です。</p>
+            <h2>重い箱は固定して。音は小さめから</h2>
+            <p>箱は重く、急ブレーキで前へ飛んできます。荷室には、金具やベルトでしっかり固定してください。電源の線をつなぐ時は、バッテリーのマイナスを外してから。ヒューズはバッテリーの近くに入れて、容量と線の太さはアンプの説明書どおりに。線が車の金属の角でこすれると、ショートして火事になることがあります。穴を通す所は、ゴムの部品などで守ってください。少しでも自信がない時は、配線だけでもお店に頼みましょう。</p>
+            <p>音は小さい所から。大きな音を長く聞くと、耳は元に戻らないことがあります。夜の住宅地では、箱がどんなに良くできていても、低音は近所にも聞こえています。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/subwoofer-box-app/4.webp" width="440" height="956" alt="作った箱を並べて残した画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>スピーカーの機種を検索できますか？</dt><dd>できません。仕様書の数値を自分で入れます。</dd>
+                <dt>車の中の実際の音が分かりますか？</dt><dd>分かりません。箱だけの目安です。</dd>
+                <dt>家のオーディオ用の箱も作れますか？</dt><dd>四角い箱かくさび形なら設計できます。</dd>
+                <dt>バンドパス型もできますか？</dt><dd>できません。バスレフと密閉です。</dd>
+                <dt>サブウーファーの箱設計アプリ「サブウーファーの箱設計」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>サブウーファーの箱設計はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは荷室の入り口を測ってみてください。それだけで、入らない箱が1つ減ります🔊</p>
+            <div class="guide-notes">サブウーファーの箱設計の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Boomply (Subwoofer Box Design: Boomply on the App Store) is a subwoofer box calculator app. Set width, height and depth, including wedge shapes, and see net volume, port length and a response curve for ported or sealed boxes. It lists every panel and lays them out on a sheet of plywood. You enter Fs, Qts and Vas yourself. Real sound in a car will differ. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 18.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Boomply.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Subwoofer box design starts in the trunk</h2>
+            <p>The box is perfect. Glued, screwed and sanded. Then you carry it to the car and it doesn&#x27;t go in. Nobody at home had mentioned this.</p>
+            <p>Boomply has a place for the size of your space and warns you if the box won&#x27;t fit. Measure the opening, too, and think about which way it goes in. You can&#x27;t turn it once it&#x27;s halfway.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/18/65/61/18656174-8e12-359c-8dc2-25e6bfc7e924/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Boomply</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850537522" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/subwoofer-box-app/2.webp" width="440" height="956" alt="Will it fit?" loading="lazy"></div>
+            <h2>Volume and port length update as you drag</h2>
+            <p>Slide the rulers and the net volume, port length and curve move with them. The driver and port are already subtracted, so you won&#x27;t discover the box is smaller than you thought.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/subwoofer-box-app/0.webp" width="440" height="956" alt="63.1 liters" loading="lazy"></div>
+            <p>First, enter Fs, Qts and Vas from your speaker&#x27;s spec sheet. They look like a spell, but they describe how the driver behaves. Fill in the hole diameter, mounting depth and speaker volume, too, because the net volume and the fit warnings use them. The numbers already there are only examples. Build from those and you&#x27;ll have made a room for somebody else&#x27;s speaker.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/subwoofer-box-app/3.webp" width="440" height="956" alt="The three magic numbers" loading="lazy"></div>
+            <p>A port that&#x27;s too narrow can whistle. The app warns you about that, and about ports that are too long or holes that don&#x27;t fit, so don&#x27;t go by the curve alone. If a port needs a bend, the cut list still shows it as one straight board. Round port tubes and inside bracing aren&#x27;t on the list, so add those yourself.</p>
+            <h2>Every panel on one sheet of plywood</h2>
+            <p>You get each panel&#x27;s size, even bevel angles, plus a drawing of how they fit on a 4 x 8 ft sheet with the saw&#x27;s width included. The PDF and CSV carry only the list of sizes, so take a screenshot of the drawing, too. Then go to the lumber yard and point. If they only sell smaller sheets, go by the list of sizes.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/subwoofer-box-app/1.webp" width="440" height="956" alt="The cut list" loading="lazy"></div>
+            <p>If you cut it yourself, wear eye protection and a dust mask, clamp the wood and keep fingers away from the blade. For the speaker hole, check the maker&#x27;s template and the speaker itself. You can always make a hole bigger.</p>
+            <h2>Strap it down, start quietly</h2>
+            <p>A heavy box flies forward in a sudden stop, so bolt or strap it down. Disconnect the battery&#x27;s negative terminal before you wire anything. Put the fuse close to the battery, and follow the amp&#x27;s manual for fuse and cable size. A cable rubbing on bare metal can short out and start a fire, so protect it with a grommet wherever it passes through a panel. If you&#x27;re at all unsure, have a shop do the wiring.</p>
+            <p>Turn it up slowly. Loud sound over time can damage your hearing for good. And at night, however good the box is, the neighbors are listening, too.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/subwoofer-box-app/4.webp" width="440" height="956" alt="Two designs" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I look up my speaker?</dt><dd>No. Enter the numbers from its spec sheet.</dd>
+                <dt>Does it show the sound in my car?</dt><dd>No. It estimates the box alone.</dd>
+                <dt>Can I design one for my home?</dt><dd>Yes, if it&#x27;s a box or a wedge.</dd>
+                <dt>Does it do bandpass boxes?</dt><dd>No. Ported and sealed only.</dd>
+                <dt>Is Boomply free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Go and measure the opening of your trunk. That&#x27;s one box saved already 🔊</p>
+            <div class="guide-notes">Features of Boomply were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

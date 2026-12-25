@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/trailer-tongue-weight-app.json から作る。直すのは JSON のほう -->
+    <title>トレーラーのヒッチ垂直荷重を計算するアプリ「Hitchbar」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="トレーラーの荷物の位置と重さから、ヒッチの垂直荷重を計算するアプリ「Hitchbar」。軽すぎ重すぎと、動かす荷物が分かります。見積もりなので、出発前に秤で量ってください。300円の買い切り、iPhoneとiPad向けです。">
+    <meta name="title-en" content="Tongue Weight Calculator App: Hitchbar Shows Your Load - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Hitchbar is a tongue weight calculator app for iPhone and iPad. Drag your gear on a drawn trailer and see the tongue weight change, with a suggestion for what to move. It&#x27;s an estimate and no substitute for a scale. 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/trailer-tongue-weight-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="トレーラーのヒッチ垂直荷重を計算するアプリ「Hitchbar」">
+    <meta property="og:description" content="トレーラーの荷物の位置と重さから、ヒッチの垂直荷重を計算するアプリ「Hitchbar」。軽すぎ重すぎと、動かす荷物が分かります。見積もりなので、出発前に秤で量ってください。300円の買い切り、iPhoneとiPad向けです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/trailer-tongue-weight-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/trailer-tongue-weight-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/trailer-tongue-weight-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "トレーラーのヒッチ垂直荷重を計算するアプリ「Hitchbar」",
+      "description": "トレーラーの荷物の位置と重さから、ヒッチの垂直荷重を計算するアプリ「Hitchbar」。軽すぎ重すぎと、動かす荷物が分かります。見積もりなので、出発前に秤で量ってください。300円の買い切り、iPhoneとiPad向けです。",
+      "image": "https://tsuzukit.com/assets/images/posts/trailer-tongue-weight-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/trailer-tongue-weight-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Hitchbar",
+          "url": "https://apps.apple.com/jp/app/id6849786984",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Hitchbar",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6849786984",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ヒッチキャリアの荷重も計算できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。車軸のあるトレーラーのための計算です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "舌荷重とは何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "トレーラーの連結器が、引く車のヒッチを下に押す重さのことです。垂直荷重とも呼ばれます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "kgとcmで使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。ポンドとインチにも切りかえられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スマホを置いて重さを量れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "量れません。重さは秤で量って入れてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "トレーラーの舌荷重アプリ「Hitchbar」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "HitchbarはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "トレーラーのヒッチ垂直荷重を計算するアプリ「Hitchbar」",
+          "item": "https://tsuzukit.com/blog/posts/trailer-tongue-weight-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">トレーラーのヒッチ垂直荷重を計算するアプリ「Hitchbar」</span><span class="i18n-en">Tongue Weight Calculator App: Hitchbar Shows Your Load</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/trailer-tongue-weight-app.webp" width="1200" height="800" alt="大きな青い水タンクを抱えるキャラクター" data-en-alt="The character hugging a big blue water tank" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Hitchbarは、トレーラーに積む荷物の位置と重さから、連結器にかかる舌荷重、つまりヒッチの垂直荷重を計算するアプリです。目安はキャンピングと多目的が10〜15％、ボートが5〜10％。外れると、どの荷物を何cm動かすかを出します。入れた数字からの見積もりなので、出発の前に秤で量ってください。300円の買い切り、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Hitchbarの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>ヒッチの垂直荷重は、荷物の置き場所で変わる</h2>
+            <p>トレーラーは、車軸を支点にしたシーソーです。荷物が前に寄ると連結器がぐっと下がり、後ろに寄ると浮き上がります。軽すぎるとトレーラーが左右に振られ、車ごと振り回されることがあります。重すぎると引く車の後ろが沈み、ハンドルやブレーキの効きが悪くなります。</p>
+            <p>Hitchbarは、その釣り合いを横から見た絵で見せます。荷物を左右にドラッグすると、連結器にかかる重さと、総重量に対する割合がその場で変わります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/24/71/b8/2471b885-e425-a47e-0d17-e7ab0bc4926f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Hitchbar</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849786984" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/trailer-tongue-weight-app/1.webp" width="440" height="956" alt="荷物を動かして目安の帯に入った画面" loading="lazy"></div>
+            <h2>軽すぎる時は、どの荷物を何cm動かすかが出る</h2>
+            <p>目安は、キャンピングトレーラーと多目的トレーラーで総重量の10〜15％、ボートで5〜10％。外れていると、「水タンクを前へ78cm」のように、動かす荷物と長さが出ます。「動かす」を押すと、絵の中の荷物が先に引っ越します。本物の水タンクは、残念ながら自分で運びます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/trailer-tongue-weight-app/0.webp" width="440" height="956" alt="軽すぎる時に動かす荷物と長さが出た画面" loading="lazy"></div>
+            <p>1つ動かすだけでは足りない時は、もう1つ動かすように知らせてくれます。</p>
+            <h2>荷物は12種類。重さは量って入れる</h2>
+            <p>カヤック、水タンク、クーラーボックス、発電機、薪、自転車など、12種類の荷物の絵があります。最初から入っている重さは目安なので、量れる物は量って直してください。クーラーボックスは、中身の飲み物で別人になります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/trailer-tongue-weight-app/2.webp" width="440" height="956" alt="12種類の荷物から選んで重さを入れる画面" loading="lazy"></div>
+            <p>湖へ行く時の荷台、ボート用というように、トレーラーごとに積み方を1つ残しておけます。去年うまくいった並べ方を、思い出しながら積み直さなくて済みます。トレーラーを消す時は確認が出ますが、「この荷物を消す」は押すとすぐ消えます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/trailer-tongue-weight-app/3.webp" width="440" height="956" alt="トレーラーごとに積み方を残す画面" loading="lazy"></div>
+            <h2>出発の前に、実際の重さを秤で量る</h2>
+            <p>使う前に「諸元」で、連結器の先から車軸と荷台の端までの長さ、空の時の重さと舌荷重を入れます。最初から入っている数字は見本なので、必ず自分のトレーラーの物に直してください。総重量や車軸、ヒッチ、車がけん引できる重さの上限も入れておくと、超えた時に知らせます。数字は、銘板や車とヒッチの取扱説明書から写してください。0にした上限は確かめません。割合が目安に入っていても、上限を超えていたら走らないで、荷物を減らしてください。</p>
+            <p>それでも、出てくるのは入れた数字からの計算です。針が緑でも、安全だという証明にはなりません。走る前に舌荷重を実際に量り、荷物を固定して、タイヤとブレーキも確かめてください。荷物を動かした時や、タンクの水の量が変わった時は、もう一度量ってください。けん引に要る免許や装備は国や重さで違うので、そこも出発前にどうぞ。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ヒッチキャリアの荷重も計算できますか？</dt><dd>できません。車軸のあるトレーラーのための計算です。</dd>
+                <dt>舌荷重とは何ですか？</dt><dd>トレーラーの連結器が、引く車のヒッチを下に押す重さのことです。垂直荷重とも呼ばれます。</dd>
+                <dt>kgとcmで使えますか？</dt><dd>使えます。ポンドとインチにも切りかえられます。</dd>
+                <dt>スマホを置いて重さを量れますか？</dt><dd>量れません。重さは秤で量って入れてください。</dd>
+                <dt>トレーラーの舌荷重アプリ「Hitchbar」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>HitchbarはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次の旅は、積む前に絵の上で一度だけ荷造りを。水タンクを2回運ばなくて済みます🚙</p>
+            <div class="guide-notes">Hitchbarの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Hitchbar (Hitchbar: Tongue Weight on the App Store) is a tongue weight calculator app. Place your gear on a drawn trailer and it works out how much weight presses on the hitch. The target is 10 to 15 percent for travel and utility trailers and 5 to 10 percent for boats. Outside it, the app says what to move and how far. It&#x27;s an estimate, so weigh the real thing before you go. 300 yen once in Japan. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hitchbar.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Tongue weight depends on where the gear sits</h2>
+            <p>A trailer is a seesaw that pivots on the axle. Put weight toward the front and it pushes down on the hitch. Put it at the back and the hitch gets light. Too light and the trailer can sway, hard enough to take your vehicle with it. Too heavy and the back of your vehicle sags, which hurts steering and braking.</p>
+            <p>Hitchbar draws that seesaw from the side. Drag a piece of gear left or right, and the weight on the hitch and its share of the total change as you go.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/24/71/b8/2471b885-e425-a47e-0d17-e7ab0bc4926f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hitchbar</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849786984" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/trailer-tongue-weight-app/1.webp" width="440" height="956" alt="In the target range" loading="lazy"></div>
+            <h2>If it&#x27;s off, it tells you what to move and how far</h2>
+            <p>The target is 10 to 15 percent of the total for travel and utility trailers, and 5 to 10 percent for boat trailers. Outside that, you get a suggestion such as moving the water tank 31 inches forward. Tap Move it and the tank in the drawing shifts at once. The real one, sadly, is still up to you.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/trailer-tongue-weight-app/0.webp" width="440" height="956" alt="What to move" loading="lazy"></div>
+            <p>When moving one thing isn&#x27;t enough, it tells you to try a second.</p>
+            <h2>Twelve kinds of gear, with weights you can change</h2>
+            <p>There are 12 kinds of gear, including kayaks, water tanks, coolers, generators, firewood and bikes. The weights they come with are rough, so weigh what you can and change them. A cooler is a different animal once the drinks go in.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/trailer-tongue-weight-app/2.webp" width="440" height="956" alt="Choosing gear" loading="lazy"></div>
+            <p>Each trailer keeps one layout, so the utility trailer for lake trips and the boat trailer can each have their own. You won&#x27;t have to rebuild last year&#x27;s packing from memory. The app asks before deleting a trailer, but Delete this load removes the load right away.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/trailer-tongue-weight-app/3.webp" width="440" height="956" alt="Saved trailers" loading="lazy"></div>
+            <h2>Weigh the real trailer before you leave</h2>
+            <p>Before you use it, open Specs and enter the distances from the tip of the coupler to the axle and to both ends of the deck, plus the empty weight and empty tongue weight. The numbers already there are only a sample, so replace them with your own. Add the limits for your trailer, axle, hitch and vehicle, and the app warns you when you go over. Copy them from the plates and the manuals. A limit set to 0 isn&#x27;t checked. Even if the percentage is in the target range, don&#x27;t drive over any of those limits. Take weight out first.</p>
+            <p>All the same, it&#x27;s arithmetic based on what you typed. A green needle doesn&#x27;t prove the trailer is safe. Measure the real tongue weight, tie everything down, and check the tires and brakes before you drive. Weigh it again whenever you move gear or the water in the tank changes. License and equipment rules depend on where you are and how much you tow, so look those up as well.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it work for a hitch cargo carrier?</dt><dd>No. The math is for trailers with an axle.</dd>
+                <dt>What is tongue weight?</dt><dd>It&#x27;s how much the front of the trailer presses down on your hitch.</dd>
+                <dt>Can I use kilograms?</dt><dd>Yes. Switch between pounds and inches or kilograms and centimeters.</dd>
+                <dt>Can the phone weigh the trailer?</dt><dd>No. Use a scale and enter the weights.</dd>
+                <dt>Is Hitchbar free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Before the next trip, pack once on the screen. Your back will be glad you only moved the water tank one time 🚙</p>
+            <div class="guide-notes">Features of Hitchbar were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

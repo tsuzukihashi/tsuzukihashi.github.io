@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/model-train-layout-app.json から作る。直すのは JSON のほう -->
+    <title>Nゲージのレイアウトを設計するアプリ「Endgap」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="Nゲージのレイアウトを板の大きさに合わせて設計するアプリ「Endgap」。周回があと何mmで閉じるか、足りない線路は何かが分かります。列車は走らず、立体の線路は作れません。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Model Train Layout App: Endgap Closes the Loop - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Endgap is a model train layout app for iPhone and iPad. Plan N or HO track on your board, see how far the loop is from closing and what to buy. No 3D or train simulation. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/model-train-layout-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="Nゲージのレイアウトを設計するアプリ「Endgap」">
+    <meta property="og:description" content="Nゲージのレイアウトを板の大きさに合わせて設計するアプリ「Endgap」。周回があと何mmで閉じるか、足りない線路は何かが分かります。列車は走らず、立体の線路は作れません。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/model-train-layout-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/model-train-layout-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/model-train-layout-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Nゲージのレイアウトを設計するアプリ「Endgap」",
+      "description": "Nゲージのレイアウトを板の大きさに合わせて設計するアプリ「Endgap」。周回があと何mmで閉じるか、足りない線路は何かが分かります。列車は走らず、立体の線路は作れません。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/model-train-layout-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/model-train-layout-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Nゲージ レイアウト設計",
+          "url": "https://apps.apple.com/jp/app/id6850553721",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Nゲージ レイアウト設計",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6850553721",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "列車を走らせて試せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "走りません。線路の配置を決めるアプリです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "坂や立体交差も作れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "高さの計算はありません。平らな板の上のレイアウト用です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "持っていない線路も使って設計できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。買い足す分が部品表に出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Zゲージや、おもちゃの電車の線路でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えません。NゲージとHOだけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Nゲージのレイアウトアプリ「Nゲージ レイアウト設計」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Nゲージ レイアウト設計はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Nゲージのレイアウトを設計するアプリ「Endgap」",
+          "item": "https://tsuzukit.com/blog/posts/model-train-layout-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">Nゲージのレイアウトを設計するアプリ「Endgap」</span><span class="i18n-en">Model Train Layout App: Endgap Closes the Loop</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/model-train-layout-app.webp" width="1200" height="800" alt="大きな青い電車の模型を持つキャラクター" data-en-alt="The character holding a big blue model train" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Nゲージ レイアウト設計 Endgapは、板の大きさを決めて線路をつなぎ、周回が閉じるかを確かめるアプリです。残りのすき間をmmで見せ、埋める線路を4本まで探します。買い足す分も分かります。直線280mm系と248mm系のNゲージとHOに対応し、寸法は一般的な値です。列車は走りません。300円の買い切りで広告なし、iOS 18.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Nゲージ レイアウト設計の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>Nゲージのレイアウトは、あと何mmかで悩む</h2>
+            <p>机の上で線路をつないで、ぐるっと回って、最後の1本。届かない。ほんの少し足りない。ちょっと力を入れて曲げれば。やめてください。列車はそこで脱線します。</p>
+            <p>Endgapでは、板の大きさを決めて、直線や曲線を押すと、開いた端につながっていきます。周回が閉じるまで、あと何mmかが札に出る。力まかせの前に、足りない長さが数字になります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9e/87/68/9e8768cb-0495-2ef4-3c0f-4cfe3a863d03/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Nゲージ レイアウト設計</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850553721" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/model-train-layout-app/0.webp" width="440" height="956" alt="あと70mmで周回が閉じる線路の画面" loading="lazy"></div>
+            <h2>すき間を埋める線路を、代わりに探す</h2>
+            <p>「すき間を埋める」を押すと、手持ちの残りから4本までの組み合わせを試して、合う線路を出します。買い足してもいい時は「持っていない線路も使う」をオンに。70mmが1本でぴったり。あの夜は、何だったのでしょう。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/model-train-layout-app/1.webp" width="440" height="956" alt="すき間70mmに合う線路が見つかった画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/model-train-layout-app/2.webp" width="440" height="956" alt="周回がつながった線路と部品表の画面" loading="lazy"></div>
+            <p>4本でも届かない時は、もう少しつないでから。向きがずれている時は、曲線の向きを変えてみてください。「押せば入る」と出るのは、6mmまでのずれが残る組み合わせです。無理に曲げず、本物の線路でつながるか確かめて、できれば「ぴったり」の方を。</p>
+            <h2>手持ちの線路から組んで、買う分を知る</h2>
+            <p>家にある本数を入れると、残りがボタンに出ます。「手持ち」には初めから見本の本数が入っているので、まず自分の箱と同じ数に直してください。押し入れの箱に曲線が8本。持っているのを忘れて、もう4本買うところでした。その4本で、電車が買えます。いえ、買えません。でも近づきます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/model-train-layout-app/3.webp" width="440" height="956" alt="手持ちの線路の本数を入れる画面" loading="lazy"></div>
+            <p>線路の種類は、直線280mm系と248mm系のNゲージ、9インチ系のHO。一般的な寸法が入っているので、板を切る前に、手持ちの線路で長さを確かめてください。メーカーのちがう線路は、そのままつながらないことがあります。</p>
+            <h2>板に載るか、カーブを曲がれるか</h2>
+            <p>図には板の大きさと部品表が入るので、お店でも、家族への説明にも使えます。「120×60だから、ダイニングの半分だけ」。この交渉までは、アプリは手伝えません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/model-train-layout-app/4.webp" width="440" height="956" alt="レイアウトの図と部品表を書き出す画面" loading="lazy"></div>
+            <p>長い車両は、きついカーブを曲がれないことがあります。アプリは車両ごとに曲がれるかまでは調べないので、車両の説明書で、通れる半径を見てから曲線を選んでください。線路の横にも、車両の角がふくらむぶんの余裕を。板の端からは離しておくと、脱線しても床まで落ちにくくなります。</p>
+            <p>電気をつなぐ時は、電源の説明書どおりに。線路に金属を置いたまま電気を流さず、終わったら電源を切ってください。小さい部品は、小さな子やペットの届かない所へ。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>列車を走らせて試せますか？</dt><dd>走りません。線路の配置を決めるアプリです。</dd>
+                <dt>坂や立体交差も作れますか？</dt><dd>高さの計算はありません。平らな板の上のレイアウト用です。</dd>
+                <dt>持っていない線路も使って設計できますか？</dt><dd>できます。買い足す分が部品表に出ます。</dd>
+                <dt>Zゲージや、おもちゃの電車の線路でも使えますか？</dt><dd>使えません。NゲージとHOだけです。</dd>
+                <dt>Nゲージのレイアウトアプリ「Nゲージ レイアウト設計」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>Nゲージ レイアウト設計はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは机の大きさを測って、長円を1周。閉じた瞬間は、画面の中でもちゃんとうれしいです🚃</p>
+            <div class="guide-notes">Nゲージ レイアウト設計の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Endgap (Model Train Layout: Endgap on the App Store) is a model train layout app. Set your board size, connect straights, curves and turnouts, and see in millimeters how far the loop is from closing. It searches up to four pieces to fill the gap and lists what to buy. It covers two N scale systems and one HO system with typical dimensions, and it doesn&#x27;t run trains. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 18.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Endgap.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Every model train layout comes down to a few millimeters</h2>
+            <p>You connect the track all the way around and reach for the last piece. It doesn&#x27;t meet. So close. Maybe if you bend it a little. Don&#x27;t. That&#x27;s exactly where the train will come off.</p>
+            <p>In Endgap, set your board size and tap straights and curves to add them to the open end. A tag shows how many millimeters are left. Now it&#x27;s a number instead of a tug-of-war.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9e/87/68/9e8768cb-0495-2ef4-3c0f-4cfe3a863d03/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Endgap</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850553721" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/model-train-layout-app/0.webp" width="440" height="956" alt="70 mm to go" loading="lazy"></div>
+            <h2>It looks for the missing piece</h2>
+            <p>Tap Fill the gap and it tries combinations of up to four pieces from the track you have left. Happy to buy more? Turn on &quot;Also try track I don&#x27;t own.&quot; One 70 mm straight. A perfect fit. What was last night all about?</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/model-train-layout-app/1.webp" width="440" height="956" alt="One piece, done" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/model-train-layout-app/2.webp" width="440" height="956" alt="The loop is closed" loading="lazy"></div>
+            <p>If four pieces can&#x27;t reach, add a little more track first. If the angle&#x27;s off, try flipping a curve. &quot;Push to join&quot; means there&#x27;s still up to 6 mm of error, about a quarter inch. Don&#x27;t force it. Check with your real track, and go for &quot;Fits exactly&quot; when you can.</p>
+            <h2>Start from the box you have</h2>
+            <p>Enter how many of each piece you own and the buttons show what&#x27;s left. My track starts with sample counts already filled in, so change them to match your own box first. Eight curves in the closet that you&#x27;d forgotten, and you nearly bought four more. That&#x27;s money for a new locomotive. Well, some of it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/model-train-layout-app/3.webp" width="440" height="956" alt="What&#x27;s in the box" loading="lazy"></div>
+            <p>It covers two N scale systems, based on 280 mm and 248 mm straights, and HO with 9-inch straights. The sizes are typical, so check them against your own track before you cut a board. Different brands may not join directly.</p>
+            <h2>Does it fit, and can the train turn?</h2>
+            <p>The exported plan has your board size and parts list, for the shop or for a family meeting. &quot;It&#x27;s only half the dining table.&quot; The app can&#x27;t help with that negotiation.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/model-train-layout-app/4.webp" width="440" height="956" alt="Take the plan" loading="lazy"></div>
+            <p>Long cars may not manage tight curves. The app doesn&#x27;t check that for you, so look up the minimum radius in the train&#x27;s manual before you choose. Leave room beside the track for the overhang, and keep away from the edge of the board. It&#x27;s a long way down for a small train.</p>
+            <p>Follow the power supply&#x27;s manual. Keep metal objects off live track and switch it off when you&#x27;re done. Keep small parts away from little kids and pets.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I run a train on screen?</dt><dd>No. It&#x27;s for planning track.</dd>
+                <dt>Does it do slopes or bridges?</dt><dd>No. It plans flat layouts.</dd>
+                <dt>Can I plan with track I don&#x27;t own?</dt><dd>Yes. The parts list shows what to buy.</dd>
+                <dt>Does it work for Z scale or toy train track?</dt><dd>No. N and HO only.</dd>
+                <dt>Is Endgap free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Measure your table and lay one oval. It feels good when it closes, even on a screen 🚃</p>
+            <div class="guide-notes">Features of Endgap were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/quilt-fabric-calculator-app.json から作る。直すのは JSON のほう -->
+    <title>パッチワークの用尺を計算するアプリ「Quiltbolt」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="パッチワークキルトの布の用尺と裁つ寸法を出すアプリ「Quiltbolt」。模様は6つ、布の柄は12種類から選びます。自分の布の写真は使えず、用尺は布幅105cmでの目安です。広告なし、500円の買い切り。">
+    <meta name="title-en" content="Quilt Fabric Calculator App: Quiltbolt - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Quiltbolt is a quilt fabric calculator app for iPhone and iPad. Choose a block and size to get yardage and a cutting list. Six patterns, no custom blocks or fabric photos; it assumes 42-inch usable width. No ads, 500 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/quilt-fabric-calculator-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="パッチワークの用尺を計算するアプリ「Quiltbolt」">
+    <meta property="og:description" content="パッチワークキルトの布の用尺と裁つ寸法を出すアプリ「Quiltbolt」。模様は6つ、布の柄は12種類から選びます。自分の布の写真は使えず、用尺は布幅105cmでの目安です。広告なし、500円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/quilt-fabric-calculator-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/quilt-fabric-calculator-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/quilt-fabric-calculator-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "パッチワークの用尺を計算するアプリ「Quiltbolt」",
+      "description": "パッチワークキルトの布の用尺と裁つ寸法を出すアプリ「Quiltbolt」。模様は6つ、布の柄は12種類から選びます。自分の布の写真は使えず、用尺は布幅105cmでの目安です。広告なし、500円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/quilt-fabric-calculator-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/quilt-fabric-calculator-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "パッチワーク用尺計算",
+          "url": "https://apps.apple.com/jp/app/id6850451839",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "パッチワーク用尺計算",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6850451839",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "自分で考えた模様の用尺も出せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "出せません。入っている6つの模様から選びます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "布幅を変えて計算できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "変えられません。有効105cmで計算します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "インチとヤードでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。cmとmにも切りかえられます。ただ、切りかえるとブロックの大きさが近い値（30cmなら12インチ）に替わり、寸法も計算し直しになります。裁ち始める前に決めてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手縫いでもミシンでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。縫い代は0.7cmで計算しています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "パッチワークの用尺アプリ「パッチワーク用尺計算」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。500円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "パッチワーク用尺計算はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "パッチワークの用尺を計算するアプリ「Quiltbolt」",
+          "item": "https://tsuzukit.com/blog/posts/quilt-fabric-calculator-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">パッチワークの用尺を計算するアプリ「Quiltbolt」</span><span class="i18n-en">Quilt Fabric Calculator App: Quiltbolt</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/quilt-fabric-calculator-app.webp" width="1200" height="800" alt="大きなパッチワークのクッションを抱えるキャラクター" data-en-alt="The character hugging a big patchwork cushion" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>パッチワーク用尺計算 Quiltboltは、模様と大きさを選ぶと、買う布の長さと裁つ寸法の一覧が出るアプリです。ナインパッチや風車など6つの模様に、12種類の柄を当てて配色も試せます。縁取り、裏布、キルト綿まで計算します。布幅は有効105cm、1割の余裕つき。自分で模様を作ることはできません。500円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。パッチワーク用尺計算の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>パッチワークの配色を、用尺を出す前に試す</h2>
+            <p>お店では、どの布もかわいい。1枚ずつ見ると、全部正解です。ならべた時に、けんかを始めます。</p>
+            <p>Quiltboltでは、のこぎり星、ナインパッチ、風車など6つの模様から選んで、キルトの絵の上で柄を替えられます。赤い布を藍色にしたらどうなるか、はさみを入れる前に分かります。柄はアプリに入っている12種類で、手持ちの布を写真で取り込むことはできません。近い色を選んで、雰囲気を見てください。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f2/b0/4c/f2b04c82-599f-8db5-146e-2216863347a4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">パッチワーク用尺計算</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850451839" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/quilt-fabric-calculator-app/0.webp" width="440" height="956" alt="のこぎり星のキルトに布の柄を当てた画面" loading="lazy"></div>
+            <h2>パッチワークの用尺が、買い物リストになる</h2>
+            <p>ベビーからキングまで、大きさを選ぶと、布ごとに何m買えばいいかがならびます。縁取り、裏布、キルト綿まで。いちばん忘れやすい裏布が、ちゃんと入っています。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/quilt-fabric-calculator-app/1.webp" width="440" height="956" alt="布ごとに買う長さがならんだ画面" loading="lazy"></div>
+            <p>計算は、布幅のうち使える所を105cmとして、表に使う布には裁ち損じのぶんを1割足しています。裏布とキルト綿は1割増しではなく、仕上がりより縦横20cmずつ大きい寸法です。布の幅は物によってちがうので、お店で見て、ちがう時は店員さんに相談を。柄の向きをそろえたい布は、多めにどうぞ。</p>
+            <p>お店では、買った物から1つずつチェック。一覧にない布を手に取っている自分にも、気づけます。買うかどうかは、アプリは何も言いません。ただ、あとから大きさを変えると、買う長さが変わっても前のチェックは付いたままです。大きさを決めてから、お店へどうぞ。</p>
+            <h2>裁つ寸法の一覧で、数えまちがいを減らす</h2>
+            <p>8.9cmの正方形を96枚。途中で電話が鳴ると、もう一度1から数えます。裁つ布の一覧では、布ごとに寸法と枚数が出て、終わった所にチェックを付けられます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/quilt-fabric-calculator-app/2.webp" width="440" height="956" alt="裁つ寸法と枚数にチェックを付ける画面" loading="lazy"></div>
+            <p>縫い代の0.7cmは、寸法に入っています。いきなり全部は裁たず、まず1ブロックだけ試し縫いを。大きさが合ったら、残りを裁ちましょう。ロータリーカッターは、手前から向こうへ動かします。定規を押さえる指は、刃の通り道から離して。手を止めるたびに刃をしまい、子どもの手の届かない所へ置いてください。</p>
+            <h2>作りかけのキルトも、ちゃんと覚えている</h2>
+            <p>キルトは何枚でも残せて、どこまで裁ったかも分かります。新しいキルトを始めたくなる気持ちは、止められません。せめて、前のキルトの居場所だけは作っておきましょう。記録はこの端末の中だけなので、買い物の一覧は送って控えておくと安心です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/quilt-fabric-calculator-app/3.webp" width="440" height="956" alt="残したキルトが3枚ならんだ画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>自分で考えた模様の用尺も出せますか？</dt><dd>出せません。入っている6つの模様から選びます。</dd>
+                <dt>布幅を変えて計算できますか？</dt><dd>変えられません。有効105cmで計算します。</dd>
+                <dt>インチとヤードでも使えますか？</dt><dd>使えます。cmとmにも切りかえられます。ただ、切りかえるとブロックの大きさが近い値（30cmなら12インチ）に替わり、寸法も計算し直しになります。裁ち始める前に決めてください。</dd>
+                <dt>手縫いでもミシンでも使えますか？</dt><dd>使えます。縫い代は0.7cmで計算しています。</dd>
+                <dt>パッチワークの用尺アプリ「パッチワーク用尺計算」は無料ですか？</dt><dd>有料です。500円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>パッチワーク用尺計算はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずはベビーサイズから。買う布の長さが分かれば、あとは柄に迷う楽しい時間だけです🧵</p>
+            <div class="guide-notes">パッチワーク用尺計算の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Quiltbolt (Quilting Calculator: Quiltbolt on the App Store) is a quilt fabric calculator app. Choose one of six block patterns and a size to get yardage and a cutting list, including binding, backing and batting. Try 12 prints on the drawing. It assumes a usable width of 42 inches (105 cm) and adds 10 percent. You can&#x27;t design your own blocks. 500 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Quiltbolt.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Try the colors before you work out yardage</h2>
+            <p>In the shop, every fabric is lovely. One at a time, they&#x27;re all perfect. Then you put them side by side and they start arguing.</p>
+            <p>In Quiltbolt, choose from six patterns such as sawtooth star, nine patch and pinwheel, then swap prints on the drawing. See what happens if the red becomes navy before you touch the scissors. There are 12 built-in prints. You can&#x27;t photograph your own, so choose the closest and go by the feel.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f2/b0/4c/f2b04c82-599f-8db5-146e-2216863347a4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Quiltbolt</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850451839" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/quilt-fabric-calculator-app/0.webp" width="440" height="956" alt="A winter star" loading="lazy"></div>
+            <h2>Quilt yardage, as a shopping list</h2>
+            <p>Choose a size from baby to king and see how much of each fabric to buy, plus binding, backing and batting. Yes, backing, the one everybody forgets.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/quilt-fabric-calculator-app/1.webp" width="440" height="956" alt="What to buy" loading="lazy"></div>
+            <p>It assumes 42 inches (105 cm) of usable width and adds 10 percent to the fabrics for the top and binding. Backing and batting don&#x27;t get that 10 percent. They&#x27;re sized 8 inches (20 cm) bigger than the quilt each way. Fabric widths vary, so check the bolt, and ask the shop if yours is different. Buy extra if your print has a direction or needs matching.</p>
+            <p>Check things off in the shop. You may notice that the fabric in your hand isn&#x27;t on the list. The app won&#x27;t say a word. One catch: if you change the quilt size later, the amounts change but your old check marks stay. Settle on a size before you shop.</p>
+            <h2>A cutting list so you don&#x27;t lose count</h2>
+            <p>Ninety-six squares, 3 1/2 inches each. Then the phone rings and you start again from one. The cutting list shows each size and count, with a box to check when it&#x27;s done.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/quilt-fabric-calculator-app/2.webp" width="440" height="956" alt="3 of 8 done" loading="lazy"></div>
+            <p>The quarter-inch seam allowance is included. Don&#x27;t cut everything at once. Sew one test block first, and cut the rest when it measures right. Roll a rotary cutter away from you and keep the fingers holding the ruler clear of the blade. Close it every time you stop, and keep it away from children.</p>
+            <h2>It remembers the ones you&#x27;ve started</h2>
+            <p>Save as many quilts as you like, each with its progress. Nothing can stop you starting a new one. At least the last one has somewhere to wait. Everything stays on this device, so share the shopping list to keep a copy.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/quilt-fabric-calculator-app/3.webp" width="440" height="956" alt="Three quilts" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I enter my own block?</dt><dd>No. Choose from the six built in.</dd>
+                <dt>Can I change the fabric width?</dt><dd>No. It uses 42 inches (105 cm).</dd>
+                <dt>Does it work in inches and yards?</dt><dd>Yes, or in centimeters and meters. Switching moves your block to the nearest size, such as 12 inches to 30 cm, and recalculates every piece, so pick your units before you cut.</dd>
+                <dt>Does it work for both hand and machine sewing?</dt><dd>Yes. Seams are 1/4 inch.</dd>
+                <dt>Is Quiltbolt free?</dt><dd>No. It&#x27;s a one-time purchase of 500 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with a baby quilt. Once you know how much to buy, all that&#x27;s left is choosing 🧵</p>
+            <div class="guide-notes">Features of Quiltbolt were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

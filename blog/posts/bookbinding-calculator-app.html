@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/bookbinding-calculator-app.json から作る。直すのは JSON のほう -->
+    <title>上製本の表紙の寸法を計算するアプリ「製本計算」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="手製本の上製本に要る寸法を出すアプリ「製本計算」。本文の束の厚みから、表紙の板、背の芯、布の大きさと綴じ穴が決まります。角背用で、丸背は計算しません。広告なし、800円の買い切り。">
+    <meta name="title-en" content="Bookbinding Calculator App for Hardcover Cases - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Bookbinding Calculator works out hardcover case sizes on iPhone and iPad. Measure your text block to get boards, spine, cloth and sewing holes. It&#x27;s for flat spines only, not rounded ones. No ads, 800 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/bookbinding-calculator-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="上製本の表紙の寸法を計算するアプリ「製本計算」">
+    <meta property="og:description" content="手製本の上製本に要る寸法を出すアプリ「製本計算」。本文の束の厚みから、表紙の板、背の芯、布の大きさと綴じ穴が決まります。角背用で、丸背は計算しません。広告なし、800円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/bookbinding-calculator-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/bookbinding-calculator-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/bookbinding-calculator-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "上製本の表紙の寸法を計算するアプリ「製本計算」",
+      "description": "手製本の上製本に要る寸法を出すアプリ「製本計算」。本文の束の厚みから、表紙の板、背の芯、布の大きさと綴じ穴が決まります。角背用で、丸背は計算しません。広告なし、800円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/bookbinding-calculator-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/bookbinding-calculator-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "製本計算",
+          "url": "https://apps.apple.com/jp/app/id6851030538",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "製本計算",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6851030538",
+      "offers": {
+        "@type": "Offer",
+        "price": "800",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "丸背や無線綴じも計算できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。角背のハードカバー用です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "文庫本の表紙を作りかえる時にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "表紙の寸法なら使えます。A6・文庫を選び、本文の厚みを合わせてください。綴じ穴と糸の長さは、折丁をかがる本のための数字です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "中のページを印刷したり並べたりできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。表紙と綴じ穴の寸法のアプリです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "インチでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。分数のインチで出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手製本の計算アプリ「製本計算」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。800円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "製本計算はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "上製本の表紙の寸法を計算するアプリ「製本計算」",
+          "item": "https://tsuzukit.com/blog/posts/bookbinding-calculator-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">上製本の表紙の寸法を計算するアプリ「製本計算」</span><span class="i18n-en">Bookbinding Calculator App for Hardcover Cases</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/bookbinding-calculator-app.webp" width="1200" height="800" alt="大きな赤い本を持つキャラクター" data-en-alt="The character holding a big red book" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>製本計算：手製本の表紙と背幅の型紙は、本文の束の厚みを合わせると、角背のハードカバーに要る寸法が出るアプリです。板、背の芯、クロス、見返し、寒冷紗、花ぎれまで並び、綴じ穴の位置や糸の長さの目安、原寸で印刷する型紙もあります。丸背や無線綴じは計算しません。貼る前に仮合わせをしてください。800円の買い切りで広告なし、iOS 18.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。製本計算の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>手製本の表紙は、背幅で決まる</h2>
+            <p>折って、かがって、きれいに化粧裁ちした本文。いよいよ表紙をかぶせて、そっと閉じる。閉じない。背が2mm足りないだけで、その本は一生、口をあけたままです。何か言いたそうに。</p>
+            <p>製本計算では、真鍮のつまみを束の厚みに合わせます。14mmなら、背の芯も、板も、布も、いっしょに形が変わる。図を見ながら動かしていると、どこがどこを決めているのかが分かってきます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/92/53/e8/9253e854-d0d0-843a-8a2d-48c53b3d4f7d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">製本計算</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6851030538" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bookbinding-calculator-app/0.webp" width="440" height="956" alt="束の厚み14mmに真鍮のつまみを合わせた画面" loading="lazy"></div>
+            <h2>板も布も見返しも、裁ち寸法で並ぶ</h2>
+            <p>表紙の板が2枚、背の芯が1枚、クロスが1枚。見返しと寒冷紗は縦と横、花ぎれは長さが出ます。総クロスと背継ぎを選べて、板の厚みは1.5から3mm。板の張り出しは3mm、布の折り返しは15mmで決まっていて、変えられません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bookbinding-calculator-app/1.webp" width="440" height="956" alt="板とクロスと見返しの裁ち寸法の画面" loading="lazy"></div>
+            <p>布は、足りないと分かった瞬間がいちばん悲しい材料です。好きな柄ほど、ぴったり3cm足りない。切る前に、数字を見てください。</p>
+            <h2>綴じ穴の型紙は、原寸で印刷する</h2>
+            <p>穴の数と、天から何mmかも出ます。幅12mmのテープでかがる時の位置です。型紙は100%で印刷して、のっている線を定規で測ってください。板と背の型も刷れますが、紙に収まる大きさの本だけです。「用紙に合わせる」で刷った型紙を信じると、折丁ごとに心がずれていきます。</p>
+            <p>折丁の数から、糸の長さの目安も出ます。途中で足りなくなって結び目を作る、あの小さな敗北を減らせます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bookbinding-calculator-app/2.webp" width="440" height="956" alt="本文をかがる工程と糸の長さが出た画面" loading="lazy"></div>
+            <h2>上製本の表紙の作り方は、仮合わせしてから貼る</h2>
+            <p>折る所から重しをかける所まで、8つの工程を順に進めます。寸法は目安です。紙、布、板、のりの水分で変わるので、必ず仮合わせを。のりを塗ってからの「あれ？」は、たいてい間に合いません。</p>
+            <p>カッターは刃の進む先に手を置かず、金属の定規で少しずつ。板は一度で切ろうとしないでください。目打ちは、下に厚紙などを敷いて、紙の裏を手で支えないこと。しまう時は、カッターの刃を戻し、目打ちの先にもふたを。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/bookbinding-calculator-app/3.webp" width="440" height="956" alt="仕上げた本が背表紙で本棚にならぶ画面" loading="lazy"></div>
+            <p>仕上げた本は、画面の本棚に並びます。中身が白紙でも、並ぶと、りっぱな蔵書です。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>丸背や無線綴じも計算できますか？</dt><dd>できません。角背のハードカバー用です。</dd>
+                <dt>文庫本の表紙を作りかえる時にも使えますか？</dt><dd>表紙の寸法なら使えます。A6・文庫を選び、本文の厚みを合わせてください。綴じ穴と糸の長さは、折丁をかがる本のための数字です。</dd>
+                <dt>中のページを印刷したり並べたりできますか？</dt><dd>できません。表紙と綴じ穴の寸法のアプリです。</dd>
+                <dt>インチでも使えますか？</dt><dd>使えます。分数のインチで出ます。</dd>
+                <dt>手製本の計算アプリ「製本計算」は無料ですか？</dt><dd>有料です。800円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>製本計算はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは手元のノートの厚みを測ってみてください。ちゃんと閉じる本は、静かで美しいです📕</p>
+            <div class="guide-notes">製本計算の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Bookbinding Calculator (Bookbinding Calculator: Cases on the App Store) gives you the cut sizes for a flat-back hardcover. Set the thickness of your text block to get boards, spine, cloth, endpapers, mull and headbands, plus sewing holes, a thread estimate and full-size templates to print. It doesn&#x27;t do rounded spines or perfect binding. Dry-fit before you glue. 800 yen once in Japan, no ads. For iPhone and iPad on iOS 18.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Bookbinding Calculator.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>It all comes down to the spine</h2>
+            <p>You&#x27;ve folded, sewn and trimmed the pages beautifully. On goes the cover. You close it gently. It won&#x27;t close. Two millimeters missing from the spine and your book will spend its life with its mouth open, as if it had something to say.</p>
+            <p>Here, you slide a brass caliper to match your text block. At 14 mm, the spine, boards and cloth all change with it. Play with it for a minute and you&#x27;ll see which part decides which.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/92/53/e8/9253e854-d0d0-843a-8a2d-48c53b3d4f7d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Bookbinding Calculator</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6851030538" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bookbinding-calculator-app/0.webp" width="440" height="956" alt="14 mm of pages" loading="lazy"></div>
+            <h2>Every piece, ready to cut</h2>
+            <p>Two boards, one spine, one piece of cloth. You get width and height for the endpapers and mull, and a length for the headbands. Choose full cloth or a quarter binding, with boards from 1.5 to 3 mm. The boards always extend 3 mm past the pages and the cloth turns in 15 mm. You can&#x27;t change those two.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bookbinding-calculator-app/1.webp" width="440" height="956" alt="The whole cutting list" loading="lazy"></div>
+            <p>Cloth is the saddest thing to run short of, and it&#x27;s always the print you love that&#x27;s an inch too small. Check the number before the scissors come out.</p>
+            <h2>Print the hole template full size</h2>
+            <p>It shows how many holes and how far each sits from the head, for sewing onto 12 mm tapes. Print the template at 100% and measure the check line with a ruler. You can print board and spine outlines too, as long as they fit on the page. Trust one printed with &quot;fit to page&quot; and every signature will drift a little further from your heart.</p>
+            <p>You also get a rough thread length from the number of signatures. Fewer mid-spine knots, fewer tiny defeats.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bookbinding-calculator-app/2.webp" width="440" height="956" alt="Step three: sew" loading="lazy"></div>
+            <h2>How to make a hardcover: dry-fit, then glue</h2>
+            <p>Eight steps take you from folding to pressing. The sizes are a guide, because paper, cloth, board and damp glue all shift things. Always dry-fit. &quot;Hang on&quot; is a sentence that tends to arrive after the glue.</p>
+            <p>When you cut, keep your hand out of the blade&#x27;s path, use a metal ruler and make several light passes. Don&#x27;t force the board in one go. When you use an awl, put something thick under the page and never hold your hand behind it. Cover the blade and the awl&#x27;s tip when you&#x27;re done.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/bookbinding-calculator-app/3.webp" width="440" height="956" alt="Your own little shelf" loading="lazy"></div>
+            <p>Finished books go on a shelf in the app. They may all be blank inside. It&#x27;s still a library.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it do rounded spines or perfect binding?</dt><dd>No, just flat-back hardcovers.</dd>
+                <dt>Can I rebind a paperback?</dt><dd>Yes, for the cover sizes. Set its page size and the thickness of its pages. The sewing holes and thread length are only for books sewn in signatures.</dd>
+                <dt>Can it lay out my pages?</dt><dd>No. It handles covers and sewing holes.</dd>
+                <dt>Can I use inches?</dt><dd>Yes, with fractions.</dd>
+                <dt>Is Bookbinding Calculator free?</dt><dd>No. It&#x27;s a one-time purchase of 800 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start by measuring a notebook you already have. A book that closes is a quiet joy 📕</p>
+            <div class="guide-notes">Features of Bookbinding Calculator were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

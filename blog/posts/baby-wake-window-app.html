@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/baby-wake-window-app.json から作る。直すのは JSON のほう -->
+    <title>赤ちゃんの昼寝の目安アプリ「ウェイクスパン」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="赤ちゃんの活動限界時間の目安から、次の昼寝のころあいを月の絵と時刻で見せるアプリ「ウェイクスパン」。寝た、起きたを2タップで記録。月齢ごとの一般的な範囲で、医療の助言ではありません。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Wake Window App: Wakespan Shows When Baby Naps Next - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Wakespan is a wake window app for iPhone and iPad. A moon fills as your baby stays awake and shows when the next nap is likely, by age. Log sleep with two taps. General guidance, not medical advice. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/baby-wake-window-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="赤ちゃんの昼寝の目安アプリ「ウェイクスパン」">
+    <meta property="og:description" content="赤ちゃんの活動限界時間の目安から、次の昼寝のころあいを月の絵と時刻で見せるアプリ「ウェイクスパン」。寝た、起きたを2タップで記録。月齢ごとの一般的な範囲で、医療の助言ではありません。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/baby-wake-window-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/baby-wake-window-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/baby-wake-window-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "赤ちゃんの昼寝の目安アプリ「ウェイクスパン」",
+      "description": "赤ちゃんの活動限界時間の目安から、次の昼寝のころあいを月の絵と時刻で見せるアプリ「ウェイクスパン」。寝た、起きたを2タップで記録。月齢ごとの一般的な範囲で、医療の助言ではありません。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/baby-wake-window-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/baby-wake-window-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ウェイクスパン",
+          "url": "https://apps.apple.com/jp/app/id6850018827",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ウェイクスパン",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6850018827",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "授乳やおむつも記録できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。眠りだけのアプリです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "何歳くらいまで使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目安は誕生日からの月齢で決まり、3歳からは同じ幅です。昼寝をしている間の赤ちゃんのためのアプリです。早産の赤ちゃんの修正月齢には合わせられないので、目安は小児科で聞いてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "夫婦のスマホで同じ記録を見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "見られません。記録は1台の端末の中だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "泣き声や寝息を聞き取りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "聞き取りません。見守りカメラの代わりにもなりません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "赤ちゃんの昼寝アプリ「ウェイクスパン」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ウェイクスパンはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "赤ちゃんの昼寝の目安アプリ「ウェイクスパン」",
+          "item": "https://tsuzukit.com/blog/posts/baby-wake-window-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">赤ちゃんの昼寝の目安アプリ「ウェイクスパン」</span><span class="i18n-en">Wake Window App: Wakespan Shows When Baby Naps Next</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/baby-wake-window-app.webp" width="1200" height="800" alt="大きな黄色い三日月を抱えるキャラクター" data-en-alt="The character hugging a big yellow crescent moon" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ウェイクスパンは、赤ちゃんの活動限界時間の目安を月齢から出し、次の昼寝がいつごろかを時刻で見せるアプリです。「寝た」「起きた」を押すだけで、1日と1週間の眠りも残ります。双子なども3人まで。月齢ごとの一般的な範囲なので、赤ちゃんの様子を先に見てください。医療の助言ではありません。300円の買い切り、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ウェイクスパンの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>赤ちゃんの昼寝のころあいは、起きた時刻から</h2>
+            <p>さっき起きたのは、何時だったでしょう。ミルクの前か、着替えの後か。寝不足の頭では、10分前のことも、先週のことのように思えます。</p>
+            <p>活動限界時間は、赤ちゃんが機嫌よく起きていられる時間の目安です。ウェイクスパンは、誕生日からその幅を決めて、起きてからの時間を月の絵で見せます。月が満ちてきたら、そろそろ。次の昼寝は「10:33から11:18のあいだ」のように、時刻で出ます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/64/37/c6/6437c620-fffd-0f13-076d-839db621ce5f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ウェイクスパン</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850018827" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/baby-wake-window-app/0.webp" width="440" height="956" alt="月の絵で起きている時間と次の昼寝が出た画面" loading="lazy"></div>
+            <h2>「寝た」と「起きた」の2タップで記録</h2>
+            <p>寝たら「寝た」。画面が夜の色に変わります。起きたら「起きた」。だっこしたまま片手で押せる大きさのボタンです。押す音で起こしてしまったら、というところまで心配になる気持ち、分かります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/baby-wake-window-app/1.webp" width="440" height="956" alt="寝ているあいだ夜の色になる画面" loading="lazy"></div>
+            <p>押し忘れても大丈夫です。5分前から30分前までの時刻でも残せるし、あとから足したり直したりもできます。ばたばたして、まるごと忘れた昼寝の分も入ります。ひとつだけ、眠りの記録や赤ちゃんの登録を削除する時は確認が出ず、元に戻せません。そこだけは、眠くない時にどうぞ。</p>
+            <h2>活動限界時間は、うちの子に合わせてずらせる</h2>
+            <p>早めにぐずる子は「短め」、機嫌よく長く起きている子は「長め」へ。本に書いてある時間と合わなくても、育て方の点数ではありません。目をこする、ぼんやりする、耳をさわる。赤ちゃんの合図が先で、月の絵はその次です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/baby-wake-window-app/3.webp" width="440" height="956" alt="起きていられる時間を短めと長めから選ぶ画面" loading="lazy"></div>
+            <p>昼寝のころあいの10分前に知らせる通知は、使う人だけオンにできます。「起きた」を押した時に予約され、あとから記録を直しても時刻は変わりません。予約は1つだけなので、双子などでは、別の子の「寝た」や「起きた」で前の知らせが消えることがあります。</p>
+            <h2>1日と1週間の眠りが、帯と棒で見える</h2>
+            <p>夜中に何度も起きた日も、足してみると思ったより寝ていたりします。逆の日もあります。どちらでも、数字を見せながら「今日は大変だったんです」と言えるのは、少し心強いです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/baby-wake-window-app/2.webp" width="440" height="956" alt="1日の帯と1週間の睡眠時間の画面" loading="lazy"></div>
+            <p>寝かせる時はいつも、あおむけで、硬めの平らな寝床に。まくらや毛布、ぬいぐるみは置かないでください。ソファで抱いたまま一緒に寝てしまうのは危険です。自分が眠くなってきたら、先に赤ちゃんを寝床へ。呼吸がおかしい、起こしても反応が弱い時は、迷わず119番へ。寝つきなど気になることは、小児科に相談してください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>授乳やおむつも記録できますか？</dt><dd>できません。眠りだけのアプリです。</dd>
+                <dt>何歳くらいまで使えますか？</dt><dd>目安は誕生日からの月齢で決まり、3歳からは同じ幅です。昼寝をしている間の赤ちゃんのためのアプリです。早産の赤ちゃんの修正月齢には合わせられないので、目安は小児科で聞いてください。</dd>
+                <dt>夫婦のスマホで同じ記録を見られますか？</dt><dd>見られません。記録は1台の端末の中だけです。</dd>
+                <dt>泣き声や寝息を聞き取りますか？</dt><dd>聞き取りません。見守りカメラの代わりにもなりません。</dd>
+                <dt>赤ちゃんの昼寝アプリ「ウェイクスパン」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ウェイクスパンはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次に起きたら、「起きた」をひとつ。寝てくれたら、記録はあとでいいので、あなたも横になってください🌙</p>
+            <div class="guide-notes">ウェイクスパンの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Wakespan (Wakespan: Baby Wake Windows on the App Store) is a wake window app. From your baby&#x27;s age it estimates how long they can happily stay awake, and shows the likely time of the next nap. Two taps log each sleep, with daily and weekly totals for up to three babies. The ranges are general, so watch your baby first. It isn&#x27;t medical advice. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Wakespan.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Wake windows: when your baby woke up sets the next nap</h2>
+            <p>When did the baby wake up? Before the bottle, or after the diaper? On this little sleep, ten minutes ago and last week feel about the same.</p>
+            <p>A wake window is roughly how long a baby can stay awake before they need sleep. Wakespan sets it from the birth date and shows the time since waking as a moon. As the moon fills, a nap is getting close. You see it as a clock time, such as between 10:33 and 11:18.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/64/37/c6/6437c620-fffd-0f13-076d-839db621ce5f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Wakespan</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850018827" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/baby-wake-window-app/0.webp" width="440" height="956" alt="Next nap at a glance" loading="lazy"></div>
+            <h2>Two taps: asleep, awake</h2>
+            <p>Tap when they fall asleep and the screen turns to night. Tap again when they wake. The button is big enough to hit one-handed with a baby on your shoulder, while you hold your breath.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/baby-wake-window-app/1.webp" width="440" height="956" alt="Fast asleep" loading="lazy"></div>
+            <p>Forgot? You can log it as 5, 10, 15 or 30 minutes ago, or add and fix sleeps later. Even a nap you forgot completely can go in. One thing to watch: deleting a sleep, or a baby and their log, happens right away with no confirmation and no undo. Save that for when you&#x27;re awake.</p>
+            <h2>Adjust the wake window to your baby</h2>
+            <p>If your baby gets fussy early, set it shorter. If they&#x27;re happily awake for ages, set it longer. Not matching the book isn&#x27;t a grade on your parenting. Rubbing eyes, staring into space and tugging an ear all come before what the moon says.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/baby-wake-window-app/3.webp" width="440" height="956" alt="Shorter, usual or longer" loading="lazy"></div>
+            <p>You can turn on a reminder 10 minutes before the window opens. It&#x27;s set when you tap Woke up, and fixing the log later won&#x27;t move it. Only one reminder is kept at a time, so with twins, tapping Fell asleep or Woke up for one baby can clear the other&#x27;s.</p>
+            <h2>A day and a week of sleep</h2>
+            <p>Some rough nights add up to more sleep than you&#x27;d think. Some don&#x27;t. Either way, there&#x27;s comfort in having numbers to point to when you say it was a long day.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/baby-wake-window-app/2.webp" width="440" height="956" alt="This week&#x27;s sleep" loading="lazy"></div>
+            <p>Always put your baby down on their back, on a firm flat surface with no pillows, blankets or toys. Falling asleep together on a sofa is dangerous, so if you feel yourself drifting off, put your baby in their own bed first. If your baby is struggling to breathe or is hard to wake, call emergency services right away. For other sleep worries, ask your pediatrician.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I log feeding or diapers?</dt><dd>No. It&#x27;s only for sleep.</dd>
+                <dt>What ages is it for?</dt><dd>It works from your baby&#x27;s age in months, for as long as they&#x27;re napping. From age three the range stays the same. It doesn&#x27;t adjust for babies born early, so ask your pediatrician what to expect.</dd>
+                <dt>Can both parents see the same log?</dt><dd>No. The log stays on one device.</dd>
+                <dt>Does it listen to my baby?</dt><dd>No, and it doesn&#x27;t replace a baby monitor.</dd>
+                <dt>Is Wakespan free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Tap once the next time they wake. And when they sleep, the log can wait. Go lie down 🌙</p>
+            <div class="guide-notes">Features of Wakespan were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

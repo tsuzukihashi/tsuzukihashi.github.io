@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/hearing-aid-battery-app.json から作る。直すのは JSON のほう -->
+    <title>補聴器の電池の交換時期が分かるアプリ「Cellwake」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="補聴器の電池の交換時期を、左右の耳ごとに記録するアプリ「Cellwake」。シールをはがしてからの5分も数えます。電池の残りは測れず、日数は目安です。充電式には使いません。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Hearing Aid Battery App: Cellwake Tracks Each Ear - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Cellwake is a hearing aid battery app for iPhone and iPad. It tracks each ear, times the 5-minute wait after you peel the tab and counts your spares. It can&#x27;t measure the charge; days are estimates. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/hearing-aid-battery-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="補聴器の電池の交換時期が分かるアプリ「Cellwake」">
+    <meta property="og:description" content="補聴器の電池の交換時期を、左右の耳ごとに記録するアプリ「Cellwake」。シールをはがしてからの5分も数えます。電池の残りは測れず、日数は目安です。充電式には使いません。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/hearing-aid-battery-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/hearing-aid-battery-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/hearing-aid-battery-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "補聴器の電池の交換時期が分かるアプリ「Cellwake」",
+      "description": "補聴器の電池の交換時期を、左右の耳ごとに記録するアプリ「Cellwake」。シールをはがしてからの5分も数えます。電池の残りは測れず、日数は目安です。充電式には使いません。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/hearing-aid-battery-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/hearing-aid-battery-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "補聴器の電池記録 Cellwake",
+          "url": "https://apps.apple.com/jp/app/id6850156263",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "補聴器の電池記録 Cellwake",
+      "operatingSystem": "iOS",
+      "applicationCategory": "HealthApplication",
+      "url": "https://apps.apple.com/jp/app/id6850156263",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "補聴器とつながりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "つながりません。交換した日を自分で記録します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スマホを補聴器の代わりにできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。電池の交換を記録するアプリで、医療機器ではありません。聞こえの相談は、耳鼻科や補聴器のお店にしてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "片耳だけでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "家族が代わりに記録できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "記録は1台の端末の中だけなので、記録する人のスマホに入れて使ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "補聴器の電池アプリ「補聴器の電池記録 Cellwake」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "補聴器の電池記録 CellwakeはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "補聴器の電池の交換時期が分かるアプリ「Cellwake」",
+          "item": "https://tsuzukit.com/blog/posts/hearing-aid-battery-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">補聴器の電池の交換時期が分かるアプリ「Cellwake」</span><span class="i18n-en">Hearing Aid Battery App: Cellwake Tracks Each Ear</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/hearing-aid-battery-app.webp" width="1200" height="800" alt="大きな丸い電池を持つキャラクター" data-en-alt="The character holding a big round battery" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Cellwakeは、補聴器の空気電池の交換を耳ごとに記録するアプリです。電池を入れた日から残りの日数の目安を出し、シールをはがしたあとの5分も数えます。予備の数も分かり、切れそうな日の前日に通知できます。電池の残りを測る機能はなく、充電式の補聴器には使いません。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。補聴器の電池記録 Cellwakeの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>補聴器の電池の交換時期を、耳ごとに見る</h2>
+            <p>孫が、小さな声で秘密を教えてくれる。その瞬間に、電池が切れる。補聴器の電池には、どうも間の悪いところがあります。</p>
+            <p>Cellwakeに、パックに書いてある番号と、電池を入れた日を選んでおくと、左右それぞれ「あと約6日」のように出ます。番号は10、312、13、675の4種類。パックの色も目印になります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a6/f9/26/a6f926be-25e3-e696-42b7-9028b03a5a7c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">補聴器の電池記録 Cellwake</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850156263" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/hearing-aid-battery-app/0.webp" width="440" height="956" alt="左右の耳ごとに残りの日数が出た画面" loading="lazy"></div>
+            <p>最初の日数は、サイズごとの一般的なもちから。1日14時間つける計算なら、10は約5日、312は約8日、13は約12日、675は約18日が目安です。音量やストリーミング、湿度でも変わります。交換を2回記録すると、あなたの電池の平均に変わります。電池を直接測っているわけではないので、予備はいつも持って出てください。</p>
+            <h2>シールをはがして5分。その5分を数える</h2>
+            <p>補聴器の空気電池は、シールをはがして空気にふれると動きはじめます。すぐ入れると、もちが短くなることがあるそうです。待っているあいだの5分は、なぜかいつもより長い。お茶をいれると、ちょうどいいです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/hearing-aid-battery-app/1.webp" width="440" height="956" alt="シールをはがして5分を数える画面" loading="lazy"></div>
+            <p>「シールをはがした」を押すと数えはじめ、5分たつと画面が変わります。ほかのことをしていても通知で知りたい時は、先に設定の「お知らせ」をオンにしてください。急ぐ時は「待たずに入れる」でも大丈夫。「入れた」を押すと、交換の日が残って、予備の数が1つ減ります。使わない電池のシールは、はがさないでおいてください。貼り直しても、もう目を覚ましています。</p>
+            <h2>補聴器の電池が何日もったか、1つずつ分かる</h2>
+            <p>替えるたびに、前の電池が何日もったかが棒で残ります。いつもより早く切れるようになったら、電池のせいか、補聴器を見てもらう時期か。補聴器のお店で相談する時の材料になります。ただ、削除の前に確認は出ません。「この補聴器を削除」を押すと、その耳の記録も全部消えるので気をつけてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/hearing-aid-battery-app/2.webp" width="440" height="956" alt="電池ごとのもちの日数の画面" loading="lazy"></div>
+            <p>電池を替えても音が小さい、急に聞こえにくくなった、耳が痛い、耳だれが出る。そんな時は、電池や補聴器のせいと思って待たないでください。とくに急な聞こえにくさは、早い治療が大切なことがあるので、すぐ耳鼻科へ。</p>
+            <h2>小さな電池は、子どもとペットから遠ざける</h2>
+            <p>ボタン電池は、飲みこむと短い時間で体の中を傷つけることがあります。鼻や耳の穴に入った時も危険です。替える時は机の上で、使い終わった物もすぐ片づけて、子どもとペットが届かない所へ。飲みこんだかもしれない時は、元気に見えても、吐かせずに、すぐ救急へ連絡してください。ペットなら、すぐ動物病院へ。</p>
+            <p>落とした時は、見つかるまで探してください。小さくて丸いので、家具の下までころがっていることがあります。見つけにくければ、家族にも手伝ってもらいましょう。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/hearing-aid-battery-app/4.webp" width="440" height="956" alt="お知らせと1日に着ける時間の設定の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>補聴器とつながりますか？</dt><dd>つながりません。交換した日を自分で記録します。</dd>
+                <dt>スマホを補聴器の代わりにできますか？</dt><dd>できません。電池の交換を記録するアプリで、医療機器ではありません。聞こえの相談は、耳鼻科や補聴器のお店にしてください。</dd>
+                <dt>片耳だけでも使えますか？</dt><dd>使えます。</dd>
+                <dt>家族が代わりに記録できますか？</dt><dd>記録は1台の端末の中だけなので、記録する人のスマホに入れて使ってください。</dd>
+                <dt>補聴器の電池アプリ「補聴器の電池記録 Cellwake」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>補聴器の電池記録 CellwakeはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>いま入っている電池の番号を見て、左右の日付を入れるところから。次の内緒話には、間に合いますように👂</p>
+            <div class="guide-notes">補聴器の電池記録 Cellwakeの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Cellwake (Hearing Aid Battery: Cellwake on the App Store) is a hearing aid battery app for zinc-air batteries. It estimates how many days are left in each ear, times the 5 minutes after you peel the tab and counts your spares. It can remind you the day before one is likely to run out. It can&#x27;t measure the charge, and it isn&#x27;t for rechargeable hearing aids. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Cellwake.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>See when each ear needs a new battery</h2>
+            <p>Your grandchild leans in to whisper a secret. That&#x27;s when the battery goes. Hearing aid batteries have a gift for timing.</p>
+            <p>Choose the size on the pack and the day you put the battery in, and Cellwake shows each ear separately, such as &quot;about 6 days left.&quot; It covers sizes 10, 312, 13 and 675. The color on the pack is a clue, too.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a6/f9/26/a6f926be-25e3-e696-42b7-9028b03a5a7c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Cellwake</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850156263" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/hearing-aid-battery-app/0.webp" width="440" height="956" alt="Left and right" loading="lazy"></div>
+            <p>At first, the days come from typical battery life. At 14 hours a day, that&#x27;s about 5 days for size 10, 8 for 312, 12 for 13 and 18 for 675. Volume, streaming and humidity change it, too. Once you&#x27;ve logged two changes, the days come from your own batteries. It isn&#x27;t measuring the battery, so always carry a spare.</p>
+            <h2>Peel the tab and wait five minutes</h2>
+            <p>These batteries wake up when you peel the tab and air gets in. Put one in too soon and it may not last as long. Those five minutes are strangely long. Making a cup of tea takes about the right time.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/hearing-aid-battery-app/1.webp" width="440" height="956" alt="Waking up" loading="lazy"></div>
+            <p>Tap &quot;Peel the tab&quot; to start the count, and the screen changes when five minutes are up. To get a notification while you&#x27;re doing something else, turn on &quot;Remind me&quot; in Settings first. In a hurry? Tap &quot;Skip the wait.&quot; Once the battery goes in, the date is logged and your spares go down by one. Leave the tab on until you need the battery. Sticking it back won&#x27;t put it to sleep again.</p>
+            <h2>See how long each hearing aid battery lasted</h2>
+            <p>Each change adds a bar showing how many days the last one gave you. If they start running down faster, take the chart to your hearing care provider. It could be the batteries, or the hearing aid may need a look. Be careful when deleting, though. The app doesn&#x27;t ask first, and &quot;Remove this hearing aid&quot; also erases that ear&#x27;s whole log.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/hearing-aid-battery-app/2.webp" width="440" height="956" alt="Days per battery" loading="lazy"></div>
+            <p>If a fresh battery doesn&#x27;t help, your hearing suddenly drops, or your ear hurts or leaks, don&#x27;t wait and blame the hearing aid. Sudden hearing loss in particular can need fast treatment, so see a doctor right away.</p>
+            <h2>Keep these tiny batteries away from kids and pets</h2>
+            <p>A swallowed button battery can cause serious injury inside the body very quickly. One stuck in the nose or ear is dangerous, too. Change them over a table, put used ones away at once and keep them all out of reach of children and pets. If someone may have swallowed one, don&#x27;t make them vomit. Get emergency help right away, even if they seem fine. For a pet, call a vet at once.</p>
+            <p>If you drop one, keep looking until you find it. They&#x27;re small and round, so check under the furniture. If it&#x27;s hard to spot, ask someone in the family to help.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/hearing-aid-battery-app/4.webp" width="440" height="956" alt="Reminders" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it connect to my hearing aids?</dt><dd>No. You log the changes yourself.</dd>
+                <dt>Can it work as a hearing aid?</dt><dd>No. It keeps track of battery changes and isn&#x27;t a medical device. For help with your hearing, talk to a doctor or your hearing care provider.</dd>
+                <dt>Can I use it for one ear?</dt><dd>Yes.</dd>
+                <dt>Can family log it for me?</dt><dd>Yes, on their own phone. The log stays on one device.</dd>
+                <dt>Is Cellwake free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Check the size and enter a date for each ear. Here&#x27;s to being ready for the next secret 👂</p>
+            <div class="guide-notes">Features of Cellwake were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

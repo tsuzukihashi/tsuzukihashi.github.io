@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/furniture-fit-app.json から作る。直すのは JSON のほう -->
+    <title>家具や冷蔵庫の搬入シミュレーションアプリ「Jambway」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="家具や冷蔵庫の搬入をシミュレーションするアプリ「Jambway」。玄関、曲がり角、階段を通るか、何cm足りないかが分かります。クッションのつぶれは計算しません。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Will My Couch Fit Through the Door? Jambway - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Will your couch fit through the door? Jambway for iPhone and iPad checks doors, corners, stairs and elevators and shows how much room is left. It treats furniture as a solid box. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/furniture-fit-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="家具や冷蔵庫の搬入シミュレーションアプリ「Jambway」">
+    <meta property="og:description" content="家具や冷蔵庫の搬入をシミュレーションするアプリ「Jambway」。玄関、曲がり角、階段を通るか、何cm足りないかが分かります。クッションのつぶれは計算しません。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/furniture-fit-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/furniture-fit-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/furniture-fit-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "家具や冷蔵庫の搬入シミュレーションアプリ「Jambway」",
+      "description": "家具や冷蔵庫の搬入をシミュレーションするアプリ「Jambway」。玄関、曲がり角、階段を通るか、何cm足りないかが分かります。クッションのつぶれは計算しません。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/furniture-fit-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/furniture-fit-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "搬入チェック",
+          "url": "https://apps.apple.com/jp/app/id6850580151",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "搬入チェック",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6850580151",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "カメラで寸法を測れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "測れません。メジャーで測って入れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "らせん階段でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "判定できません。まっすぐな階段と、直角の曲がり角だけです。途中で向きが変わる踊り場も計算に入らないので、業者さんに見てもらってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "マットレスのしなりも計算しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "しません。固い箱として見ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "窓からの搬入も調べられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "つり上げる作業の判定はできません。業者さんに見てもらってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "搬入チェックのアプリ「搬入チェック」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "搬入チェックはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "家具や冷蔵庫の搬入シミュレーションアプリ「Jambway」",
+          "item": "https://tsuzukit.com/blog/posts/furniture-fit-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">家具や冷蔵庫の搬入シミュレーションアプリ「Jambway」</span><span class="i18n-en">Will My Couch Fit Through the Door? Jambway</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/furniture-fit-app.webp" width="1200" height="800" alt="大きな緑色のソファを抱えるキャラクター" data-en-alt="The character carrying a big green couch" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>搬入チェック：家具・家電 Jambwayは、運ぶ物と通り道の寸法を入れると、玄関、曲がり角、階段、エレベーターを通るかを判定するアプリです。余りや足りない分がcmで出て、扉や脚を外すと通るかも分かります。物は四角い箱、角は直角として計算し、カメラでは測れません。目安なので余裕を見てください。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。搬入チェックの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>家具の搬入は、部屋より先に通り道を測る</h2>
+            <p>ソファを置く場所は測った。ぴったり。完ぺき。当日、そのソファは玄関の外にいます。部屋の寸法は合っているのに、そこへ行く道を、だれも測っていませんでした。</p>
+            <p>Jambwayには、玄関、曲がり角、階段、エレベーターを通る順に足していきます。物の幅と奥行き、高さを入れると、場所ごとに「通る」「ぎりぎり」「通らない」の判子が押されます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/13/9b/cd/139bcde3-dabf-9afd-5b10-8cb411e8cc00/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">搬入チェック</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850580151" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furniture-fit-app/0.webp" width="440" height="956" alt="ソファが通るかを場所ごとに見た画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furniture-fit-app/4.webp" width="440" height="956" alt="巻き尺でソファの寸法を合わせる画面" loading="lazy"></div>
+            <h2>通らないソファも、傾けると通ることがある</h2>
+            <p>そのままでは無理でも、立てたり傾けたりすると入ることがあります。アプリは向きと傾きを試して、いちばん余る通し方で判定します。曲がり角は、上から見た図でくるっと回せます。ただ、扉で見ているのは開いている幅と高さだけ。扉の前や奥に、長いソファの向きを変える場所があるかは見ていません。扉の先がすぐ壁や廊下なら、「曲がり角」も足してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furniture-fit-app/1.webp" width="440" height="956" alt="曲がり角でソファを回して見た画面" loading="lazy"></div>
+            <p>廊下で「もうちょい右」「だれの右？」とやる前に、画面で1回。持っている人の腕は、相談が長いほど下がってきます。</p>
+            <h2>足りない3cmは、脚か扉を外してみる</h2>
+            <p>通らない時は、扉や脚を外せば通るか、外したあと何cm余るかが出ます。扉の厚みと、外せる脚の高さは、先に入れておいてください。画面の例では、階段で3cm足りないソファが、脚を外すと7cm余りました。長い相談の答えが、ドライバー1本だったりします。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furniture-fit-app/2.webp" width="440" height="956" alt="脚を外すと階段を通ると分かる画面" loading="lazy"></div>
+            <p>外していいかは、先に説明書で。扉は見た目より重いので、1人で外さず、2人以上で支えてください。借りている家の扉や窓は、大家さんか管理会社に聞いてからにしてください。冷蔵庫や洗濯機は、倒すと故障することがあります。画面では横にすると通っても、本物を倒していいかは説明書で確かめてください。</p>
+            <h2>買う前に、候補を同じ通り道で見比べる</h2>
+            <p>気になる物をいくつか残して、同じ道でくらべられます。残せる通り道は1本だけです。結果は、選んでいる物の分を画像で家族や引っ越し屋さんに送れます。物や場所の削除は確認なしですぐ消えるので、押す時はゆっくり。箱で届く物は、中身ではなく箱の寸法で。商品のページの「梱包サイズ」です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/furniture-fit-app/3.webp" width="440" height="956" alt="ソファと冷蔵庫を同じ通り道でくらべた画面" loading="lazy"></div>
+            <p>余りが3cmより少ない所は「ぎりぎり」と出ます。持つ手の厚み、手すり、ドアノブ、ゆがんだ壁。どれも寸法の表には出てきません。2回測って、大きい物や重い物、階段は、配送や引っ越しの人に頼んでください。階段で大きな物を支えるのは、とても危ないです。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>カメラで寸法を測れますか？</dt><dd>測れません。メジャーで測って入れます。</dd>
+                <dt>らせん階段でも使えますか？</dt><dd>判定できません。まっすぐな階段と、直角の曲がり角だけです。途中で向きが変わる踊り場も計算に入らないので、業者さんに見てもらってください。</dd>
+                <dt>マットレスのしなりも計算しますか？</dt><dd>しません。固い箱として見ます。</dd>
+                <dt>窓からの搬入も調べられますか？</dt><dd>つり上げる作業の判定はできません。業者さんに見てもらってください。</dd>
+                <dt>搬入チェックのアプリ「搬入チェック」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>搬入チェックはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは玄関の、いちばん狭い所を測ってみてください。扉を開けて、本当に空いている幅で🛋️</p>
+            <div class="guide-notes">搬入チェックの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Jambway (Will It Fit: Sofa Door Check on the App Store) tells you whether furniture will fit through doors, corners, stairs and elevators. Enter the sizes and it shows the space left or missing, and whether removing a door or the legs would help. It treats items as boxes and corners as square, and it doesn&#x27;t measure with the camera, so allow some extra room. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Jambway.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Measure the way in, not just the room</h2>
+            <p>You measured the spot for the couch. Perfect. On delivery day, the couch is on the front step. The room was the right size. Nobody had measured how to get there.</p>
+            <p>In Jambway, add doors, corners, stairs and elevators in the order you&#x27;ll meet them. Enter the size of the item and each spot gets a stamp: fits, tight or doesn&#x27;t fit.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/13/9b/cd/139bcde3-dabf-9afd-5b10-8cb411e8cc00/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Jambway</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850580151" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furniture-fit-app/0.webp" width="440" height="956" alt="Two problem spots" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furniture-fit-app/4.webp" width="440" height="956" alt="Pull the tape" loading="lazy"></div>
+            <h2>Tilt it and it may go</h2>
+            <p>A couch that won&#x27;t go straight in may go if you stand it up or tilt it. The app tries the directions and angles and uses the best one. For corners, you can turn the piece on a view from above. For a door, though, it only looks at the opening. It doesn&#x27;t know if there&#x27;s room in front or behind to swing a long couch around. If the door leads straight into a hallway, add a hallway corner too.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furniture-fit-app/1.webp" width="440" height="956" alt="Around the corner" loading="lazy"></div>
+            <p>Better to try it here than in the hallway, shouting &quot;Right! No, my right!&quot; Arms get lower the longer the meeting goes on.</p>
+            <h2>Three centimeters short? Look at the legs</h2>
+            <p>If it doesn&#x27;t fit, the app shows whether removing a door or the legs would get it through, and how much room you&#x27;d have left. Enter the door&#x27;s thickness and the height of the removable legs first. This couch was 3 cm short on the stairs. With the legs off, there&#x27;s 7 cm to spare. All that worry, and the answer was a screwdriver.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furniture-fit-app/2.webp" width="440" height="956" alt="Take the legs off" loading="lazy"></div>
+            <p>Check the manual before you take anything apart. Doors are heavier than they look, so have someone help you hold one. If you rent, ask your landlord before you remove a door or window. Fridges and washing machines can be damaged if you lay them down. Even if the app says tilting works, check the manual first.</p>
+            <h2>Compare before you buy</h2>
+            <p>Save a few candidates and run them all along the same route. The app holds one route at a time. You can send the result for the selected item to family or the movers as an image. Deleting an item or a place happens right away, with no second question, so tap carefully. If it arrives in a box, use the size of the box, not the couch inside. Look for &quot;package dimensions&quot; on the product page.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/furniture-fit-app/3.webp" width="440" height="956" alt="Couch and fridge" loading="lazy"></div>
+            <p>Less than 3 cm to spare is marked tight. Hands, handrails, door handles and crooked walls never show up on a spec sheet. Measure twice. Leave big or heavy things, and anything on stairs, to delivery or moving crews. Holding a heavy item on a staircase is dangerous.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can it measure with the camera?</dt><dd>No. Use a tape measure and enter the numbers.</dd>
+                <dt>Does it work for spiral stairs?</dt><dd>No. It only handles straight stairs and square corners. Landings where the stairs turn aren&#x27;t included either, so ask the movers to take a look.</dd>
+                <dt>Does it allow for a bendy mattress?</dt><dd>No. Everything&#x27;s treated as a solid box.</dd>
+                <dt>Can I check a window?</dt><dd>It can&#x27;t judge lifting something in. Ask a professional.</dd>
+                <dt>Is Jambway free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with your front door. Open it and measure the gap that&#x27;s really there 🛋️</p>
+            <div class="guide-notes">Features of Jambway were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

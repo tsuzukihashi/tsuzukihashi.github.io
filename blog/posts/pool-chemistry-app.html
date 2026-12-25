@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/pool-chemistry-app.json から作る。直すのは JSON のほう -->
+    <title>プールの塩素とpHを計算するアプリ「ブルードーズ」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="プールの塩素濃度やpHを試験紙の色から選び、足す薬品の量と順番を計算するアプリ「ブルードーズ」。カメラ判定はなし。家庭のプールとジャグジー向け。量は目安で、薬品のラベルが優先。混ぜないでください。300円の買い切り。">
+    <meta name="title-en" content="Pool Chemical Calculator App: Bluedose - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Bluedose is a pool chemical calculator app for iPhone and iPad. Tap your test strip colors to see what to add, how much and in what order. No camera scan. Doses are estimates: follow the label, never mix chemicals. No ads, 300 yen in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/pool-chemistry-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="プールの塩素とpHを計算するアプリ「ブルードーズ」">
+    <meta property="og:description" content="プールの塩素濃度やpHを試験紙の色から選び、足す薬品の量と順番を計算するアプリ「ブルードーズ」。カメラ判定はなし。家庭のプールとジャグジー向け。量は目安で、薬品のラベルが優先。混ぜないでください。300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/pool-chemistry-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/pool-chemistry-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/pool-chemistry-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "プールの塩素とpHを計算するアプリ「ブルードーズ」",
+      "description": "プールの塩素濃度やpHを試験紙の色から選び、足す薬品の量と順番を計算するアプリ「ブルードーズ」。カメラ判定はなし。家庭のプールとジャグジー向け。量は目安で、薬品のラベルが優先。混ぜないでください。300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/pool-chemistry-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/pool-chemistry-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ブルードーズ",
+          "url": "https://apps.apple.com/jp/app/id6850039779",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ブルードーズ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6850039779",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "カメラで試験紙を読みとれますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。近い色を自分でタップします。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "リットルやグラムで出せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "出せます。ガロンや液量オンスとも切り替えられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "学校や施設のプールにも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "家庭用の目安です。施設のプールは、決められた基準と管理の担当者に従ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "熱帯魚の水槽にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えません。塩素は魚にとって毒です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "プールの水質アプリ「ブルードーズ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ブルードーズはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "プールの塩素とpHを計算するアプリ「ブルードーズ」",
+          "item": "https://tsuzukit.com/blog/posts/pool-chemistry-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">プールの塩素とpHを計算するアプリ「ブルードーズ」</span><span class="i18n-en">Pool Chemical Calculator App: Bluedose</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/pool-chemistry-app.webp" width="1200" height="800" alt="赤と白の大きな浮き輪を持つキャラクター" data-en-alt="The character holding a big red and white swim ring" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ブルードーズは、試験紙の色から、家庭のプールやジャグジーに足す薬品の量と順番を計算するアプリです。遊離塩素、pH、アルカリ度、安定剤、硬度の5つを見て、水量に合わせて出します。量は早見表をもとにした目安です。製品のラベルを優先し、薬品は1つずつ、混ぜずに使ってください。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ブルードーズの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>プールの塩素濃度やpHは、試験紙の色から読む</h2>
+            <p>試験紙を水につけて、瓶の色見本と見くらべる。ピンクでしょうか、サーモンピンクでしょうか。家族を呼ぶと、意見がもう1つ増えます。</p>
+            <p>ブルードーズでは、5つのパッドそれぞれで、近い色をタップします。「読み取る」を押すと、いまの値が適正の範囲のどこにいるかが、帯の上に出ます。カメラで色を判定する機能は無いので、決めるのはあなたの目です。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1f/39/98/1f3998b9-725a-b5b5-6d2d-f8b501436004/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ブルードーズ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850039779" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/pool-chemistry-app/0.webp" width="440" height="956" alt="試験紙の5つの色をタップで選んだ画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/pool-chemistry-app/1.webp" width="440" height="956" alt="塩素とpHが適正の範囲から外れている画面" loading="lazy"></div>
+            <h2>足す薬品の量と順番が、水量に合わせて出る</h2>
+            <p>プールの水量か、縦と横と深さを先に入れておきます。すると、アルカリ度、pH、硬度、安定剤、塩素の順で、足す物の量がならびます。入れたら1つずつチェック。入れたかどうか分からなくなったら、足さずに、もう一度試験してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/pool-chemistry-app/2.webp" width="440" height="956" alt="塩酸と液体塩素の量が順番に出た画面" loading="lazy"></div>
+            <p>出てくる量は、一般的な早見表からの目安です。塩酸は31.45%の製品で計算するので、濃さが違う製品にはそのまま使えません。液体塩素の濃度は、設定で10%か12.5%を選びます。塩素の錠剤などには使えません。先に製品のラベルを読み、量が多い時は一度に全部入れず、迷う時は半分だけ入れて、もう一度試験してください。1つ入れるとほかの値も動くので、次を入れる前にも試験を。pHが低いのに塩酸が出た時は、入れる前にプールの専門業者に相談してください。</p>
+            <h2>塩素と酸は、ぜったいに混ぜない</h2>
+            <p>塩素の薬品と塩酸などの酸が混ざると、有毒なガスが出ます。同じバケツや計量カップを使い回さず、置き場所も分けてください。種類の違う塩素どうしも混ぜません。</p>
+            <p>溶かす時は、水に薬品を入れます。薬品に水をかけないこと。手袋と保護めがねをつけて、風通しのいい所で、子どもやペットが近くにいない時に。1つ入れたら水をよく回して、ラベルにある時間を待ってから次へ進みます。</p>
+            <p>ガスを吸った、目や肌についた、という時は、その場を離れて新しい空気を吸い、すぐに水で洗い流して、医療機関や救急に連絡してください。</p>
+            <h2>もう泳げる？それは試験をやり直してから</h2>
+            <p>全部入れると、再検査の時刻が出ます。ふつうは4時間後、安定剤か硬度の薬品を入れた時は24時間後です。画面に出るのは時刻だけなので、24時間後の時は、翌日のその時刻と読んでください。どちらも、泳いでいい合図ではありません。もう一度試験して、値が範囲に戻り、薬品のラベルにある待ち時間も過ぎて、水の底まで見えてからです。水着で待っている子には、つらい時間です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/pool-chemistry-app/3.webp" width="440" height="956" alt="塩素の推移のグラフと試験の記録の画面" loading="lazy"></div>
+            <p>試験のたびに記録が残るので、雨のあとや人が大勢入ったあとに、どう動いたかがあとで分かります。おなかをこわした人が入ったり、水がにごり続けたりする時は、薬品の計算だけで済ませず、プールの専門業者に相談してください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>カメラで試験紙を読みとれますか？</dt><dd>できません。近い色を自分でタップします。</dd>
+                <dt>リットルやグラムで出せますか？</dt><dd>出せます。ガロンや液量オンスとも切り替えられます。</dd>
+                <dt>学校や施設のプールにも使えますか？</dt><dd>家庭用の目安です。施設のプールは、決められた基準と管理の担当者に従ってください。</dd>
+                <dt>熱帯魚の水槽にも使えますか？</dt><dd>使えません。塩素は魚にとって毒です。</dd>
+                <dt>プールの水質アプリ「ブルードーズ」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ブルードーズはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次に試験紙をひたしたら、試験紙の瓶にある秒数を待って、すぐに色をタップ。薬品のラベルも、忘れずに隣へ置いてください🏊</p>
+            <div class="guide-notes">ブルードーズの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Bluedose (Bluedose: Pool Chemistry Log on the App Store) is a pool chemical calculator app for home pools and hot tubs. Match five pads on a test strip and it works out what to add for your volume of water, and in what order. Doses are estimates from common charts. Follow the product label, add one chemical at a time and never mix them. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Bluedose.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Read pool chlorine and pH off the test strip</h2>
+            <p>You dip the strip and hold it up to the bottle. Is that pink or salmon? You call someone over for a second opinion, and now you have three.</p>
+            <p>In Bluedose, tap the closest color for each of the five pads and read the strip. Each value appears on a bar with the right range marked. There&#x27;s no camera, so your eyes make the call.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1f/39/98/1f3998b9-725a-b5b5-6d2d-f8b501436004/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Bluedose</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850039779" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/pool-chemistry-app/0.webp" width="440" height="956" alt="Match the five pads" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/pool-chemistry-app/1.webp" width="440" height="956" alt="What&#x27;s out of range" loading="lazy"></div>
+            <h2>What to add, how much and in what order</h2>
+            <p>Enter your pool&#x27;s volume or its length, width and depth first. Then you&#x27;ll see the amounts in order: alkalinity, pH, hardness, stabilizer, chlorine. Check each one off as it goes in. If you lose track of whether you added something, don&#x27;t add more. Test the water again.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/pool-chemistry-app/2.webp" width="440" height="956" alt="Step by step" loading="lazy"></div>
+            <p>The amounts come from common charts. Acid is worked out for 31.45% muriatic acid, so don&#x27;t use that number for a different strength. For liquid chlorine, choose 10% or 12.5% in Settings. Don&#x27;t use the amounts for chlorine tablets or other products. Read the label first, and don&#x27;t pour in a large dose all at once. If you&#x27;re unsure, add half. One chemical can shift the other readings, so test again before the next. If the app suggests acid when your pH is already low, ask a pool professional before adding any.</p>
+            <h2>Never let chlorine and acid meet</h2>
+            <p>Chlorine and acid, such as muriatic acid, make a toxic gas when they mix. Don&#x27;t share a bucket or measuring cup between them, and store them apart. Don&#x27;t mix different types of chlorine, either.</p>
+            <p>Add the chemical to water, never water to the chemical. Wear gloves and eye protection, work in fresh air, and keep children and pets away. After each one, let the pump run and wait as long as the label says before the next.</p>
+            <p>If you breathe fumes, get to fresh air. If it touches your eyes or skin, rinse with plenty of water right away. Then call poison control or emergency services.</p>
+            <h2>Can we swim yet? Test again first</h2>
+            <p>When everything&#x27;s in, you get a time to test again: 4 hours later, or 24 if you added stabilizer or calcium for hardness. The screen shows only the time, so after those two, read it as that time tomorrow. Either way, it isn&#x27;t the time to jump in. Wait until a new test is in range, the label&#x27;s waiting time has passed and you can see the bottom clearly. It&#x27;s a long wait for a kid already in goggles.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/pool-chemistry-app/3.webp" width="440" height="956" alt="Past tests" loading="lazy"></div>
+            <p>Every test is saved, so you can see what a storm or a pool party did to the water. If somebody&#x27;s been sick in the pool or the water stays cloudy, don&#x27;t rely on a dose from an app. Ask a pool professional.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can it scan the strip with the camera?</dt><dd>No. You tap the closest color yourself.</dd>
+                <dt>Does it work in liters and grams?</dt><dd>Yes, or in gallons, fluid ounces and pounds.</dd>
+                <dt>Can I use it for a public pool?</dt><dd>It&#x27;s for home pools. Public pools have their own rules and trained staff.</dd>
+                <dt>Can I use it for an aquarium?</dt><dd>No. Chlorine is poisonous to fish.</dd>
+                <dt>Is Bluedose free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Next time you dip a strip, wait the number of seconds on its bottle, then tap the colors right away. And keep the product label right beside you 🏊</p>
+            <div class="guide-notes">Features of Bluedose were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

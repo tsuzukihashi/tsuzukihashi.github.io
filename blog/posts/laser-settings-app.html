@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/laser-settings-app.json から作る。直すのは JSON のほう -->
+    <title>レーザー彫刻のパラメータを残すアプリ「Burngrid」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="レーザー彫刻の出力と速度を試し焼きして、材料ごとに残すアプリ「Burngrid」。格子のSVGとG-codeを書き出せます。加工機は動かせず、おすすめの設定も出しません。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Laser Engraving Settings App: Burngrid - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Burngrid is a laser engraving settings app for iPhone and iPad. Make a power and speed test grid, export SVG or G-code and save the best square per material. It doesn&#x27;t run your laser. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/laser-settings-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="レーザー彫刻のパラメータを残すアプリ「Burngrid」">
+    <meta property="og:description" content="レーザー彫刻の出力と速度を試し焼きして、材料ごとに残すアプリ「Burngrid」。格子のSVGとG-codeを書き出せます。加工機は動かせず、おすすめの設定も出しません。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/laser-settings-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/laser-settings-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/laser-settings-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "レーザー彫刻のパラメータを残すアプリ「Burngrid」",
+      "description": "レーザー彫刻の出力と速度を試し焼きして、材料ごとに残すアプリ「Burngrid」。格子のSVGとG-codeを書き出せます。加工機は動かせず、おすすめの設定も出しません。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/laser-settings-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/laser-settings-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "レーザー加工の設定帳",
+          "url": "https://apps.apple.com/jp/app/id6850510941",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "レーザー加工の設定帳",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6850510941",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "材料ごとのおすすめ設定は入っていますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入っていません。自分の機械で試し焼きして残します。初めての材料は、機械の説明書の数字を目安に、弱めの出力から試してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スマホから加工機を動かせますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "動かせません。ファイルを書き出して、いつもの加工ソフトで焼きます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "CO2レーザーでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SVGと、色ごとの出力と速度の一覧を使えます。G-codeはGRBLのダイオード機向けです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "設定をパソコンに移せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CSVで書き出せます。写真と試し焼きの格子は入らず、CSVをアプリに読み込むこともできません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "レーザー彫刻の設定アプリ「レーザー加工の設定帳」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "レーザー加工の設定帳はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "レーザー彫刻のパラメータを残すアプリ「Burngrid」",
+          "item": "https://tsuzukit.com/blog/posts/laser-settings-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">レーザー彫刻のパラメータを残すアプリ「Burngrid」</span><span class="i18n-en">Laser Engraving Settings App: Burngrid</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/laser-settings-app.webp" width="1200" height="800" alt="こげ茶の四角がならぶ木の板を持つキャラクター" data-en-alt="The character holding a wooden board with brown squares" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>レーザー加工の設定帳 Burngridは、出力と速度を変えた試し焼きの格子を作り、いちばん良かった設定を材料ごとに残すアプリです。SVGと、GRBLのダイオード機向けのG-codeを書き出せます。焼いてはいけない材料の一覧も入っています。加工機は操作できず、最初の設定値は自分の機械に合わせて決めます。300円の買い切りで広告なし、iOS 18.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。レーザー加工の設定帳の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>レーザー彫刻のパラメータは、試し焼きで決める</h2>
+            <p>同じ合板のはずなのに、先週はきれいで、今日は真っ黒。メモを探すと、板の裏に「いい感じ」とだけ書いてあります。いい感じなのは、よく分かりました。</p>
+            <p>Burngridで材料と厚み、出力と速度の範囲を決めると、マス目の試し焼きができます。機械によって同じ30％でも強さがちがうので、ネットの数字より、自分の機械で焼いた1枚のほうが頼りになります。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2a/a8/5a/2aa85a86-00d6-7c09-0185-277f5de3173d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">レーザー加工の設定帳</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850510941" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/laser-settings-app/2.webp" width="440" height="956" alt="出力と速度の範囲を決めて格子を作る画面" loading="lazy"></div>
+            <p>格子は、色分けしたSVGか、GRBLのダイオード機向けのG-codeで書き出せます。SVGに出力と速度は入らないので、一緒に出る色の一覧を見ながら、加工ソフトで色ごとに設定します。G-codeは先に、設定の「G-codeの最大値（S）」を自分の機械に合わせてください。ちがうと出力が変わります。焼く前に、プレビューで位置と大きさ、出力の上限も必ず見てください。</p>
+            <h2>いちばん良いマスをタップして残す</h2>
+            <p>焼けた板を見ながら、「出ない」「薄い」「ちょうど」「焦げ」と付けていきます。気に入ったマスを選んで「この設定を棚に入れる」を押すと、「30%・100mm/s」が材料の棚へ。もう「いい感じ」とは書かなくて済みます。棚の設定は、編集画面の「削除」で確認なしに消えるので、そこだけ気をつけて。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/laser-settings-app/1.webp" width="440" height="956" alt="試し焼きの格子から良いマスを選ぶ画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/laser-settings-app/0.webp" width="440" height="956" alt="材料ごとの設定がならぶ棚の画面" loading="lazy"></div>
+            <p>同じ名前の板でも、買う店や季節の湿り気で焼け方が変わります。新しい板が届いたら、すみっこで小さく1回。端材は、そのために取ってあるのです。きっと。</p>
+            <h2>作業机から読める、大きな数字</h2>
+            <p>材料を開くと、彫りと切断の設定が大きな字で出ます。手がすすだらけでも、のぞきこまずに読めます。メモ、加工機の名前、実物の写真も一緒に残せます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/laser-settings-app/3.webp" width="440" height="956" alt="材料の彫りと切断の設定が大きく出た画面" loading="lazy"></div>
+            <h2>レーザーで焼いてはいけない材料を、先に見ておく</h2>
+            <p>塩ビは、焼くと塩素を含むガスが出て、肺を傷めます。合成皮革やシールにも入っています。ABS、フッ素樹脂、グラスファイバー、クロムなめしの革も入れないで。何でできているか分からない物は、分かるまで焼かない。これだけは、試し焼きもなしです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/laser-settings-app/4.webp" width="440" height="956" alt="焼いてはいけない材料の一覧の画面" loading="lazy"></div>
+            <p>焼いてよい材料でも、煙は体に悪いので、必ず外へ出してください。レーザーの波長に合う保護めがねをかけて、まわりの人とペットも光の見えない所へ。はね返った光でも目を傷めます。機械のまわりから燃えやすい物をどけて、すぐ届く所に消火器を。加工中は、短い時間でもそばを離れないでください。終わった後も、火が残っていないか見てから片づけます。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>材料ごとのおすすめ設定は入っていますか？</dt><dd>入っていません。自分の機械で試し焼きして残します。初めての材料は、機械の説明書の数字を目安に、弱めの出力から試してください。</dd>
+                <dt>スマホから加工機を動かせますか？</dt><dd>動かせません。ファイルを書き出して、いつもの加工ソフトで焼きます。</dd>
+                <dt>CO2レーザーでも使えますか？</dt><dd>SVGと、色ごとの出力と速度の一覧を使えます。G-codeはGRBLのダイオード機向けです。</dd>
+                <dt>設定をパソコンに移せますか？</dt><dd>CSVで書き出せます。写真と試し焼きの格子は入らず、CSVをアプリに読み込むこともできません。</dd>
+                <dt>レーザー彫刻の設定アプリ「レーザー加工の設定帳」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>レーザー加工の設定帳はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次に使う板のすみに、小さな格子を1つ。来月の自分に「いい感じ」より親切なメモが残ります🔥</p>
+            <div class="guide-notes">レーザー加工の設定帳の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Burngrid (Laser Engraving Log: Burngrid on the App Store) is a laser engraving settings app. Build a grid of power and speed, export it as SVG or as G-code for GRBL diode lasers, then tap the best square and save it by material. It includes a list of materials you must not burn. It can&#x27;t control a machine or tell you what settings to use. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 18.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Burngrid.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Find your laser engraving settings with a test grid</h2>
+            <p>It&#x27;s the same plywood, but last week it came out clean and today it&#x27;s charcoal. You turn over the old piece and find your note: &quot;nice.&quot; Well, good to know.</p>
+            <p>In Burngrid, choose the material, thickness and a range of power and speed, and it builds a grid. Thirty percent on one machine isn&#x27;t thirty on another, so one test on yours beats any number you find online.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2a/a8/5a/2aa85a86-00d6-7c09-0185-277f5de3173d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Burngrid</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850510941" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/laser-settings-app/2.webp" width="440" height="956" alt="Set the range" loading="lazy"></div>
+            <p>Export it as a color-coded SVG or as G-code for GRBL diode machines. The SVG doesn&#x27;t carry power and speed, so you set those for each color in your laser software, using the color list that comes with it. For G-code, first set &quot;G-code max power (S)&quot; in Settings to match your machine, or the power will be wrong. Check position, size and power limits in the preview before you burn.</p>
+            <h2>Tap the best square and keep it</h2>
+            <p>Look at the burned piece and mark each square: None, Faint, Just right or Charred. Choose your favorite, tap &quot;Keep this setting&quot; and &quot;30% at 100 mm/s&quot; goes onto that material&#x27;s shelf. No more notes that say &quot;nice.&quot; One thing to watch: Delete on a setting&#x27;s edit screen removes it without asking.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/laser-settings-app/1.webp" width="440" height="956" alt="30%, 100 mm/s" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/laser-settings-app/0.webp" width="440" height="956" alt="Your materials" loading="lazy"></div>
+            <p>The same wood can burn differently from another shop or in damp weather. Test a corner when a new batch arrives. That&#x27;s why you keep all those offcuts. Surely.</p>
+            <h2>Numbers you can read from the bench</h2>
+            <p>Open a material and the engraving and cutting settings are in large type, readable even when your hands are covered in soot. Add notes, the machine&#x27;s name and a photo of the result.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/laser-settings-app/3.webp" width="440" height="956" alt="Birch, 3 mm" loading="lazy"></div>
+            <h2>Materials you must never burn with a laser</h2>
+            <p>PVC gives off chlorine gases that damage your lungs, and it&#x27;s in a lot of fake leather and vinyl. Don&#x27;t burn ABS, fluoropolymers, fiberglass or chrome-tanned leather, either. If you don&#x27;t know what something is, don&#x27;t put it in the machine. Not even a small test.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/laser-settings-app/4.webp" width="440" height="956" alt="Never these" loading="lazy"></div>
+            <p>Even materials that are fine to burn make harmful smoke, so always vent it outside. Wear eyewear rated for your laser&#x27;s wavelength, and keep people and pets where they can&#x27;t see the beam. Reflected light can hurt eyes, too. Clear away anything flammable and keep a fire extinguisher within reach. Never leave a running machine, even for a moment, and check that nothing is still smoldering before you pack up.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it include recommended settings?</dt><dd>No. You test on your own machine and save the result. With a new material, use your machine&#x27;s manual as a guide and start at low power.</dd>
+                <dt>Can it run my laser?</dt><dd>No. Export the file and use your usual software.</dd>
+                <dt>Does it work with CO2 lasers?</dt><dd>Use the SVG and the list of settings by color. The G-code is for GRBL diode machines.</dd>
+                <dt>Can I move settings to my computer?</dt><dd>Yes, as CSV. Photos and test grids aren&#x27;t included, and the app can&#x27;t import a CSV.</dd>
+                <dt>Is Burngrid free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Burn one small grid in the corner of your next board. Next month&#x27;s you deserves better than &quot;nice&quot; 🔥</p>
+            <div class="guide-notes">Features of Burngrid were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

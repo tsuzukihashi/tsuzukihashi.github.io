@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/embroidery-thread-app.json から作る。直すのは JSON のほう -->
+    <title>刺繍糸の管理アプリ「刺繍糸の数え帳」。糸は何束いる？ - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="クロスステッチの目数から、刺繍糸が何束いるかを計算し、手持ちの糸と比べて買い物リストを作るアプリ「刺繍糸の数え帳」。図案の読み取りはできません。束数は目安です。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Embroidery Floss App: Skeincount Counts Your Skeins - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Skeincount is an embroidery floss app for iPhone and iPad. Enter stitch counts and it estimates the skeins for each color, checks your stash and builds a shopping list. It doesn&#x27;t read charts for you. 300 yen once in Japan, no ads.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/embroidery-thread-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="刺繍糸の管理アプリ「刺繍糸の数え帳」。糸は何束いる？">
+    <meta property="og:description" content="クロスステッチの目数から、刺繍糸が何束いるかを計算し、手持ちの糸と比べて買い物リストを作るアプリ「刺繍糸の数え帳」。図案の読み取りはできません。束数は目安です。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/embroidery-thread-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/embroidery-thread-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/embroidery-thread-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "刺繍糸の管理アプリ「刺繍糸の数え帳」。糸は何束いる？",
+      "description": "クロスステッチの目数から、刺繍糸が何束いるかを計算し、手持ちの糸と比べて買い物リストを作るアプリ「刺繍糸の数え帳」。図案の読み取りはできません。束数は目安です。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/embroidery-thread-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/embroidery-thread-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "刺繍糸の数え帳",
+          "url": "https://apps.apple.com/jp/app/id6849831320",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "刺繍糸の数え帳",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6849831320",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "図案を写真から読み取れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "読み取れません。目数は、図案の凡例を見て入れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ほかのメーカーの糸番号に変換できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。番号とメーカーは自分で入れて管理します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "フランス刺繍にも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "束数の計算は、目数の分かるクロスステッチとバックステッチ用です。手持ちの糸の管理には使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "機種変更で記録を移せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリには、記録を書き出したり移したりする機能がありません。糸の棚も図案も、端末の中だけに保存されます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "刺繍糸の管理アプリ「刺繍糸の数え帳」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "刺繍糸の数え帳はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "刺繍糸の管理アプリ「刺繍糸の数え帳」。糸は何束いる？",
+          "item": "https://tsuzukit.com/blog/posts/embroidery-thread-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">刺繍糸の管理アプリ「刺繍糸の数え帳」。糸は何束いる？</span><span class="i18n-en">Embroidery Floss App: Skeincount Counts Your Skeins</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/embroidery-thread-app.webp" width="1200" height="800" alt="大きな赤い糸巻きを抱えるキャラクター" data-en-alt="The character hugging a big spool of red thread" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>刺繍糸の数え帳は、クロスステッチの色ごとの目数から、刺繍糸が何束いるかを計算するアプリです。手持ちの糸を引いて、足りない分の買い物リストを作ります。目数は図案の凡例を見て自分で入れます。束数は目安なので、大きな作品では1束多めに。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。刺繍糸の数え帳の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>刺繍糸は何束いる？色ごとの目数から計算</h2>
+            <p>刺繍糸が何束いるかは、色ごとの目数、布のカウント、糸の本数でだいたい決まります。勘で買うと、夜中の11時、あと30目で花びらが終わる所で、糸がぷつり。クロスステッチの神様は、なぜか最後の30目を見張っています。</p>
+            <p>図案の凡例を見て、色ごとの目数を入れます。布のカウント、糸の本数、ロスの割合は、図案ごとに1回決めるだけ。必要な量が、束と8分の1束で出ます。14カウントの布に2本どり、ロス20％で5,400目なら、2束半です。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8e/18/f3/8e18f32b-b6cc-5a0e-d0a3-f887017a7d30/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">刺繍糸の数え帳</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849831320" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/embroidery-thread-app/1.webp" width="440" height="956" alt="目数を入れると糸の束数が出る画面" loading="lazy"></div>
+            <p>バックステッチの目数も、分けて足せます。糸の本数は図案に1つなので、バックステッチも同じ本数で計算します。1本どりで刺すなら、少し多めに出ます。1束は6本どりで8mとして計算しています。</p>
+            <h2>手持ちの刺繍糸を「糸の棚」で管理する</h2>
+            <p>持っている糸は、番号、メーカー、残りの量をつけて棚に置きます。残りは4分の1束きざみ。4分の1束以下の色が先にならびます。同じ赤を3回買ってしまう事件も、これで解決です。ただ、棚から糸を削除すると、確認なしで、図案に入れたその色の目数も消えます。使い切った糸は、消さずに残りを0にしてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/embroidery-thread-app/2.webp" width="440" height="956" alt="持っている糸が糸巻きの絵でならぶ画面" loading="lazy"></div>
+            <h2>足りない糸だけの、買い物リストを作る</h2>
+            <p>終わっていない図案の必要量を全部足して、棚の糸を引き、足りない分だけを1束単位で出します。買ったらチェック。糸は棚に入ります。リストは文字で送れるので、お店へ行く家族にも頼めます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/embroidery-thread-app/3.webp" width="440" height="956" alt="足りない糸の買い物リストの画面" loading="lazy"></div>
+            <p>出てくる数は目安です。きつめに刺す人、裏で糸を長く渡す人は多く使います。大きな作品や、あとから同じ色を買い足しにくい糸は、1束多めが安心です。</p>
+            <h2>図案は、準備中と刺し中と完成に分けて見る</h2>
+            <p>図案は、準備中、刺し中、完成に分かれます。刺し終わったら「完成した」のボタンから、使った分を棚から引くか、引かずに完成にするかを選べます。引くのは計算で出した束数で、図案ごとに1回だけ。準備中がなぜか増えていくのは、アプリの不具合ではありません。みんなそうです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/embroidery-thread-app/4.webp" width="440" height="956" alt="図案が準備中と刺し中と完成に分かれた画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>図案を写真から読み取れますか？</dt><dd>読み取れません。目数は、図案の凡例を見て入れます。</dd>
+                <dt>ほかのメーカーの糸番号に変換できますか？</dt><dd>できません。番号とメーカーは自分で入れて管理します。</dd>
+                <dt>フランス刺繍にも使えますか？</dt><dd>束数の計算は、目数の分かるクロスステッチとバックステッチ用です。手持ちの糸の管理には使えます。</dd>
+                <dt>機種変更で記録を移せますか？</dt><dd>アプリには、記録を書き出したり移したりする機能がありません。糸の棚も図案も、端末の中だけに保存されます。</dd>
+                <dt>刺繍糸の管理アプリ「刺繍糸の数え帳」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>刺繍糸の数え帳はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは、引き出しの糸を5本だけ棚へ。同じ赤が出てきたら、そっと笑ってください🧵</p>
+            <div class="guide-notes">刺繍糸の数え帳の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Skeincount (Skeincount: Floss Estimator on the App Store) is an embroidery floss app for cross stitch. Enter the stitches per color and it estimates how many skeins you need, subtracts what you own and makes a shopping list. You type the counts from your chart&#x27;s key. Results are estimates, so buy one extra skein for a big project. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Skeincount.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How many skeins do I need?</h2>
+            <p>How many skeins you need mostly comes down to your stitches per color, fabric count and number of strands. Guess, and the floss runs out at 11 p.m. with 30 stitches left on the last petal. The cross stitch gods seem to watch for exactly this moment.</p>
+            <p>Look at your chart&#x27;s key and type in the stitches for each color. Set the fabric count, the number of strands and the allowance for waste once per pattern. The answer comes in skeins and eighths. On 14-count with two strands and 20 percent waste, 5,400 stitches come to two and a half.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8e/18/f3/8e18f32b-b6cc-5a0e-d0a3-f887017a7d30/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Skeincount</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849831320" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/embroidery-thread-app/1.webp" width="440" height="956" alt="Stitches to skeins" loading="lazy"></div>
+            <p>You can add backstitches separately. Each pattern has one strand setting, so backstitches use the same number as your crosses. If you backstitch with a single strand, the estimate will run a little high. A skein counts as 8 meters of six-strand floss.</p>
+            <h2>Embroidery floss inventory: keep your stash on a shelf</h2>
+            <p>Add each floss you own with its number, brand and how much is left, in quarter skeins. Colors down to a quarter skein or less come first. It should also end the mystery of why you own the same red three times. Be careful with Delete thread, though. It doesn&#x27;t ask first, and it also removes that color and its stitch counts from your patterns. When a floss runs out, set it to 0 instead.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/embroidery-thread-app/2.webp" width="440" height="956" alt="Your floss shelf" loading="lazy"></div>
+            <h2>A shopping list of only what&#x27;s missing</h2>
+            <p>It adds up every unfinished pattern, subtracts what&#x27;s on the shelf and lists what&#x27;s missing in whole skeins. Check off what you buy and it goes onto the shelf. You can also send the list as text to whoever&#x27;s passing the craft store.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/embroidery-thread-app/3.webp" width="440" height="956" alt="What to buy" loading="lazy"></div>
+            <p>The numbers are estimates. If you pull tight or carry thread a long way across the back, you&#x27;ll use more. For a large piece, get one extra skein.</p>
+            <h2>See your patterns as planned, stitching or finished</h2>
+            <p>Patterns sit in three groups: Planning, Stitching and Finished. When you&#x27;re done, tap the Finished button and choose whether to take the floss off your shelf. It subtracts the estimated amount, once per pattern. If the Planning group keeps growing, that isn&#x27;t a bug. It happens to everyone.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/embroidery-thread-app/4.webp" width="440" height="956" alt="Your patterns" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can it read a chart from a photo?</dt><dd>No. Type the stitch counts from the chart&#x27;s key.</dd>
+                <dt>Does it convert between floss brands?</dt><dd>No. You enter the number and brand yourself.</dd>
+                <dt>Can I use it for freehand embroidery?</dt><dd>The estimates are for cross stitch and backstitch. You can still use the shelf for any floss.</dd>
+                <dt>Can I move my records to a new phone?</dt><dd>The app has no way to export or transfer them. Your shelf and patterns are saved only on your device.</dd>
+                <dt>Is Skeincount free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start by adding five skeins from the drawer. If three of them are the same red, no one has to know 🧵</p>
+            <div class="guide-notes">Features of Skeincount were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/reptile-temperature-log-app.json から作る。直すのは JSON のほう -->
+    <title>爬虫類の温度と餌の記録アプリ「Warmside」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="爬虫類のケースの温度と湿度、餌や脱皮、体重を記録するアプリ「Warmside」。ヒョウモントカゲモドキなど4種の適温の目安つき。温度は自分で測ります。獣医の助言ではありません。300円の買い切り。">
+    <meta name="title-en" content="Reptile App: Warmside Logs Temperature and Feeding - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Warmside is a reptile app for iPhone and iPad. Log tank temperature, humidity, feeding and weight for leopard geckos, bearded dragons, ball pythons and corn snakes. Use your own thermometer. Not vet advice. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/reptile-temperature-log-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="爬虫類の温度と餌の記録アプリ「Warmside」">
+    <meta property="og:description" content="爬虫類のケースの温度と湿度、餌や脱皮、体重を記録するアプリ「Warmside」。ヒョウモントカゲモドキなど4種の適温の目安つき。温度は自分で測ります。獣医の助言ではありません。300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/reptile-temperature-log-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/reptile-temperature-log-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/reptile-temperature-log-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "爬虫類の温度と餌の記録アプリ「Warmside」",
+      "description": "爬虫類のケースの温度と湿度、餌や脱皮、体重を記録するアプリ「Warmside」。ヒョウモントカゲモドキなど4種の適温の目安つき。温度は自分で測ります。獣医の助言ではありません。300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/reptile-temperature-log-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/reptile-temperature-log-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "爬虫類の温度記録",
+          "url": "https://apps.apple.com/jp/app/id6850168037",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "爬虫類の温度記録",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6850168037",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "4種類以外の爬虫類でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "適温の目安があるのは、ヒョウモントカゲモドキ、フトアゴヒゲトカゲ、ボールパイソン、コーンスネークの4種類だけです。ほかの種類に、その数字を当てはめないでください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "温度計とつながりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "つながりません。数字を見て自分で入れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "温度がずれた時に通知は来ますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "来ません。見張る機能はなく、測った時に分かります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "何匹まで登録できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "複数登録して、切りかえられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "爬虫類の記録アプリ「爬虫類の温度記録」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "爬虫類の温度記録はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "爬虫類の温度と餌の記録アプリ「Warmside」",
+          "item": "https://tsuzukit.com/blog/posts/reptile-temperature-log-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">爬虫類の温度と餌の記録アプリ「Warmside」</span><span class="i18n-en">Reptile App: Warmside Logs Temperature and Feeding</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/reptile-temperature-log-app.webp" width="1200" height="800" alt="大きな赤い温度計を持つキャラクター" data-en-alt="The character holding a big red thermometer" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>爬虫類の温度記録 Warmsideは、飼育ケースの温かい側、涼しい側、湿度を記録するアプリです。ヒョウモントカゲモドキ、フトアゴヒゲトカゲ、ボールパイソン、コーンスネークの適温の目安と比べて、色と一言で知らせます。餌、脱皮、体重も残せます。温度計は別に必要で、獣医の助言ではありません。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。爬虫類の温度記録の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>爬虫類の温度管理は、温かい側と涼しい側の両方を見る</h2>
+            <p>じっとこちらを見ている。寒いのか、おなかがすいたのか、それとも何も考えていないのか。爬虫類の顔は、いつ見ても同じです。</p>
+            <p>自分で体温を作れない生き物なので、ケースの中に温かい所と涼しい所の両方が要ります。Warmsideでは、ケースの絵の3つの丸をタップして、温かい側、涼しい側、湿度を温度計の数字に合わせます。範囲に入っていれば、丸が緑になります。その日最初に開いた時は適温の真ん中の数字が入っていて、そのまま保存しても緑になります。必ず温度計を見て、合わせてから保存してください。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b8/c0/75/b8c075d1-99b4-34b0-afc4-438327a038f2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">爬虫類の温度記録</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850168037" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/reptile-temperature-log-app/0.webp" width="440" height="956" alt="ケースの絵に温度と湿度の丸が3つある画面" loading="lazy"></div>
+            <p>スマホでは温度を測れません。温かい側と涼しい側に、1つずつ温度計を置いてください。熱くなる床は、表面の温度も別に測ると安心です。</p>
+            <h2>ずれた時は、直し方が一言で出る</h2>
+            <p>低い時は「ライトを近づける」、乾いている時は「軽く霧吹き」など、まずやることが短く出ます。直したら、30分ほどして測り直してください。すぐ測ると、まだ何も変わっていなくて、二重に直してしまいます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/reptile-temperature-log-app/1.webp" width="440" height="956" alt="温かい側と涼しい側が低いと直し方が出た画面" loading="lazy"></div>
+            <p>ライトやヒーターは、体が直接ふれない場所に付けて、温度を自動で調節するサーモスタットも使ってください。「ライトを近づける」と出ても、器具の説明書にある距離より近づけないでください。近すぎると、やけどや火事のもとになります。燃える物や水からも離してください。</p>
+            <h2>餌と脱皮と体重も、ワンタップで残す</h2>
+            <p>前に餌をあげたのは、水曜だったか、先週の水曜だったか。相手に聞いても、いつもの顔です。「餌」を押しておくと、次までの日数を数えてくれます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/reptile-temperature-log-app/2.webp" width="440" height="956" alt="温度の推移と餌や脱皮の記録の画面" loading="lazy"></div>
+            <p>体重が前の記録より10％以上減ると、「記録」タブの体重の数字に注意のマークが付きます。通知は来ないので、体重を残したら見てください。少しずつ減る時は、このマークでは気づけません。食べない日が続く、口をあけて息をする、目が落ちくぼむ、ぐったりしている、脱皮が残る。そんな時は数字を待たずに、爬虫類を診てくれる動物病院へ。いざという時のために、先にさがしておいてください。</p>
+            <h2>毎朝9時のお知らせで、測り忘れない</h2>
+            <p>季節の変わり目は、昨日まで大丈夫だったケースが急に冷えます。設定で「朝のお知らせ」をオンにしておくと、ペットの朝の点検が習慣になります。決まった時刻に鳴るだけで、冷えたことを知らせる物ではありません。予約されるのは、アプリを起動した時から7日分です。届かなくなったら、アプリを一度終了して、開き直してください。飼い主の顔色も、ついでに見てもらえます。無表情ですが。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/reptile-temperature-log-app/4.webp" width="440" height="956" alt="ペットの切りかえと朝のお知らせの設定の画面" loading="lazy"></div>
+            <p>適温の目安は、種類ごとの一般的な数字です。子どもか大人か、体の調子、夜の温度で変わるので、迎えたお店や獣医さんに言われた数字があれば、そちらを優先してください。さわったあとは、石けんで手を洗うのも忘れずに。見た目が元気でも、サルモネラ菌を持っていることがあります。小さな子どもや高齢の人がいる家では、とくに気をつけてください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>4種類以外の爬虫類でも使えますか？</dt><dd>適温の目安があるのは、ヒョウモントカゲモドキ、フトアゴヒゲトカゲ、ボールパイソン、コーンスネークの4種類だけです。ほかの種類に、その数字を当てはめないでください。</dd>
+                <dt>温度計とつながりますか？</dt><dd>つながりません。数字を見て自分で入れます。</dd>
+                <dt>温度がずれた時に通知は来ますか？</dt><dd>来ません。見張る機能はなく、測った時に分かります。</dd>
+                <dt>何匹まで登録できますか？</dt><dd>複数登録して、切りかえられます。</dd>
+                <dt>爬虫類の記録アプリ「爬虫類の温度記録」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>爬虫類の温度記録はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは温かい側を1回だけ測ってみてください。緑になった丸を見せても、あの顔は変わりませんけど🦎</p>
+            <div class="guide-notes">爬虫類の温度記録の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Warmside (Reptile Tank Log: Warmside on the App Store) is a reptile app for logging your tank. Record the warm side, cool side and humidity and compare them with typical ranges for leopard geckos, bearded dragons, ball pythons and corn snakes. It keeps feeding, sheds and weight, too. You need your own thermometer, and it isn&#x27;t veterinary advice. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Warmside.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Reptile tank temperature: log the warm side and the cool side</h2>
+            <p>It&#x27;s staring at you. Is it cold? Hungry? Thinking about nothing at all? A reptile has one face, and that&#x27;s it.</p>
+            <p>Reptiles can&#x27;t make their own heat, so a tank needs a warm place and a cool one. In Warmside, tap three circles on a picture of the tank to enter the warm side, the cool side and humidity from your gauges. In range, they turn green. The first time you open one each day, it starts in the middle of the ideal range, so saving without changing it also gives you green. Always read your gauge and set the number before you save.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b8/c0/75/b8c075d1-99b4-34b0-afc4-438327a038f2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Warmside</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850168037" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/reptile-temperature-log-app/0.webp" width="440" height="956" alt="Three circles" loading="lazy"></div>
+            <p>Your phone can&#x27;t take the temperature, so keep a thermometer at each end. Check surface temperature, too, wherever your pet lies on something heated.</p>
+            <h2>Out of range? You get a one-line fix</h2>
+            <p>Too low, and it suggests moving the lamp closer. Too dry, a light misting. Give it half an hour, then measure again. Check too soon and you&#x27;ll end up fixing it twice.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/reptile-temperature-log-app/1.webp" width="440" height="956" alt="What to try" loading="lazy"></div>
+            <p>Mount lamps and heaters where your pet can&#x27;t touch them, and use a thermostat to control the heat. Even if the app suggests moving the lamp closer, never go nearer than the lamp&#x27;s instructions allow. Too close can mean burns or a fire. Keep them away from water and anything that burns.</p>
+            <h2>Feeding, sheds and weight in a tap</h2>
+            <p>Was the last meal on Wednesday, or the Wednesday before? You can ask, but you&#x27;ll get the same face. Tap when you feed and it counts the days to the next one.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/reptile-temperature-log-app/2.webp" width="440" height="956" alt="Two weeks of records" loading="lazy"></div>
+            <p>If weight drops 10 percent or more from the last entry, a warning mark appears beside the change on the Log tab. You won&#x27;t get a notification, so look there after each weigh-in. A slow decline can slip past it, too. If your pet won&#x27;t eat, breathes with its mouth open, has sunken eyes, seems limp or has stuck shed, don&#x27;t wait for a number. See a vet who treats reptiles, and find one before you need one.</p>
+            <h2>A nudge at nine every morning</h2>
+            <p>When the seasons change, a tank that was fine yesterday can turn cold overnight. Turn on &quot;Morning reminder&quot; in Settings and make it a habit. It goes off at a set time and won&#x27;t warn you that the tank is cold. Reminders are set only seven days ahead, counting from when the app starts. If they stop, close the app completely and open it again. Your pet will inspect you, too. No comment, as usual.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/reptile-temperature-log-app/4.webp" width="440" height="956" alt="Morning reminder" loading="lazy"></div>
+            <p>The ranges are typical numbers for each species. Age, health and night temperatures all matter, so if your vet or breeder gave you different numbers, go with theirs. And wash your hands with soap after handling. Healthy-looking reptiles can carry salmonella. Take extra care around young children and older people.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I use it for other species?</dt><dd>It has ranges only for leopard geckos, bearded dragons, ball pythons and corn snakes. Please don&#x27;t use them for other species.</dd>
+                <dt>Does it connect to my thermometer?</dt><dd>No. You enter the numbers.</dd>
+                <dt>Will it alert me if the tank gets cold?</dt><dd>No. It doesn&#x27;t watch the tank. You find out when you measure.</dd>
+                <dt>Can I add more than one pet?</dt><dd>Yes, and switch between them.</dd>
+                <dt>Is Warmside free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Take one reading on the warm side. Show your pet the green circle. Expect no reaction 🦎</p>
+            <div class="guide-notes">Features of Warmside were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

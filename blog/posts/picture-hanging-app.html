@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/picture-hanging-app.json から作る。直すのは JSON のほう -->
+    <title>額縁の飾り方とレイアウト、釘の位置も出るアプリ「Hangmark」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="額縁の飾り方を縮尺どおりの壁で試して、釘を打つ位置まで出すアプリ「Hangmark」。床と左の壁から何cmかが分かります。壁の写真は使わず、重さの計算もしません。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Gallery Wall App: Hangmark Tells You Where to Nail - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Hangmark is a gallery wall app for iPhone and iPad. Arrange frames on a wall drawn to scale, then get each nail&#x27;s distance from the floor and left wall. It doesn&#x27;t use photos or work out weight. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/picture-hanging-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="額縁の飾り方とレイアウト、釘の位置も出るアプリ「Hangmark」">
+    <meta property="og:description" content="額縁の飾り方を縮尺どおりの壁で試して、釘を打つ位置まで出すアプリ「Hangmark」。床と左の壁から何cmかが分かります。壁の写真は使わず、重さの計算もしません。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/picture-hanging-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/picture-hanging-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/picture-hanging-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "額縁の飾り方とレイアウト、釘の位置も出るアプリ「Hangmark」",
+      "description": "額縁の飾り方を縮尺どおりの壁で試して、釘を打つ位置まで出すアプリ「Hangmark」。床と左の壁から何cmかが分かります。壁の写真は使わず、重さの計算もしません。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/picture-hanging-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/picture-hanging-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "額縁の壁掛けレイアウト",
+          "url": "https://apps.apple.com/jp/app/id6850444361",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "額縁の壁掛けレイアウト",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6850444361",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "カメラで壁に重ねて見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "見られません。壁の大きさを入れて、画面の中でならべます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "額に自分の写真を入れて見られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ならべるのは額の大きさです。写真を選ぶ機能はなく、中の絵は用意された6種類から選びます。登録した額を「この額を削除」で消すと、確認なしで、かけてある全部の壁からも外れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "インチでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。分数のインチも出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "粘着フックでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "位置を決めるのには使えます。貼れる壁と重さは、フックの説明書を見てください。はがす時に壁紙まで傷むことがあるので、賃貸の家では目立たない所で先に試すと安心です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "額縁のレイアウトアプリ「額縁の壁掛けレイアウト」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "額縁の壁掛けレイアウトはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "額縁の飾り方とレイアウト、釘の位置も出るアプリ「Hangmark」",
+          "item": "https://tsuzukit.com/blog/posts/picture-hanging-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">額縁の飾り方とレイアウト、釘の位置も出るアプリ「Hangmark」</span><span class="i18n-en">Gallery Wall App: Hangmark Tells You Where to Nail</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/picture-hanging-app.webp" width="1200" height="800" alt="大きな木の額縁を持つキャラクター" data-en-alt="The character holding a big wooden picture frame" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>額縁の壁掛けレイアウト Hangmarkは、壁の大きさどおりの画面で額をならべ、釘を打つ場所を1本ずつ出すアプリです。額の裏の金具の位置を入れておくと、床からと左の壁からの長さが分かります。横一列、格子、ソファの上のおまかせ配置もあります。壁の下の柱や電線は分からず、釘の強さも計算しません。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。額縁の壁掛けレイアウトの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>額縁の飾り方は、穴を開ける前に画面で決める</h2>
+            <p>「もうちょっと右」「行きすぎ」「さっきのほうがよかった」。額を持っている人の腕は、もうふるえています。そして釘は、1回目の場所には打たれません。</p>
+            <p>Hangmarkに壁の幅と高さ、下に置いたソファの大きさを入れると、縮尺どおりの壁ができます。そこへ額を置いて、指で動かすだけ。中央や目の高さ、となりの額との間隔に、すっと合います。画面の額は、何時間持っていても重くありません。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c2/ba/73/c2ba7363-7347-04e9-530b-d3ddc9fcc2a0/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">額縁の壁掛けレイアウト</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850444361" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/picture-hanging-app/0.webp" width="440" height="956" alt="ソファの上に額を並べた縮尺どおりの壁の画面" loading="lazy"></div>
+            <p>ならべ方に迷ったら、横一列、格子、ソファの上のおまかせから始められます。美術館では、絵の中心を床から145cmくらいにすることが多いそうです。座って見る部屋なら、少し下げても落ち着きます。</p>
+            <h2>釘の位置は、床から何cm、左の壁から何cm</h2>
+            <p>むずかしいのは、額の場所と釘の場所がちがうことです。金具は額の上の端より下についていて、ワイヤーは引っぱると上がります。額ごとに、上の端から金具までの長さを一度入れておくと、その分を計算してくれます。ワイヤーの額は、指で上にぴんと引っぱって、上の端から指の所までを測ってください。たるんだまま測ると、その分だけ額が下がります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/picture-hanging-app/3.webp" width="440" height="956" alt="額ごとの大きさを登録した画面" loading="lazy"></div>
+            <p>「打ちはじめる」を押すと、1本ずつ大きな数字が出ます。床から127cm、左の壁から81cm。測って、印をつけて、もう一度測って、それから金づち。打ったら次の1本です。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/picture-hanging-app/1.webp" width="440" height="956" alt="床からと左の壁からの長さが出た画面" loading="lazy"></div>
+            <h2>その壁に打っていいかは、先に確かめて</h2>
+            <p>壁の中には、電線や水道管、ガス管が通っていることがあります。スイッチやコンセントのまっすぐ上下、水まわりの裏の壁は避けて、下地や配線を探す道具で確かめてから。賃貸の家は、穴を開けてよいかを先に大家さんや管理会社に聞いてください。</p>
+            <p>石こうボードの壁は、ふつうの釘では重い額を支えられません。額の重さをはかって、壁の種類に合う、耐荷重の書かれた金具を。ベッドや子どもの寝る場所の上、地震で落ちてあぶない所には、重い物やガラスの額をかけないのが安心です。</p>
+            <h2>全部打てたら、裏の穴はゼロ</h2>
+            <p>打ったら印がついて、最後の1本まで進みます。途中でならびを直したくなったら、「並びを直す」で戻れます。動かした額は、打った印が消えます。「並べ方」のおまかせを選び直すと、ならびが変わって印も全部消えるので、打ちはじめる前に決めておくのがおすすめです。壁のほうの穴は、残念ながら消えません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/picture-hanging-app/4.webp" width="440" height="956" alt="5本とも打ち終わった画面" loading="lazy"></div>
+            <p>金具が2個ある額のために、水平に印をつける定規の印刷ファイルも入っています。使うには3Dプリンターが要るので、無い人は水平器でどうぞ。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>カメラで壁に重ねて見られますか？</dt><dd>見られません。壁の大きさを入れて、画面の中でならべます。</dd>
+                <dt>額に自分の写真を入れて見られますか？</dt><dd>ならべるのは額の大きさです。写真を選ぶ機能はなく、中の絵は用意された6種類から選びます。登録した額を「この額を削除」で消すと、確認なしで、かけてある全部の壁からも外れます。</dd>
+                <dt>インチでも使えますか？</dt><dd>使えます。分数のインチも出ます。</dd>
+                <dt>粘着フックでも使えますか？</dt><dd>位置を決めるのには使えます。貼れる壁と重さは、フックの説明書を見てください。はがす時に壁紙まで傷むことがあるので、賃貸の家では目立たない所で先に試すと安心です。</dd>
+                <dt>額縁のレイアウトアプリ「額縁の壁掛けレイアウト」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>額縁の壁掛けレイアウトはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは壁の幅を測るところから。腕がふるえる係は、もう要りません🖼️</p>
+            <div class="guide-notes">額縁の壁掛けレイアウトの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Hangmark (Gallery Wall Planner: Hangmark on the App Store) is a gallery wall app. Arrange frames on a wall drawn to scale, with rows, grids or an above-the-sofa layout, and it gives each nail&#x27;s distance from the floor and left wall. It allows for where the hook or wire sits. It can&#x27;t find studs or wires, or tell you what a nail will hold. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hangmark.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Plan your gallery wall before you make a hole</h2>
+            <p>&quot;A bit to the right. Too far. It was better before.&quot; The person holding the frame has shaking arms, and the nail never goes in the first place you try.</p>
+            <p>Enter the size of your wall and sofa and Hangmark draws them to scale. Place your frames and drag. They snap to the center, to eye level and to even gaps. You can hold a frame up on screen all day and never get tired.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c2/ba/73/c2ba7363-7347-04e9-530b-d3ddc9fcc2a0/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hangmark</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850444361" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/picture-hanging-app/0.webp" width="440" height="956" alt="Above the sofa" loading="lazy"></div>
+            <p>Not sure where to begin? Try a row, a grid or the sofa layout. Museums often center pictures about 145 cm (57 inches) from the floor. In a room where you mostly sit, a little lower feels right.</p>
+            <h2>Each nail, measured from floor and wall</h2>
+            <p>The tricky part is that the nail doesn&#x27;t go where the frame goes. The hook sits below the top edge, and wire rises when you pull it. Measure from the top edge to the hook once for each frame and the math is taken care of. For wire, pull it up tight with one finger and measure to your finger. Measure it slack and the frame will hang off by that much.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/picture-hanging-app/3.webp" width="440" height="956" alt="Your frames" loading="lazy"></div>
+            <p>Start and it gives you one nail at a time in large numbers: 127 cm from the floor, 81 from the left wall. Measure, mark, measure again, then pick up the hammer.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/picture-hanging-app/1.webp" width="440" height="956" alt="Nail 2 of 5" loading="lazy"></div>
+            <h2>First, find out what your wall can take</h2>
+            <p>Walls can hide wires, water pipes and gas lines. Avoid the area directly above and below switches and outlets, and check with a stud and wire detector first. If you rent, ask before you make holes.</p>
+            <p>An ordinary nail in drywall won&#x27;t hold a heavy frame. Weigh it and use a hanger rated for that weight and your type of wall. Don&#x27;t hang heavy or glass frames over beds, where a child sleeps, or anywhere they could hurt someone if an earthquake shook them loose.</p>
+            <h2>All done, no spare holes</h2>
+            <p>Each nail is checked off until the last one. Tap &quot;Change layout&quot; to go back partway. Any frame you move loses its check marks, and picking a new one from &quot;Layouts&quot; rearranges everything and clears them all, so settle on that before you start. The wall, sadly, has no undo button.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/picture-hanging-app/4.webp" width="440" height="956" alt="All five in" loading="lazy"></div>
+            <p>For frames with two hooks, there&#x27;s a file for a marking ruler you can 3D print. Without a printer, a spirit level does the job.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I preview it on my wall with the camera?</dt><dd>No. You enter the wall size and arrange frames on screen.</dd>
+                <dt>Can I put my own photos in the frames?</dt><dd>No. You&#x27;re arranging sizes, and the art inside comes from six built-in pictures. One warning: &quot;Delete this frame&quot; doesn&#x27;t ask first, and it takes the frame off every wall it&#x27;s on.</dd>
+                <dt>Does it work in inches?</dt><dd>Yes, including fractions.</dd>
+                <dt>Can I use adhesive hooks?</dt><dd>For placement, yes. Follow the hook&#x27;s instructions for walls and weight. Some can damage wallpaper or paint when you take them off, so if you rent, test one somewhere out of sight first.</dd>
+                <dt>Is Hangmark free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start by measuring the wall. Nobody has to stand there with shaking arms 🖼️</p>
+            <div class="guide-notes">Features of Hangmark were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/hydroponics-app.json から作る。直すのは JSON のほう -->
+    <title>水耕栽培アプリ「ルートウェル」養液のECとpHを管理 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="水耕栽培の養液のECとpHから、足し水、A液、B液、pH調整剤の量と順番を出すアプリ「ルートウェル」。レタスやトマトなど8つの作物に対応。測るのは手持ちの測定器です。量は目安。300円の買い切り、広告なし。">
+    <meta name="title-en" content="Hydroponics App: Rootwell Tells You What to Add - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Rootwell is a hydroponics app for iPhone and iPad. Enter your tank&#x27;s EC and pH to see how much water, nutrient A, nutrient B and pH adjuster to add, and in what order. You need your own meter. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/hydroponics-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="水耕栽培アプリ「ルートウェル」養液のECとpHを管理">
+    <meta property="og:description" content="水耕栽培の養液のECとpHから、足し水、A液、B液、pH調整剤の量と順番を出すアプリ「ルートウェル」。レタスやトマトなど8つの作物に対応。測るのは手持ちの測定器です。量は目安。300円の買い切り、広告なし。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/hydroponics-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/hydroponics-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/hydroponics-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "水耕栽培アプリ「ルートウェル」養液のECとpHを管理",
+      "description": "水耕栽培の養液のECとpHから、足し水、A液、B液、pH調整剤の量と順番を出すアプリ「ルートウェル」。レタスやトマトなど8つの作物に対応。測るのは手持ちの測定器です。量は目安。300円の買い切り、広告なし。",
+      "image": "https://tsuzukit.com/assets/images/posts/hydroponics-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/hydroponics-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ルートウェル",
+          "url": "https://apps.apple.com/jp/app/id6850054217",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ルートウェル",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6850054217",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "測定器とつながりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "つながりません。数字を見て自分で入れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "土の鉢植えにも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えません。タンクの養液のための計算です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "自分で作物を足せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "足せません。レタス、バジル、ほうれん草、ミント、いちご、トマト、ピーマン、きゅうりの8つから選びます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "魚を育てるアクアポニックスにも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使わないでください。魚に害が出るおそれがあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "水耕栽培アプリ「ルートウェル」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ルートウェルはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "水耕栽培アプリ「ルートウェル」養液のECとpHを管理",
+          "item": "https://tsuzukit.com/blog/posts/hydroponics-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">水耕栽培アプリ「ルートウェル」養液のECとpHを管理</span><span class="i18n-en">Hydroponics App: Rootwell Tells You What to Add</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/hydroponics-app.webp" width="1200" height="800" alt="白い根のついた大きなレタスを持つキャラクター" data-en-alt="The character holding a big lettuce with white roots" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ルートウェルは、家の水耕栽培の養液を管理するアプリです。作物と生育の段階を選び、測ったECとpHと水の量を入れると、足す物と量、順番が出ます。推移のグラフと、全部の水を換える目安の日も見られます。測定器は別に必要で、量は一般的な目安です。養液のラベルを優先してください。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ルートウェルの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>水耕栽培の養液は、ECとpHを測って合わせる</h2>
+            <p>葉の色が、なんとなく薄い。肥料が足りないのか、多すぎるのか。レタスに聞いても、だまってぷかぷかしています。</p>
+            <p>代わりに答えてくれるのが、2つの数字です。ECは養液の濃さ、pHは酸性かアルカリ性か。ルートウェルでは、レタス、バジル、いちご、トマトなど8つの作物から選び、苗か生育中か収穫期かを決めると、目標の範囲が出ます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f2/ba/a2/f2baa2a3-deb7-f803-85af-69171c55993c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ルートウェル</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850054217" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/hydroponics-app/0.webp" width="440" height="956" alt="レタスのタンクのECとpHを入れる画面" loading="lazy"></div>
+            <p>数字は測定器で測って入れます。スマホを水につけても測れません。長い別れになるだけです。</p>
+            <h2>足す物が、量と順番つきで出る</h2>
+            <p>水位の線も合わせて「手順を出す」を押すと、足し水、A液、B液、pH調整剤の順に、量がならびます。入れたらチェック。濃すぎる時は、薄めるための水の量が出ます。A液とB液は、原液どうしを混ぜると固まって使えなくなるので、混ぜる待ち時間も間に入ります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/hydroponics-app/1.webp" width="440" height="956" alt="足し水とA液とB液の量が手順でならぶ画面" loading="lazy"></div>
+            <p>出てくる量は計算の目安です。まず半分だけ入れて、15分待って測り直してください。入れすぎた養液は、戻せないので。</p>
+            <h2>いつもの養液に合わせて、量を正確にする</h2>
+            <p>養液の濃さは、製品でずいぶん違います。設定で、1リットルにA液とB液を1mLずつ入れた時にECがどれだけ上がるかを入れておくと、量がその養液に合ってきます。pH調整剤も同じで、10リットルのpHを1.0動かす量を入れます。最初に入っている数字は仮の値なので、使う前にラベルを見て直してください。バケツの水10LにA液とB液を10mLずつ入れてよく混ぜ、前と後のECの差を見ると分かります。1本で済む養液には合いません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/hydroponics-app/4.webp" width="440" height="956" alt="養液の単位と濃さを決める設定の画面" loading="lazy"></div>
+            <p>pH調整剤は強い酸やアルカリです。手袋と保護めがねをつけて、薬どうしは混ぜず、子どもやペットの手が届かない所へ。目や肌についたらすぐに水で洗い流して、医療機関に相談してください。</p>
+            <h2>推移と、水を全部換える日を見る</h2>
+            <p>測るたびに点が増えて、目標の帯から外れた日が分かります。旅行から帰った日だけ大きく外れていたら、犯人は旅行です。記録のごみ箱と「このタンクを消す」は、確認なしですぐ消えます。タンクを消すと記録も全部いっしょに消えるので、指先だけ気をつけてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/hydroponics-app/3.webp" width="440" height="956" alt="ECの推移と次の全交換の日の画面" loading="lazy"></div>
+            <p>水を全部換える目安の日も出ます。ぬめりやいやなにおい、茶色い根が見えたら、日を待たずに換えて、タンクも洗ってください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>測定器とつながりますか？</dt><dd>つながりません。数字を見て自分で入れます。</dd>
+                <dt>土の鉢植えにも使えますか？</dt><dd>使えません。タンクの養液のための計算です。</dd>
+                <dt>自分で作物を足せますか？</dt><dd>足せません。レタス、バジル、ほうれん草、ミント、いちご、トマト、ピーマン、きゅうりの8つから選びます。</dd>
+                <dt>魚を育てるアクアポニックスにも使えますか？</dt><dd>使わないでください。魚に害が出るおそれがあります。</dd>
+                <dt>水耕栽培アプリ「ルートウェル」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ルートウェルはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>今日のタンクを1回測るところから。レタスは何も言いませんが、きっとよろこんでいます🥬</p>
+            <div class="guide-notes">ルートウェルの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Rootwell (Rootwell: Hydroponic EC &amp; pH on the App Store) is a hydroponics app for home growers. Choose your crop and stage, enter EC, pH and water level, and see what to add, how much and in what order. It charts your readings and dates the next full water change. You need your own meters, and amounts are general estimates, so the nutrient label comes first. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Rootwell.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Hydroponic EC and pH: the two numbers to watch</h2>
+            <p>The leaves look a little pale. Too much food, or not enough? You ask the lettuce. The lettuce floats there and says nothing.</p>
+            <p>Two numbers will talk, though. EC tells you how strong the nutrient mix is, and pH how acidic. In Rootwell, choose from eight crops, such as lettuce, basil, strawberries and tomatoes, then the stage, and you&#x27;ll see the range to aim for.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f2/ba/a2/f2baa2a3-deb7-f803-85af-69171c55993c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Rootwell</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850054217" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/hydroponics-app/0.webp" width="440" height="956" alt="Enter your readings" loading="lazy"></div>
+            <p>Take the readings with your own meters. Dipping the phone in the tank won&#x27;t work, and you&#x27;ll miss the phone.</p>
+            <h2>What to add, in the right order</h2>
+            <p>Set the water level, too, then get your steps: water, nutrient A, nutrient B and pH adjuster, each with an amount to check off. If the mix is too strong, you&#x27;ll see how much water to add to thin it out. Mix A and B undiluted and they clump and stop working, so there&#x27;s a pause to stir in between.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/hydroponics-app/1.webp" width="440" height="956" alt="Step by step" loading="lazy"></div>
+            <p>These amounts are estimates. Add half, wait 15 minutes and measure again. You can&#x27;t take it back out.</p>
+            <h2>Match it to the nutrients you use</h2>
+            <p>Nutrients vary a lot in strength. In Settings, enter how much EC rises when you add 1 mL each of A and B per liter, and the amounts will fit your bottle. Do the same for your pH adjusters: how much it takes to move 10 liters by 1.0. The numbers already there are only placeholders, so check your labels and change them before you add anything. To test your nutrients, stir 10 mL of each into 10 liters of water in a bucket and compare the EC before and after. It won&#x27;t suit a single-bottle nutrient.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/hydroponics-app/4.webp" width="440" height="956" alt="Your nutrients" loading="lazy"></div>
+            <p>pH adjusters are strong acids and bases. Wear gloves and eye protection, never mix them together, and keep them away from children and pets. If any gets on your skin or in your eyes, rinse with plenty of water and get medical advice.</p>
+            <h2>See the trend and the next water change</h2>
+            <p>Each reading adds a point, and you can see the days that drifted out of range. If the only bad one is the day you got back from vacation, case closed. Watch your thumb around the trash icon and &quot;Delete this tank&quot;, though. Neither asks you to confirm, and deleting a tank takes all its readings with it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/hydroponics-app/3.webp" width="440" height="956" alt="EC over time" loading="lazy"></div>
+            <p>You also get a date for the next full water change. If you see slime or brown roots, or something smells off, don&#x27;t wait for it. Change the water and clean the tank.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it connect to my meter?</dt><dd>No. You enter the readings.</dd>
+                <dt>Can I use it for plants in soil?</dt><dd>No. It&#x27;s for nutrient water in a tank.</dd>
+                <dt>Can I add my own crop?</dt><dd>No. You choose from eight: lettuce, basil, spinach, mint, strawberries, tomatoes, peppers and cucumbers.</dd>
+                <dt>Does it work for aquaponics?</dt><dd>Please don&#x27;t. These additives could harm the fish.</dd>
+                <dt>Is Rootwell free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Take one reading today. The lettuce won&#x27;t say thank you, but you&#x27;ll see it in the leaves 🥬</p>
+            <div class="guide-notes">Features of Rootwell were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

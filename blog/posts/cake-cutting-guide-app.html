@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/cake-cutting-guide-app.json から作る。直すのは JSON のほう -->
+    <title>ケーキの等分アプリ「Crumbcoat」、カメラで線を出す - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ケーキを等分するアプリ「Crumbcoat」。カメラで本物のケーキに線を重ねて、5等分も7等分も切れます。段ケーキの切れ数や値段の計算も。量は目安です。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Cake Cutting Guide App: Crumbcoat Serves Them All - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Crumbcoat is a cake cutting guide app for iPhone and iPad. Lay cutting lines over your real cake with the camera, count servings for tiers and work out a price. Amounts are estimates. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/cake-cutting-guide-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ケーキの等分アプリ「Crumbcoat」、カメラで線を出す">
+    <meta property="og:description" content="ケーキを等分するアプリ「Crumbcoat」。カメラで本物のケーキに線を重ねて、5等分も7等分も切れます。段ケーキの切れ数や値段の計算も。量は目安です。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/cake-cutting-guide-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/cake-cutting-guide-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/cake-cutting-guide-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ケーキの等分アプリ「Crumbcoat」、カメラで線を出す",
+      "description": "ケーキを等分するアプリ「Crumbcoat」。カメラで本物のケーキに線を重ねて、5等分も7等分も切れます。段ケーキの切れ数や値段の計算も。量は目安です。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/cake-cutting-guide-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/cake-cutting-guide-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ケーキ等分カット図",
+          "url": "https://apps.apple.com/jp/app/id6851205161",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ケーキ等分カット図",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FoodApplication",
+      "url": "https://apps.apple.com/jp/app/id6851205161",
+      "offers": {
+        "@type": "Offer",
+        "price": "600",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "四角いケーキでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。丸と四角、1から5段まで選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "カメラが無いと切れませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ、図を見ながらでも切れます。カメラを使う時は、線の場所に浅く印を付けて、スマホを置いてから切ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "レシピは入っていますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入っていません。生地とクリームの量の目安だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "注文をネットで受けられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。自分で注文を書いて、見積もりのPDFを送ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ケーキの等分アプリ「ケーキ等分カット図」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ケーキ等分カット図はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ケーキの等分アプリ「Crumbcoat」、カメラで線を出す",
+          "item": "https://tsuzukit.com/blog/posts/cake-cutting-guide-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ケーキの等分アプリ「Crumbcoat」、カメラで線を出す</span><span class="i18n-en">Cake Cutting Guide App: Crumbcoat Serves Them All</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/cake-cutting-guide-app.webp" width="1200" height="800" alt="いちごが1つのった丸いケーキを持つキャラクター" data-en-alt="The character holding a round cake with one strawberry" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ケーキ等分カット図・原価計算: Crumbcoatは、丸いケーキの等分の線をカメラで重ねて切れるアプリです。2から24等分まで。1から5段のケーキなら、何切れ取れるかと切り方の図、生地とクリームの目安の量、材料費と作業の時間から値段も出ます。見積もりはPDFで送れます。アレルギーは確かめられません。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ケーキ等分カット図の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>ケーキの5等分は、なぜかいつも荒れる</h2>
+            <p>ケーキの5等分は、真ん中から72度ずつ。言うのは簡単です。6等分なら、半分にして、3つに分ければいい。でも5等分だと、ナイフを持った人の手が止まる。全員が、だまって見ている。切ったあと、だれも何も言わないのに、全員の目が、いちばん大きい1切れを見ています。</p>
+            <p>Crumbcoatは、カメラで本物のケーキに等分の線を重ねます。2から24等分まで。真上からかざして、2本指で線のふちをケーキに合わせます。線は画面に出ているだけなので、スマホを動かすとずれます。先にふちへ小さく印を付けて、スマホを置いてから切ってください。もう「じゃんけんで選ぶ順番を決めよう」は要りません。してもいいです。楽しいので。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/52/3f/13/523f134b-8d70-7a6a-7060-d9b960e1ab9f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ケーキ等分カット図</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6851205161" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cake-cutting-guide-app/1.webp" width="440" height="956" alt="真上から見た切り分け図の画面" loading="lazy"></div>
+            <h2>大きなケーキは、何切れ取れるかから</h2>
+            <p>注文を受けて作る人には、段のあるケーキの計算も。端を指で引くと、何切れ取れるかがすぐに出ます。90人なら、18、23、28cmの丸い3段で96切れ。これは「結婚式の大きさ」、2.5×5cmの小さな1切れで数えた時です。「誕生日の大きさ」なら、同じケーキで62切れ。先に1切れの大きさを選んでください。余った6切れは、作った人のぶんです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cake-cutting-guide-app/0.webp" width="440" height="956" alt="3段のケーキで96切れ取れる画面" loading="lazy"></div>
+            <p>大きな段は、輪に切ってから分けます。どこから刃を入れるかが、番号で出ます。</p>
+            <h2>生地の量と、値段も出る</h2>
+            <p>段ごとの生地と、色ごとのクリームの量が出ます。目安なので、いつもの型とレシピに合わせて足し引きしてください。型の半分より多く入れると、オーブンの中で小さな火山が起きます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cake-cutting-guide-app/4.webp" width="440" height="956" alt="段ごとの生地とクリームの量が出た画面" loading="lazy"></div>
+            <p>値段は、材料費に、作業の時間と配達を足して、上乗せをかけて計算します。上乗せは最初から20%になっているので、時給と一緒に自分の数字へ直してください。「友達だから」で自分の7時間を0円にしていた人は、一度ここに入れてみてください。数字を見ると、断る勇気も、もらう勇気も出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cake-cutting-guide-app/2.webp" width="440" height="956" alt="材料費と作業の時間から値段が出た画面" loading="lazy"></div>
+            <h2>受け渡しの前に、これだけは</h2>
+            <p>次に渡すケーキが、いつも台の上に出ます。注文が重なる週末も、順番が分かる。前に作ったケーキは複製できます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/cake-cutting-guide-app/3.webp" width="440" height="956" alt="次に渡すケーキと注文の札が並ぶ画面" loading="lazy"></div>
+            <p>アレルギーは、このアプリでは確かめられません。小麦、卵、乳、ナッツなどを、食べる人に必ず聞いて、材料の表示も見てください。同じ道具や台から混ざることもあるので、心配な時は出さないで。生クリームのケーキは、渡す直前まで冷蔵庫に入れ、保冷剤で冷やして運び、その日のうちに食べて。人に売る時は、営業の許可や食品の表示が要ります。売りはじめる前に保健所へ相談を。ナイフを持つ人のそばでは、小さな子は椅子に座って待ちましょう。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>四角いケーキでも使えますか？</dt><dd>使えます。丸と四角、1から5段まで選べます。</dd>
+                <dt>カメラが無いと切れませんか？</dt><dd>いいえ、図を見ながらでも切れます。カメラを使う時は、線の場所に浅く印を付けて、スマホを置いてから切ってください。</dd>
+                <dt>レシピは入っていますか？</dt><dd>入っていません。生地とクリームの量の目安だけです。</dd>
+                <dt>注文をネットで受けられますか？</dt><dd>できません。自分で注文を書いて、見積もりのPDFを送ります。</dd>
+                <dt>ケーキの等分アプリ「ケーキ等分カット図」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ケーキ等分カット図はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは次の誕生日に、5等分。いちごの数までは、そろえられませんけれど🍰</p>
+            <div class="guide-notes">ケーキ等分カット図の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Crumbcoat (Cake Cost &amp; Pricing: Crumbcoat on the App Store) is a cake cutting guide app. Lay lines for 2 to 24 even slices over a real cake with the camera. For cakes of 1 to 5 tiers, see how many servings you get, a cutting diagram, rough batter and frosting amounts and a price based on your costs and time. Send a PDF quote. It can&#x27;t check allergens. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Crumbcoat.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Why is cutting a cake into five so hard?</h2>
+            <p>To cut a cake into five, go 72 degrees at a time from the center. Easy to say. Six is just half, then thirds. But with five, the person with the knife stops. The room goes quiet. When it&#x27;s done, nobody says a word, but every eye is on the biggest slice.</p>
+            <p>Crumbcoat lays the lines over your real cake through the camera, from 2 slices to 24. Hold it straight above and use two fingers to match the edge. The lines stay on the screen, not on the cake, so they shift if your phone moves. Make small marks around the edge, put the phone down, then cut. You won&#x27;t need rock paper scissors to decide who picks first. You can still play. It&#x27;s fun.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/52/3f/13/523f134b-8d70-7a6a-7060-d9b960e1ab9f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Crumbcoat</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6851205161" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cake-cutting-guide-app/1.webp" width="440" height="956" alt="Where the knife goes" loading="lazy"></div>
+            <h2>How many will it feed?</h2>
+            <p>If you make cakes to order, it does tiers, too. Drag the edge and the serving count follows. For 90 guests, three round tiers of 18, 23 and 28 cm make 96. That&#x27;s with &quot;Wedding slices,&quot; which are small, about 2.5 by 5 cm. Switch to &quot;Party slices&quot; and the same cake makes 62, so choose the slice size first. The six extra are for the baker.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cake-cutting-guide-app/0.webp" width="440" height="956" alt="96 slices for 90 guests" loading="lazy"></div>
+            <p>Bigger tiers are cut in rings first. The diagram numbers each step.</p>
+            <h2>Batter, frosting and a fair price</h2>
+            <p>You get batter for each tier and frosting for each color. They&#x27;re estimates, so adjust for your own pans and recipes. Fill a pan much past halfway and you&#x27;ll have a small volcano in the oven.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cake-cutting-guide-app/4.webp" width="440" height="956" alt="How much to mix" loading="lazy"></div>
+            <p>The price adds up ingredients, your hours and delivery, then adds a markup. The markup starts at 20%, so change that and the hourly rate to your own numbers. If you&#x27;ve been charging friends nothing for seven hours of work, put it in and have a look. Sometimes a number gives you the nerve to ask.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cake-cutting-guide-app/2.webp" width="440" height="956" alt="Seven hours, counted" loading="lazy"></div>
+            <h2>Before you hand it over</h2>
+            <p>The next cake due is always the one on the stand, so a busy weekend stays in order. You can copy cakes you&#x27;ve made before.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/cake-cutting-guide-app/3.webp" width="440" height="956" alt="Next up: Saturday" loading="lazy"></div>
+            <p>It can&#x27;t check allergens. Always ask your guests about wheat, eggs, milk and nuts, and check your ingredient labels. Traces can spread from shared tools and counters, so if you&#x27;re not sure it&#x27;s safe, don&#x27;t serve it. Keep cream cakes in the fridge until the last minute, carry them with ice packs and eat them the same day. If you sell cakes, you may need a permit and proper labels, so ask your local health department before you start. Keep little ones in their seats while someone&#x27;s holding the knife.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it do square cakes?</dt><dd>Yes. Round or square, 1 to 5 tiers.</dd>
+                <dt>Do I need the camera?</dt><dd>No. You can follow the diagram. If you do use the camera, mark the lines lightly first, then put your phone down before you cut.</dd>
+                <dt>Are there recipes?</dt><dd>No, only rough amounts of batter and frosting.</dd>
+                <dt>Can customers order through it?</dt><dd>No. You enter the order and send a PDF quote.</dd>
+                <dt>Is Crumbcoat free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Next birthday, cut it in five. Who gets the extra strawberry is still up to you 🍰</p>
+            <div class="guide-notes">Features of Crumbcoat were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

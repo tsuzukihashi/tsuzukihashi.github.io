@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/medication-interval-timer-app.json から作る。直すのは JSON のほう -->
+    <title>薬を飲む間隔が分かるアプリ「のみ間隔」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="服薬を記録して、次まであと何時間かを見せる薬の間隔アプリ「のみ間隔」。家族の人ごとに分けられます。間隔と上限はラベルを見て自分で入れます。量の提案や医療の助言はしません。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Medication Interval Timer App: Doseclock - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Doseclock is a medication interval timer app for iPhone and iPad. See when the last dose was and how long until the label allows another, for each family member. You enter the label&#x27;s limits. Not medical advice. 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/medication-interval-timer-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="薬を飲む間隔が分かるアプリ「のみ間隔」">
+    <meta property="og:description" content="服薬を記録して、次まであと何時間かを見せる薬の間隔アプリ「のみ間隔」。家族の人ごとに分けられます。間隔と上限はラベルを見て自分で入れます。量の提案や医療の助言はしません。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/medication-interval-timer-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/medication-interval-timer-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/medication-interval-timer-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "薬を飲む間隔が分かるアプリ「のみ間隔」",
+      "description": "服薬を記録して、次まであと何時間かを見せる薬の間隔アプリ「のみ間隔」。家族の人ごとに分けられます。間隔と上限はラベルを見て自分で入れます。量の提案や医療の助言はしません。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/medication-interval-timer-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/medication-interval-timer-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "服薬記録タイマー：のみ間隔",
+          "url": "https://apps.apple.com/jp/app/id6850331233",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "服薬記録タイマー：のみ間隔",
+      "operatingSystem": "iOS",
+      "applicationCategory": "HealthApplication",
+      "url": "https://apps.apple.com/jp/app/id6850331233",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "飲む量を教えてくれますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "教えません。量はラベルか、医師、薬剤師に。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "毎朝の飲み忘れを防ぐアプリですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "決まった時刻に知らせるアプリではありません。前に飲んだ時から数えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "間隔が過ぎたら通知は来ますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "通知をオンにすると来ますが、音は鳴りません。同じ成分の別の薬を飲んだかどうかも、通知には入りません。飲む時間の合図ではないので、眠っている人を起こして飲ませるかどうかは、医師か薬剤師の指示に合わせてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "飲み合わせを調べられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "調べられません。薬剤師に聞いてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "服薬の間隔アプリ「服薬記録タイマー：のみ間隔」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "服薬記録タイマー：のみ間隔はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "薬を飲む間隔が分かるアプリ「のみ間隔」",
+          "item": "https://tsuzukit.com/blog/posts/medication-interval-timer-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">薬を飲む間隔が分かるアプリ「のみ間隔」</span><span class="i18n-en">Medication Interval Timer App: Doseclock</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/medication-interval-timer-app.webp" width="1200" height="800" alt="大きな緑の時計を持つキャラクター" data-en-alt="The character holding a big green clock" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>服薬記録タイマー のみ間隔は、薬を飲んだ時刻を残し、ラベルに書かれた間隔まであと何時間かを輪で見せるアプリです。直近24時間の回数と上限も出て、家族の人ごと、薬ごとに分けられます。間隔と上限は自分で入れます。飲む量や薬の組み合わせは判断できません。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。服薬記録タイマー：のみ間隔の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>薬の間隔。前に飲んだ時刻から、あと何時間かを数える</h2>
+            <p>夜中の3時。熱のある子に薬を飲ませて、時計を見て、よし覚えた。次に起きたら、きれいに忘れています。寝不足の頭に、時刻は残りません。</p>
+            <p>のみ間隔では、飲んだら「飲んだ」を1回押します。輪が、ラベルの間隔まであとどれくらいかを数えて、「4:44から飲めます」のように時刻も出します。押し忘れても「さっき飲んだ」で時刻を選べます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/86/3d/a5/863da5b3-16ee-8153-66a5-8fc43f33354b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">服薬記録タイマー：のみ間隔</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850331233" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/medication-interval-timer-app/0.webp" width="440" height="956" alt="次に飲める時刻までの輪と回数の画面" loading="lazy"></div>
+            <p>輪が終わっても、「飲みましょう」という意味ではありません。具合が良くなっていたら、飲まなくていい薬もあります。飲む前に、もう一度ラベルを見てください。</p>
+            <h2>最初に、ラベルの間隔と回数を入れる</h2>
+            <p>間隔と、24時間に飲んでよい回数を、箱や説明書を見ながら入れます。アプリはその数字を数えるだけで、正しいかどうかは確かめられません。子どもの薬は年齢や体重で決まりが違うので、子ども用の表示を見てください。家にある大人の薬を、量を減らして飲ませるのはやめましょう。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/medication-interval-timer-app/4.webp" width="440" height="956" alt="人ごとに薬の間隔と上限を入れた画面" loading="lazy"></div>
+            <p>病院でもらった薬は、袋に書かれた指示のほうに合わせます。分からない時は、薬剤師さんに電話で聞けます。</p>
+            <h2>24時間の上限に届いたら、輪が赤くなる</h2>
+            <p>直近24時間に何回飲んだかが、丸の数で出ます。上限に届くと、輪が赤くなって知らせます。赤くなったら、熱がまだ高くても次の薬は飲ませずに、医師か薬剤師に相談してください。記録のボタンは赤い時でも押せるので、押せることは「飲んでいい」の合図ではありません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/medication-interval-timer-app/2.webp" width="440" height="956" alt="24時間の上限に達して輪が赤くなった画面" loading="lazy"></div>
+            <p>気をつけたいのが、名前の違う薬に同じ成分が入っていること。かぜ薬と解熱剤が、中身は同じ成分ということもあります。輪と回数は薬ごとに別々に数えるので、同じ成分の別の薬を飲んだ直後でも「次を飲めます」と出ることがあります。同じ成分を知らせる札は、両方の薬に同じ書き方で成分を入れた時だけ。見ている薬の間隔を過ぎると、札も消えます。箱の成分の欄を、必ず見くらべてください。</p>
+            <p>飲みすぎたかもしれない時は、元気に見えても、薬の箱を持ってすぐ医師か中毒の相談窓口へ。意識がおかしい、息が苦しい、けいれんがある時は、救急車を呼んでください。</p>
+            <h2>服薬の記録で、いつ誰が飲んだかを見返す</h2>
+            <p>家族の記録は、人を切りかえて見られます。「昨日の夜、何時に飲みましたか」と病院で聞かれた時、画面を見れば答えられます。となりで夫婦が「11時」「いや1時」とやらなくて済みます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/medication-interval-timer-app/3.webp" width="440" height="956" alt="日ごとの飲んだ時刻の画面" loading="lazy"></div>
+            <p>記録は、入れた端末の中だけです。別のスマホには出ないので、交代で看病する時は、押す端末を1台に決めておくか、紙にも書いて伝えてください。両方が「まだ飲んでいない」と思うのが、いちばんあぶないです。記録を1件消す時と、人を消す時は、確認が出ません。人を消すと、その人の薬と記録も全部消えます。</p>
+            <p>熱が続く、水分がとれない、ぐったりしている、生後3か月未満で熱がある。そんな時は、次の薬の時刻を待たずに、夜中でも受診してください。呼んでも反応がにぶい、息が苦しそう、けいれんしている時は、救急車を。日本で子どもの受診に迷う夜は、電話の#8000で相談できます。受付の時間は都道府県で違います。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>飲む量を教えてくれますか？</dt><dd>教えません。量はラベルか、医師、薬剤師に。</dd>
+                <dt>毎朝の飲み忘れを防ぐアプリですか？</dt><dd>決まった時刻に知らせるアプリではありません。前に飲んだ時から数えます。</dd>
+                <dt>間隔が過ぎたら通知は来ますか？</dt><dd>通知をオンにすると来ますが、音は鳴りません。同じ成分の別の薬を飲んだかどうかも、通知には入りません。飲む時間の合図ではないので、眠っている人を起こして飲ませるかどうかは、医師か薬剤師の指示に合わせてください。</dd>
+                <dt>飲み合わせを調べられますか？</dt><dd>調べられません。薬剤師に聞いてください。</dd>
+                <dt>服薬の間隔アプリ「服薬記録タイマー：のみ間隔」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>服薬記録タイマー：のみ間隔はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>元気な日に、家の薬のラベルをひとつ入れておいてください。夜中の3時の自分が、きっと助かります🌙</p>
+            <div class="guide-notes">服薬記録タイマー：のみ間隔の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Doseclock (Medicine Timer: Doseclock on the App Store) is a medication interval timer app. Log a dose and a ring counts down to the time the label allows another, with the number taken in the last 24 hours. Keep each person and medicine separate. You enter the limits from the label. It can&#x27;t judge doses or drug combinations. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Doseclock.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>When was the last dose, and when can the next one be?</h2>
+            <p>It&#x27;s 3 a.m. You give a feverish child some medicine, look at the clock and think, got it. The next time you wake up, it&#x27;s gone. A tired brain doesn&#x27;t keep times.</p>
+            <p>In Doseclock, tap once when the dose is given. A ring counts the time left on the label&#x27;s interval and shows the clock time, such as 4:44. Forgot to tap? You can choose an earlier time.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/86/3d/a5/863da5b3-16ee-8153-66a5-8fc43f33354b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Doseclock</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850331233" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/medication-interval-timer-app/0.webp" width="440" height="956" alt="How long to go" loading="lazy"></div>
+            <p>When the ring is done, it doesn&#x27;t mean another dose is needed. Some medicines can be skipped once you feel better. Read the label again first.</p>
+            <h2>First, copy the limits from the label</h2>
+            <p>Enter the hours between doses and the maximum in 24 hours, straight from the package. The app only counts what you type. It can&#x27;t tell if it&#x27;s right. Children&#x27;s medicine depends on age or weight, so follow the children&#x27;s label, and never give a smaller amount of an adult medicine instead.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/medication-interval-timer-app/4.webp" width="440" height="956" alt="For each person" loading="lazy"></div>
+            <p>For prescriptions, follow the instructions you were given. If something isn&#x27;t clear, a pharmacist can help by phone.</p>
+            <h2>The ring turns red at the 24-hour limit</h2>
+            <p>Dots show how many doses were taken in the last 24 hours. At the limit, the ring turns red and says so. If it&#x27;s red, don&#x27;t give another dose, even if the fever is still high. Call a doctor or pharmacist instead. The log button still works at the limit, so being able to tap it doesn&#x27;t mean another dose is OK.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/medication-interval-timer-app/2.webp" width="440" height="956" alt="Limit reached" loading="lazy"></div>
+            <p>Watch for the same ingredient under different names. A cold remedy and a fever reducer can contain the same drug. The ring and the count are separate for each medicine, so it can say &quot;Next dose OK&quot; right after someone took a different medicine with the same ingredient. The warning note only appears if you typed the ingredient the same way for both, and it goes away once the interval of the medicine on screen has passed. Always compare the ingredients on both packages.</p>
+            <p>If someone may have taken too much, contact a doctor or poison control right away with the package in hand, even if they seem fine. Call an ambulance for confusion, trouble breathing or seizures.</p>
+            <h2>A medication log of who took what, and when</h2>
+            <p>Switch between family members to see each log. When the doctor asks what time the last dose was, you can just look, instead of saying &quot;eleven&quot; while someone next to you says &quot;one.&quot;</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/medication-interval-timer-app/3.webp" width="440" height="956" alt="The log" loading="lazy"></div>
+            <p>The log stays on one device. If you&#x27;re taking turns, agree on one phone or write it on paper, too. The dangerous moment is when both of you think the dose hasn&#x27;t been given yet. Deleting a single dose or a person happens right away, with no confirmation, and deleting a person removes all their medicines and records.</p>
+            <p>See a doctor without waiting for the next dose, even at night, if a fever drags on, they can&#x27;t keep fluids down or seem limp, or the baby is under three months old and has a fever. Call an ambulance if they&#x27;re hard to wake, struggling to breathe or having a seizure. If you&#x27;re not sure, call your doctor&#x27;s after-hours line.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it tell me how much to take?</dt><dd>No. Follow the label or ask a pharmacist or doctor.</dd>
+                <dt>Is it a daily pill reminder?</dt><dd>No. It counts from the last dose rather than reminding you at set times.</dd>
+                <dt>Will it notify me?</dt><dd>Yes, if you turn it on, but it makes no sound. It also doesn&#x27;t take into account other medicines with the same ingredient. It isn&#x27;t a cue to take a dose, so ask a doctor or pharmacist whether to wake someone for their medicine.</dd>
+                <dt>Does it check drug interactions?</dt><dd>No. Ask a pharmacist.</dd>
+                <dt>Is Doseclock free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>On a day when everyone&#x27;s well, enter one label from the cabinet. The 3 a.m. you will be grateful 🌙</p>
+            <div class="guide-notes">Features of Doseclock were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

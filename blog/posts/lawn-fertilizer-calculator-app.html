@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/lawn-fertilizer-calculator-app.json から作る。直すのは JSON のほう -->
+    <title>芝生の肥料の量を計算する管理アプリ「Swardline」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="芝生の肥料の量と買う袋の数を、庭の形から計算するアプリ「Swardline」。角の杭を動かし、測った長さに合わせると面積が出ます。地図からは測れません。量は目安で、肥料の袋の説明が優先です。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Lawn Fertilizer Calculator App: Swardline - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Swardline is a lawn fertilizer calculator app for iPhone and iPad. Drag corners to match your yard and see the area, how much to spread and how many bags to buy. Follow the label on the bag. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/lawn-fertilizer-calculator-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="芝生の肥料の量を計算する管理アプリ「Swardline」">
+    <meta property="og:description" content="芝生の肥料の量と買う袋の数を、庭の形から計算するアプリ「Swardline」。角の杭を動かし、測った長さに合わせると面積が出ます。地図からは測れません。量は目安で、肥料の袋の説明が優先です。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/lawn-fertilizer-calculator-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/lawn-fertilizer-calculator-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/lawn-fertilizer-calculator-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "芝生の肥料の量を計算する管理アプリ「Swardline」",
+      "description": "芝生の肥料の量と買う袋の数を、庭の形から計算するアプリ「Swardline」。角の杭を動かし、測った長さに合わせると面積が出ます。地図からは測れません。量は目安で、肥料の袋の説明が優先です。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/lawn-fertilizer-calculator-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/lawn-fertilizer-calculator-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Swardline",
+          "url": "https://apps.apple.com/jp/app/id6850069812",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Swardline",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6850069812",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "地図や写真から庭の広さを測れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。方眼の上で杭を動かして合わせます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "平方メートルとキログラムで使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。フィートとポンドにも切り替えられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "リン酸やカリの量も計算できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。窒素で計算します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "種まきや水やりの記録もできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。肥料のアプリです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "芝生の肥料アプリ「Swardline」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "SwardlineはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "芝生の肥料の量を計算する管理アプリ「Swardline」",
+          "item": "https://tsuzukit.com/blog/posts/lawn-fertilizer-calculator-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">芝生の肥料の量を計算する管理アプリ「Swardline」</span><span class="i18n-en">Lawn Fertilizer Calculator App: Swardline</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/lawn-fertilizer-calculator-app.webp" width="1200" height="800" alt="四角く切った芝生を持つキャラクター" data-en-alt="The character holding a square of lawn" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Swardlineは、庭の形と肥料の窒素の割合から、芝生に撒く量と買う袋の数を計算するアプリです。花壇や舗装の分を引き、縦横に分けて撒く量や、1年に撒いた窒素の合計も見られます。撒きすぎや、間が短い時は注意が出ます。量は目安なので、袋の説明を優先してください。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Swardlineの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>芝生の肥料の量は、庭の広さから計算する</h2>
+            <p>ホームセンターで肥料の袋を前に、うちの庭は何平方メートルだったかを考える。「学校のプールより小さい」までは分かっても、そこから先が出てきません。</p>
+            <p>Swardlineでは、方眼の上の黄色い杭を動かして、庭の形に合わせます。L字の庭も、角を足せば大丈夫。辺の長さと面積が、動かすたびに出ます。花壇や家の分は、あとから引けます。1つの絵に入るのは横29m、縦19mくらい、角は10個まで。もっと広い庭は、いくつかに分けて作り、撒く量を足してください。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fe/f0/25/fef02554-fbc4-2988-3d2e-f09d18e7118e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Swardline</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850069812" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/lawn-fertilizer-calculator-app/0.webp" width="440" height="956" alt="黄色い杭で庭の形を作って面積が出た画面" loading="lazy"></div>
+            <p>辺の長さは、できれば全部、メジャーで測って合わせてください。庭を広く見積もると、その分だけ肥料も撒きすぎになります。歩幅で測る時は、よそ見をしないで。途中で数を忘れると、もう一度端からです。</p>
+            <h2>肥料の袋の数字から、買う袋の数が出る</h2>
+            <p>袋の表の32-0-4のような数字は、最初が窒素の割合です。撒く重さは、撒きたい窒素の量を、この割合で割ると出ます。窒素500gを32%の肥料で撒くなら、約1.6kg。Swardlineに窒素の割合と袋の重さを入れて、1回に撒きたい窒素の量を選ぶと、撒く重さ、買う袋の数、散布機に入れる回数まで出ます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/lawn-fertilizer-calculator-app/4.webp" width="440" height="956" alt="窒素の割合ごとに肥料がならぶ画面" loading="lazy"></div>
+            <p>十字撒きをオンにすると、縦に半分、横に半分で計算します。一度に全部撒いて、しま模様の芝生ができるのを防ぐためです。野球場なら、かっこいいんですけど。</p>
+            <h2>撒きすぎと、早すぎる2回目に注意が出る</h2>
+            <p>1回の量が多すぎる時、前の回から日が浅い時、芝が休む月に入っている時は、注意が出ます。ただ、「庭」タブに出る注意は一度に1つだけ。量を直したら次の注意が出ることもあるので、もう一度見て、「季節」タブの次に撒く日も確かめてください。元気がないからと足した肥料で、芝が焼けて茶色になる。いちばんかなしいやつです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/lawn-fertilizer-calculator-app/3.webp" width="440" height="956" alt="今年の目標を超えると注意が出た記録の画面" loading="lazy"></div>
+            <p>それでも決めるのは、袋の説明です。大雨の前には撒かず、道や側溝にこぼれた分は掃いて集めてください。川や池に流れると水を汚します。子どもやペットは、袋にある時間が過ぎるまで芝に入れないでください。</p>
+            <p>除草剤や殺虫剤が混ざった肥料は、量の決まりも別です。このアプリの計算ではなく、必ず袋の量で使ってください。</p>
+            <h2>1年に撒いた窒素を、針で見る</h2>
+            <p>撒いたら記録しておくと、今年の合計が目標に近づいていきます。次に撒ける日と、向いている月も一緒です。月は、寒さに強い寒地型か暑さに強い暖地型か、北半球か南半球かで変わります。新しい庭は寒地型ではじまるので、高麗芝などの暖地型なら、先に「庭を編集」で直してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/lawn-fertilizer-calculator-app/2.webp" width="440" height="956" alt="1年の窒素の合計と次に撒ける日の画面" loading="lazy"></div>
+            <p>地域によっては、肥料を撒ける時期や成分が決められています。住んでいる町の決まりも見てください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>地図や写真から庭の広さを測れますか？</dt><dd>できません。方眼の上で杭を動かして合わせます。</dd>
+                <dt>平方メートルとキログラムで使えますか？</dt><dd>使えます。フィートとポンドにも切り替えられます。</dd>
+                <dt>リン酸やカリの量も計算できますか？</dt><dd>できません。窒素で計算します。</dd>
+                <dt>種まきや水やりの記録もできますか？</dt><dd>できません。肥料のアプリです。</dd>
+                <dt>芝生の肥料アプリ「Swardline」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>SwardlineはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>次に庭へ出たら、まず1辺だけ測ってみてください。芝の上で寝ころぶ権利は、そのあとついてきます🌱</p>
+            <div class="guide-notes">Swardlineの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Swardline (Swardline: Lawn Fertilizer on the App Store) is a lawn fertilizer calculator app. From the shape of your yard and the nitrogen in the bag, it works out how much to spread and how many bags to buy. Take out flower beds, split it into two passes and track the year&#x27;s total. It warns you about too much or too soon. Amounts are estimates, so the label comes first. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Swardline.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>How much lawn fertilizer? Start with the size of your lawn</h2>
+            <p>You&#x27;re in the garden aisle, looking at a bag that covers 5,000 square feet. How big is your lawn? Smaller than a football field, you&#x27;re fairly sure.</p>
+            <p>In Swardline, drag the yellow stakes on a grid until they match your lawn. Add corners for an L-shape. Side lengths and area update as you go, and you can take out beds, paving and the house. One drawing holds about 95 by 62 feet and up to 10 corners. For a bigger yard, split it into several lawns and add up the amounts to spread.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fe/f0/25/fef02554-fbc4-2988-3d2e-f09d18e7118e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Swardline</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850069812" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/lawn-fertilizer-calculator-app/0.webp" width="440" height="956" alt="Draw your lawn" loading="lazy"></div>
+            <p>Measure every side with a tape if you can. If you guess too big, you&#x27;ll put down too much fertilizer. If you&#x27;re pacing it out, don&#x27;t let anyone talk to you, or you&#x27;ll be back at the fence starting over.</p>
+            <h2>From the numbers on the bag to bags to buy</h2>
+            <p>On a bag marked 32-0-4, the first number is the percentage of nitrogen. Divide the nitrogen you want by that percentage and you get the weight to spread: 1 lb of nitrogen takes about 3.1 lb of a 32% fertilizer. Enter the percentage and the bag size in Swardline, choose how much nitrogen to put down, and you&#x27;ll see that weight, the bags to buy and how many times to fill the spreader.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/lawn-fertilizer-calculator-app/4.webp" width="440" height="956" alt="Pick or add a fertilizer" loading="lazy"></div>
+            <p>Turn on the crisscross option and it splits the amount: half one way, half across. That helps you avoid stripes. They only look good on a ballpark.</p>
+            <h2>Too much, or too soon? It&#x27;ll say so</h2>
+            <p>You&#x27;ll get a warning if the dose is too high, the last one was too recent or the grass is dormant this month. The Lawn tab only shows one at a time, though. Fix the amount and another may pop up, so look again, and check the next date on the Season tab, too. Feeding a tired lawn until it burns brown is the saddest way to love it.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/lawn-fertilizer-calculator-app/3.webp" width="440" height="956" alt="Over the target" loading="lazy"></div>
+            <p>The label still has the last word. Don&#x27;t spread before heavy rain, and sweep up whatever lands on the driveway, because it washes into streams and ponds. Keep children and pets off for as long as the label says.</p>
+            <p>For products with weed killer or insecticide mixed in, ignore the app&#x27;s number and use only the amount on the label.</p>
+            <h2>Follow the whole year on one dial</h2>
+            <p>Log each time and the needle moves toward the year&#x27;s target. You&#x27;ll also see the next date you can feed and the best months, based on cool or warm season grass and your hemisphere. New lawns start out as cool-season, so if yours is Bermuda, zoysia or another warm-season grass, change it in &quot;Edit lawn&quot; first.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/lawn-fertilizer-calculator-app/2.webp" width="440" height="956" alt="This season" loading="lazy"></div>
+            <p>Some places limit when you can fertilize or what&#x27;s in it, so check your local rules.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can it measure my yard from a map?</dt><dd>No. You drag stakes on a grid.</dd>
+                <dt>Does it work in metric?</dt><dd>Yes. You can switch between metric and feet and pounds.</dd>
+                <dt>Does it work out phosphorus and potassium?</dt><dd>No. It goes by nitrogen.</dd>
+                <dt>Can I log seeding or watering?</dt><dd>No. It&#x27;s only for fertilizer.</dd>
+                <dt>Is Swardline free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Next time you&#x27;re outside, measure just one side. After that, you&#x27;ve earned a lie-down on the grass 🌱</p>
+            <div class="guide-notes">Features of Swardline were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

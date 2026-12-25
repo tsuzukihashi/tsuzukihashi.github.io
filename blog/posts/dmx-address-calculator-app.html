@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/dmx-address-calculator-app.json から作る。直すのは JSON のほう -->
+    <title>DMXアドレス計算とDIPスイッチのアプリ「Patchbar」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="DMXアドレスを灯体ごとに割り当て、DIPスイッチの上げる番号を絵で見せるアプリ「Patchbar」。スイッチからアドレスも読めます。灯体の操作はできません。広告なし、300円の買い切り。">
+    <meta name="title-en" content="DMX Address Calculator App with DIP Switches: Patchbar - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Patchbar is a DMX address calculator app for iPhone and iPad. Assign start addresses, see each DIP switch setting as a picture and spot overlaps. It doesn&#x27;t control lights. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/dmx-address-calculator-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="DMXアドレス計算とDIPスイッチのアプリ「Patchbar」">
+    <meta property="og:description" content="DMXアドレスを灯体ごとに割り当て、DIPスイッチの上げる番号を絵で見せるアプリ「Patchbar」。スイッチからアドレスも読めます。灯体の操作はできません。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/dmx-address-calculator-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/dmx-address-calculator-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/dmx-address-calculator-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "DMXアドレス計算とDIPスイッチのアプリ「Patchbar」",
+      "description": "DMXアドレスを灯体ごとに割り当て、DIPスイッチの上げる番号を絵で見せるアプリ「Patchbar」。スイッチからアドレスも読めます。灯体の操作はできません。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/dmx-address-calculator-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/dmx-address-calculator-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "DMXアドレス計算とDIPスイッチ",
+          "url": "https://apps.apple.com/jp/app/id6850518831",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "DMXアドレス計算とDIPスイッチ",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6850518831",
+      "offers": {
+        "@type": "Offer",
+        "price": "700",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "スマホから照明を動かせますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "動かせません。計算とパッチ表のアプリです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "灯体の機種を検索できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ありません。6種類から選んで、チャンネル数を自分で入れます。1台につき128チャンネルまでです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "10番のスイッチはどうしますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "10番は機能の切りかえに使う機種が多いので、アドレスの計算には入れていません。上げるか下げるかは機種でちがうので、灯体の説明書で確かめてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電波のない会場でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DMXのアドレス計算アプリ「DMXアドレス計算とDIPスイッチ」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DMXアドレス計算とDIPスイッチはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "DMXアドレス計算とDIPスイッチのアプリ「Patchbar」",
+          "item": "https://tsuzukit.com/blog/posts/dmx-address-calculator-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">DMXアドレス計算とDIPスイッチのアプリ「Patchbar」</span><span class="i18n-en">DMX Address Calculator App with DIP Switches: Patchbar</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/dmx-address-calculator-app.webp" width="1200" height="800" alt="大きな舞台の照明を持つキャラクター" data-en-alt="The character holding a big stage light" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>DMXアドレス計算とDIPスイッチ Patchbarは、灯体の種類とチャンネル数、台数を入れると先頭アドレスを順に割り当て、DIPスイッチの絵を出すアプリです。重なりは赤で知らせ、最大16ユニバースまで。スイッチの形からアドレスも分かり、パッチ表を送れます。灯体の操作や信号の確認はできません。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。DMXアドレス計算とDIPスイッチの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>DMXアドレスの計算は、台数を入れるだけ</h2>
+            <p>DMXの照明は、1台ごとに「何番から使うか」という先頭アドレスを決めます。1台目が001で、8チャンネルだから次は009。その次は017。ここまでは順調です。途中で7チャンネルの灯体が混ざったところで、暗算は静かに終わります。</p>
+            <p>Patchbarでは、PARやムービングなどの種類、1台のチャンネル数、台数を入れると、空いている先頭アドレスが順につきます。使ったチャンネルは1から512の物差しに出て、重なった所は赤。本番の10分前に、2台が同じ動きをしている理由を探さなくて済みます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/27/72/51/277251d6-9aab-b46b-0c2c-31927df181c6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">DMXアドレス計算とDIPスイッチ</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850518831" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/dmx-address-calculator-app/0.webp" width="440" height="956" alt="バーに吊った灯体と先頭アドレスの画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/dmx-address-calculator-app/4.webp" width="440" height="956" alt="灯体の種類とチャンネル数を選ぶ画面" loading="lazy"></div>
+            <p>チャンネル数は、同じ灯体でもモードで変わります。灯体のメニューか説明書を見て、本体のモードも一緒に合わせてください。</p>
+            <h2>DMXのDIPスイッチは、絵のとおりに上げる</h2>
+            <p>DIPスイッチの数は、1番から1、2、4、8、16と倍になっていきます。上げた所を足すとアドレスになる機種が多く、017なら1番と5番。1と16で17です。昔の人は、これを脚立の上でやっていました。いまも、わりとやっています。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/dmx-address-calculator-app/1.webp" width="440" height="956" alt="1番と5番を上げたDIPスイッチの絵の画面" loading="lazy"></div>
+            <p>灯体を1台ずつ開いて、絵と同じ形にしたら「合わせた」。次の灯体へ進みます。スイッチの数え方やオンの向きは機種でちがうので、最初に説明書で確かめて、アプリの設定をそろえておいてください。途中で数え方を変えると、全部の現場の「合わせ済み」の印が外れます。1台だけ合わせて、光るか見てから残りをやると安心です。</p>
+            <h2>スイッチから、アドレスを読むこともできる</h2>
+            <p>前の人が合わせた灯体。アドレスはどこにも書いていません。見えているスイッチと同じ形に画面で上げると、先頭アドレスが出ます。暗号の解読が、数秒で終わります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/dmx-address-calculator-app/2.webp" width="440" height="956" alt="スイッチの形からアドレス017を読んだ画面" loading="lazy"></div>
+            <h2>パッチ表を送って、下にいる人と合わせる</h2>
+            <p>アドレス、チャンネルの範囲、スイッチの番号が1枚の表になります。送る時は、表の絵やPDFではなく文字だけで届きます。卓の前の人に送っておけば、大声で「ゼロさんさん」と叫ばなくて済みます。表の行をタップすると灯体を直せますが、「この灯体を外す」は確認なしですぐ消えるので、そこだけ気をつけて。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/dmx-address-calculator-app/3.webp" width="440" height="956" alt="アドレスとスイッチ番号のパッチ表の画面" loading="lazy"></div>
+            <p>初めて任された人は、灯体を吊る作業と電源まわりを、先生や会場の管理者など分かる人と一緒にやってください。バーに吊れる重さと、コンセントで使える電気の量も先に確認を。高い所では必ず2人以上で、脚立は開き止めをかけ、下に人を入れず、道具とスマホには落下防止のひもをつけます。灯体には落下防止のワイヤーを必ず。点いたあとの灯体はとても熱いので、冷めるまで待ち、線をつなぐ時は電源を切ってからです。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>スマホから照明を動かせますか？</dt><dd>動かせません。計算とパッチ表のアプリです。</dd>
+                <dt>灯体の機種を検索できますか？</dt><dd>ありません。6種類から選んで、チャンネル数を自分で入れます。1台につき128チャンネルまでです。</dd>
+                <dt>10番のスイッチはどうしますか？</dt><dd>10番は機能の切りかえに使う機種が多いので、アドレスの計算には入れていません。上げるか下げるかは機種でちがうので、灯体の説明書で確かめてください。</dd>
+                <dt>電波のない会場でも使えますか？</dt><dd>使えます。</dd>
+                <dt>DMXのアドレス計算アプリ「DMXアドレス計算とDIPスイッチ」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>DMXアドレス計算とDIPスイッチはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは次の現場の灯体を、家で全部吊ってみてください。画面の中なら、脚立はいりません💡</p>
+            <div class="guide-notes">DMXアドレス計算とDIPスイッチの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Patchbar (DMX Dip Switch Calc: Patchbar on the App Store) is a DMX address calculator app. Enter fixture types, channels and quantity and it assigns start addresses, draws each DIP switch and flags overlaps in red, across up to 16 universes. Read an address back from the switches and share the patch sheet. It doesn&#x27;t control fixtures or test a DMX signal. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Patchbar.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Enter your fixtures, get the addresses</h2>
+            <p>Every DMX light needs a start address, the first channel number it listens to. The first light is 001, it uses 8 channels, so the next is 009, then 017. So far so good. Then a 7-channel fixture turns up and the mental math quietly ends.</p>
+            <p>In Patchbar, choose a fixture type, its channel count and how many, and it fills in the next free addresses. A ruler from 1 to 512 shows what&#x27;s used, and overlaps turn red. You won&#x27;t be hunting for why two lights move together ten minutes before the show.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/27/72/51/277251d6-9aab-b46b-0c2c-31927df181c6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Patchbar</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850518831" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/dmx-address-calculator-app/0.webp" width="440" height="956" alt="Six fixtures" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/dmx-address-calculator-app/4.webp" width="440" height="956" alt="Hang a fixture" loading="lazy"></div>
+            <p>Channel counts depend on the mode, even for the same light. Check the manual or the menu, and set the fixture to the matching mode.</p>
+            <h2>DMX DIP switch calculator: just match the picture</h2>
+            <p>Each DIP switch is worth double the one before it: 1, 2, 4, 8, 16 and so on. On many lights, the raised ones add up to the address. For 017, raise switches 1 and 5, because 1 plus 16 is 17. People used to work this out up a ladder. Plenty still do.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/dmx-address-calculator-app/1.webp" width="440" height="956" alt="Raise 1 and 5" loading="lazy"></div>
+            <p>Open each fixture, match the picture and tap &quot;Done, it&#x27;s set.&quot; The next one comes up. Fixtures differ in how they count and which way is on, so check the manual and set the app to match before you start. Changing how switches count later clears the set marks in every rig. Try one light before you do the rest.</p>
+            <h2>Read an address back from the switches</h2>
+            <p>Someone else set this light and wrote nothing down. Raise the same switches on screen and the start address appears. Code cracked in a few seconds.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/dmx-address-calculator-app/2.webp" width="440" height="956" alt="It&#x27;s 017" loading="lazy"></div>
+            <h2>Share the patch sheet</h2>
+            <p>Address, channel range and switch numbers go into one sheet. It&#x27;s shared as plain text, not a picture or PDF. Send it to whoever&#x27;s at the desk and there&#x27;s no more shouting &quot;oh three three&quot; across the hall. Tap a row to edit that light, but be careful with &quot;Remove this light&quot;: it goes right away, with no confirmation.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/dmx-address-calculator-app/3.webp" width="440" height="956" alt="The patch sheet" loading="lazy"></div>
+            <p>If this is your first time, do the hanging and the power with someone who knows the venue, like a technician or the building manager. Check how much weight the bar can hold and how much power the outlets can supply. Never work at height alone. Lock the ladder, keep people out from underneath and tether your tools and phone. Every fixture needs a safety cable. Lamps get very hot, so let them cool, and turn the power off before you connect anything.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can it control my lights?</dt><dd>No. It&#x27;s for addresses and patch sheets.</dd>
+                <dt>Is there a fixture library?</dt><dd>No. Choose from six types and enter the channel count, up to 128 per light.</dd>
+                <dt>What about switch 10?</dt><dd>It&#x27;s usually a function switch, so it isn&#x27;t counted in the address. Whether it should be up or down depends on the fixture, so check its manual.</dd>
+                <dt>Does it work with no signal?</dt><dd>Yes.</dd>
+                <dt>Is Patchbar free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Hang your next show at home first. On screen, you don&#x27;t need the ladder 💡</p>
+            <div class="guide-notes">Features of Patchbar were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

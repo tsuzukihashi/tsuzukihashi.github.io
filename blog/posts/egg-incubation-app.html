@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/egg-incubation-app.json から作る。直すのは JSON のほう -->
+    <title>孵卵器の記録アプリ「Hatchturn」うずらや鶏の孵化に - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="孵卵器の卵の転卵、温度と湿度、検卵を記録するアプリ「Hatchturn」。うずらや鶏など7種類の孵化予定日が出ます。孵卵器とはつながらず、値は自分で入れます。孵化の保証はありません。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Egg Incubation Tracker App: Hatchturn - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Hatchturn is an egg incubation tracker app for iPhone and iPad. Log turns, temperature and candling, with hatch dates for quail and six other birds. It doesn&#x27;t connect to your incubator or guarantee a hatch. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/egg-incubation-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="孵卵器の記録アプリ「Hatchturn」うずらや鶏の孵化に">
+    <meta property="og:description" content="孵卵器の卵の転卵、温度と湿度、検卵を記録するアプリ「Hatchturn」。うずらや鶏など7種類の孵化予定日が出ます。孵卵器とはつながらず、値は自分で入れます。孵化の保証はありません。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/egg-incubation-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/egg-incubation-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/egg-incubation-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "孵卵器の記録アプリ「Hatchturn」うずらや鶏の孵化に",
+      "description": "孵卵器の卵の転卵、温度と湿度、検卵を記録するアプリ「Hatchturn」。うずらや鶏など7種類の孵化予定日が出ます。孵卵器とはつながらず、値は自分で入れます。孵化の保証はありません。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/egg-incubation-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/egg-incubation-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "孵卵器の記録帳 Hatchturn",
+          "url": "https://apps.apple.com/jp/app/id6850451977",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "孵卵器の記録帳 Hatchturn",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6850451977",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "孵卵器の温度を自動で読めますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "読めません。温度計の値を自分で入れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スーパーのうずらの卵でもかえりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ほとんどは無精卵で、冷やされてもいるので期待しないでください。種卵として売っている物を使います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "どの鳥に使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "鶏、うずら、あひる、がちょう、七面鳥、ホロホロ鳥、バリケンの7種類です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "転卵を知らせてくれますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "知らせます。通知はオンにした時だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "孵卵器の記録アプリ「孵卵器の記録帳 Hatchturn」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "孵卵器の記録帳 HatchturnはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "孵卵器の記録アプリ「Hatchturn」うずらや鶏の孵化に",
+          "item": "https://tsuzukit.com/blog/posts/egg-incubation-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">孵卵器の記録アプリ「Hatchturn」うずらや鶏の孵化に</span><span class="i18n-en">Egg Incubation Tracker App: Hatchturn</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/egg-incubation-app.webp" width="1200" height="800" alt="大きな卵を抱えるキャラクター" data-en-alt="The character hugging a big egg" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>孵卵器の記録帳 Hatchturnは、孵卵器に入れた卵の転卵、温度と湿度、検卵の結果を残すアプリです。鶏やうずらなど7種類の鳥から選ぶと、検卵の日、転卵をやめる日、ふ化予定日が出ます。終わるとふ化率も残ります。値は自分で入れ、孵卵器の温度は変えられません。日数や温度は一般的な目安です。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。孵卵器の記録帳 Hatchturnの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>うずらの孵化は約17日、鶏は約21日</h2>
+            <p>入れた日は、はっきり覚えていたはずなのです。10日もすると、9日目か10日目かで家族の意見が分かれます。卵は、聞いても答えません。</p>
+            <p>Hatchturnで鳥の種類と卵を入れた日を選ぶと、今日が何日目かと、検卵の日、転卵をやめる日、ふ化予定日が出ます。入れた日は0日目と数えます。鶏は21日、うずらは17日ごろ。日数は種類や育て方でも前後します。1回に記録できる卵は42個までです。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/50/de/e6/50dee682-b05e-39d8-3c8d-4524e89e4d58/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">孵卵器の記録帳 Hatchturn</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850451977" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/egg-incubation-app/0.webp" width="440" height="956" alt="9日目の卵のトレイと転卵の回数の画面" loading="lazy"></div>
+            <p>始める前に、生まれたひなを最後まで飼えるかも考えておいてください。おすは朝早くから鳴きます。住んでいる所で飼ってよいかも先に確かめて。日本では、鶏やうずらは1羽から、都道府県へ年に1度の報告が要ります。ひなを温める箱とえさは、ふ化の前に用意を。野鳥の卵は、拾って温めてはいけません。</p>
+            <h2>転卵はボタンで数える。×と○で裏表も</h2>
+            <p>卵の片面に鉛筆で×、反対に○を書いておくと、どちらが上か分かります。転卵したらボタンを1つ。画面の卵もくるっと回って、今日の回数が増えます。自動で回る孵卵器の人は、押さなくて大丈夫です。</p>
+            <p>さわる前とさわった後は、手を石けんで洗ってください。見た目がきれいな卵や元気なひなにも、サルモネラ菌がついていることがあります。孵卵器やひなの箱は、台所や食卓に置かないで。ひなに顔を近づけたり、キスしたりもしないでください。5歳より小さい子、お年寄り、妊娠中の人、体の抵抗力が落ちている人は、ひなにさわらないほうが安心です。</p>
+            <h2>検卵は、見本の絵と見くらべながら</h2>
+            <p>7日目ごろ、暗い部屋で下から光を当てます。血管が見えたら、育っている印。卵を1つタップして、似ている絵を選ぶと残ります。初めて血管が見えた時は、だれかに電話したくなります。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/egg-incubation-app/1.webp" width="440" height="956" alt="検卵の見本と見くらべて選ぶ画面" loading="lazy"></div>
+            <p>迷った卵は、すぐに捨てずに数日あとにもう一度。くさいにおいがしたり、しみ出したりしている卵は、破れると中の菌がほかの卵にも広がります。使い捨ての手袋をして、そっと取り出し、袋に入れて口をしばって捨ててください。終わったら手を洗います。かえらなかった卵は、食べないでください。</p>
+            <h2>温度と湿度のグラフ、終わったらふ化率</h2>
+            <p>測った値を入れると、目安の帯の中かどうかがグラフで見えます。残るのは自分で入れた時の値だけなので、夜中の停電までは分かりません。入れた値はあとから直したり消したりできないので、記録する前に数字を見直して。目安はファン付きの孵卵器のものなので、お手元の説明書の数字を先にしてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/egg-incubation-app/2.webp" width="440" height="956" alt="温度と湿度と転卵のグラフの画面" loading="lazy"></div>
+            <p>ふ化の数日前からは転卵をやめて、ふたを開けずに待ちます。殻に穴を開けてから出てくるまで、1日近くかかることも。手伝いたくなりますが、無理にはがすとけがをさせてしまうので、心配な時は鳥を診られる獣医さんに聞いてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/egg-incubation-app/3.webp" width="440" height="956" alt="回ごとのふ化率が残った画面" loading="lazy"></div>
+            <p>「この回を終える」を押すと、ひなの数とふ化率が残ります。ふ化率は、無精卵と記録した卵を除いて計算します。24個入れて無精卵が3個、ひなが17羽なら81%です。全部がかえることは、なかなかありません。かえらなかった卵も、あなたが毎日回した卵です。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>孵卵器の温度を自動で読めますか？</dt><dd>読めません。温度計の値を自分で入れます。</dd>
+                <dt>スーパーのうずらの卵でもかえりますか？</dt><dd>ほとんどは無精卵で、冷やされてもいるので期待しないでください。種卵として売っている物を使います。</dd>
+                <dt>どの鳥に使えますか？</dt><dd>鶏、うずら、あひる、がちょう、七面鳥、ホロホロ鳥、バリケンの7種類です。</dd>
+                <dt>転卵を知らせてくれますか？</dt><dd>知らせます。通知はオンにした時だけです。</dd>
+                <dt>孵卵器の記録アプリ「孵卵器の記録帳 Hatchturn」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>孵卵器の記録帳 HatchturnはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>明日の朝も、卵に「おはよう」をどうぞ。21日目には、返事があるかもしれません🐣</p>
+            <div class="guide-notes">孵卵器の記録帳 Hatchturnの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Hatchturn (Egg Incubator Log: Hatchturn on the App Store) is an egg incubation app for logging turns, temperature, humidity and candling. Choose one of seven birds, including chickens and quail, for candling, lockdown and hatch dates. When you finish, it saves your hatch rate. You enter readings yourself, and it can&#x27;t control an incubator. Figures are general guides. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Hatchturn.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Quail take about 17 days, chickens about 21</h2>
+            <p>You were sure you&#x27;d remember the date. Ten days in, half the family says day nine and the other half says ten. The eggs aren&#x27;t saying.</p>
+            <p>Choose the bird and the date in Hatchturn and it shows today&#x27;s day number, plus dates for candling, lockdown and hatching. The day you set the eggs counts as day 0. Chickens take about 21 days and quail about 17, give or take. Each clutch can hold up to 42 eggs.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/50/de/e6/50dee682-b05e-39d8-3c8d-4524e89e4d58/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Hatchturn</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850451977" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/egg-incubation-app/0.webp" width="440" height="956" alt="Day 9 of 21" loading="lazy"></div>
+            <p>Before you start, plan for every chick, including the roosters, who get up early and tell everyone. Check whether you&#x27;re allowed to keep birds where you live and whether you need to register. In Japan, even one chicken or quail means a yearly report to the prefecture. Have a warm brooder and feed ready before hatch day. Never take or incubate wild bird eggs.</p>
+            <h2>One tap per turn, with an X and an O</h2>
+            <p>Pencil an X on one side of each egg and an O on the other. Turn them, tap once, and the eggs on screen roll over, too. If your incubator turns them for you, you&#x27;re excused.</p>
+            <p>Wash your hands with soap before and after. Eggs and chicks can carry Salmonella even when they look clean and healthy. Keep the incubator and the chicks out of the kitchen and away from where you eat. Don&#x27;t kiss chicks or hold them near your face. Children under 5, older adults, and anyone pregnant or with a weakened immune system should avoid handling them.</p>
+            <h2>Candling, with pictures to compare</h2>
+            <p>Around day seven, hold a light under an egg in a dark room. If you see veins, it&#x27;s growing. Tap the egg and choose the picture that looks closest. You&#x27;ll want to phone someone.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/egg-incubation-app/1.webp" width="440" height="956" alt="Which one looks like yours?" loading="lazy"></div>
+            <p>Not sure? Don&#x27;t throw it out. Check again in a few days. If an egg smells or leaks, it can burst and spread bacteria to the others. Put on disposable gloves, take it out gently, seal it in a bag and throw it away, then wash your hands. Never eat eggs that didn&#x27;t hatch.</p>
+            <h2>Temperature, humidity and a hatch rate</h2>
+            <p>Enter a reading and see whether it&#x27;s inside the guide band. It only knows the readings you enter, so a power cut at 3 a.m. won&#x27;t show up. You can&#x27;t edit or delete a reading later, so check the numbers before you save. The guide is for fan-forced incubators, so follow your manual first.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/egg-incubation-app/2.webp" width="440" height="956" alt="Steady so far" loading="lazy"></div>
+            <p>For the last few days, stop turning and keep the lid shut. A chick can take most of a day from the first crack to the outside. Helping too soon can injure it. If you&#x27;re worried, call a vet who sees birds.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/egg-incubation-app/3.webp" width="440" height="956" alt="Hatch by hatch" loading="lazy"></div>
+            <p>Tap Close clutch at the end, and your chicks and hatch rate are saved. The rate leaves out eggs you marked clear, so 17 chicks from 24 eggs with 3 clear is 81 percent. It&#x27;s rare for every egg to hatch. The ones that didn&#x27;t still had someone turning them every day.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it read my incubator?</dt><dd>No. You enter the readings.</dd>
+                <dt>Will supermarket eggs hatch?</dt><dd>Most are unfertilized and chilled, so don&#x27;t count on it. Use hatching eggs.</dd>
+                <dt>Which birds does it cover?</dt><dd>Chickens, quail, ducks, geese, turkeys, guinea fowl and Muscovy ducks.</dd>
+                <dt>Does it remind me to turn?</dt><dd>Yes, if you turn notifications on.</dd>
+                <dt>Is Hatchturn free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Say good morning again tomorrow. Around day 21, someone may answer 🐣</p>
+            <div class="guide-notes">Features of Hatchturn were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

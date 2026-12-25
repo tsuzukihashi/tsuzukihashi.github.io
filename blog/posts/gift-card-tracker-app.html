@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/gift-card-tracker-app.json から作る。直すのは JSON のほう -->
+    <title>ギフトカードの残高を管理するアプリ「Oddchange」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="ギフトカードや商品券の残高と期限を管理するアプリ「Oddchange」。期限が近い順にならび、30日前と7日前に知らせます。残高は自分で入れ、お店とはつながりません。広告なし、300円の買い切り。">
+    <meta name="title-en" content="Gift Card Balance Tracker App: Oddchange - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Oddchange is a gift card balance tracker app for iPhone and iPad. See what&#x27;s left on each card, which expires first and get reminders at 30 and 7 days. You enter balances yourself. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/gift-card-tracker-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="ギフトカードの残高を管理するアプリ「Oddchange」">
+    <meta property="og:description" content="ギフトカードや商品券の残高と期限を管理するアプリ「Oddchange」。期限が近い順にならび、30日前と7日前に知らせます。残高は自分で入れ、お店とはつながりません。広告なし、300円の買い切り。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/gift-card-tracker-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/gift-card-tracker-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/gift-card-tracker-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ギフトカードの残高を管理するアプリ「Oddchange」",
+      "description": "ギフトカードや商品券の残高と期限を管理するアプリ「Oddchange」。期限が近い順にならび、30日前と7日前に知らせます。残高は自分で入れ、お店とはつながりません。広告なし、300円の買い切り。",
+      "image": "https://tsuzukit.com/assets/images/posts/gift-card-tracker-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/gift-card-tracker-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "ギフトカード管理",
+          "url": "https://apps.apple.com/jp/app/id6850444059",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ギフトカード管理",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FinanceApplication",
+      "url": "https://apps.apple.com/jp/app/id6850444059",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "カードの残高を自動で調べられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "調べられません。お店の方法で確かめて、自分で入れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "この画面で支払えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "払えません。本物のカードを使ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "紙の商品券も入れられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入れられます。金額と期限を手で入れます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "図書カードなどの期限が無い物は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "期限は無くても残せます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ギフトカードの残高管理アプリ「ギフトカード管理」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ギフトカード管理はAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ギフトカードの残高を管理するアプリ「Oddchange」",
+          "item": "https://tsuzukit.com/blog/posts/gift-card-tracker-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">ギフトカードの残高を管理するアプリ「Oddchange」</span><span class="i18n-en">Gift Card Balance Tracker App: Oddchange</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/gift-card-tracker-app.webp" width="1200" height="800" alt="大きな茶色い財布を持つキャラクター" data-en-alt="The character holding a big brown wallet" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>ギフトカード管理 Oddchangeは、ギフトカードや商品券の残高と期限を残すアプリです。期限が近い順にならんで、次に使う1枚が分かります。会計の金額を打つと、カードで払える分と足りない分が出て、残高も減らせます。お店やカード会社とはつながらないので、残高は自分で入れます。支払いはできません。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。ギフトカード管理の作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>ギフトカードの残高と期限を、1か所で管理する</h2>
+            <p>誕生日にもらった本屋のカード。いくら残っているか分からないので、レジで出しづらい。出しづらいので引き出しにしまう。次に会う時は、期限が切れています。</p>
+            <p>Oddchangeに、お店の名前、残高、期限を入れると、期限が近い順に財布の中にならびます。いちばん上に「次に使う」の1枚。残りの合計も出ます。引き出しの中に6,840円、ということもあります。期限が切れたカードは下へ移り、合計には入りません。通貨は全部のカードで1つです。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/68/d4/02/68d40282-a8eb-a75f-2892-f0dfa692d251/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">ギフトカード管理</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850444059" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/gift-card-tracker-app/0.webp" width="440" height="956" alt="期限が近い順にカードが並んだ財布の画面" loading="lazy"></div>
+            <p>残高は、カードの裏やレシートに書いてある方法で確かめて入れてください。検索で出てきた知らないサイトに、カード番号を打つのはやめましょう。残高を見るふりをして、番号を盗むサイトもあります。</p>
+            <h2>レジの前で、足りない分がすぐ分かる</h2>
+            <p>会計の金額を打つと、カードで払う分、別に払う分、カードに残る分が出ます。2,500円の本に1,840円のカードなら、足りないのは660円。暗算のために、うしろの人を待たせなくて済みます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/gift-card-tracker-app/1.webp" width="440" height="956" alt="会計の金額を打って足りない分が出た画面" loading="lazy"></div>
+            <p>そのまま記録すると、カードの水位が下がります。支払いはお店でふつうに。アプリの画面を見せても、払ったことにはなりません。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/gift-card-tracker-app/2.webp" width="440" height="956" alt="残高が水位で見えるカードの画面" loading="lazy"></div>
+            <h2>ギフトカードの期限を、30日前と7日前に知らせる</h2>
+            <p>設定で「期限の前に知らせる」をオンにすると、30日前と7日前の朝10時に知らせます。「喫茶店の期限が近づいています」。急に喫茶店へ行く理由ができます。通知に残高は出ないので、いくら残っているかはアプリで見てください。</p>
+            <p>使える期限や条件は、カードの裏とお店の案内が正しい情報です。期限を過ぎてもあきらめる前に、お店に一度聞いてみてください。</p>
+            <h2>番号とPINも残せる。でも入れる前に考えて</h2>
+            <p>カードの番号とPINも、隠して残せます。端末の中だけに保存されますが、スマホを開けた人には見えてしまうので、画面ロックは必ずかけておいてください。入れずに使うこともできます。</p>
+            <p>それから、電話やメールで「ギフトカードを買って番号を教えて」と言われたら、それは詐欺です。役所も会社も警察も、そんな頼み方はしません。番号を伝える前に切って、家族か警察の相談窓口に話してください。もう伝えてしまった時も、カードとレシートを捨てずに、カードの発行会社と警察へすぐ連絡を。早いほど、残高を止められるかもしれません。</p>
+            <p>使い切ったカードは、別の瓶に移ります。最後の40円まで使い切った時の気持ちは、なかなかのものです。打ちまちがいで移った時は「最後の支払いを取り消す」で戻せます。となりの「消す」は確認なしですぐ消えるので、そこだけ気をつけてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/gift-card-tracker-app/3.webp" width="440" height="956" alt="使い切ったカードと金額の画面" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>カードの残高を自動で調べられますか？</dt><dd>調べられません。お店の方法で確かめて、自分で入れます。</dd>
+                <dt>この画面で支払えますか？</dt><dd>払えません。本物のカードを使ってください。</dd>
+                <dt>紙の商品券も入れられますか？</dt><dd>入れられます。金額と期限を手で入れます。</dd>
+                <dt>図書カードなどの期限が無い物は？</dt><dd>期限は無くても残せます。</dd>
+                <dt>ギフトカードの残高管理アプリ「ギフトカード管理」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>ギフトカード管理はAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>引き出しを開けて、1枚だけ残高を調べてみてください。今日のコーヒーは、昔のだれかのおごりかもしれません🎁</p>
+            <div class="guide-notes">ギフトカード管理の機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Oddchange (Gift Card Wallet: Oddchange on the App Store) is a gift card balance tracker app. Cards line up by expiry date, with the one to use next on top. Type the total at checkout to see what the card covers and what&#x27;s left to pay, then log it. It doesn&#x27;t connect to stores, so you enter balances yourself, and it can&#x27;t pay. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Oddchange.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Every gift card balance and expiry date in one place</h2>
+            <p>A bookstore card from your birthday. You don&#x27;t know what&#x27;s left on it, so you don&#x27;t use it. It goes in the drawer, and next time you meet, it&#x27;s expired.</p>
+            <p>Add the store, balance and expiry date to Oddchange, and your cards line up in a wallet, soonest first. The one to use next is on top, with a total of what&#x27;s left. There may be a nice dinner in that drawer. Expired cards drop to the bottom and don&#x27;t count toward the total. All cards share one currency.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/68/d4/02/68d40282-a8eb-a75f-2892-f0dfa692d251/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Oddchange</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850444059" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/gift-card-tracker-app/0.webp" width="440" height="956" alt="Use this one next" loading="lazy"></div>
+            <p>Check the balance the way the card or receipt tells you. Don&#x27;t type card numbers into sites you&#x27;ve found by searching. Some only pretend to check balances and steal the number.</p>
+            <h2>At the register, know what&#x27;s left to pay</h2>
+            <p>Type the total and see what the card covers, what you&#x27;ll pay another way and what stays on the card. A $25 book with $18.40 on the card? You owe $6.60. The math is done before the person behind you sighs.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/gift-card-tracker-app/1.webp" width="440" height="956" alt="What&#x27;s left to pay" loading="lazy"></div>
+            <p>Log it and the water level on the card drops. Pay in the store as usual. Showing the app won&#x27;t buy you anything.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/gift-card-tracker-app/2.webp" width="440" height="956" alt="Running low" loading="lazy"></div>
+            <h2>Gift card expiry reminders, 30 and 7 days before</h2>
+            <p>Turn on &quot;Remind me before cards expire&quot; in Settings and you&#x27;ll hear at 10 a.m., 30 days and 7 days before. &quot;Café expires soon.&quot; Finally, a deadline you&#x27;ll enjoy. The reminder doesn&#x27;t show the balance, so open the app to see what&#x27;s left.</p>
+            <p>The card and the store have the final say on dates and rules. If one has expired, ask before you throw it away. Laws and store policies differ.</p>
+            <h2>It can store the number and PIN, if you want</h2>
+            <p>You can keep the card number and PIN, hidden until you tap. They stay on your device, but anyone who can unlock your phone could see them, so use a passcode. You can also leave them out.</p>
+            <p>And if anyone calls or messages asking you to buy gift cards and read out the numbers, it&#x27;s a scam. No government office, company or police force asks for that. Hang up and talk to someone you trust. If you&#x27;ve already shared a number, keep the card and receipt and contact the card company and the police right away. The sooner you call, the better the chance of saving what&#x27;s left.</p>
+            <p>Finished cards move to a jar of their own. Spending the last forty cents feels better than it should. If a typo sent one there, &quot;Undo last use&quot; brings it back. Watch out for &quot;Delete&quot; right beside it, which removes the card without asking first.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/gift-card-tracker-app/3.webp" width="440" height="956" alt="All used up" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it look up balances?</dt><dd>No. Check with the store and enter it yourself.</dd>
+                <dt>Can I pay with it?</dt><dd>No. Use the real card.</dd>
+                <dt>Can I add paper vouchers?</dt><dd>Yes. Enter the amount and date by hand.</dd>
+                <dt>What about cards that don&#x27;t expire?</dt><dd>You can save them without a date.</dd>
+                <dt>Is Oddchange free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Open the drawer and check one card. Today&#x27;s coffee may be on someone from last year 🎁</p>
+            <div class="guide-notes">Features of Oddchange were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

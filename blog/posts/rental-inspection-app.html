@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/rental-inspection-app.json から作る。直すのは JSON のほう -->
+    <title>賃貸の入居時の傷を写真で残すアプリ「リースウォーク」 - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="賃貸の入居時に、傷の場所と写真を見取り図に残すアプリ「リースウォーク」。退去の日に、新しい傷だけを分けてPDFにできます。法律の助言や、敷金が戻る約束ではありません。広告なし、300円の買い切りです。">
+    <meta name="title-en" content="Rental Inspection App: Leasewalk Logs Every Scratch - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Leasewalk is a rental inspection app for iPhone and iPad. Pin scratches and stains on a room plan with photos when you move in, then make a PDF of what&#x27;s new when you leave. Not legal advice. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/rental-inspection-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="賃貸の入居時の傷を写真で残すアプリ「リースウォーク」">
+    <meta property="og:description" content="賃貸の入居時に、傷の場所と写真を見取り図に残すアプリ「リースウォーク」。退去の日に、新しい傷だけを分けてPDFにできます。法律の助言や、敷金が戻る約束ではありません。広告なし、300円の買い切りです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/rental-inspection-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/rental-inspection-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/rental-inspection-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "賃貸の入居時の傷を写真で残すアプリ「リースウォーク」",
+      "description": "賃貸の入居時に、傷の場所と写真を見取り図に残すアプリ「リースウォーク」。退去の日に、新しい傷だけを分けてPDFにできます。法律の助言や、敷金が戻る約束ではありません。広告なし、300円の買い切りです。",
+      "image": "https://tsuzukit.com/assets/images/posts/rental-inspection-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/rental-inspection-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "リースウォーク",
+          "url": "https://apps.apple.com/jp/app/id6850081576",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "リースウォーク",
+      "operatingSystem": "iOS",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://apps.apple.com/jp/app/id6850081576",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "もう住んで何年もたつ部屋でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。ただ、入居の時からあった証拠にはなりません。いまの状態の記録として使ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "間取り図を取りこめますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。部屋ごとの簡単な四角い見取り図を使います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スマホを替えたら記録は引き継げますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "引き継ぎの機能はなく、記録は端末の中だけです。入居中はPDFも出せないので、傷の画面のスクリーンショットと元の写真を、別の場所にも残してください。「この住まいを削除」は確認なしで、写真ごとすぐ消えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "大家さんの側でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "借りる人のための作りですが、部屋の状態の記録には使えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "賃貸の傷の記録アプリ「リースウォーク」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "リースウォークはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "賃貸の入居時の傷を写真で残すアプリ「リースウォーク」",
+          "item": "https://tsuzukit.com/blog/posts/rental-inspection-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">賃貸の入居時の傷を写真で残すアプリ「リースウォーク」</span><span class="i18n-en">Rental Inspection App: Leasewalk Logs Every Scratch</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/rental-inspection-app.webp" width="1200" height="800" alt="大きな金色の鍵を持つキャラクター" data-en-alt="The character holding a big golden key" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>リースウォークは、賃貸の部屋の傷や汚れを、入居の時に見取り図と写真で残すアプリです。退去の日に、傷ごとに「変わらない」か「悪くなった」を答えると、新しい傷ともとからの傷を分けた比較表がPDFになります。記録は端末の中だけです。法律の助言ではなく、敷金が戻る保証もありません。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。リースウォークの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>賃貸の傷は、入居時に荷物を入れる前に残す</h2>
+            <p>退去の立ち会いで、床の傷を指さされる。「これは最初からありました」と言いたいのに、証拠になるのは自分の自信だけ。何年も前の記憶は、だいたいソファの下に置いてきています。</p>
+            <p>だから、入居した日がいちばんです。部屋がからっぽの今なら、傷も汚れもよく見えます。リースウォークに部屋を足して、壁と床と天井をぐるっと見て回ってください。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ba/40/d6/ba40d6d2-fb35-7c6e-1533-06ed56fde4b8/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">リースウォーク</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6850081576" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/rental-inspection-app/0.webp" width="440" height="956" alt="部屋ごとの見取り図と傷の数がならぶ画面" loading="lazy"></div>
+            <h2>見取り図にピンを置いて、写真と一言をそえる</h2>
+            <p>傷のある所をタップすると、ピンが立ちます。すり傷、へこみ、しみ、ひびなどの種類と大きさを選び、写真と一言を足します。「北の壁、窓の横」と文で書くより、ピン1本のほうが早いです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/rental-inspection-app/1.webp" width="440" height="956" alt="見取り図の傷の場所にピンがならぶ画面" loading="lazy"></div>
+            <p>写真は2枚あると安心です。近くから1枚、部屋のどこか分かるように引いて1枚。ピンにつけられるのは1枚だけなので、どちらもスマホのカメラで撮って、近いほうをピンに選び、もう1枚は写真アプリに残しておきましょう。小銭をそばに置いて撮ると、大きさも伝わります。引っ越しの日に小銭が見つかれば、ですが。</p>
+            <p>このアプリに残すだけでは、大家さんには伝わりません。それに、PDFを出せるのは退去の確認を始めてからです。入居の時は、契約の時にもらう確認表があれば書いて出し、傷の画面のスクリーンショットと写真をメールで早めに送って、日付の残る形にしておいてください。アプリの入居日は住まいを足した日になり、あとから直せないので、足すのも入居の日がいちばんです。</p>
+            <h2>退去の日は、「変わらない」か「悪くなった」だけ</h2>
+            <p>鍵を返す前に確認を始めると、入居の時のピンが1つずつ出てきます。見くらべて、どちらかを押すだけ。新しい傷を見つけたら、その場で足せます。ここは正直にどうぞ。冷蔵庫をずらした時の、あの傷もです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/rental-inspection-app/3.webp" width="440" height="956" alt="傷ごとに変わらないか悪くなったかを答える画面" loading="lazy"></div>
+            <h2>新しい傷だけを分けて、PDFで渡せる</h2>
+            <p>答え終わると、新しい傷と、入居の時からの傷が分かれた表になります。PDFにして、大家さんや管理会社に送れます。言い争いになる前に、同じ紙を見て話せるのがいいところです。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/rental-inspection-app/4.webp" width="440" height="956" alt="新しい傷ともとからの傷を分けた比較表の画面" loading="lazy"></div>
+            <p>この表は、あなたが見た物の記録です。だれが直すお金を払うかは、契約と、住んでいる所の決まりで変わります。ふつうに暮らしてできる色あせまで請求されるなど、納得できない時は、その場でサインせず、消費生活センターなどの相談窓口に話してみてください。</p>
+            <p>水もれ、広がるカビ、こげたコンセントなどは、退去まで記録してとっておく話ではありません。見つけた日に連絡してください。</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>もう住んで何年もたつ部屋でも使えますか？</dt><dd>使えます。ただ、入居の時からあった証拠にはなりません。いまの状態の記録として使ってください。</dd>
+                <dt>間取り図を取りこめますか？</dt><dd>できません。部屋ごとの簡単な四角い見取り図を使います。</dd>
+                <dt>スマホを替えたら記録は引き継げますか？</dt><dd>引き継ぎの機能はなく、記録は端末の中だけです。入居中はPDFも出せないので、傷の画面のスクリーンショットと元の写真を、別の場所にも残してください。「この住まいを削除」は確認なしで、写真ごとすぐ消えます。</dd>
+                <dt>大家さんの側でも使えますか？</dt><dd>借りる人のための作りですが、部屋の状態の記録には使えます。</dd>
+                <dt>賃貸の傷の記録アプリ「リースウォーク」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>リースウォークはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>段ボールを開ける前に、10分だけ部屋を1周。未来の自分が、玄関で頭を下げています🔑</p>
+            <div class="guide-notes">リースウォークの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Leasewalk (Leasewalk: Rental Move-In Log on the App Store) is a rental inspection app for tenants. When you move in, pin scratches, stains and dents on a plan of each room and add photos. When you leave, mark each as unchanged or worse and get a PDF that separates new damage from old. Records stay on your device. It isn&#x27;t legal advice and can&#x27;t promise your deposit back. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Leasewalk.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Move-in checklist: record scratches before the boxes come in</h2>
+            <p>On moving-out day, somebody points at a scratch on the floor. &quot;That was there when I moved in,&quot; you say. Your evidence is a confident tone of voice.</p>
+            <p>So do it on day one. An empty room hides nothing. Add your rooms in Leasewalk, then walk around and check the walls, floor and ceiling.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ba/40/d6/ba40d6d2-fb35-7c6e-1533-06ed56fde4b8/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Leasewalk</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6850081576" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/rental-inspection-app/0.webp" width="440" height="956" alt="Room by room" loading="lazy"></div>
+            <h2>Drop a pin, add a photo</h2>
+            <p>Tap where the damage is to drop a pin. Choose the type, such as scuff, dent, stain or crack, and the size, then add a photo and a note. One pin beats &quot;north wall, sort of next to the window.&quot;</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/rental-inspection-app/1.webp" width="440" height="956" alt="Pins on the plan" loading="lazy"></div>
+            <p>Two photos are better than one: a close-up, and another from farther back so it&#x27;s clear where it is. Each pin only holds one, so take both with your camera app, add the close-up to the pin and keep the other in your photo library. A coin next to it shows the size, if you can find a coin on moving day.</p>
+            <p>Keeping it in the app doesn&#x27;t tell your landlord anything, and you can&#x27;t make a PDF until you start the move-out check. So when you move in, fill in any checklist you&#x27;re given, and email screenshots of your pins along with the photos early on. That way there&#x27;s a dated copy on both sides. The app uses the day you add your home as the move-in date and you can&#x27;t change it, so add it the day you move in.</p>
+            <h2>Moving out: unchanged, or worse?</h2>
+            <p>Start the check before you hand back the keys, and each old pin comes up in turn. Compare and tap one of two buttons. Found something new? Add it. Be honest here, even about the time you moved the fridge.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/rental-inspection-app/3.webp" width="440" height="956" alt="Unchanged or worse" loading="lazy"></div>
+            <h2>A PDF that separates new from old</h2>
+            <p>When you&#x27;ve answered them all, you get a table with new damage and old damage kept apart. Send it to your landlord or agent as a PDF. It&#x27;s easier to stay friendly when you&#x27;re both looking at the same page.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/rental-inspection-app/4.webp" width="440" height="956" alt="New and old" loading="lazy"></div>
+            <p>It&#x27;s a record of what you saw. Who pays depends on your lease and local rules. If you&#x27;re being charged for ordinary wear and tear, or something doesn&#x27;t seem right, don&#x27;t sign on the spot. Talk to a tenant advice service first.</p>
+            <p>A leak, spreading mold or a scorched outlet isn&#x27;t something to save for moving day. Report it the day you find it.</p>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Can I use it if I moved in years ago?</dt><dd>Yes, but it won&#x27;t prove what was there at the start. Treat it as a record of today.</dd>
+                <dt>Can I import my floor plan?</dt><dd>No. Each room is a simple box.</dd>
+                <dt>What if I change phones?</dt><dd>There&#x27;s no transfer feature, and records stay on the device. You can&#x27;t make a PDF before the move-out check, so keep screenshots of your pins and the original photos somewhere else. Be careful with &quot;Delete this home&quot;, too: it erases everything, photos included, without asking.</dd>
+                <dt>Can landlords use it?</dt><dd>It&#x27;s made for tenants, but it works as a record of a room.</dd>
+                <dt>Is Leasewalk free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Before you open a single box, take ten minutes to walk around. Future you is already grateful 🔑</p>
+            <div class="guide-notes">Features of Leasewalk were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>

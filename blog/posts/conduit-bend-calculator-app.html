@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <!-- このページは scripts/build_guides.py が docs/guides/conduit-bend-calculator-app.json から作る。直すのは JSON のほう -->
+    <title>電線管の曲げ計算アプリ「Stubup」。印の位置が管の絵に - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="EMT電線管の曲げ計算アプリ「Stubup」。立ち上げ、オフセット、3点サドル、平行オフセットの印の位置を出します。薄鋼電線管やねじなし管には、そのままでは合いません。取り込み量は調整可。広告なし、300円の買い切りです。">
+    <meta name="title-en" content="Conduit Bending App: Stubup Shows Where to Mark - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="Stubup is a conduit bending app for iPhone and iPad. Set the height and see where to mark the EMT for stub-ups, offsets, 3-point saddles and parallel offsets. Take-up is adjustable for your bender. No ads, 300 yen once in Japan.">
+    <link rel="canonical" href="https://tsuzukit.com/blog/posts/conduit-bend-calculator-app.html">
+
+    <!-- OGP -->
+    <meta property="og:title" content="電線管の曲げ計算アプリ「Stubup」。印の位置が管の絵に">
+    <meta property="og:description" content="EMT電線管の曲げ計算アプリ「Stubup」。立ち上げ、オフセット、3点サドル、平行オフセットの印の位置を出します。薄鋼電線管やねじなし管には、そのままでは合いません。取り込み量は調整可。広告なし、300円の買い切りです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/conduit-bend-calculator-app.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/posts/conduit-bend-calculator-app.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/posts/conduit-bend-calculator-app.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "電線管の曲げ計算アプリ「Stubup」。印の位置が管の絵に",
+      "description": "EMT電線管の曲げ計算アプリ「Stubup」。立ち上げ、オフセット、3点サドル、平行オフセットの印の位置を出します。薄鋼電線管やねじなし管には、そのままでは合いません。取り込み量は調整可。広告なし、300円の買い切りです。",
+      "image": "https://tsuzukit.com/assets/images/posts/conduit-bend-calculator-app.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      },
+      "mainEntityOfPage": "https://tsuzukit.com/blog/posts/conduit-bend-calculator-app.html",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Stubup",
+          "url": "https://apps.apple.com/jp/app/id6849753889",
+          "operatingSystem": "iOS"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Stubup",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/jp/app/id6849753889",
+      "offers": {
+        "@type": "Offer",
+        "price": "500",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "續橋 涼",
+        "alternateName": [
+          "Ryo Tsuzukihashi",
+          "tsuzuki817"
+        ],
+        "url": "https://tsuzukit.com/about/",
+        "sameAs": [
+          "https://x.com/tsuzuki817"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ミリでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。インチとミリを切りかえられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "日本の薄鋼電線管やねじなし管にも合いますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入っているのはEMTのサイズと取り込み量です。ほかの管では、サイズもベンダーの値も違うので、そのままでは合いません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "4点サドルは計算できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "専用の計算はありません。サドルは3点だけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電波の無い現場でも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。登録も要りません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電線管の曲げ計算アプリ「Stubup」は無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有料です。300円の買い切りで、広告も月額料金もありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "StubupはAndroidでも使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまはiPhoneとiPad向けだけです。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tsuzukit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://tsuzukit.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "困りごとから選ぶアプリ",
+          "item": "https://tsuzukit.com/blog/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "電線管の曲げ計算アプリ「Stubup」。印の位置が管の絵に",
+          "item": "https://tsuzukit.com/blog/posts/conduit-bend-calculator-app.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2026.12.25</span>
+                <span class="post-category"><span class="i18n-ja">アプリ紹介</span><span class="i18n-en">App introduction</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">4分で読める</span><span class="i18n-en">4 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">電線管の曲げ計算アプリ「Stubup」。印の位置が管の絵に</span><span class="i18n-en">Conduit Bending App: Stubup Shows Where to Mark</span></h1>
+        </header>
+        <figure class="post-illustration guide-illustration"><img src="/assets/images/posts/conduit-bend-calculator-app.webp" width="1200" height="800" alt="曲がった大きな銀色の管を持つキャラクター" data-en-alt="The character holding a big bent silver pipe" fetchpriority="high"></figure>
+
+        <div class="post-content guide i18n-ja">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">先に答え</p>
+                <p>Stubupは、EMT電線管を手曲げする人のために、印の位置を計算するアプリです。高さを入れると印が絵に出ます。立ち上げ、オフセット、3点サドル、平行オフセットの4つで、1/2から2インチまで。取り込み量は自分で直せます。日本の薄鋼管やねじなし管には、そのままでは合いません。300円の買い切りで広告なし、iOS 26.0以降のiPhoneとiPad向けです。</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">書いた人 <a href="https://tsuzukit.com/about/">續橋 涼</a>（@tsuzuki817）</p>
+                    <p class="guide-byline-bio">2016年から個人でiPhoneアプリを作っています。Stubupの作者です。</p>
+                    <p class="guide-byline-date">公開 <time datetime="2026-12-25">2026.12.25</time> · 更新 <time datetime="2026-12-25">2026.12.25</time></p>
+                </div>
+            </div>
+            <h2>電線管の曲げ計算は、高さを入れるだけ</h2>
+            <p>電線管は、曲げる前がいちばん自由です。いちど曲げたら、もうまっすぐには戻ってくれません。だから大事なのは、最初に書く印の場所です。</p>
+            <p>Stubupでは、巻き尺の絵をなぞって高さを合わせます。すると、管のどこに印を書けばいいかが、端からの長さで出ます。手袋をしたままでも扱いやすいよう、巻き尺は大きめ。数字で入れることもできます。</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/79/14/eb/7914eb46-cc2a-0a38-7af9-921b6396e21e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">僕が作ったアプリ</span>
+                    <h3 class="guide-app-name">Stubup</h3>
+                    <p class="guide-app-meta">TsuzuKit · App Storeの評価 0件</p>
+                    <div class="guide-app-links">
+                        <a href="https://apps.apple.com/jp/app/id6849753889" target="_blank" rel="noopener noreferrer"><img class="guide-app-badge" src="/assets/images/download-on-the-appstore.svg" alt="App Storeからダウンロード" width="110" height="40"></a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/conduit-bend-calculator-app/3.webp" width="440" height="956" alt="立ち上がりの高さと印の位置が出た画面" loading="lazy"></div>
+            <p>立ち上げの計算では、ベンダーの取り込み量を先に引いてあります。11インチの高さにしたい時、1/2インチの管なら印は6インチのところ。引き忘れて5インチ高くなる、あの事故を防げます。</p>
+            <h2>オフセット、サドル、平行オフセットの印も出る</h2>
+            <p>オフセットは、10度、22.5度、30度、45度、60度から選べます。1つ目の印の位置を管の端からの長さで入れると、2つ目の印と間の長さ、曲げて縮む分が出ます。30度で3インチなら、印の間は6インチです。縮む分は印の位置には入っていないので、管の長さを決める時に自分で足してください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/conduit-bend-calculator-app/0.webp" width="440" height="956" alt="オフセットの2つの印が出た画面" loading="lazy"></div>
+            <p>じゃまな物をまたぐ3点サドルは、中央と両側の3つの印。角度は中央45度、両側22.5度で決まっています。中央の印は入れた距離のままで、縮む分は入っていません。何本も並べる平行オフセットは、2本から6本まで、1本ごとにずれる印が出ます。管の間隔には、すき間ではなく、中心から中心までの長さを入れてください。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/conduit-bend-calculator-app/1.webp" width="440" height="956" alt="3点サドルの3つの印が出た画面" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/conduit-bend-calculator-app/2.webp" width="440" height="956" alt="平行オフセットの印が管ごとに出た画面" loading="lazy"></div>
+            <h2>取り込み量は、自分のベンダーに合わせて直す</h2>
+            <p>取り込み量には、サイズごとのふつうの値が入っています。ベンダーによって違うので、最初に刻印の数字を見て、設定で合わせてください。使うのは立ち上げの計算です。ここが違うと、計算が合っていても、立ち上がりの高さが毎回ずれます。</p>
+            <p>印は、切る前にもう一度測ってください。初めての寸法なら、端材で1本ためすのが確実です。電気工事は、資格と決まりに従って進めてください。</p>
+            <h2>曲げる本数は「現場の表」で数える</h2>
+            <p>同じ曲げを何本も作る日は、現場の表に足しておけます。本数と、どこに使うかをメモして、1本曲げるたびに済みへ。電話で呼ばれて戻ってきても、何本目だったかを管に聞かなくて済みます。</p>
+            <div class="guide-shots" role="group" aria-label="アプリの画面"><img src="/assets/images/posts/shots/conduit-bend-calculator-app/4.webp" width="440" height="956" alt="曲げの本数と済みの印がならぶ現場の表" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>よくある質問</h2>
+            <dl class="guide-faq">
+                <dt>ミリでも使えますか？</dt><dd>使えます。インチとミリを切りかえられます。</dd>
+                <dt>日本の薄鋼電線管やねじなし管にも合いますか？</dt><dd>入っているのはEMTのサイズと取り込み量です。ほかの管では、サイズもベンダーの値も違うので、そのままでは合いません。</dd>
+                <dt>4点サドルは計算できますか？</dt><dd>専用の計算はありません。サドルは3点だけです。</dd>
+                <dt>電波の無い現場でも使えますか？</dt><dd>使えます。登録も要りません。</dd>
+                <dt>電線管の曲げ計算アプリ「Stubup」は無料ですか？</dt><dd>有料です。300円の買い切りで、広告も月額料金もありません。</dd>
+                <dt>StubupはAndroidでも使えますか？</dt><dd>いまはiPhoneとiPad向けだけです。</dd>
+            </dl>
+            <p>まずは端材で、12インチの立ち上げから。ねらった高さで止まると、ちょっと誰かに見せたくなります🔧</p>
+            <div class="guide-notes">Stubupの機能は2026年12月25日にApp Storeの説明文と画面、アプリのコードで、料金と対応OSは同じ日の掲載情報で確かめました。アップデートで変わることがあります。</div>
+        </div>
+
+        <div class="post-content guide i18n-en">
+            <aside class="guide-tldr">
+                <p class="guide-tldr-label">Short answer</p>
+                <p>Stubup (Stubup: Conduit Bending on the App Store) is a conduit bending app for people who bend EMT by hand. Set the height and it draws the marks on the pipe, measured from the end. It covers stub-ups, offsets, 3-point saddles and parallel offsets, from 1/2 to 2 inch. The values are for EMT only, but you can adjust the take-up. 300 yen once in Japan, no ads. For iPhone and iPad on iOS 26.0 or later.</p>
+            </aside>
+            <div class="guide-byline">
+                <img class="guide-byline-face" src="/assets/images/user_profile.webp" alt="" width="512" height="512">
+                <div>
+                    <p class="guide-byline-name">Written by <a href="https://tsuzukit.com/about/">Ryo Tsuzukihashi</a> (@tsuzuki817)</p>
+                    <p class="guide-byline-bio">I&#x27;ve been making iPhone apps on my own since 2016. I made Stubup.</p>
+                    <p class="guide-byline-date">Published <time datetime="2026-12-25">2026-12-25</time> · Updated <time datetime="2026-12-25">2026-12-25</time></p>
+                </div>
+            </div>
+            <h2>Conduit bending math: set the height, get the marks</h2>
+            <p>A length of conduit is full of possibilities until you bend it. After that, it&#x27;s whatever you made. So the mark you make first matters most.</p>
+            <p>In Stubup, you slide a drawing of a tape measure to the height you want, and it shows where to put each mark, measured from the end of the pipe. The tape is big and thumb-friendly. You can also type the number.</p>
+
+            <div class="guide-app guide-app--own">
+                <img class="guide-app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/79/14/eb/7914eb46-cc2a-0a38-7af9-921b6396e21e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="96" height="96" alt="" loading="lazy">
+                <div class="guide-app-body">
+                    <span class="guide-app-own">I made this</span>
+                    <h3 class="guide-app-name">Stubup</h3>
+                    <p class="guide-app-meta">TsuzuKit · 0 App Store ratings</p>
+                    <div class="guide-app-links">
+                        <a class="guide-app-store-text" href="https://apps.apple.com/jp/app/id6849753889" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/conduit-bend-calculator-app/3.webp" width="440" height="956" alt="A stub-up" loading="lazy"></div>
+            <p>For stub-ups, the bender&#x27;s take-up is already subtracted. For an 11-inch stub in 1/2-inch EMT, the mark goes at 6 inches. Forget to subtract and you&#x27;re five inches too tall, with everybody watching.</p>
+            <h2>Offsets, saddles and parallel runs</h2>
+            <p>For offsets, choose 10, 22.5, 30, 45 or 60 degrees. Enter where the first mark goes, measured from the end, and you get the second mark, the distance between them and the shrink. For a 3-inch offset at 30 degrees, the marks are 6 inches apart. The shrink isn&#x27;t built into the marks, so allow for it yourself when you work out the pipe length.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/conduit-bend-calculator-app/0.webp" width="440" height="956" alt="An offset" loading="lazy"></div>
+            <p>A 3-point saddle, for getting over an obstacle, gives you a center mark and one on each side. The angles are fixed at 45 degrees in the center and 22.5 on each side. The center mark sits at the distance you typed, with no shrink added. For parallel offsets, 2 to 6 pipes each get their own shifted marks so the bends line up. For the space between pipes, enter center to center, not the gap.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/conduit-bend-calculator-app/1.webp" width="440" height="956" alt="A 3-point saddle" loading="lazy"></div>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/conduit-bend-calculator-app/2.webp" width="440" height="956" alt="Parallel offsets" loading="lazy"></div>
+            <h2>Match the take-up to your own bender</h2>
+            <p>Each size starts with a typical take-up, but benders differ. Check the number stamped on yours and change it in Settings before anything else. It&#x27;s used for stub-ups, and if it&#x27;s off, perfectly good math will give you the wrong stub height every time.</p>
+            <p>Measure again before you cut, and try a new size on scrap first. Do electrical work only where you&#x27;re qualified, and follow your local code.</p>
+            <h2>Keep count with a job list</h2>
+            <p>When you have a stack of identical bends to make, add them to a job list with the quantity and where they go. Tick off each one as you bend it. After a phone call, you won&#x27;t have to ask the pipe where you were.</p>
+            <div class="guide-shots" role="group" aria-label="Screens from the app"><img src="/assets/images/posts/shots/conduit-bend-calculator-app/4.webp" width="440" height="956" alt="The job list" loading="lazy"></div>
+            <div class="ad-slot" data-ad="end"></div>
+            <h2>FAQ</h2>
+            <dl class="guide-faq">
+                <dt>Does it work in metric?</dt><dd>Yes. You can switch between inches and millimeters.</dd>
+                <dt>Does it work for other types of conduit?</dt><dd>Sizes and take-ups are for EMT. Other conduit and benders have different values.</dd>
+                <dt>Can it calculate a 4-point saddle?</dt><dd>There&#x27;s no dedicated mode. It covers 3-point saddles only.</dd>
+                <dt>Does it work without a signal on site?</dt><dd>Yes, with no account.</dd>
+                <dt>Is Stubup free?</dt><dd>No. It&#x27;s a one-time purchase of 300 yen in Japan, and your App Store shows the local price. No ads or subscription.</dd>
+                <dt>Is there an Android version?</dt><dd>It&#x27;s only for iPhone and iPad for now.</dd>
+            </dl>
+            <p>Start with a 12-inch stub on scrap. When it lands on the number, you&#x27;ll want to show someone 🔧</p>
+            <div class="guide-notes">Features of Stubup were checked against the App Store description, screenshots and the app&#x27;s code, and price and OS against the listing, on December 25, 2026. They may change with updates.</div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/guides/" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">困りごとから選ぶアプリの一覧へ</span><span class="i18n-en">All guides: apps for everyday problems</span></span></a>
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
