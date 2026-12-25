@@ -116,7 +116,7 @@
                             width="100%" height="1350" frameborder="0" marginheight="0" marginwidth="0"
                             title="お問い合わせフォーム" data-en-title="Contact form">読み込んでいます…</iframe>
                     </div>
-                    <p class="h-reply"><span class="i18n-ja">ふだんは2〜3営業日以内にご返信します。土日祝日を挟むと、少しお時間をいただくことがあります。お急ぎのときは、その旨を書くか、直接メールをください。</span><span class="i18n-en">I usually reply within 2–3 business days. Over weekends and Japanese public holidays it may take a little longer. If it's urgent, say so in the form, or email me directly.</span></p>
+                    <p class="h-reply"><span class="i18n-ja">ふだんは2〜3営業日以内にご返信します。土日祝日を挟むと、少しお時間をいただくことがあります。お急ぎのときは、その旨を書いてください。</span><span class="i18n-en">I usually reply within 2–3 business days. Over weekends and Japanese public holidays it may take a little longer. If it's urgent, say so in the form.</span></p>
                 </li>
             </ol>
 
@@ -134,7 +134,7 @@
                         <li><span class="g-capdot" style="--c: var(--g-c4)"></span><b><span class="i18n-ja">リリース支援</span><span class="i18n-en">Release support</span></b><small><span class="i18n-ja">App Storeへの公開まで</span><span class="i18n-en">All the way to the App Store</span></small></li>
                     </ul>
                     <div class="g-btns">
-                        <a class="g-btn g-btn--k" href="mailto:ryo.tsuzukihashi@tsuzukit.com"><span class="i18n-ja">メールで相談する</span><span class="i18n-en">Email me about work</span></a>
+                        <a class="g-btn g-btn--k" href="#step-form"><span class="i18n-ja">フォームで相談する</span><span class="i18n-en">Ask through the form</span></a>
                         <a class="g-btn" href="/career/"><span class="i18n-ja">経歴を見る</span><span class="i18n-en">See my career</span></a>
                     </div>
                 </div>
@@ -162,10 +162,6 @@
             <div class="g-sh"><h2><span class="i18n-ja">ほかの窓口</span><span class="i18n-en">Other ways to reach me</span></h2></div>
 
             <div class="h-routes">
-                <a class="h-route g-panel" href="mailto:ryo.tsuzukihashi@tsuzukit.com">
-                    <span class="h-route-icon" aria-hidden="true">✉</span>
-                    <span><b><span class="i18n-ja">メール</span><span class="i18n-en">Email</span></b><small>ryo.tsuzukihashi@tsuzukit.com</small></span>
-                </a>
                 <a class="h-route g-panel" href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer">
                     <span class="h-route-icon" aria-hidden="true"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></span>
                     <span><b>X (Twitter)</b><small>@tsuzuki817</small></span>
@@ -223,6 +219,9 @@
         var apps = [];
         var showAll = false;
         var state = { app: null, other: false, kind: null };
+        // アプリのサポートページから来たとき（?app=<slug>）は、そのアプリを選んでおく
+        var fromSlug = (new URLSearchParams(location.search).get('app') || '').toLowerCase();
+        if (!/^[a-z0-9-]{1,40}$/.test(fromSlug)) fromSlug = '';
 
         function t(ja, e) { return en ? e : ja; }
         function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -246,8 +245,9 @@
         // フォームの URL（事前入力）。変わったときだけ読み直す
         function formUrl() {
             var u = FORM;
-            if (state.app) u += '&usp=pp_url&' + E_APP + '=' + encodeURIComponent(state.app.formName);
-            if (state.kind) u += (state.app ? '' : '&usp=pp_url') + '&' + E_KIND + '=' + encodeURIComponent(state.kind);
+            var name = state.app ? state.app.formName : fromSlug;
+            if (name) u += '&usp=pp_url&' + E_APP + '=' + encodeURIComponent(name);
+            if (state.kind) u += (name ? '' : '&usp=pp_url') + '&' + E_KIND + '=' + encodeURIComponent(state.kind);
             return u;
         }
         // iframe の中の高さは外から測れないので、1ページ目（メールアドレスだけ）と2ページ目以降で切り替える。
@@ -270,6 +270,7 @@
             var u = formUrl();
             if (iframe.getAttribute('src') !== u) { loads = 0; iframe.setAttribute('src', u); fit(); }
             var parts = [];
+            if (!state.app && fromSlug) parts.push(t('アプリ「' + fromSlug + '」', 'app "' + fromSlug + '"'));
             if (state.app) parts.push(t('アプリ「' + state.app.label + '」', 'app "' + state.app.label + '"'));
             if (state.kind) parts.push(t('種類「' + state.kind + '」', 'type "' + KIND_EN[state.kind] + '"'));
             var msg = parts.length ? t('フォームの次のページの欄に入れておきました：', "I've filled these in on the form's second page: ") + parts.join(t('、', ', ')) + t('。', '.') : '';
@@ -315,6 +316,7 @@
         }
 
         function choose(id) {
+            fromSlug = '';
             if (id === 'other') {
                 state.other = !state.other;
                 state.app = null;
@@ -351,8 +353,19 @@
             });
         });
 
+        // app_urls.json の URL（tsuzukit.com/<slug>/ か <slug>.tsuzukit.com）から、アプリの番号を引く
+        function idOfSlug(urls) {
+            var found = null;
+            Object.keys(urls).forEach(function (id) {
+                var s = JSON.stringify([urls[id].marketing_url, urls[id].support_url]).toLowerCase();
+                if (s.indexOf('://tsuzukit.com/' + fromSlug + '/') >= 0 || s.indexOf('://' + fromSlug + '.tsuzukit.com') >= 0) found = id;
+            });
+            return found;
+        }
+
         function load(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
-        Promise.all([load('/assets/data/apps.json'), load('/assets/data/apps_en.json').catch(function () { return { apps: {} }; })])
+        Promise.all([load('/assets/data/apps.json'), load('/assets/data/apps_en.json').catch(function () { return { apps: {} }; }),
+            fromSlug ? load('/assets/data/app_urls.json').catch(function () { return {}; }) : {}])
             .then(function (res) {
                 var enMap = (res[1] && res[1].apps) || {};
                 apps = res[0].apps.slice().sort(function (a, b) { return (b.download_count || 0) - (a.download_count || 0); })
@@ -369,6 +382,11 @@
                             key: norm(a.name + ' ' + (enName || ''))
                         };
                     });
+                if (fromSlug) {
+                    var slugId = idOfSlug(res[2]);
+                    state.app = apps.filter(function (a) { return String(a.id) === slugId; })[0] || null;
+                    if (state.app) { fromSlug = ''; sync(); }
+                }
                 search.setAttribute('placeholder', t('アプリの名前で探す（' + apps.length + '本）', 'Search ' + apps.length + ' apps by name'));
                 render();
             })
