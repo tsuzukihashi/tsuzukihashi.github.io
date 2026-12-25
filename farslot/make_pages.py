@@ -27,7 +27,7 @@ p{max-width:62ch}a{color:#1b2b45}
 .slot{position:absolute;right:-54px;font-size:1.3rem;transform:translateY(-50%)}
 .try{display:grid;gap:14px;max-width:440px}
 .card{height:210px;border:0;border-radius:8px;width:100%;color:#1b2b45;font-size:2.3rem;cursor:pointer;display:grid;place-items:end center;padding:0 16px 75px;line-height:1;box-shadow:0 3px 8px #0004;
-background:linear-gradient(#e8969a,#e8969a) 0 28px/100% 2px no-repeat,repeating-linear-gradient(#0000 0 27px,#b0cee0 27px 28px) 0 29px,#fdfdfb;transition:transform .25s,opacity .25s}
+background:linear-gradient(#e8969a,#e8969a) 0 28px/100% 2px no-repeat,repeating-linear-gradient(#0000 0 27px,#b0cee0 27px 28px) 0 100%/100% calc(100% - 29px) no-repeat,#fdfdfb;transition:transform .25s,opacity .25s}
 .row{display:flex;gap:12px}.row button{flex:1;min-height:54px;border:0;border-radius:7px;color:#fff;font-size:1.15rem;cursor:pointer;box-shadow:0 2px 4px #0005}
 #no{background:#7a3a6f}#yes{background:#3c723a}.row button:disabled{opacity:.35;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #1b2b45;outline-offset:3px}
 footer{border-top:1px solid #1b2b4555;text-align:center;padding:14px}footer a{display:inline-block;padding:10px 12px}[lang=ja]{border-top:1px solid #1b2b4555;margin-top:44px}
