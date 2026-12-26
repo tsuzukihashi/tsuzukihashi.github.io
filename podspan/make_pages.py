@@ -6,7 +6,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 KIT = HERE.parent / "ios/Podspan/Resources/Assets.xcassets"
 (HERE / "assets").mkdir(exist_ok=True)
-for art, name, size in (("Pea", "pea.png", 120), ("PeaRed", "pea-red.png", 120), ("Label", "label.png", 200), ("Pod", "pod.png", 900), ("Board", "board.jpg", 1200), ("Pour", "pour.png", 520)):
+for art, name, size in (("Pea", "pea.png", 120), ("PeaRed", "pea-red.png", 120), ("Label", "label.png", 200), ("Pod", "pod.png", 900), ("Board", "board.jpg", 1200), ("PourPacket", "pour.png", 520)):
     picture = Image.open(KIT / f"{art}.imageset/{art}.png")
     if size: picture.thumbnail((size, size), Image.LANCZOS)
     (picture.convert("RGB") if name.endswith("jpg") else picture).save(HERE / "assets" / name, optimize=True, quality=82)
