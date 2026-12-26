@@ -277,9 +277,9 @@ platform :ios do
               UI.message("  Could not fetch ASC screenshots: #{e.message}")
             end
 
-            # ASCのスクショ(626x0w.webp)を優先。iTunesは 320x480bb.jpg の低解像度しか
-            # 返さないので、ASCが取れなかったアプリのフォールバックとしてだけ使う。
-            itunes_screenshots = itunes_data['screenshotUrls'] || []
+            # ASCのスクショを優先。iTunesは 320x480bb.jpg の低解像度を返すので、
+            # ASCが取れなかったアプリだけ、同じ絵の 626x0w.webp に置き換えて使う。
+            itunes_screenshots = (itunes_data['screenshotUrls'] || []).map { |u| u.sub(%r{/\d+x\d+bb\.\w+\z}, '/626x0w.webp') }
             final_screenshots = asc_screenshots.empty? ? itunes_screenshots : asc_screenshots
 
             public_data << {
