@@ -1588,14 +1588,16 @@
   "cause_en": "Not confirmed. The Release binary had runtime main-thread checks in two Canvas drawing closures and one scroll geometry closure, which abort the app if called off the main thread. Converting layout sizes to integers would also trap on NaN or infinity. We could not confirm that either was the crash seen in review.",
   "fix_ja": [
    "描画とスクロールの処理を @Sendable にして、検査が消えたことを機械語で確かめました。",
-   "広さを整数に直す所を、おかしな値でも落ちないようにして、単体テストを足しました。"
+   "広さを整数に直す所を、おかしな値でも落ちないようにして、単体テストを足しました。",
+   "Release ビルドを iPhone・iPad・iPhone Duo のシミュレータで最後まで操作して落ちないことを確かめ、ビルド番号を上げて付け替え、直した点を審査メモに書いて 2026-12-26 に出し直しました。"
   ],
   "fix_en": [
    "Marked the drawing and scroll closures @Sendable and confirmed in the binary that the checks are gone.",
-   "Made size-to-integer conversion safe for invalid values and added unit tests."
+   "Made size-to-integer conversion safe for invalid values and added unit tests.",
+   "Ran the Release build end to end on iPhone, iPad and iPhone Duo simulators without a crash, attached a new build, described the changes in the review notes and resubmitted on December 26, 2026."
   ],
-  "result_ja": "直した版を確認中です。",
-  "result_en": "The fixed build is being verified.",
+  "result_ja": "出し直して、審査待ちです。",
+  "result_en": "Resubmitted and waiting for review.",
   "prevention_ja": "Canvas とスクロールの読み取りは、メインスレッド以外で呼ばれる前提で書きます。画面の広さを Int に直す前に、数として正しいかを確かめます。",
   "prevention_en": "Write Canvas and scroll geometry closures assuming they can run off the main thread, and validate layout values before converting them to Int."
  }
