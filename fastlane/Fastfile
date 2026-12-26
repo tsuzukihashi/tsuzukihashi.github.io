@@ -211,7 +211,8 @@ platform :ios do
 
       begin
         # iTunes Search APIを使用
-        uri = URI("https://itunes.apple.com/lookup?bundleId=#{app.bundle_id}&country=jp")
+        # 返事は1日キャッシュされ、公開前の「無い」が残る（2026-12-26 公開中の77本が抜けた）。t で毎回新しい返事をもらう
+        uri = URI("https://itunes.apple.com/lookup?bundleId=#{app.bundle_id}&country=jp&t=#{Time.now.to_i}")
         response = Net::HTTP.get_response(uri)
         # 200 以外が返ると、そのアプリが黙って一覧から落ちる（2026-12-07 いたきり）。待って取り直し、だめなら名指しで残す
         3.times do |retry_index|
