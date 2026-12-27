@@ -1628,5 +1628,33 @@
   "result_en": "Resubmitted and waiting for review.",
   "prevention_ja": "Canvas とスクロールの読み取りは、メインスレッド以外で呼ばれる前提で書きます。画面の広さを Int に直す前に、数として正しいかを確かめます。",
   "prevention_en": "Write Canvas and scroll geometry closures assuming they can run off the main thread, and validate layout values before converting them to Int."
+ },
+ {
+  "id": "2026-12-21-crash-after-launch-2-1-ticket-app",
+  "date": "2026-12-21",
+  "store": "App Store",
+  "app": "TicketMania",
+  "guideline": "2.1",
+  "status": "pending",
+  "title_ja": "更新版が「起動後にクラッシュ」と言われた（マイページで画面が固まる）",
+  "title_en": "An update rejected as “crashed after launch” (one tab froze the screen)",
+  "said_ja": "最初の起動のあとにアプリがクラッシュした、という自動の連絡でした。",
+  "said_en": "An automated message said the app crashed after the initial launch.",
+  "cause_ja": "シミュレータで、マイページのタブを開くと画面が固まることを再現しました。中身の幅を測って一覧の大きさを決めていて、一覧が画面より数ポイント広くなるため、測り直しが止まらなくなっていました。審査で起きたのがこれかは、ログが無いので推定です。",
+  "cause_en": "We reproduced a freeze when opening one tab in the simulator. The grid size came from a width measured on the content itself, and the grid was a few points wider than the screen, so layout never settled. There was no log, so we assume this is what review hit.",
+  "fix_ja": [
+   "提出した版を Release でビルドし、画面を1つずつ開いて再現しました。固まっている間の呼び出し履歴を sample コマンドで取り、場所を特定しました。",
+   "一覧の1枚の大きさを、間の余白を引いてから計算するようにし、幅は中身に左右されない所で測るようにしました。",
+   "一覧が画面より広くならないことを確かめる単体テストを足しました。"
+  ],
+  "fix_en": [
+   "Built the submitted version in Release, opened the screens one by one, reproduced the freeze and located it with the sample command.",
+   "Subtracted the spacing before sizing grid cells, and measured the width on a view that does not depend on its content.",
+   "Added a unit test that the grid is never wider than the screen."
+  ],
+  "result_ja": "直して出し直す準備をしています。",
+  "result_en": "Fixed; preparing the resubmission.",
+  "prevention_ja": "起動だけでなく、すべてのタブを開いて確かめます。中身の大きさを測って、その中身の大きさを決める作りを避けます。",
+  "prevention_en": "Open every tab before submitting, not just launch. Do not size content from a measurement of that same content."
  }
 ]
