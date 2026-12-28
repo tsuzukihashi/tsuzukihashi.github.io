@@ -10,14 +10,24 @@
     "title_en": "A new matrix calculator was said to crash after launch",
     "said_ja": "最初の起動のあとにアプリが落ちた、という自動の指摘でした。クラッシュログは付いていません。",
     "said_en": "An automated message said the app crashed after the initial launch. No crash log was attached.",
-    "cause_ja": "調査中です。",
-    "cause_en": "Still investigating.",
-    "fix_ja": [],
-    "fix_en": [],
-    "result_ja": "対応中です。",
-    "result_en": "In progress.",
-    "prevention_ja": "調査中です。",
-    "prevention_en": "Still investigating."
+    "cause_ja": "推定です。提出した版の機械語を調べると、Canvas の描画4か所に、メインスレッド以外で呼ばれると強制終了する検査が入っていました。審査での落ち方がこれだったかは、ログが無いので確かめられていません。",
+    "cause_en": "Estimated. The submitted binary had runtime checks in four Canvas drawing closures that terminate the app if called off the main thread. Without a log, we cannot confirm this was what the reviewer saw.",
+    "fix_ja": [
+      "描画の処理を @Sendable にして、検査が消えたことを機械語で確かめました。",
+      "大きさを減らした直後に古い番号で読んでも落ちないようにし、テストを足しました。",
+      "iPhone・iPad・iPhone Duo のシミュレータでリリース用ビルドを最後まで操作しました。",
+      "ビルド番号を上げて付け替え、直した内容を返信してから 2026-12-28 に出し直しました。"
+    ],
+    "fix_en": [
+      "Marked the drawing closures @Sendable and confirmed in the binary that the checks were gone.",
+      "Guarded a read with an old index after shrinking the input, and added a test.",
+      "Ran the release build through the main flows on iPhone, iPad and iPhone Duo simulators.",
+      "Attached a new build, replied with the changes and resubmitted on 2026-12-28."
+    ],
+    "result_ja": "出し直して、審査待ちです。",
+    "result_en": "Resubmitted and waiting for review.",
+    "prevention_ja": "出す前に Release ビルドの機械語を調べ、描画の道に実行時の検査が残っていないことを確かめます。",
+    "prevention_en": "Before submitting, inspect the release binary and make sure no runtime executor checks remain on drawing paths."
   },
   {
     "id": "2026-12-28-old-rejection-reason-gone",
