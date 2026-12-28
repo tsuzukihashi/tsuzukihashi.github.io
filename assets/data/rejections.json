@@ -1828,5 +1828,33 @@
     "result_en": "Waiting for review.",
     "prevention_ja": "健康や寿命の数字を出すアプリは、公的な出典と計算方法をアプリの中で見せます。却下の理由は届いた時点で書き残します。",
     "prevention_en": "Apps that show health or lifespan figures should display an official source and the method in the app. Write down a rejection reason when it arrives."
+  },
+  {
+    "id": "2026-12-28-crash-after-launch-2-1-floor-area",
+    "date": "2026-12-28",
+    "store": "App Store",
+    "app": "",
+    "guideline": "2.1",
+    "status": "pending",
+    "title_ja": "新作の床面積の計算アプリが「起動後にクラッシュ」と言われた",
+    "title_en": "A new floor area app was rejected as crashing after launch",
+    "said_ja": "起動した後にクラッシュした、という自動の文面でした。クラッシュのログは付いていませんでした。",
+    "said_en": "An automated message said the app crashed after launch. No crash log was attached.",
+    "cause_ja": "手元では再現できず、原因は分かっていません。描画の処理がメインスレッド以外で呼ばれた時の可能性は推定です。",
+    "cause_en": "We could not reproduce it, so the cause is unknown. Drawing code being called off the main thread is only a suspicion.",
+    "fix_ja": [
+      "Canvas の描画の処理を @Sendable にし、個数の計算の桁あふれを防ぎました。",
+      "iPhone・iPad・iPhone Duo のシミュレータで、リリース用ビルドを入れ直した状態から最後まで操作しました。",
+      "直した内容を審査メモに書き、ビルド番号を上げて 2026-12-28 に出し直しました。"
+    ],
+    "fix_en": [
+      "Marked the Canvas drawing closure @Sendable and guarded an integer overflow in the material counts.",
+      "Ran a clean-install Release walkthrough on iPhone, iPad and iPhone Duo simulators.",
+      "Explained the change in the review notes, raised the build number and resubmitted on 2026-12-28."
+    ],
+    "result_ja": "審査待ちです。",
+    "result_en": "Waiting for review.",
+    "prevention_ja": "提出の前に、消した状態から本物の操作を通し、描画の処理はどのスレッドから呼ばれても動く書き方にします。",
+    "prevention_en": "Before submitting, walk through the real flows from a clean install and write drawing code that works on any thread."
   }
 ]
