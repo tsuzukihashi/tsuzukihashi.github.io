@@ -104,6 +104,7 @@ def main():
         e["rank"] = k
 
     rank["apps"] = out
+    rank["units_until"] = args.until
     rank["app_count"] = len(out)
     rank["total_units"] = sum(e["units"] for e in out)
     rank["grand_total"] = rank["total_units"] + rank["android"]["total_installs"]

@@ -15,22 +15,35 @@ Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.create(
 # Notion の公開先を変えたので、ASC に残っている古いドメインは開けない（2026-12-07 確認）。同じページは新しいドメインにある
 moved = ->(url) { url&.sub('//panoramic-clematis-d8b.notion.site', '//tsuzuki817.notion.site') }
 
+path = File.expand_path('../assets/data/app_urls.json', __dir__)
+previous = File.exist?(path) ? JSON.parse(File.read(path, encoding: 'UTF-8')) : {}
+public_path = File.expand_path('../assets/data/apps_public.json', __dir__)
+listed = JSON.parse(File.read(public_path, encoding: 'UTF-8'))['apps']
+
+# 新しいアプリと、版が上がったアプリだけ ASC に聞く（URL は版を出し直さないと変わらない）
 out = {}
-apps = Spaceship::ConnectAPI::App.all
-apps.each_with_index do |app, i|
-  v = (app.get_live_app_store_version rescue nil)
+listed.each_with_index do |info, i|
+  id = info['app_store_url'][%r{/id(\d+)}, 1]
+  released = info['current_version_release_date']
+  old = previous[id]
+  if old && (old['checked'].nil? || old['checked'] == released)
+    out[id] = old.merge('checked' => released)
+    next
+  end
+  app = Spaceship::ConnectAPI::App.get(app_id: id)
+  v = app.get_live_app_store_version
   next unless v
-  locs = (v.get_app_store_version_localizations rescue [])
+  locs = v.get_app_store_version_localizations
   pick = ->(code) { locs.find { |x| x.locale == code } }
   ja = pick.('ja') || locs.first
   en = pick.('en-US') || pick.('en-GB') || ja
-  out[app.id] = {
+  out[id] = {
     'bundle_id' => app.bundle_id,
     'marketing_url' => { 'ja' => moved.(ja&.marketing_url), 'en' => moved.(en&.marketing_url) },
-    'support_url' => { 'ja' => moved.(ja&.support_url), 'en' => moved.(en&.support_url) }
+    'support_url' => { 'ja' => moved.(ja&.support_url), 'en' => moved.(en&.support_url) },
+    'checked' => released
   }
-  $stderr.puts "#{i + 1}/#{apps.size} #{app.name}"
+  $stderr.puts "#{i + 1}/#{listed.size} #{app.name}"
 end
-path = File.expand_path('../assets/data/app_urls.json', __dir__)
 File.write(path, JSON.pretty_generate(out) + "\n")
 puts "wrote #{out.size} apps -> #{path}"

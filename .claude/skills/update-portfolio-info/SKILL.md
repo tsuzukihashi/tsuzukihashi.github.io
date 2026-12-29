@@ -6,7 +6,9 @@ description: tsuzukit.com のアプリの情報と数字を全部最新にする
 # ポートフォリオ最新化スキル
 
 **呼ばれたら、1章から8章まで毎回全部やる。** ランキングとDL数の更新を「必要なら」で飛ばさない。
-ユーザーに頼むのはログインだけ（`asc web auth login` と `gcloud auth login`）。
+**取るのは前回からの差分だけ（2026-12-29「全部取得する必要は全くない。時間がかかりすぎ」）。** 全アプリを1本ずつ問い合わせる取り方に戻さない。
+ユニット数は日別の売上レポート、公開情報と LP の URL は新しいアプリと版が上がったアプリだけ。
+ユーザーに頼むのはログインだけ（`gcloud auth login`）。
 **Playwright は使わない（2026-12-22 指示）。** 画面を開くときは Claude in Chrome、LP の撮影は Chrome の headless。
 ログインを待つあいだに、ログインの要らない章（1・2・3）を先に終わらせる。
 **ログインのコマンドはこちらで起動しておく（2026-11-23「ログインして欲しいならコマンド用意しろ」）。** gcloud は `run_in_terminal` で `gcloud auth login` を Terminal パネルに出して起動し、本人はブラウザで承認するだけにする。`! ` を貼らせない。頼んだあとも返答を終えずに他の章を進める。
@@ -16,7 +18,7 @@ description: tsuzukit.com のアプリの情報と数字を全部最新にする
 | 1 | App Store の公開情報を取る | `apps_public.json` |
 | 2 | apps.json へ同期 | アプリ数・評価・レビュー数（portfolio・トップ・私について・アプリのページ） |
 | 3 | 新しいアプリの LP を撮る（新規があったとき） | トップのシートの絵 |
-| 4 | App Store の全期間のユニット数を取る（`asc web`） | `app-ranking.json` の apps |
+| 4 | 前回より後の日の App Store のユニット数を足す | `app-ranking.json` の apps |
 | 5 | Google Play の累計インストールを取る | `app-ranking.json` の android |
 | 6 | ランキングを作り、数字を全部そろえる | ランキングのページ・レア度・総ダウンロード・代表作のDL数 |
 | 7 | 画面で確かめて、コミットして push | |
@@ -32,11 +34,13 @@ description: tsuzukit.com のアプリの情報と数字を全部最新にする
 ```bash
 cd /Users/tsuzuki817/workspace/TsuzuKit/tsuzukit.com/fastlane && bundle exec fastlane fetch_public_info > /tmp/fl.log 2>&1; grep -iE "Saved|Screenshots:|error" /tmp/fl.log | tail
 ```
-- 全公開アプリの公開情報＋スクショを取得し `assets/data/apps_public.json` に保存。
+- 全公開アプリの公開情報を `assets/data/apps_public.json` に保存。情報は lookup で100本ずつまとめて取り直し、
+  **スクショ（ASC）は新しいアプリと版が上がったアプリだけ取る**。変わらなければ1分ほど。
+  全部取り直したいときだけ `apps_public.json` を退避してから流す（40分ほど。頼まれたときだけ）。
 - スクショURLは **`626x0w.webp` 形式**で出力される（`bb` クロップは HTTP 400 になるため使わない。2026-06-19 修正済み）。
 - **iPhone Duo のスクショ（ASC の `APP_IPHONE_DUO` の組）は使わない（2026-11-02 指示）。** 横長でカードに合わない。
   Fastfile は `APP_IPHONE_65 → 67 → 61 → 58 → 55 …` の順に**中身が1枚以上ある組**を選ぶ。
-- 取り直したら、各アプリの1枚目の縦横比を測って**横長（高さ÷幅が1未満）と低解像度（`320x480bb.jpg`）が無いことを確かめる**。
+- 取り直したら、**スクショを取り直したアプリ（新規と版が上がった分）だけ**1枚目の縦横比を測って**横長（高さ÷幅が1未満）と低解像度（`320x480bb.jpg`）が無いことを確かめる**。
 
 ## 2. apps.json へ同期＋統計数値を更新
 ```bash
@@ -54,24 +58,25 @@ cd /Users/tsuzuki817/workspace/TsuzuKit/tsuzukit.com && python3 .claude/skills/u
 ## 3. 新しいアプリの LP を撮る（2章で新規追加があったとき・LP を作り直したとき）
 トップでアイコンを押すと出るシートは、ASC に登録した「マーケティングURL」の最初の画面を見切れさせて出す（LP が無いアプリはストアのスクショ）。
 ```bash
-cd fastlane && bundle exec ruby ../scripts/fetch_app_urls.rb && cd ..   # ASC の LP とサポートの URL → assets/data/app_urls.json
-node scripts/capture_lp_shots.mjs <新しいアプリの ID をカンマでつなぐ>   # 引数なしなら全部撮る。1本15秒ほど
+cd fastlane && bundle exec ruby ../scripts/fetch_app_urls.rb && cd ..   # 新しいアプリと版が上がったアプリの LP とサポートの URL → assets/data/app_urls.json
+node scripts/capture_lp_shots.mjs <新しいアプリの ID をカンマでつなぐ>   # 6本ずつ並行。引数なしの全撮りは頼まれたときだけ
 python3 scripts/build_top_apps.py
 ```
 このマシンの Google Chrome を headless で起動して撮る（python3 に PIL が要る）。撮った画像（`assets/images/lp/`）は一覧にまとめて目で見てから入れる。
 Claude in Chrome は撮った画像をファイルに保存できないので、撮影には使わない。
 
-## 4. App Store の全期間のユニット数（`asc web`）
-
-公開 API の salesReports では全期間が取れない（月次は直近12ヶ月）。`asc web analytics overview` は1アプリずつ全期間の数を返す。
+## 4. App Store のユニット数（差分だけ）
 
 ```bash
-asc web auth status   # authenticated でなければ、本人に asc web auth login をしてもらう（skill asc-cli）
-python3 scripts/fetch_asc_units.py <scratchpad>/asc-units.json --until <昨日>   # 1本十数秒。裏で回す
-python3 scripts/merge_asc_units.py <scratchpad>/asc-units.json --until <昨日>
+python3 scripts/update_asc_units.py   # 数秒
 ```
-- 開発者名が **Ryo Tsudukihashi の App 行だけ**を入れる（預かりアプリと課金商品は入れない）
-- 取れなかった ID は最後に並ぶ。merge は前回の数を残す（100行を超える表なので出る「100行で切れている」は気にしない）
+- `app-ranking.json` の `units_until`（何日分まで入っているか）の翌日から、日別の売上レポート
+  （`scripts/fetch_sales_daily.rb`。1日1ファイルに全アプリ）が出ている日までを足し、`merge_asc_units.py` に渡す
+- 数えるのは新規ダウンロード（`1` `1F` `1T` `F1` など）。更新・再ダウンロード・課金は入れない
+- レポートは1日ほど遅れて出る。「まだ出ていない」なら前回の数のままでよい
+- **2章の同期の後に流す**（新しいアプリが apps.json に入ってから数える）
+- 全期間の数え直し（`scripts/fetch_asc_units.py`、`asc web`）は数時間かかり、途中で 429 になる。
+  数がおかしいと分かって本人に頼まれたときだけ使う
 - 「⚠️ 配信終了のアプリが新しく入った」が出たら、`app-ranking.json` のその名前を日本語に直し、`docs/build_ranking.py` の `NAMES_EN` に英語名を足す
 
 ## 5. Google Play の累計インストール

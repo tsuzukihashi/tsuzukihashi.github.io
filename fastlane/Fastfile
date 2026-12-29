@@ -206,117 +206,121 @@ platform :ios do
     apps = Spaceship::ConnectAPI::App.all
     public_data = []
 
+    # 前回の結果。版が変わっていないアプリはスクショを取り直さない（ASC への問い合わせは1本数秒かかる）
+    previous_path = "../assets/data/apps_public.json"
+    previous = File.exist?(previous_path) ? JSON.parse(File.read(previous_path, encoding: 'UTF-8'))['apps'].to_h { |a| [a['bundle_id'], a] } : {}
+
+    # iTunes Lookup API は100本ずつまとめて聞く。
+    # 返事は1日キャッシュされ、公開前の「無い」が残る（2026-12-26 公開中の77本が抜けた）。t で毎回新しい返事をもらう
+    lookup = lambda do |ids|
+      uri = URI("https://itunes.apple.com/lookup?bundleId=#{ids.join(',')}&country=jp&limit=200&t=#{Time.now.to_i}")
+      response = Net::HTTP.get_response(uri)
+      # 200 以外が返ると、そのアプリが黙って一覧から落ちる（2026-12-07 いたきり）。待って取り直し、だめなら止める
+      3.times do |retry_index|
+        break if response.code.to_i == 200
+        sleep(5 * (retry_index + 1))
+        response = Net::HTTP.get_response(uri)
+      end
+      UI.user_error!("lookup が HTTP #{response.code}") if response.code.to_i != 200
+      JSON.parse(response.body)['results']
+    end
+    found = {}
+    apps.map(&:bundle_id).each_slice(100) { |ids| lookup.call(ids).each { |r| found[r['bundleId']] = r } }
+    # 前回あったのに抜けたアプリは、1本ずつ聞き直す
+    (previous.keys & apps.map(&:bundle_id) - found.keys).each do |id|
+      lookup.call([id]).each { |r| found[r['bundleId']] = r }
+    end
+
     apps.each_with_index do |app, index|
-      UI.message("Processing #{index + 1}/#{apps.count}: #{app.name}")
+      itunes_data = found[app.bundle_id]
+      next unless itunes_data
 
       begin
-        # iTunes Search APIを使用
-        # 返事は1日キャッシュされ、公開前の「無い」が残る（2026-12-26 公開中の77本が抜けた）。t で毎回新しい返事をもらう
-        uri = URI("https://itunes.apple.com/lookup?bundleId=#{app.bundle_id}&country=jp&t=#{Time.now.to_i}")
-        response = Net::HTTP.get_response(uri)
-        # 200 以外が返ると、そのアプリが黙って一覧から落ちる（2026-12-07 いたきり）。待って取り直し、だめなら名指しで残す
-        3.times do |retry_index|
-          break if response.code.to_i == 200
-          sleep(5 * (retry_index + 1))
-          response = Net::HTTP.get_response(uri)
-        end
-        UI.important("  ⚠️ 取得できなかった（HTTP #{response.code}）: #{app.bundle_id}") if response.code.to_i != 200
+        old = previous[app.bundle_id]
+        if old && old['current_version_release_date'] == itunes_data['currentVersionReleaseDate'] &&
+           !old['screenshots'].to_a.empty?
+          asc_screenshots = old['screenshots']
+        else
+          UI.message("Screenshots #{index + 1}/#{apps.count}: #{app.name}")
+          asc_screenshots = []
+          begin
+            live_version = app.get_live_app_store_version
+            if live_version
+              localizations = live_version.get_app_store_version_localizations
+              ja_loc = localizations.find { |l| l.locale == 'ja' }
+              loc = ja_loc || localizations.first
 
-        if response.code.to_i == 200
-          result = JSON.parse(response.body)
+              if loc
+                screenshot_sets = loc.get_app_screenshot_sets
+                # 6.5インチiPhoneのスクリーンショットを優先。無ければ 6.7/6.9 → 6.1 → 5.8 → 5.5 の順。
+                # 空の組（6.5の組だけ中身が0で残っていることがある）は飛ばす。
+                # iPhone Duo（APP_IPHONE_DUO）は横長でサイトのカードに合わないので使わない（2026-11-02 指示）。
+                iphone_set_priority = %w[APP_IPHONE_65 APP_IPHONE_67 APP_IPHONE_61 APP_IPHONE_58 APP_IPHONE_55 APP_IPHONE_47 APP_IPHONE_40 APP_IPHONE_35]
+                iphone_set = nil
+                screenshots = []
+                iphone_set_priority.each do |display_type|
+                  candidate = screenshot_sets.find { |s| s.screenshot_display_type == display_type }
+                  next unless candidate
+                  candidate_shots = candidate.app_screenshots
+                  next if candidate_shots.empty?
+                  iphone_set = candidate
+                  screenshots = candidate_shots
+                  break
+                end
 
-          if result['resultCount'] > 0
-            itunes_data = result['results'].first
-
-            # App Store Connect APIからスクリーンショットを取得（iTunes APIでは新しいアプリのSSが取れないため）
-            asc_screenshots = []
-            begin
-              live_version = app.get_live_app_store_version
-              if live_version
-                localizations = live_version.get_app_store_version_localizations
-                ja_loc = localizations.find { |l| l.locale == 'ja' }
-                loc = ja_loc || localizations.first
-
-                if loc
-                  screenshot_sets = loc.get_app_screenshot_sets
-                  # 6.5インチiPhoneのスクリーンショットを優先。無ければ 6.7/6.9 → 6.1 → 5.8 → 5.5 の順。
-                  # 空の組（6.5の組だけ中身が0で残っていることがある）は飛ばす。
-                  # iPhone Duo（APP_IPHONE_DUO）は横長でサイトのカードに合わないので使わない（2026-11-02 指示）。
-                  iphone_set_priority = %w[APP_IPHONE_65 APP_IPHONE_67 APP_IPHONE_61 APP_IPHONE_58 APP_IPHONE_55 APP_IPHONE_47 APP_IPHONE_40 APP_IPHONE_35]
-                  iphone_set = nil
-                  screenshots = []
-                  iphone_set_priority.each do |display_type|
-                    candidate = screenshot_sets.find { |s| s.screenshot_display_type == display_type }
-                    next unless candidate
-                    candidate_shots = candidate.app_screenshots
-                    next if candidate_shots.empty?
-                    iphone_set = candidate
-                    screenshots = candidate_shots
-                    break
-                  end
-
-                  if iphone_set
-                    UI.message("  ASC set: #{iphone_set.screenshot_display_type}")
-                    asc_screenshots = screenshots.map do |ss|
-                      if ss.image_asset && ss.image_asset['templateUrl']
-                        # スクリーンショットはクロップ符号 'w' でないと 400 になる（'bb' はアイコン用でスクショでは無効）。
-                        # サイズはどの値でもOKだが、Webサイト表示用に 626 を使用。
-                        ss.image_asset['templateUrl']
-                          .gsub('{w}', '626')
-                          .gsub('{h}', '0')
-                          .gsub('{c}', 'w')
-                          .gsub('{f}', 'webp')
-                          .sub(/\d+x\d+bb\.webp\z/, '626x0w.webp')
-                      end
-                    end.compact
-                    UI.message("  ASC Screenshots: #{asc_screenshots.count}")
-                  end
+                if iphone_set
+                  UI.message("  ASC set: #{iphone_set.screenshot_display_type}")
+                  asc_screenshots = screenshots.map do |ss|
+                    if ss.image_asset && ss.image_asset['templateUrl']
+                      # スクリーンショットはクロップ符号 'w' でないと 400 になる（'bb' はアイコン用でスクショでは無効）。
+                      # サイズはどの値でもOKだが、Webサイト表示用に 626 を使用。
+                      ss.image_asset['templateUrl']
+                        .gsub('{w}', '626')
+                        .gsub('{h}', '0')
+                        .gsub('{c}', 'w')
+                        .gsub('{f}', 'webp')
+                        .sub(/\d+x\d+bb\.webp\z/, '626x0w.webp')
+                    end
+                  end.compact
+                  UI.message("  ASC Screenshots: #{asc_screenshots.count}")
                 end
               end
-            rescue => e
-              UI.message("  Could not fetch ASC screenshots: #{e.message}")
             end
-
-            # ASCのスクショを優先。iTunesは 320x480bb.jpg の低解像度を返すので、
-            # ASCが取れなかったアプリだけ、同じ絵の 626x0w.webp に置き換えて使う。
-            itunes_screenshots = (itunes_data['screenshotUrls'] || []).map { |u| u.sub(%r{/\d+x\d+bb\.\w+\z}, '/626x0w.webp') }
-            final_screenshots = asc_screenshots.empty? ? itunes_screenshots : asc_screenshots
-
-            public_data << {
-              bundle_id: app.bundle_id,
-              name: itunes_data['trackName'],
-              app_store_url: itunes_data['trackViewUrl'],
-              icon_url: itunes_data['artworkUrl512'] || itunes_data['artworkUrl100'],
-              screenshots: final_screenshots,
-              ipad_screenshots: itunes_data['ipadScreenshotUrls'] || [],
-              price: itunes_data['formattedPrice'],
-              currency: itunes_data['currency'],
-              genres: itunes_data['genres'],
-              primary_genre: itunes_data['primaryGenreName'],
-              rating: itunes_data['averageUserRating'],
-              rating_count: itunes_data['userRatingCount'],
-              version: itunes_data['version'],
-              release_date: itunes_data['releaseDate'],
-              current_version_release_date: itunes_data['currentVersionReleaseDate'],
-              description: itunes_data['description'],
-              release_notes: itunes_data['releaseNotes'],
-              content_advisory_rating: itunes_data['contentAdvisoryRating'],
-              minimum_os_version: itunes_data['minimumOsVersion'],
-              developer_name: itunes_data['artistName'],
-              seller_name: itunes_data['sellerName']
-            }
-
-            UI.message("  Found: #{itunes_data['trackName']}")
-          else
-            UI.message("  Not found on App Store: #{app.bundle_id}")
+          rescue => e
+            UI.message("  Could not fetch ASC screenshots: #{e.message}")
           end
         end
 
-        # API制限を避けるため少し待機
-        sleep(0.5)
+        # ASCのスクショを優先。iTunesは 320x480bb.jpg の低解像度を返すので、
+        # ASCが取れなかったアプリだけ、同じ絵の 626x0w.webp に置き換えて使う。
+        itunes_screenshots = (itunes_data['screenshotUrls'] || []).map { |u| u.sub(%r{/\d+x\d+bb\.\w+\z}, '/626x0w.webp') }
+        final_screenshots = asc_screenshots.empty? ? itunes_screenshots : asc_screenshots
 
+        public_data << {
+          bundle_id: app.bundle_id,
+          name: itunes_data['trackName'],
+          app_store_url: itunes_data['trackViewUrl'],
+          icon_url: itunes_data['artworkUrl512'] || itunes_data['artworkUrl100'],
+          screenshots: final_screenshots,
+          ipad_screenshots: itunes_data['ipadScreenshotUrls'] || [],
+          price: itunes_data['formattedPrice'],
+          currency: itunes_data['currency'],
+          genres: itunes_data['genres'],
+          primary_genre: itunes_data['primaryGenreName'],
+          rating: itunes_data['averageUserRating'],
+          rating_count: itunes_data['userRatingCount'],
+          version: itunes_data['version'],
+          release_date: itunes_data['releaseDate'],
+          current_version_release_date: itunes_data['currentVersionReleaseDate'],
+          description: itunes_data['description'],
+          release_notes: itunes_data['releaseNotes'],
+          content_advisory_rating: itunes_data['contentAdvisoryRating'],
+          minimum_os_version: itunes_data['minimumOsVersion'],
+          developer_name: itunes_data['artistName'],
+          seller_name: itunes_data['sellerName']
+        }
       rescue => e
-        UI.message("  Error: #{e.message}")
+        UI.user_error!("#{app.bundle_id}: #{e.message}")
       end
     end
 
