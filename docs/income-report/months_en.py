@@ -340,11 +340,8 @@ MONTHS_EN = {
 <p>The app that earned the most in December was Mokumoku! New downloads went from 2,286 to 9,007 🔥</p>
 <h3>YOU Receipt nearly doubled</h3>
 <p>YOU Receipt, my receipt maker, went from ¥44,111 to ¥84,136. It sold well on Google Play too.</p>
-<h3>I released 725 new apps</h3>
-<p>I released 725 new apps in December. I said 97 in November made no sense to me. This makes even less (what am I doing)</p>
-<p>Together the 725 got 341 new downloads and made ¥83,822 on the App Store.</p>
-<p>At the end of the November issue I said I wanted December to be the month I get what I built to people. I was building again (so much for that)</p>
 <h3>Following up on last issue</h3>
+<p>At the end of the November issue I said I wanted December to be the month I get what I built to people. I was building again (so much for that)</p>
 <p>TravelMemoryMap's new downloads went from 6,357 to 3,240. I still don't know why they went up in November.</p>
 <p>UNCHIKUN's new iPhone downloads went from 8,859 to 8,256. The drop got smaller, but it hasn't stopped 💩</p>
 <h3>Looking back on 2026</h3>
