@@ -324,4 +324,53 @@ MONTHS_EN = {
         ],
         "closing": "I built too much in November. I want December to be the month I get what I built to people.",
     },
+    "2026-12": {
+        "desc": "December 2026 revenue was ¥783,704 and my 2026 total was ¥5,746,708. December in detail, plus a year with conference talks and a trip to Egypt.",
+        "highlights": [
+            ("Mokumoku", "¥105,103 in purchases and ¥26,886 from Play. November was ¥89,004."),
+            ("UNCHIKUN", "¥48,041 in purchases, ¥63,217 from iOS ads, ¥10,227 from Android ads and ¥2,964 from Play. November was ¥129,904."),
+            ("TravelMemoryMap", "¥104,236 in purchases, ¥5,808 from iOS ads, ¥2,042 from Android ads and ¥8,551 from Play. November was ¥111,167."),
+            ("YOU Receipt", "¥60,928 in purchases and ¥23,208 from Play. November was ¥44,111."),
+            ("Oshi Island", "¥70,855 in purchases, ¥9,680 from iOS ads and ¥146 from Android ads. November was ¥112,854."),
+        ],
+        "analysis": """
+<p>¥783,704! Second only to March 🎉</p>
+<p>That's up 39.2% from last month. The App Store did the growing.</p>
+<h3>Mokumoku came first</h3>
+<p>The app that earned the most in December was Mokumoku! New downloads went from 2,286 to 9,007 🔥</p>
+<h3>YOU Receipt nearly doubled</h3>
+<p>YOU Receipt, my receipt maker, went from ¥44,111 to ¥84,136. It sold well on Google Play too.</p>
+<h3>I released 725 new apps</h3>
+<p>I released 725 new apps in December. I said 97 in November made no sense to me. This makes even less (what am I doing)</p>
+<p>Together the 725 got 341 new downloads and made ¥83,822 on the App Store.</p>
+<p>At the end of the November issue I said I wanted December to be the month I get what I built to people. I was building again (so much for that)</p>
+<h3>Following up on last issue</h3>
+<p>TravelMemoryMap's new downloads went from 6,357 to 3,240. I still don't know why they went up in November.</p>
+<p>UNCHIKUN's new iPhone downloads went from 8,859 to 8,256. The drop got smaller, but it hasn't stopped 💩</p>
+<h3>Looking back on 2026</h3>
+<p>Now for the whole year. My 2026 revenue came to ¥5,746,708. Thank you 🙏</p>
+<p>In my <a href="https://note.com/tsuzuki817/n/nab31ad53908f" target="_blank" rel="noopener">2024 review</a> (in Japanese) I shared that I'd made ¥576,753 from my own apps that year, and wrote that I wished it were my monthly income. In 2026, March, October and December each beat it 🎉</p>
+<h3>March passed ¥1 million</h3>
+<p>March was ¥1,050,092! That's the month Oshi Island sold 217 one-time purchase plans.</p>
+<p>In October a second wave hit Oshi Island on Threads, and Mokumoku took off from my wife's post (I owe her big time)</p>
+<h3>I gave talks</h3>
+<p>I spoke at try! Swift 2026 and iOSDC Japan 2026 🔥</p>
+<p>try! Swift was my first time attending and my first talk there, and I was a storm of nerves. I talked about drawing beautiful maps from GeoJSON data in SwiftUI. I gave the talk in Japanese, so in 2027 I want a rematch in English.</p>
+<p>At iOSDC I had a 40-minute slot on September 12 and talked about <a href="https://fortee.jp/iosdc-japan-2026/proposal/2cc0b816-66cc-46a3-bbba-9bd361aa0cc8" target="_blank" rel="noopener">a chat that connects the people around you without the internet</a>. The iPhones in between pass your messages along. It was my first 40-minute slot and preparing it was hard. But lots of people asked me questions and came to talk to me at Ask the Speaker, so all that work paid off 🙏</p>
+<h3>Swimming with dolphins, and Egypt</h3>
+<p>I went swimming with dolphins at Miyakejima. I got seasick on the small boat, and the ride was rough on my butt too (the boat was the first opponent, before any dolphin). Still, seeing the dolphins moved me 🐬</p>
+<p>At the end of September I went to Egypt on an 8-day HIS tour. It was brutally hot and humid inside the pyramid, and my clothes were done for.</p>
+<p>The best part was getting into Abu Simbel before opening, just our group. Yesterday's crowds felt like a lie, there was nobody there, and that was really great.</p>
+<p>From day 4 it was a battle with severe diarrhea (the boat with the dolphins, my stomach in Egypt). I still made it to the Temple of Isis on Philae on willpower. I'm glad I went.</p>
+<h3>Building a house</h3>
+<p>In 2026 we also started building a house, and everything but the outdoor work is nearly done. I built apps, and a house too (just the one house)</p>
+<p>It is big, it is beautiful, and it has that new-house smell. I was moved 🏠</p>
+""",
+        "next_actions": [
+            "Work on the December releases that sold",
+            "Find out why downloads went up for Mokumoku and YOU Receipt",
+            "Get more new downloads for UNCHIKUN",
+        ],
+        "closing": "In January I want to properly grow the apps that took off.",
+    },
 }

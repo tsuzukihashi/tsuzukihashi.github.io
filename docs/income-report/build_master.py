@@ -11,7 +11,7 @@ SCRATCH = os.path.dirname(os.path.abspath(__file__))
 STATIC_RATES_JPY = {
     "TWD": 5.0, "KZT": 0.30, "AED": 40.6, "SAR": 39.8, "EGP": 3.1,
     "RUB": 1.85, "CLP": 0.16, "QAR": 41.0, "COP": 0.037, "PEN": 41.0,
-    "VND": 0.0057, "NGN": 0.095, "PKR": 0.53, "TZS": 0.057,
+    "VND": 0.0057, "NGN": 0.095, "PKR": 0.53, "TZS": 0.057, "AZN": 93.0,
 }
 
 fx_cache = {}

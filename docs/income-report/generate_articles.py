@@ -15,7 +15,7 @@ import sys
 
 from months_en import MONTHS_EN
 
-REPO = "/Users/tsuzuki817/workspace/TsuzuKit/tsuzukit.com"
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 import gacha_shell  # noqa: E402  ガチャの見た目のヘッダー・フッター・<head> の行（docs/gacha-design.md）
 DATA_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -644,6 +644,59 @@ MONTHS = [
         ],
         "closing": "11月は作りすぎました。12月は作ったものを届ける月にしたいところです。",
     },
+    {
+        "ym": "2026-12", "date": "2026-12-31", "published": "2027-01-02", "label": "2026年12月", "details": True,
+        "admob": 103570, "appstore": 595384, "play": 84750,
+        "total": 783704, "mom": "+39.2", "rate": "7.84",
+        "title_add": ("と2026年の振り返り", " and 2026 in Review"),
+        "desc": "2026年12月の収益は783,704円、2026年の合計は5,746,708円でした。12月の内訳と、登壇やエジプト旅行もあった1年の振り返りです。",
+        "highlights": [
+            ("もくもく", "¥131,989", "課金105,103円、Play 26,886円。11月は89,004円。"),
+            ("うんちくん", "¥124,449", "課金48,041円、iOS広告63,217円、Android広告10,227円、Play 2,964円。11月は129,904円。"),
+            ("旅行思い出マップ", "¥120,637", "課金104,236円、iOS広告5,808円、Android広告2,042円、Play 8,551円。11月は111,167円。"),
+            ("YOU Receipt", "¥84,136", "課金60,928円、Play 23,208円。11月は44,111円。"),
+            ("推しアイランド", "¥80,681", "課金70,855円、iOS広告9,680円、Android広告146円。11月は112,854円。"),
+        ],
+        "analysis": """
+<p>783,704円でした！3月に次いで2番目です🎉</p>
+<p>前の月より39.2%増えました。伸びたのはApp Storeです。</p>
+<h3>もくもくがいちばん</h3>
+<p>12月にいちばん稼いだアプリはもくもくでした！新規ダウンロードは2,286件から9,007件になってます🔥</p>
+<h3>YOU Receiptが2倍近くになった</h3>
+<p>レシートを作るアプリのYOU Receiptは、44,111円から84,136円になりました。Google Playでもよく売れてます。</p>
+<h3>新作を725本出した</h3>
+<p>12月は新しいアプリを725本公開しました。11月の97本で意味がわからないと書いたんですが、もっとわからなくなりました（何をしてるんだ）</p>
+<p>725本の新規ダウンロードは合わせて341件、App Storeの売上は83,822円でした。</p>
+<p>11月号の最後に、12月は作ったものを届ける月にしたいと書きました。また作ってました（届けるとは）</p>
+<h3>前の号で書いたこと</h3>
+<p>旅行思い出マップの新規ダウンロードは、6,357件から3,240件になりました。11月に増えた理由は分からないままです。</p>
+<p>うんちくんのiPhoneの新規ダウンロードは8,859件から8,256件でした。下げは小さくなったけど、まだ止まってはないです💩</p>
+<h3>2026年の振り返り</h3>
+<p>ここからは1年の話です。2026年の収益は合わせて5,746,708円になりました。ありがとうございます🙏</p>
+<p><a href="https://note.com/tsuzuki817/n/nab31ad53908f" target="_blank" rel="noopener">2024年の振り返り</a>で、個人開発の年収が576,753円だったと公開して、この年収が月収になれば良いのにと書きました。2026年は3月と10月と12月の月収がそれを超えてます🎉</p>
+<h3>3月に100万円を超えた</h3>
+<p>3月は1,050,092円でした！推しアイランドの買い切りプランが217本売れた月です。</p>
+<p>10月は推しアイランドにThreadsで2回目の波が来て、もくもくも妻の投稿でバズりました（妻に頭が上がらない）</p>
+<h3>登壇した</h3>
+<p>try! Swift 2026とiOSDC Japan 2026で登壇しました🔥</p>
+<p>try! Swiftは初参加で初登壇、緊張の嵐でした。GeoJSONのデータをSwiftUIできれいな地図にする話をしてます。日本語で話したので、2027年は英語でリベンジしたいです。</p>
+<p>iOSDCは9月12日の40分枠で、<a href="https://fortee.jp/iosdc-japan-2026/proposal/2cc0b816-66cc-46a3-bbba-9bd361aa0cc8" target="_blank" rel="noopener">インターネットなしでその場のみんなとつながるチャット</a>の話をしました。間にいるiPhoneがメッセージを中継してくれるやつです。初めての40分枠で準備は大変でした。でも、いろんな方が質問してくれて、Ask the Speakerでも話しかけてもらえて、頑張ったかいがありました🙏</p>
+<h3>ドルフィンスイムとエジプト旅行</h3>
+<p>三宅島でドルフィンスイムをしました。小型船で船酔いするし、お尻はやられるし（イルカの前に船との戦い）。それでもイルカに会えて感動しました🐬</p>
+<p>9月末にはHISの8日間ツアーでエジプトへ。ピラミッドの中はクソ暑くて服が終わりました。</p>
+<p>いちばんは、オープン前のアブシンベル神殿に貸切で入れたことです。昨日の人混みが嘘みたいに誰もいなくて、これは本当に良かった。</p>
+<p>4日目からは激しい下痢との戦いでした（イルカでは船、エジプトではお腹）。それでもフィラエ島のイシス神殿には気力で行きました。行って良かったです。</p>
+<h3>家づくり</h3>
+<p>2026年は家も建て始めて、外構以外はほぼ終わりました。アプリも作って家も作ってます（家のほうは本当に1軒）</p>
+<p>デカい、きれい、そして新築の匂い。感動しました🏠</p>
+""",
+        "next_actions": [
+            "12月に出した新作のうち、売れたアプリに手を入れる",
+            "もくもくとYOU Receiptのダウンロードが増えた理由を調べる",
+            "うんちくんの新規ダウンロードを増やす",
+        ],
+        "closing": "1月は、伸びたアプリをちゃんと育てたいです。",
+    },
 ]
 
 HEAD_TEMPLATE = """<!DOCTYPE html>
@@ -712,11 +765,14 @@ HEAD_TEMPLATE = """<!DOCTYPE html>
         .post-illustration {{ max-width: 760px; margin: 0 auto var(--space-xl, 48px); padding: 0 16px; }}
         .post-illustration img {{ width: 100%; height: auto; display: block; border: 2px solid var(--color-ink, #14110c); border-radius: 20px; }}
         .nowrap-title {{ white-space: nowrap; }}
+        html[data-lang="en"] .nowrap-title {{ white-space: normal; }}
         .revenue-summary h3 {{ font-family: var(--font-accent); font-style: italic; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-secondary); margin-bottom: var(--spacing-sm); }}
         .revenue-number {{ font-family: var(--font-impact); font-style: italic; font-size: 3.6rem; color: var(--color-ink); line-height: 1.1; }}
         .revenue-mom {{ font-size: var(--font-size-md); margin-top: var(--spacing-sm); color: var(--color-secondary); }}
         .goal-progress {{ margin: var(--spacing-lg) auto 0; max-width: 480px; }}
         .goal-progress-label {{ display: flex; justify-content: space-between; font-family: var(--font-accent); font-style: italic; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-secondary); margin-bottom: 6px; }}
+        .goal-progress-label {{ flex-wrap: wrap; column-gap: 12px; }}
+        .goal-progress-label span {{ white-space: nowrap; }}
         .goal-progress-bar {{ background: var(--color-surface); border: 2px solid var(--color-ink); border-radius: 999px; height: 16px; overflow: hidden; }}
         .goal-progress-fill {{ background: var(--color-ink); height: 100%; border-radius: 999px; min-width: 4px; }}
         .platform-table {{ width: 100%; border-collapse: collapse; margin: var(--spacing-lg) 0; border: 2px solid var(--color-ink); }}
@@ -729,6 +785,10 @@ HEAD_TEMPLATE = """<!DOCTYPE html>
         .platform-table.detail .product-inline {{ display: none; }}
         @media (max-width: 640px) {{
             .platform-table.detail .product-col {{ display: none; }}
+            .platform-table.detail th, .platform-table.detail td {{ padding: 8px 4px; font-size: 11.5px; letter-spacing: 0; }}
+            .platform-table.detail th {{ font-size: 10px; }}
+            .platform-table.detail th:not(:first-child), .platform-table.detail td:not(:first-child) {{ white-space: nowrap; }}
+            .platform-table.detail td:first-child {{ overflow-wrap: anywhere; }}
             .platform-table.detail .product-inline {{ display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.5; color: var(--color-text-light); }}
         }}
         .daily-legend {{ display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--color-secondary); margin: 8px 0 14px; }}
@@ -755,6 +815,7 @@ HEAD_TEMPLATE = """<!DOCTYPE html>
         .app-highlight-amount {{ font-family: var(--font-impact); font-style: italic; font-size: 1.5rem; color: var(--color-ink); white-space: nowrap; }}
         .app-highlight p {{ margin: 0; font-size: 14px; color: var(--color-secondary); line-height: 1.7; }}
         .next-action-list {{ list-style: none; padding: 0; margin: var(--spacing-lg) 0; counter-reset: na; }}
+        ol.next-action-list.next-action-list {{ padding-left: 0; margin-left: 0; }}
         .next-action-list li {{ counter-increment: na; position: relative; background: var(--color-surface); border: 2px solid var(--color-ink); box-shadow: 4px 4px 0 var(--color-ink); border-radius: 12px; padding: 16px 20px 16px 60px; margin-bottom: 16px; font-weight: 500; }}
         .next-action-list li::before {{ content: counter(na); position: absolute; left: 18px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background: var(--color-ink); color: #fff; font-family: var(--font-accent); font-style: italic; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; }}
         .notice-box {{ background: var(--color-surface-2); border-left: 4px solid var(--color-ink); padding: 16px 20px; border-radius: 0 8px 8px 0; font-size: 13px; color: var(--color-secondary); line-height: 1.8; margin: var(--spacing-2xl) 0 0; }}
@@ -776,6 +837,9 @@ def build_article(i, m):
     en = MONTHS_EN[m["ym"]]
     lab_en = label_en(m["ym"])
     title_en = f"{lab_en} Revenue Report"
+    add_ja, add_en = m["title_add"] if "title_add" in m else ("", "")
+    title += add_ja
+    title_en += add_en
     url = f"/blog/posts/income-report-{m['ym']}.html"
 
     ym = m["ym"]
@@ -887,6 +951,12 @@ def build_article(i, m):
 
     # 詳細データを出すのは details を立てた号だけ（2026年8月号から）
     details_html = detail_tables(m["ym"]) if m.get("details") else ""
+    # 確定前の売上レポートから出した号は、注記でそう書く
+    estimated = (MASTER.get(m["ym"], {}).get("play_detail") or {}).get("estimated")
+    play_note_ja = ("Google Playはこの号だけ、確定前の売上レポートから手数料15%を引いて出した概算です。"
+                    if estimated else "Google Playはサービス手数料を引いた受取額です。")
+    play_note_en = ("For this issue only, Google Play is an estimate: the pre-final sales report minus a 15% fee. "
+                    if estimated else "Google Play figures are proceeds after the service fee. ")
 
     # その月のOGP画像があれば使い、無ければブログ共通のものにフォールバックする
     # 画像を作り直したらXなどのキャッシュを避けるため、中身のハッシュを ?v= に付ける
@@ -912,7 +982,7 @@ def build_article(i, m):
                 <span class="post-category">{_t("月収1000万円計画", "Road to ¥10M/month")}</span>
                 <span class="post-reading-time">{_t("5分で読める", "5 min read")}</span>
             </div>
-            <h1 class="post-title">{_t(m['label'] + "<br>収益公開", lab_en + "<br>Revenue Report")}</h1>
+            <h1 class="post-title">{_t(m['label'] + "<br>収益公開" + (("と<br>" + add_ja.removeprefix("と")) if add_ja else ""), lab_en + "<br>Revenue Report" + (("<br>" + add_en.strip()) if add_en else ""))}</h1>
         </header>
 {illustration_html("income-report-" + m["ym"])}
 
@@ -970,10 +1040,10 @@ def build_article(i, m):
 {details_html}
 
             <div class="notice-box i18n-ja">
-                数値について。AdMobは管理画面の推定収益額で、確定額とは数％ずれることがあります。App Storeは手数料を引いた開発者受取額で、外貨分は月末レートで円に換算した概算を含みます。Google Playはサービス手数料を引いた受取額です。3つとも暦月の1日から末日で区切っています。App Store Connectの財務報告はAppleの会計月で締めるので、同じ月でも対象期間がずれ、画面に出る金額とは一致しません。締め日の関係で、実際の振込額とも一致しません。
+                数値について。AdMobは管理画面の推定収益額で、確定額とは数％ずれることがあります。App Storeは手数料を引いた開発者受取額で、外貨分は月末レートで円に換算した概算を含みます。{play_note_ja}3つとも暦月の1日から末日で区切っています。App Store Connectの財務報告はAppleの会計月で締めるので、同じ月でも対象期間がずれ、画面に出る金額とは一致しません。締め日の関係で、実際の振込額とも一致しません。
             </div>
             <div class="notice-box i18n-en">
-                About the numbers. AdMob figures are the estimated earnings shown in the dashboard and can differ from the finalized amount by a few percent. App Store figures are developer proceeds after Apple's commission, and include estimates where foreign-currency sales were converted to yen at the month-end rate. Google Play figures are proceeds after the service fee. All three are cut by calendar month, from the 1st to the last day. App Store Connect's financial reports close on Apple's fiscal months, so the period covered shifts even for the same month, and the amounts won't match what's shown there. Because of payment cutoff dates, they won't match the actual payouts either. Dollar amounts are converted from yen at the ECB month-end rate (¥{FX_USD[ym]["jpy_per_usd"]:.2f} per US dollar on {FX_USD[ym]["date"]}), and every figure in this issue, including last month's, uses that same rate.
+                About the numbers. AdMob figures are the estimated earnings shown in the dashboard and can differ from the finalized amount by a few percent. App Store figures are developer proceeds after Apple's commission, and include estimates where foreign-currency sales were converted to yen at the month-end rate. {play_note_en}All three are cut by calendar month, from the 1st to the last day. App Store Connect's financial reports close on Apple's fiscal months, so the period covered shifts even for the same month, and the amounts won't match what's shown there. Because of payment cutoff dates, they won't match the actual payouts either. Dollar amounts are converted from yen at the ECB month-end rate (¥{FX_USD[ym]["jpy_per_usd"]:.2f} per US dollar on {FX_USD[ym]["date"]}), and every figure in this issue, including last month's, uses that same rate.
             </div>
         </div>
 

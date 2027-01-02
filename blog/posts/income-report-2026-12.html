@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/lang.js"></script>
+    <title>2026年12月 収益公開と2026年の振り返り - Blog | Ryo Tsuzukihashi</title>
+    <meta name="description" content="2026年12月の収益は783,704円、2026年の合計は5,746,708円でした。12月の内訳と、登壇やエジプト旅行もあった1年の振り返りです。">
+    <meta name="title-en" content="December 2026 Revenue Report and 2026 in Review - Blog | Ryo Tsuzukihashi">
+    <meta name="description-en" content="December 2026 revenue was $4,820 and my 2026 total was $35,343. December in detail, plus a year with conference talks and a trip to Egypt.">
+    <meta name="keywords" content="個人開発, 収益公開, 月収1000万円, iOSアプリ, AdMob, App Store, Google Play, tsuzuki817">
+
+    <!-- OGP -->
+    <meta property="og:title" content="2026年12月 収益公開と2026年の振り返り">
+    <meta property="og:description" content="2026年12月の収益は783,704円、2026年の合計は5,746,708円でした。12月の内訳と、登壇やエジプト旅行もあった1年の振り返りです。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsuzukit.com/blog/posts/income-report-2026-12.html">
+    <meta property="og:image" content="https://tsuzukit.com/assets/images/ogp/income-report-2026-12.png?v=f07007f7">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@tsuzuki817">
+    <meta name="twitter:creator" content="@tsuzuki817">
+    <meta name="twitter:title" content="2026年12月 収益公開と2026年の振り返り">
+    <meta name="twitter:description" content="2026年12月の収益は783,704円、2026年の合計は5,746,708円でした。12月の内訳と、登壇やエジプト旅行もあった1年の振り返りです。">
+    <meta name="twitter:image" content="https://tsuzukit.com/assets/images/ogp/income-report-2026-12.png?v=f07007f7">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <!-- 背景を抜いているので、暗いタブバーでは黒が溶ける。そこだけ白抜きに差し替える -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-dark-16x16.png" media="(prefers-color-scheme: dark)">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QERPQ1EGLH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QERPQ1EGLH');
+    </script>
+
+    <!-- Google AdSense（広告は本文の .ad-slot にだけ出す。docs/ads.md） -->
+    <meta name="google-adsense-account" content="ca-pub-8240751277462688">
+    <script src="/assets/js/ads.js" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <style>
+        .revenue-summary {
+            background: var(--color-surface);
+            border: 2px solid var(--color-ink);
+            box-shadow: 8px 8px 0 var(--color-ink);
+            padding: var(--spacing-xl);
+            border-radius: 20px;
+            text-align: center;
+            margin: var(--spacing-2xl) 0;
+        }
+        .post-title { word-break: keep-all; overflow-wrap: anywhere; }
+        #details { scroll-margin-top: 90px; }
+        .post-illustration { max-width: 760px; margin: 0 auto var(--space-xl, 48px); padding: 0 16px; }
+        .post-illustration img { width: 100%; height: auto; display: block; border: 2px solid var(--color-ink, #14110c); border-radius: 20px; }
+        .nowrap-title { white-space: nowrap; }
+        html[data-lang="en"] .nowrap-title { white-space: normal; }
+        .revenue-summary h3 { font-family: var(--font-accent); font-style: italic; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-secondary); margin-bottom: var(--spacing-sm); }
+        .revenue-number { font-family: var(--font-impact); font-style: italic; font-size: 3.6rem; color: var(--color-ink); line-height: 1.1; }
+        .revenue-mom { font-size: var(--font-size-md); margin-top: var(--spacing-sm); color: var(--color-secondary); }
+        .goal-progress { margin: var(--spacing-lg) auto 0; max-width: 480px; }
+        .goal-progress-label { display: flex; justify-content: space-between; font-family: var(--font-accent); font-style: italic; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-secondary); margin-bottom: 6px; }
+        .goal-progress-label { flex-wrap: wrap; column-gap: 12px; }
+        .goal-progress-label span { white-space: nowrap; }
+        .goal-progress-bar { background: var(--color-surface); border: 2px solid var(--color-ink); border-radius: 999px; height: 16px; overflow: hidden; }
+        .goal-progress-fill { background: var(--color-ink); height: 100%; border-radius: 999px; min-width: 4px; }
+        .platform-table { width: 100%; border-collapse: collapse; margin: var(--spacing-lg) 0; border: 2px solid var(--color-ink); }
+        .platform-table th, .platform-table td { padding: 12px 16px; text-align: right; border-bottom: 1px solid var(--color-border); }
+        .platform-table th:first-child, .platform-table td:first-child { text-align: left; }
+        .platform-table th { background: var(--color-surface-2); font-family: var(--font-accent); font-style: italic; font-weight: 700; letter-spacing: 0.05em; font-size: 13px; color: var(--color-secondary); border-bottom: 2px solid var(--color-ink); }
+        .platform-table .total-row td { font-weight: 700; background: var(--color-sun-soft); border-top: 2px solid var(--color-ink); }
+        .platform-table.detail th, .platform-table.detail td { padding: 10px 12px; font-size: 13.5px; }
+        .platform-table.detail td:first-child { line-height: 1.45; }
+        .platform-table.detail .product-inline { display: none; }
+        @media (max-width: 640px) {
+            .platform-table.detail .product-col { display: none; }
+            .platform-table.detail th, .platform-table.detail td { padding: 8px 4px; font-size: 11.5px; letter-spacing: 0; }
+            .platform-table.detail th { font-size: 10px; }
+            .platform-table.detail th:not(:first-child), .platform-table.detail td:not(:first-child) { white-space: nowrap; }
+            .platform-table.detail td:first-child { overflow-wrap: anywhere; }
+            .platform-table.detail .product-inline { display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.5; color: var(--color-text-light); }
+        }
+        .daily-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--color-secondary); margin: 8px 0 14px; }
+        .daily-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+        .daily-chart { position: relative; padding: 8px 8px 26px 46px; }
+        .daily-chart svg { display: block; width: 100%; height: 260px; overflow: visible; }
+        .daily-y { position: absolute; left: 0; width: 40px; top: 8px; height: 260px; }
+        .daily-y span { position: absolute; right: 0; transform: translateY(-50%); font-size: 11px; color: var(--color-text-light); white-space: nowrap; }
+        .daily-x { position: absolute; left: 46px; right: 8px; bottom: 0; height: 20px; }
+        .daily-x span { position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--color-text-light); white-space: nowrap; }
+        .daily-x span:first-child { transform: none; }
+        .daily-x span:last-child { transform: translateX(-100%); }
+        .daily-table summary { cursor: pointer; font-size: 13px; font-weight: 700; margin-top: 12px; }
+        @media (max-width: 640px) {
+            .daily-table .platform-table.detail th, .daily-table .platform-table.detail td { padding: 6px 4px; font-size: 11px; }
+        }
+        .app-highlight { background: var(--color-surface); border: 2px solid var(--color-ink); box-shadow: 5px 5px 0 var(--color-ink); border-radius: 16px; padding: 20px 24px; margin: 24px 0; }
+        .app-highlight.shadow-purple { box-shadow: 5px 5px 0 var(--color-ink); }
+        .app-highlight.shadow-cyan { box-shadow: 5px 5px 0 var(--color-ink); }
+        .app-highlight.shadow-pink { box-shadow: 5px 5px 0 var(--color-ink); }
+        .app-highlight.shadow-yellow { box-shadow: 5px 5px 0 var(--color-ink); }
+        .app-highlight-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+        .app-highlight-name { font-weight: 700; color: var(--color-primary); }
+        .app-highlight-amount { font-family: var(--font-impact); font-style: italic; font-size: 1.5rem; color: var(--color-ink); white-space: nowrap; }
+        .app-highlight p { margin: 0; font-size: 14px; color: var(--color-secondary); line-height: 1.7; }
+        .next-action-list { list-style: none; padding: 0; margin: var(--spacing-lg) 0; counter-reset: na; }
+        ol.next-action-list.next-action-list { padding-left: 0; margin-left: 0; }
+        .next-action-list li { counter-increment: na; position: relative; background: var(--color-surface); border: 2px solid var(--color-ink); box-shadow: 4px 4px 0 var(--color-ink); border-radius: 12px; padding: 16px 20px 16px 60px; margin-bottom: 16px; font-weight: 500; }
+        .next-action-list li::before { content: counter(na); position: absolute; left: 18px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background: var(--color-ink); color: #fff; font-family: var(--font-accent); font-style: italic; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+        .notice-box { background: var(--color-surface-2); border-left: 4px solid var(--color-ink); padding: 16px 20px; border-radius: 0 8px 8px 0; font-size: 13px; color: var(--color-secondary); line-height: 1.8; margin: var(--spacing-2xl) 0 0; }
+        .series-link { display: block; background: var(--color-surface); border: 2px solid var(--color-ink); box-shadow: 4px 4px 0 var(--color-ink); border-radius: 12px; padding: 14px 20px; margin: var(--spacing-lg) 0; text-decoration: none; color: var(--color-primary); font-weight: 700; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .series-link:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--color-ink); }
+        @media (max-width: 768px) {
+            .revenue-number { font-size: 2.6rem; }
+            .platform-table th, .platform-table td { padding: 10px 8px; font-size: 13px; }
+        }
+    </style>
+    <!-- ガチャの見た目（assets/css/gacha.css・docs/gacha-design.md） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=RocknRoll+One&display=swap">
+    <link rel="stylesheet" href="/assets/css/gacha.css">
+    <link rel="stylesheet" href="/assets/css/g-post.css">
+    <script src="/assets/js/gacha.js" defer></script>
+    <!-- /ガチャの見た目 -->
+</head>
+<body class="g">
+    <!-- Navigation -->
+    <header class="g-head" id="nav">
+            <div class="g-wrap">
+                <a href="/" class="g-logo"><img src="/assets/images/logo/tsuzukit-wordmark.svg" alt="TsuzuKit" width="116" height="36"></a>
+                <nav class="nav-menu" id="navMenu" aria-label="メニュー"><a href="/portfolio/" class="nav-link"><span class="i18n-ja">アプリ</span><span class="i18n-en">Apps</span></a><a href="/blog/" class="nav-link" aria-current="page"><span class="i18n-ja">読みもの</span><span class="i18n-en">Reading</span></a><a href="/about/" class="nav-link"><span class="i18n-ja">私について</span><span class="i18n-en">About</span></a><a href="/contact/" class="nav-link"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a></nav>
+                <button type="button" class="g-menu" id="navToggle" aria-controls="navMenu" aria-expanded="false">MENU</button>
+            </div>
+        </header>
+
+    <!-- Blog Post -->
+    <article class="blog-post">
+        <header class="post-header">
+            <div class="post-meta">
+                <span class="post-date">2027.01.02</span>
+                <span class="post-category"><span class="i18n-ja">月収1000万円計画</span><span class="i18n-en">Road to ¥10M/month</span></span>
+                <span class="post-reading-time"><span class="i18n-ja">5分で読める</span><span class="i18n-en">5 min read</span></span>
+            </div>
+            <h1 class="post-title"><span class="i18n-ja">2026年12月<br>収益公開と<br>2026年の振り返り</span><span class="i18n-en">December 2026<br>Revenue Report<br>and 2026 in Review</span></h1>
+        </header>
+        <figure class="post-illustration"><img src="/assets/images/posts/income-report-2026-12.webp" width="1200" height="800" alt="あふれるカプセルの横で、積んだ本に座って硬貨の瓶を抱えるキャラクター" data-en-alt="The mascot sitting on a stack of books hugging a jar of coins beside a gacha machine overflowing with capsules" fetchpriority="high"></figure>
+
+        <div class="post-content">
+
+            <p class="i18n-ja">
+                こんにちは、tsuzuki817（<a href="https://twitter.com/tsuzuki817" target="_blank">@tsuzuki817</a>）です。
+                収益をぜんぶ公開して次の一手を決める連載「限界個人開発者の<span class="nowrap-title">月収１０００万円計画</span>」、2026年12月号です。
+            </p>
+            <p class="i18n-en">
+                Hi, I'm tsuzuki817 (<a href="https://twitter.com/tsuzuki817" target="_blank">@tsuzuki817</a>).
+                This is the December 2026 issue of <span class="nowrap-title">The Struggling Indie Dev's Road to ¥10M a Month</span>, the series where I publish all of my revenue and decide what to do next.
+            </p>
+            <a href="/blog/income-report/" class="series-link"><span class="i18n-ja">📈 シリーズの全記事と推移グラフは特設ページにあります</span><span class="i18n-en">📈 Every issue and the revenue chart are on the series page</span></a>
+
+            <div class="revenue-summary">
+                <h3><span class="i18n-ja">2026年12月の総収益</span><span class="i18n-en">Total revenue, December 2026</span></h3>
+                <div class="revenue-number"><span class="i18n-ja">¥783,704</span><span class="i18n-en">$4,820</span></div>
+                <div class="revenue-mom"><span class="i18n-ja">前月比</span><span class="i18n-en">vs. last month</span> <strong style="color:var(--neon-cyan);">+39.2%</strong><span class="i18n-ja">（前月 ¥563,002）</span><span class="i18n-en"> (last month: $3,462)</span></div>
+                <div class="goal-progress">
+                    <div class="goal-progress-label"><span><span class="i18n-ja">目標達成率</span><span class="i18n-en">Goal progress</span></span><span>7.84% / ¥10,000,000</span></div>
+                    <div class="goal-progress-bar"><div class="goal-progress-fill" style="width: 7.84%;"></div></div>
+                </div>
+            </div>
+
+            <h1><span class="i18n-ja">プラットフォーム別内訳</span><span class="i18n-en">Revenue by platform</span></h1>
+            <table class="platform-table">
+                <thead>
+                    <tr><th><span class="i18n-ja">プラットフォーム</span><span class="i18n-en">Platform</span></th><th><span class="i18n-ja">収益</span><span class="i18n-en">Revenue</span></th><th><span class="i18n-ja">前月比</span><span class="i18n-en">MoM</span></th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><span class="i18n-ja">AdMob（広告）</span><span class="i18n-en">AdMob (ads)</span></td>
+                    <td><span class="i18n-ja">¥103,570</span><span class="i18n-en">$637</span></td>
+                    <td>-15.5%</td>
+                </tr>
+                <tr>
+                    <td><span class="i18n-ja">App Store（課金）</span><span class="i18n-en">App Store (in-app purchases)</span></td>
+                    <td><span class="i18n-ja">¥595,384</span><span class="i18n-en">$3,662</span></td>
+                    <td>+49.2%</td>
+                </tr>
+                <tr>
+                    <td><span class="i18n-ja">Google Play（課金）</span><span class="i18n-en">Google Play (in-app purchases)</span></td>
+                    <td><span class="i18n-ja">¥84,750</span><span class="i18n-en">$521</span></td>
+                    <td>+105.1%</td>
+                </tr>
+                <tr class="total-row">
+                    <td><span class="i18n-ja">合計</span><span class="i18n-en">Total</span></td>
+                    <td><span class="i18n-ja">¥783,704</span><span class="i18n-en">$4,820</span></td>
+                    <td>+39.2%</td>
+                </tr>
+                </tbody>
+            </table>
+            <p style="font-size: 13px; color: var(--color-text-light);"></p>
+            <h1><span class="i18n-ja">日ごとの収益（3つの合算）</span><span class="i18n-en">Revenue by day (all three combined)</span></h1>
+<div class="i18n-ja">
+<div class="daily-legend"><span><i style="background:#1f8bff"></i>AdMob</span><span><i style="background:#ff3d7f"></i>App Store</span><span><i style="background:#e89a00"></i>Google Play</span></div>
+<div class="daily-chart"><div class="daily-y"><span style="top:100.0%">0</span><span style="top:83.33%">1万</span><span style="top:66.67%">2万</span><span style="top:50.0%">3万</span><span style="top:33.33%">4万</span><span style="top:16.67%">5万</span><span style="top:0.0%">6万</span></div><svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img"><line x1="0" x2="1000" y1="300.0" y2="300.0" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="250.0" y2="250.0" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="200.0" y2="200.0" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="150.0" y2="150.0" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="100.0" y2="100.0" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="50.0" y2="50.0" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="0.0" y2="0.0" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="0.0,278.0 33.3,281.6 66.7,282.6 100.0,280.7 133.3,282.2 166.7,281.5 200.0,282.1 233.3,283.1 266.7,283.1 300.0,281.2 333.3,283.0 366.7,283.2 400.0,283.0 433.3,283.9 466.7,283.2 500.0,283.4 533.3,284.5 566.7,284.9 600.0,284.6 633.3,284.7 666.7,284.8 700.0,284.3 733.3,284.5 766.7,284.6 800.0,285.9 833.3,286.0 866.7,285.1 900.0,284.1 933.3,284.4 966.7,283.2 1000.0,280.9 1000.0,300.0 966.7,300.0 933.3,300.0 900.0,300.0 866.7,300.0 833.3,300.0 800.0,300.0 766.7,300.0 733.3,300.0 700.0,300.0 666.7,300.0 633.3,300.0 600.0,300.0 566.7,300.0 533.3,300.0 500.0,300.0 466.7,300.0 433.3,300.0 400.0,300.0 366.7,300.0 333.3,300.0 300.0,300.0 266.7,300.0 233.3,300.0 200.0,300.0 166.7,300.0 133.3,300.0 100.0,300.0 66.7,300.0 33.3,300.0 0.0,300.0" fill="#1f8bff" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/><polygon points="0.0,99.3 33.3,166.0 66.7,192.1 100.0,170.8 133.3,230.7 166.7,204.1 200.0,256.9 233.3,220.0 266.7,215.3 300.0,217.2 333.3,211.5 366.7,196.2 400.0,200.2 433.3,156.5 466.7,161.4 500.0,198.7 533.3,159.3 566.7,214.3 600.0,159.9 633.3,181.7 666.7,185.1 700.0,218.4 733.3,236.1 766.7,198.7 800.0,210.2 833.3,206.6 866.7,153.8 900.0,171.8 933.3,131.3 966.7,130.6 1000.0,150.6 1000.0,280.9 966.7,283.2 933.3,284.4 900.0,284.1 866.7,285.1 833.3,286.0 800.0,285.9 766.7,284.6 733.3,284.5 700.0,284.3 666.7,284.8 633.3,284.7 600.0,284.6 566.7,284.9 533.3,284.5 500.0,283.4 466.7,283.2 433.3,283.9 400.0,283.0 366.7,283.2 333.3,283.0 300.0,281.2 266.7,283.1 233.3,283.1 200.0,282.1 166.7,281.5 133.3,282.2 100.0,280.7 66.7,282.6 33.3,281.6 0.0,278.0" fill="#ff3d7f" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/><polygon points="0.0,10.1 33.3,155.9 66.7,179.7 100.0,169.3 133.3,184.6 166.7,172.1 200.0,253.9 233.3,215.7 266.7,177.9 300.0,214.9 333.3,203.4 366.7,187.5 400.0,198.0 433.3,154.5 466.7,140.4 500.0,184.6 533.3,155.1 566.7,209.4 600.0,155.3 633.3,178.8 666.7,184.7 700.0,215.9 733.3,222.1 766.7,188.3 800.0,207.3 833.3,189.4 866.7,127.2 900.0,165.1 933.3,111.2 966.7,109.9 1000.0,159.3 1000.0,150.6 966.7,130.6 933.3,131.3 900.0,171.8 866.7,153.8 833.3,206.6 800.0,210.2 766.7,198.7 733.3,236.1 700.0,218.4 666.7,185.1 633.3,181.7 600.0,159.9 566.7,214.3 533.3,159.3 500.0,198.7 466.7,161.4 433.3,156.5 400.0,200.2 366.7,196.2 333.3,211.5 300.0,217.2 266.7,215.3 233.3,220.0 200.0,256.9 166.7,204.1 133.3,230.7 100.0,170.8 66.7,192.1 33.3,166.0 0.0,99.3" fill="#e89a00" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/><rect x="0" y="0" width="33.3" height="300" fill="transparent"><title>12/1  ¥57,981
+AdMob ¥4,395
+App Store ¥35,753
+Google Play ¥17,833</title></rect><rect x="16.6" y="0" width="33.3" height="300" fill="transparent"><title>12/2  ¥28,820
+AdMob ¥3,674
+App Store ¥23,128
+Google Play ¥2,018</title></rect><rect x="50.0" y="0" width="33.3" height="300" fill="transparent"><title>12/3  ¥24,057
+AdMob ¥3,485
+App Store ¥18,086
+Google Play ¥2,486</title></rect><rect x="83.3" y="0" width="33.3" height="300" fill="transparent"><title>12/4  ¥26,140
+AdMob ¥3,857
+App Store ¥21,985
+Google Play ¥298</title></rect><rect x="116.6" y="0" width="33.3" height="300" fill="transparent"><title>12/5  ¥23,082
+AdMob ¥3,558
+App Store ¥10,301
+Google Play ¥9,223</title></rect><rect x="150.0" y="0" width="33.3" height="300" fill="transparent"><title>12/6  ¥25,575
+AdMob ¥3,697
+App Store ¥15,483
+Google Play ¥6,395</title></rect><rect x="183.3" y="0" width="33.3" height="300" fill="transparent"><title>12/7  ¥9,213
+AdMob ¥3,577
+App Store ¥5,042
+Google Play ¥594</title></rect><rect x="216.6" y="0" width="33.3" height="300" fill="transparent"><title>12/8  ¥16,864
+AdMob ¥3,378
+App Store ¥12,619
+Google Play ¥867</title></rect><rect x="250.0" y="0" width="33.3" height="300" fill="transparent"><title>12/9  ¥24,426
+AdMob ¥3,390
+App Store ¥13,553
+Google Play ¥7,483</title></rect><rect x="283.3" y="0" width="33.3" height="300" fill="transparent"><title>12/10  ¥17,015
+AdMob ¥3,761
+App Store ¥12,790
+Google Play ¥464</title></rect><rect x="316.6" y="0" width="33.3" height="300" fill="transparent"><title>12/11  ¥19,324
+AdMob ¥3,406
+App Store ¥14,294
+Google Play ¥1,624</title></rect><rect x="350.0" y="0" width="33.3" height="300" fill="transparent"><title>12/12  ¥22,495
+AdMob ¥3,367
+App Store ¥17,401
+Google Play ¥1,727</title></rect><rect x="383.3" y="0" width="33.3" height="300" fill="transparent"><title>12/13  ¥20,391
+AdMob ¥3,392
+App Store ¥16,574
+Google Play ¥425</title></rect><rect x="416.6" y="0" width="33.3" height="300" fill="transparent"><title>12/14  ¥29,097
+AdMob ¥3,227
+App Store ¥25,483
+Google Play ¥387</title></rect><rect x="450.0" y="0" width="33.3" height="300" fill="transparent"><title>12/15  ¥31,922
+AdMob ¥3,365
+App Store ¥24,356
+Google Play ¥4,201</title></rect><rect x="483.3" y="0" width="33.3" height="300" fill="transparent"><title>12/16  ¥23,089
+AdMob ¥3,310
+App Store ¥16,947
+Google Play ¥2,832</title></rect><rect x="516.6" y="0" width="33.3" height="300" fill="transparent"><title>12/17  ¥28,982
+AdMob ¥3,098
+App Store ¥25,044
+Google Play ¥840</title></rect><rect x="550.0" y="0" width="33.3" height="300" fill="transparent"><title>12/18  ¥18,116
+AdMob ¥3,028
+App Store ¥14,113
+Google Play ¥975</title></rect><rect x="583.3" y="0" width="33.3" height="300" fill="transparent"><title>12/19  ¥28,948
+AdMob ¥3,085
+App Store ¥24,939
+Google Play ¥924</title></rect><rect x="616.6" y="0" width="33.3" height="300" fill="transparent"><title>12/20  ¥24,234
+AdMob ¥3,063
+App Store ¥20,597
+Google Play ¥574</title></rect><rect x="650.0" y="0" width="33.3" height="300" fill="transparent"><title>12/21  ¥23,055
+AdMob ¥3,046
+App Store ¥19,924
+Google Play ¥85</title></rect><rect x="683.3" y="0" width="33.3" height="300" fill="transparent"><title>12/22  ¥16,826
+AdMob ¥3,148
+App Store ¥13,181
+Google Play ¥497</title></rect><rect x="716.6" y="0" width="33.3" height="300" fill="transparent"><title>12/23  ¥15,578
+AdMob ¥3,107
+App Store ¥9,674
+Google Play ¥2,797</title></rect><rect x="750.0" y="0" width="33.3" height="300" fill="transparent"><title>12/24  ¥22,349
+AdMob ¥3,086
+App Store ¥17,181
+Google Play ¥2,082</title></rect><rect x="783.3" y="0" width="33.3" height="300" fill="transparent"><title>12/25  ¥18,541
+AdMob ¥2,811
+App Store ¥15,141
+Google Play ¥589</title></rect><rect x="816.6" y="0" width="33.3" height="300" fill="transparent"><title>12/26  ¥22,114
+AdMob ¥2,798
+App Store ¥15,876
+Google Play ¥3,440</title></rect><rect x="850.0" y="0" width="33.3" height="300" fill="transparent"><title>12/27  ¥34,563
+AdMob ¥2,971
+App Store ¥26,260
+Google Play ¥5,332</title></rect><rect x="883.3" y="0" width="33.3" height="300" fill="transparent"><title>12/28  ¥26,988
+AdMob ¥3,176
+App Store ¥22,454
+Google Play ¥1,358</title></rect><rect x="916.6" y="0" width="33.3" height="300" fill="transparent"><title>12/29  ¥37,759
+AdMob ¥3,125
+App Store ¥30,622
+Google Play ¥4,012</title></rect><rect x="950.0" y="0" width="33.3" height="300" fill="transparent"><title>12/30  ¥38,012
+AdMob ¥3,358
+App Store ¥30,524
+Google Play ¥4,130</title></rect><rect x="983.3" y="0" width="33.3" height="300" fill="transparent"><title>12/31  ¥28,148
+AdMob ¥3,830
+App Store ¥26,059
+Google Play ¥-1,741</title></rect></svg><div class="daily-x"><span style="left:0.0%">12/1</span><span style="left:23.33%">12/8</span><span style="left:46.67%">12/15</span><span style="left:70.0%">12/22</span><span style="left:100.0%">12/31</span></div></div>
+<details class="daily-table"><summary>日ごとの数字を表で見る</summary><table class="platform-table detail"><thead><tr><th>日付</th><th>AdMob</th><th>App Store</th><th>Google Play</th><th>合計</th></tr></thead><tbody><tr><td>12/1</td><td>¥4,395</td><td>¥35,753</td><td>¥17,833</td><td>¥57,981</td></tr><tr><td>12/2</td><td>¥3,674</td><td>¥23,128</td><td>¥2,018</td><td>¥28,820</td></tr><tr><td>12/3</td><td>¥3,485</td><td>¥18,086</td><td>¥2,486</td><td>¥24,057</td></tr><tr><td>12/4</td><td>¥3,857</td><td>¥21,985</td><td>¥298</td><td>¥26,140</td></tr><tr><td>12/5</td><td>¥3,558</td><td>¥10,301</td><td>¥9,223</td><td>¥23,082</td></tr><tr><td>12/6</td><td>¥3,697</td><td>¥15,483</td><td>¥6,395</td><td>¥25,575</td></tr><tr><td>12/7</td><td>¥3,577</td><td>¥5,042</td><td>¥594</td><td>¥9,213</td></tr><tr><td>12/8</td><td>¥3,378</td><td>¥12,619</td><td>¥867</td><td>¥16,864</td></tr><tr><td>12/9</td><td>¥3,390</td><td>¥13,553</td><td>¥7,483</td><td>¥24,426</td></tr><tr><td>12/10</td><td>¥3,761</td><td>¥12,790</td><td>¥464</td><td>¥17,015</td></tr><tr><td>12/11</td><td>¥3,406</td><td>¥14,294</td><td>¥1,624</td><td>¥19,324</td></tr><tr><td>12/12</td><td>¥3,367</td><td>¥17,401</td><td>¥1,727</td><td>¥22,495</td></tr><tr><td>12/13</td><td>¥3,392</td><td>¥16,574</td><td>¥425</td><td>¥20,391</td></tr><tr><td>12/14</td><td>¥3,227</td><td>¥25,483</td><td>¥387</td><td>¥29,097</td></tr><tr><td>12/15</td><td>¥3,365</td><td>¥24,356</td><td>¥4,201</td><td>¥31,922</td></tr><tr><td>12/16</td><td>¥3,310</td><td>¥16,947</td><td>¥2,832</td><td>¥23,089</td></tr><tr><td>12/17</td><td>¥3,098</td><td>¥25,044</td><td>¥840</td><td>¥28,982</td></tr><tr><td>12/18</td><td>¥3,028</td><td>¥14,113</td><td>¥975</td><td>¥18,116</td></tr><tr><td>12/19</td><td>¥3,085</td><td>¥24,939</td><td>¥924</td><td>¥28,948</td></tr><tr><td>12/20</td><td>¥3,063</td><td>¥20,597</td><td>¥574</td><td>¥24,234</td></tr><tr><td>12/21</td><td>¥3,046</td><td>¥19,924</td><td>¥85</td><td>¥23,055</td></tr><tr><td>12/22</td><td>¥3,148</td><td>¥13,181</td><td>¥497</td><td>¥16,826</td></tr><tr><td>12/23</td><td>¥3,107</td><td>¥9,674</td><td>¥2,797</td><td>¥15,578</td></tr><tr><td>12/24</td><td>¥3,086</td><td>¥17,181</td><td>¥2,082</td><td>¥22,349</td></tr><tr><td>12/25</td><td>¥2,811</td><td>¥15,141</td><td>¥589</td><td>¥18,541</td></tr><tr><td>12/26</td><td>¥2,798</td><td>¥15,876</td><td>¥3,440</td><td>¥22,114</td></tr><tr><td>12/27</td><td>¥2,971</td><td>¥26,260</td><td>¥5,332</td><td>¥34,563</td></tr><tr><td>12/28</td><td>¥3,176</td><td>¥22,454</td><td>¥1,358</td><td>¥26,988</td></tr><tr><td>12/29</td><td>¥3,125</td><td>¥30,622</td><td>¥4,012</td><td>¥37,759</td></tr><tr><td>12/30</td><td>¥3,358</td><td>¥30,524</td><td>¥4,130</td><td>¥38,012</td></tr><tr><td>12/31</td><td>¥3,830</td><td>¥26,059</td><td>¥-1,741</td><td>¥28,148</td></tr></tbody></table></details>
+</div>
+<div class="i18n-en">
+<div class="daily-legend"><span><i style="background:#1f8bff"></i>AdMob</span><span><i style="background:#ff3d7f"></i>App Store</span><span><i style="background:#e89a00"></i>Google Play</span></div>
+<div class="daily-chart"><div class="daily-y"><span style="top:100.0%">$0</span><span style="top:87.5%">$50</span><span style="top:75.0%">$100</span><span style="top:62.5%">$150</span><span style="top:50.0%">$200</span><span style="top:37.5%">$250</span><span style="top:25.0%">$300</span><span style="top:12.5%">$350</span><span style="top:0.0%">$400</span></div><svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img"><line x1="0" x2="1000" y1="300.0" y2="300.0" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="262.5" y2="262.5" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="225.0" y2="225.0" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="187.5" y2="187.5" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="150.0" y2="150.0" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="112.5" y2="112.5" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="75.0" y2="75.0" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="37.5" y2="37.5" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="0.0" y2="0.0" stroke="#e5dde0" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="0.0,279.7 33.3,283.1 66.7,283.9 100.0,282.2 133.3,283.6 166.7,282.9 200.0,283.5 233.3,284.4 266.7,284.4 300.0,282.7 333.3,284.3 366.7,284.5 400.0,284.4 433.3,285.1 466.7,284.5 500.0,284.7 533.3,285.7 566.7,286.0 600.0,285.8 633.3,285.9 666.7,286.0 700.0,285.5 733.3,285.7 766.7,285.8 800.0,287.0 833.3,287.1 866.7,286.3 900.0,285.4 933.3,285.6 966.7,284.5 1000.0,282.3 1000.0,300.0 966.7,300.0 933.3,300.0 900.0,300.0 866.7,300.0 833.3,300.0 800.0,300.0 766.7,300.0 733.3,300.0 700.0,300.0 666.7,300.0 633.3,300.0 600.0,300.0 566.7,300.0 533.3,300.0 500.0,300.0 466.7,300.0 433.3,300.0 400.0,300.0 366.7,300.0 333.3,300.0 300.0,300.0 266.7,300.0 233.3,300.0 200.0,300.0 166.7,300.0 133.3,300.0 100.0,300.0 66.7,300.0 33.3,300.0 0.0,300.0" fill="#1f8bff" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/><polygon points="0.0,114.8 33.3,176.4 66.7,200.5 100.0,180.8 133.3,236.1 166.7,211.5 200.0,260.2 233.3,226.2 266.7,221.8 300.0,223.7 333.3,218.4 366.7,204.2 400.0,207.9 433.3,167.6 466.7,172.1 500.0,206.6 533.3,170.2 566.7,220.9 600.0,170.7 633.3,190.9 666.7,194.0 700.0,224.7 733.3,241.0 766.7,206.5 800.0,217.2 833.3,213.9 866.7,165.2 900.0,181.8 933.3,144.3 966.7,143.7 1000.0,162.1 1000.0,282.3 966.7,284.5 933.3,285.6 900.0,285.4 866.7,286.3 833.3,287.1 800.0,287.0 766.7,285.8 733.3,285.7 700.0,285.5 666.7,286.0 633.3,285.9 600.0,285.8 566.7,286.0 533.3,285.7 500.0,284.7 466.7,284.5 433.3,285.1 400.0,284.4 366.7,284.5 333.3,284.3 300.0,282.7 266.7,284.4 233.3,284.4 200.0,283.5 166.7,282.9 133.3,283.6 100.0,282.2 66.7,283.9 33.3,283.1 0.0,279.7" fill="#ff3d7f" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/><polygon points="0.0,32.6 33.3,167.1 66.7,189.0 100.0,179.4 133.3,193.5 166.7,182.0 200.0,257.5 233.3,222.2 266.7,187.3 300.0,221.5 333.3,210.9 366.7,196.2 400.0,205.9 433.3,165.8 466.7,152.8 500.0,193.5 533.3,166.3 566.7,216.4 600.0,166.5 633.3,188.2 666.7,193.7 700.0,222.4 733.3,228.1 766.7,196.9 800.0,214.5 833.3,198.0 866.7,140.6 900.0,175.5 933.3,125.8 966.7,124.7 1000.0,170.2 1000.0,162.1 966.7,143.7 933.3,144.3 900.0,181.8 866.7,165.2 833.3,213.9 800.0,217.2 766.7,206.5 733.3,241.0 700.0,224.7 666.7,194.0 633.3,190.9 600.0,170.7 566.7,220.9 533.3,170.2 500.0,206.6 466.7,172.1 433.3,167.6 400.0,207.9 366.7,204.2 333.3,218.4 300.0,223.7 266.7,221.8 233.3,226.2 200.0,260.2 166.7,211.5 133.3,236.1 100.0,180.8 66.7,200.5 33.3,176.4 0.0,114.8" fill="#e89a00" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/><rect x="0" y="0" width="33.3" height="300" fill="transparent"><title>Dec 1  $357
+AdMob $27
+App Store $220
+Google Play $110</title></rect><rect x="16.6" y="0" width="33.3" height="300" fill="transparent"><title>Dec 2  $177
+AdMob $23
+App Store $142
+Google Play $12</title></rect><rect x="50.0" y="0" width="33.3" height="300" fill="transparent"><title>Dec 3  $148
+AdMob $21
+App Store $111
+Google Play $15</title></rect><rect x="83.3" y="0" width="33.3" height="300" fill="transparent"><title>Dec 4  $161
+AdMob $24
+App Store $135
+Google Play $2</title></rect><rect x="116.6" y="0" width="33.3" height="300" fill="transparent"><title>Dec 5  $142
+AdMob $22
+App Store $63
+Google Play $57</title></rect><rect x="150.0" y="0" width="33.3" height="300" fill="transparent"><title>Dec 6  $157
+AdMob $23
+App Store $95
+Google Play $39</title></rect><rect x="183.3" y="0" width="33.3" height="300" fill="transparent"><title>Dec 7  $57
+AdMob $22
+App Store $31
+Google Play $4</title></rect><rect x="216.6" y="0" width="33.3" height="300" fill="transparent"><title>Dec 8  $104
+AdMob $21
+App Store $78
+Google Play $5</title></rect><rect x="250.0" y="0" width="33.3" height="300" fill="transparent"><title>Dec 9  $150
+AdMob $21
+App Store $83
+Google Play $46</title></rect><rect x="283.3" y="0" width="33.3" height="300" fill="transparent"><title>Dec 10  $105
+AdMob $23
+App Store $79
+Google Play $3</title></rect><rect x="316.6" y="0" width="33.3" height="300" fill="transparent"><title>Dec 11  $119
+AdMob $21
+App Store $88
+Google Play $10</title></rect><rect x="350.0" y="0" width="33.3" height="300" fill="transparent"><title>Dec 12  $138
+AdMob $21
+App Store $107
+Google Play $11</title></rect><rect x="383.3" y="0" width="33.3" height="300" fill="transparent"><title>Dec 13  $125
+AdMob $21
+App Store $102
+Google Play $3</title></rect><rect x="416.6" y="0" width="33.3" height="300" fill="transparent"><title>Dec 14  $179
+AdMob $20
+App Store $157
+Google Play $2</title></rect><rect x="450.0" y="0" width="33.3" height="300" fill="transparent"><title>Dec 15  $196
+AdMob $21
+App Store $150
+Google Play $26</title></rect><rect x="483.3" y="0" width="33.3" height="300" fill="transparent"><title>Dec 16  $142
+AdMob $20
+App Store $104
+Google Play $17</title></rect><rect x="516.6" y="0" width="33.3" height="300" fill="transparent"><title>Dec 17  $178
+AdMob $19
+App Store $154
+Google Play $5</title></rect><rect x="550.0" y="0" width="33.3" height="300" fill="transparent"><title>Dec 18  $111
+AdMob $19
+App Store $87
+Google Play $6</title></rect><rect x="583.3" y="0" width="33.3" height="300" fill="transparent"><title>Dec 19  $178
+AdMob $19
+App Store $153
+Google Play $6</title></rect><rect x="616.6" y="0" width="33.3" height="300" fill="transparent"><title>Dec 20  $149
+AdMob $19
+App Store $127
+Google Play $4</title></rect><rect x="650.0" y="0" width="33.3" height="300" fill="transparent"><title>Dec 21  $142
+AdMob $19
+App Store $123
+Google Play $1</title></rect><rect x="683.3" y="0" width="33.3" height="300" fill="transparent"><title>Dec 22  $103
+AdMob $19
+App Store $81
+Google Play $3</title></rect><rect x="716.6" y="0" width="33.3" height="300" fill="transparent"><title>Dec 23  $96
+AdMob $19
+App Store $59
+Google Play $17</title></rect><rect x="750.0" y="0" width="33.3" height="300" fill="transparent"><title>Dec 24  $137
+AdMob $19
+App Store $106
+Google Play $13</title></rect><rect x="783.3" y="0" width="33.3" height="300" fill="transparent"><title>Dec 25  $114
+AdMob $17
+App Store $93
+Google Play $4</title></rect><rect x="816.6" y="0" width="33.3" height="300" fill="transparent"><title>Dec 26  $136
+AdMob $17
+App Store $98
+Google Play $21</title></rect><rect x="850.0" y="0" width="33.3" height="300" fill="transparent"><title>Dec 27  $213
+AdMob $18
+App Store $162
+Google Play $33</title></rect><rect x="883.3" y="0" width="33.3" height="300" fill="transparent"><title>Dec 28  $166
+AdMob $20
+App Store $138
+Google Play $8</title></rect><rect x="916.6" y="0" width="33.3" height="300" fill="transparent"><title>Dec 29  $232
+AdMob $19
+App Store $188
+Google Play $25</title></rect><rect x="950.0" y="0" width="33.3" height="300" fill="transparent"><title>Dec 30  $234
+AdMob $21
+App Store $188
+Google Play $25</title></rect><rect x="983.3" y="0" width="33.3" height="300" fill="transparent"><title>Dec 31  $173
+AdMob $24
+App Store $160
+Google Play $-11</title></rect></svg><div class="daily-x"><span style="left:0.0%">Dec 1</span><span style="left:23.33%">Dec 8</span><span style="left:46.67%">Dec 15</span><span style="left:70.0%">Dec 22</span><span style="left:100.0%">Dec 31</span></div></div>
+<details class="daily-table"><summary>See the daily numbers</summary><table class="platform-table detail"><thead><tr><th>Date</th><th>AdMob</th><th>App Store</th><th>Google Play</th><th>Total</th></tr></thead><tbody><tr><td>Dec 1</td><td>$27</td><td>$220</td><td>$110</td><td>$357</td></tr><tr><td>Dec 2</td><td>$23</td><td>$142</td><td>$12</td><td>$177</td></tr><tr><td>Dec 3</td><td>$21</td><td>$111</td><td>$15</td><td>$148</td></tr><tr><td>Dec 4</td><td>$24</td><td>$135</td><td>$2</td><td>$161</td></tr><tr><td>Dec 5</td><td>$22</td><td>$63</td><td>$57</td><td>$142</td></tr><tr><td>Dec 6</td><td>$23</td><td>$95</td><td>$39</td><td>$157</td></tr><tr><td>Dec 7</td><td>$22</td><td>$31</td><td>$4</td><td>$57</td></tr><tr><td>Dec 8</td><td>$21</td><td>$78</td><td>$5</td><td>$104</td></tr><tr><td>Dec 9</td><td>$21</td><td>$83</td><td>$46</td><td>$150</td></tr><tr><td>Dec 10</td><td>$23</td><td>$79</td><td>$3</td><td>$105</td></tr><tr><td>Dec 11</td><td>$21</td><td>$88</td><td>$10</td><td>$119</td></tr><tr><td>Dec 12</td><td>$21</td><td>$107</td><td>$11</td><td>$138</td></tr><tr><td>Dec 13</td><td>$21</td><td>$102</td><td>$3</td><td>$125</td></tr><tr><td>Dec 14</td><td>$20</td><td>$157</td><td>$2</td><td>$179</td></tr><tr><td>Dec 15</td><td>$21</td><td>$150</td><td>$26</td><td>$196</td></tr><tr><td>Dec 16</td><td>$20</td><td>$104</td><td>$17</td><td>$142</td></tr><tr><td>Dec 17</td><td>$19</td><td>$154</td><td>$5</td><td>$178</td></tr><tr><td>Dec 18</td><td>$19</td><td>$87</td><td>$6</td><td>$111</td></tr><tr><td>Dec 19</td><td>$19</td><td>$153</td><td>$6</td><td>$178</td></tr><tr><td>Dec 20</td><td>$19</td><td>$127</td><td>$4</td><td>$149</td></tr><tr><td>Dec 21</td><td>$19</td><td>$123</td><td>$1</td><td>$142</td></tr><tr><td>Dec 22</td><td>$19</td><td>$81</td><td>$3</td><td>$103</td></tr><tr><td>Dec 23</td><td>$19</td><td>$59</td><td>$17</td><td>$96</td></tr><tr><td>Dec 24</td><td>$19</td><td>$106</td><td>$13</td><td>$137</td></tr><tr><td>Dec 25</td><td>$17</td><td>$93</td><td>$4</td><td>$114</td></tr><tr><td>Dec 26</td><td>$17</td><td>$98</td><td>$21</td><td>$136</td></tr><tr><td>Dec 27</td><td>$18</td><td>$162</td><td>$33</td><td>$213</td></tr><tr><td>Dec 28</td><td>$20</td><td>$138</td><td>$8</td><td>$166</td></tr><tr><td>Dec 29</td><td>$19</td><td>$188</td><td>$25</td><td>$232</td></tr><tr><td>Dec 30</td><td>$21</td><td>$188</td><td>$25</td><td>$234</td></tr><tr><td>Dec 31</td><td>$24</td><td>$160</td><td>$-11</td><td>$173</td></tr></tbody></table></details>
+</div>
+            <p style="font-size: 13px; color: var(--color-text-light);"><span class="i18n-ja">日付の区切りは各サービスの集計のままです。</span><span class="i18n-en">Each service cuts the day in its own way.</span></p>
+
+            <h1><span class="i18n-ja">今月のアプリ別ハイライト</span><span class="i18n-en">This month's highlights by app</span></h1>
+            <div class="app-highlight shadow-purple">
+                <div class="app-highlight-head">
+                    <span class="app-highlight-name"><span class="i18n-ja">もくもく</span><span class="i18n-en">Mokumoku</span></span>
+                    <span class="app-highlight-amount"><span class="i18n-ja">¥131,989</span><span class="i18n-en">$812</span></span>
+                </div>
+                <p><span class="i18n-ja">課金105,103円、Play 26,886円。11月は89,004円。</span><span class="i18n-en">$646 in purchases and $165 from Play. November was $547.</span></p>
+            </div>
+            <div class="app-highlight shadow-cyan">
+                <div class="app-highlight-head">
+                    <span class="app-highlight-name"><span class="i18n-ja">うんちくん</span><span class="i18n-en">UNCHIKUN</span></span>
+                    <span class="app-highlight-amount"><span class="i18n-ja">¥124,449</span><span class="i18n-en">$765</span></span>
+                </div>
+                <p><span class="i18n-ja">課金48,041円、iOS広告63,217円、Android広告10,227円、Play 2,964円。11月は129,904円。</span><span class="i18n-en">$295 in purchases, $389 from iOS ads, $63 from Android ads and $18 from Play. November was $799.</span></p>
+            </div>
+            <div class="app-highlight shadow-pink">
+                <div class="app-highlight-head">
+                    <span class="app-highlight-name"><span class="i18n-ja">旅行思い出マップ</span><span class="i18n-en">TravelMemoryMap</span></span>
+                    <span class="app-highlight-amount"><span class="i18n-ja">¥120,637</span><span class="i18n-en">$742</span></span>
+                </div>
+                <p><span class="i18n-ja">課金104,236円、iOS広告5,808円、Android広告2,042円、Play 8,551円。11月は111,167円。</span><span class="i18n-en">$641 in purchases, $36 from iOS ads, $13 from Android ads and $53 from Play. November was $684.</span></p>
+            </div>
+            <div class="app-highlight shadow-yellow">
+                <div class="app-highlight-head">
+                    <span class="app-highlight-name"><span class="i18n-ja">YOU Receipt</span><span class="i18n-en">YOU Receipt</span></span>
+                    <span class="app-highlight-amount"><span class="i18n-ja">¥84,136</span><span class="i18n-en">$517</span></span>
+                </div>
+                <p><span class="i18n-ja">課金60,928円、Play 23,208円。11月は44,111円。</span><span class="i18n-en">$375 in purchases and $143 from Play. November was $271.</span></p>
+            </div>
+            <div class="app-highlight shadow-purple">
+                <div class="app-highlight-head">
+                    <span class="app-highlight-name"><span class="i18n-ja">推しアイランド</span><span class="i18n-en">Oshi Island</span></span>
+                    <span class="app-highlight-amount"><span class="i18n-ja">¥80,681</span><span class="i18n-en">$496</span></span>
+                </div>
+                <p><span class="i18n-ja">課金70,855円、iOS広告9,680円、Android広告146円。11月は112,854円。</span><span class="i18n-en">$436 in purchases, $60 from iOS ads and $0.90 from Android ads. November was $694.</span></p>
+            </div>
+
+            <div class="ad-slot" data-ad="mid"></div>
+
+            <h1><span class="i18n-ja">分析</span><span class="i18n-en">Analysis</span></h1>
+            <div class="i18n-ja">
+
+<p>783,704円でした！3月に次いで2番目です🎉</p>
+<p>前の月より39.2%増えました。伸びたのはApp Storeです。</p>
+<h3>もくもくがいちばん</h3>
+<p>12月にいちばん稼いだアプリはもくもくでした！新規ダウンロードは2,286件から9,007件になってます🔥</p>
+<h3>YOU Receiptが2倍近くになった</h3>
+<p>レシートを作るアプリのYOU Receiptは、44,111円から84,136円になりました。Google Playでもよく売れてます。</p>
+<h3>新作を725本出した</h3>
+<p>12月は新しいアプリを725本公開しました。11月の97本で意味がわからないと書いたんですが、もっとわからなくなりました（何をしてるんだ）</p>
+<p>725本の新規ダウンロードは合わせて341件、App Storeの売上は83,822円でした。</p>
+<p>11月号の最後に、12月は作ったものを届ける月にしたいと書きました。また作ってました（届けるとは）</p>
+<h3>前の号で書いたこと</h3>
+<p>旅行思い出マップの新規ダウンロードは、6,357件から3,240件になりました。11月に増えた理由は分からないままです。</p>
+<p>うんちくんのiPhoneの新規ダウンロードは8,859件から8,256件でした。下げは小さくなったけど、まだ止まってはないです💩</p>
+<h3>2026年の振り返り</h3>
+<p>ここからは1年の話です。2026年の収益は合わせて5,746,708円になりました。ありがとうございます🙏</p>
+<p><a href="https://note.com/tsuzuki817/n/nab31ad53908f" target="_blank" rel="noopener">2024年の振り返り</a>で、個人開発の年収が576,753円だったと公開して、この年収が月収になれば良いのにと書きました。2026年は3月と10月と12月の月収がそれを超えてます🎉</p>
+<h3>3月に100万円を超えた</h3>
+<p>3月は1,050,092円でした！推しアイランドの買い切りプランが217本売れた月です。</p>
+<p>10月は推しアイランドにThreadsで2回目の波が来て、もくもくも妻の投稿でバズりました（妻に頭が上がらない）</p>
+<h3>登壇した</h3>
+<p>try! Swift 2026とiOSDC Japan 2026で登壇しました🔥</p>
+<p>try! Swiftは初参加で初登壇、緊張の嵐でした。GeoJSONのデータをSwiftUIできれいな地図にする話をしてます。日本語で話したので、2027年は英語でリベンジしたいです。</p>
+<p>iOSDCは9月12日の40分枠で、<a href="https://fortee.jp/iosdc-japan-2026/proposal/2cc0b816-66cc-46a3-bbba-9bd361aa0cc8" target="_blank" rel="noopener">インターネットなしでその場のみんなとつながるチャット</a>の話をしました。間にいるiPhoneがメッセージを中継してくれるやつです。初めての40分枠で準備は大変でした。でも、いろんな方が質問してくれて、Ask the Speakerでも話しかけてもらえて、頑張ったかいがありました🙏</p>
+<h3>ドルフィンスイムとエジプト旅行</h3>
+<p>三宅島でドルフィンスイムをしました。小型船で船酔いするし、お尻はやられるし（イルカの前に船との戦い）。それでもイルカに会えて感動しました🐬</p>
+<p>9月末にはHISの8日間ツアーでエジプトへ。ピラミッドの中はクソ暑くて服が終わりました。</p>
+<p>いちばんは、オープン前のアブシンベル神殿に貸切で入れたことです。昨日の人混みが嘘みたいに誰もいなくて、これは本当に良かった。</p>
+<p>4日目からは激しい下痢との戦いでした（イルカでは船、エジプトではお腹）。それでもフィラエ島のイシス神殿には気力で行きました。行って良かったです。</p>
+<h3>家づくり</h3>
+<p>2026年は家も建て始めて、外構以外はほぼ終わりました。アプリも作って家も作ってます（家のほうは本当に1軒）</p>
+<p>デカい、きれい、そして新築の匂い。感動しました🏠</p>
+
+            </div>
+            <div class="i18n-en">
+
+<p>$4,820! Second only to March 🎉</p>
+<p>That's up 39.2% from last month. The App Store did the growing.</p>
+<h3>Mokumoku came first</h3>
+<p>The app that earned the most in December was Mokumoku! New downloads went from 2,286 to 9,007 🔥</p>
+<h3>YOU Receipt nearly doubled</h3>
+<p>YOU Receipt, my receipt maker, went from $271 to $517. It sold well on Google Play too.</p>
+<h3>I released 725 new apps</h3>
+<p>I released 725 new apps in December. I said 97 in November made no sense to me. This makes even less (what am I doing)</p>
+<p>Together the 725 got 341 new downloads and made $516 on the App Store.</p>
+<p>At the end of the November issue I said I wanted December to be the month I get what I built to people. I was building again (so much for that)</p>
+<h3>Following up on last issue</h3>
+<p>TravelMemoryMap's new downloads went from 6,357 to 3,240. I still don't know why they went up in November.</p>
+<p>UNCHIKUN's new iPhone downloads went from 8,859 to 8,256. The drop got smaller, but it hasn't stopped 💩</p>
+<h3>Looking back on 2026</h3>
+<p>Now for the whole year. My 2026 revenue came to $35,343. Thank you 🙏</p>
+<p>In my <a href="https://note.com/tsuzuki817/n/nab31ad53908f" target="_blank" rel="noopener">2024 review</a> (in Japanese) I shared that I'd made $3,547 from my own apps that year, and wrote that I wished it were my monthly income. In 2026, March, October and December each beat it 🎉</p>
+<h3>March passed ¥1 million (about $6,150)</h3>
+<p>March was $6,458! That's the month Oshi Island sold 217 one-time purchase plans.</p>
+<p>In October a second wave hit Oshi Island on Threads, and Mokumoku took off from my wife's post (I owe her big time)</p>
+<h3>I gave talks</h3>
+<p>I spoke at try! Swift 2026 and iOSDC Japan 2026 🔥</p>
+<p>try! Swift was my first time attending and my first talk there, and I was a storm of nerves. I talked about drawing beautiful maps from GeoJSON data in SwiftUI. I gave the talk in Japanese, so in 2027 I want a rematch in English.</p>
+<p>At iOSDC I had a 40-minute slot on September 12 and talked about <a href="https://fortee.jp/iosdc-japan-2026/proposal/2cc0b816-66cc-46a3-bbba-9bd361aa0cc8" target="_blank" rel="noopener">a chat that connects the people around you without the internet</a>. The iPhones in between pass your messages along. It was my first 40-minute slot and preparing it was hard. But lots of people asked me questions and came to talk to me at Ask the Speaker, so all that work paid off 🙏</p>
+<h3>Swimming with dolphins, and Egypt</h3>
+<p>I went swimming with dolphins at Miyakejima. I got seasick on the small boat, and the ride was rough on my butt too (the boat was the first opponent, before any dolphin). Still, seeing the dolphins moved me 🐬</p>
+<p>At the end of September I went to Egypt on an 8-day HIS tour. It was brutally hot and humid inside the pyramid, and my clothes were done for.</p>
+<p>The best part was getting into Abu Simbel before opening, just our group. Yesterday's crowds felt like a lie, there was nobody there, and that was really great.</p>
+<p>From day 4 it was a battle with severe diarrhea (the boat with the dolphins, my stomach in Egypt). I still made it to the Temple of Isis on Philae on willpower. I'm glad I went.</p>
+<h3>Building a house</h3>
+<p>In 2026 we also started building a house, and everything but the outdoor work is nearly done. I built apps, and a house too (just the one house)</p>
+<p>It is big, it is beautiful, and it has that new-house smell. I was moved 🏠</p>
+
+            </div>
+
+            <h1>NextAction</h1>
+            <p><span class="i18n-ja">この数字を見て、来月やることを3つ決めました。</span><span class="i18n-en">Based on these numbers, I picked three things to do next month.</span></p>
+            <ol class="next-action-list">
+                <li><span class="i18n-ja">12月に出した新作のうち、売れたアプリに手を入れる</span><span class="i18n-en">Work on the December releases that sold</span></li>
+                <li><span class="i18n-ja">もくもくとYOU Receiptのダウンロードが増えた理由を調べる</span><span class="i18n-en">Find out why downloads went up for Mokumoku and YOU Receipt</span></li>
+                <li><span class="i18n-ja">うんちくんの新規ダウンロードを増やす</span><span class="i18n-en">Get more new downloads for UNCHIKUN</span></li>
+            </ol>
+
+            <p><span class="i18n-ja">1月は、伸びたアプリをちゃんと育てたいです。</span><span class="i18n-en">In January I want to properly grow the apps that took off.</span></p>
+            <p><span class="i18n-ja">それでは、また来月の報告で。</span><span class="i18n-en">See you in next month's report.</span></p>
+
+            <div class="ad-slot" data-ad="end"></div>
+
+<h1 id="details"><span class="i18n-ja">詳細データ</span><span class="i18n-en">Detailed data</span></h1>
+
+            <p><span class="i18n-ja">アプリごとの内訳です。0円だったものは省いています。</span><span class="i18n-en">Here's the breakdown by app. Anything that made $0 is left out.</span></p>
+
+            <h2><span class="i18n-ja">App Store（課金）</span><span class="i18n-en">App Store (in-app purchases)</span></h2>
+            <div style="overflow-x: auto;">
+            <table class="platform-table detail">
+                <thead>
+                    <tr><th><span class="i18n-ja">アプリ</span><span class="i18n-en">App</span></th><th><span class="i18n-ja">収益</span><span class="i18n-en">Revenue</span></th><th><span class="i18n-ja">DL</span><span class="i18n-en">Downloads</span></th><th class="product-col" style="text-align: left;"><span class="i18n-ja">主な課金商品</span><span class="i18n-en">Top products</span></th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="i18n-ja">もくもく - 読書銀行・読んだ本が貯まる読書記録</span><span class="i18n-en">Mokumoku - Reading Bank &amp; Book Log</span><span class="product-inline"><span class="i18n-ja">Super Mokumoku Plan Lifetime ¥66,125、Backup Yearly ¥26,405</span><span class="i18n-en">Super Mokumoku Plan Lifetime $407, Backup Yearly $162</span></span></td><td><span class="i18n-ja">¥105,103</span><span class="i18n-en">$646</span></td><td>9,007</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">Super Mokumoku Plan Lifetime ¥66,125、Backup Yearly ¥26,405</span><span class="i18n-en">Super Mokumoku Plan Lifetime $407, Backup Yearly $162</span></td></tr>
+                    <tr><td>TravelMemoryMap<span class="product-inline"><span class="i18n-ja">1年間サポータープラン ¥49,980、サポータープラン ¥32,581</span><span class="i18n-en">1-Year Supporter Plan $307, Supporter Plan $200</span></span></td><td><span class="i18n-ja">¥104,236</span><span class="i18n-en">$641</span></td><td>3,240</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">1年間サポータープラン ¥49,980、サポータープラン ¥32,581</span><span class="i18n-en">1-Year Supporter Plan $307, Supporter Plan $200</span></td></tr>
+                    <tr><td><span class="i18n-ja">推しアイランド</span><span class="i18n-en">Oshi Island - Pixel Art Widget</span><span class="product-inline"><span class="i18n-ja">買い切りプラン ¥43,238、週間プラン ¥27,617</span><span class="i18n-en">One-Time Purchase Plan $266, Weekly Plan $170</span></span></td><td><span class="i18n-ja">¥70,855</span><span class="i18n-en">$436</span></td><td>1,813</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">買い切りプラン ¥43,238、週間プラン ¥27,617</span><span class="i18n-en">One-Time Purchase Plan $266, Weekly Plan $170</span></td></tr>
+                    <tr><td>YOU Receipt: Receipt Maker<span class="product-inline"><span class="i18n-ja">Premium Lifetime ¥48,766、Premium Weekly ¥12,161</span><span class="i18n-en">Premium Lifetime $300, Premium Weekly $75</span></span></td><td><span class="i18n-ja">¥60,928</span><span class="i18n-en">$375</span></td><td>1,686</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">Premium Lifetime ¥48,766、Premium Weekly ¥12,161</span><span class="i18n-en">Premium Lifetime $300, Premium Weekly $75</span></td></tr>
+                    <tr><td>UNCHIKUN: Poop Tracker+Friends<span class="product-inline"><span class="i18n-ja">Premium Monthly ¥19,777、Premium Yearly ¥14,570</span><span class="i18n-en">Premium Monthly $122, Premium Yearly $90</span></span></td><td><span class="i18n-ja">¥48,041</span><span class="i18n-en">$295</span></td><td>8,256</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">Premium Monthly ¥19,777、Premium Yearly ¥14,570</span><span class="i18n-en">Premium Monthly $122, Premium Yearly $90</span></td></tr>
+                    <tr><td><span class="i18n-ja">ゼリーセイムパズル</span><span class="i18n-en">Jelly Same Puzzle</span><span class="product-inline"><span class="i18n-ja">ハンマーチケット10個セット + 2個追加 ¥6,800、ハンマーチケット5個セット + 1個追加 ¥4,260</span><span class="i18n-en">Hammer Tickets: 10 + 2 Bonus $42, 5 Hammer Tickets + 1 Bonus $26</span></span></td><td><span class="i18n-ja">¥12,548</span><span class="i18n-en">$77</span></td><td>23</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">ハンマーチケット10個セット + 2個追加 ¥6,800、ハンマーチケット5個セット + 1個追加 ¥4,260</span><span class="i18n-en">Hammer Tickets: 10 + 2 Bonus $42, 5 Hammer Tickets + 1 Bonus $26</span></td></tr>
+                    <tr><td>Baby Touch - No Ads, Ages 0-2<span class="product-inline"></span></td><td><span class="i18n-ja">¥7,471</span><span class="i18n-en">$46</span></td><td>27</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Bingo Caller: BingoDrum<span class="product-inline"></span></td><td><span class="i18n-ja">¥6,103</span><span class="i18n-en">$38</span></td><td>21</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Anniversary Reminder - Memoria<span class="product-inline"><span class="i18n-ja">買い切りプラン ¥5,525</span><span class="i18n-en">One-Time Purchase Plan $34</span></span></td><td><span class="i18n-ja">¥5,525</span><span class="i18n-en">$34</span></td><td>21</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">買い切りプラン ¥5,525</span><span class="i18n-en">One-Time Purchase Plan $34</span></td></tr>
+                    <tr><td>GeoLens - Rock &amp; Mineral AI<span class="product-inline"><span class="i18n-ja">週間プラン ¥5,100</span><span class="i18n-en">Weekly Plan $31</span></span></td><td><span class="i18n-ja">¥5,100</span><span class="i18n-en">$31</span></td><td>12</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">週間プラン ¥5,100</span><span class="i18n-en">Weekly Plan $31</span></td></tr>
+                    <tr><td>Japan Envelope Postcard Print<span class="product-inline"></span></td><td><span class="i18n-ja">¥5,031</span><span class="i18n-en">$31</span></td><td>117</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Snow Shovel: Dig Out a Village<span class="product-inline"></span></td><td><span class="i18n-ja">¥4,413</span><span class="i18n-en">$27</span></td><td>12</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Japanese Anatomy: AnatomyTouch<span class="product-inline"></span></td><td><span class="i18n-ja">¥4,284</span><span class="i18n-en">$26</span></td><td>12</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>CBZ &amp; Manga Reader: Bookshelf<span class="product-inline"></span></td><td><span class="i18n-ja">¥3,850</span><span class="i18n-en">$24</span></td><td>12</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Tojishiro: CBZ Comic Reader<span class="product-inline"></span></td><td><span class="i18n-ja">¥3,825</span><span class="i18n-en">$24</span></td><td>9</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Kakegami: Gift Paper Print<span class="product-inline"></span></td><td><span class="i18n-ja">¥3,655</span><span class="i18n-en">$22</span></td><td>13</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Floating Notepad　-Overlay-<span class="product-inline"><span class="i18n-ja">サポータープラン(1ヶ月) ¥1,720、ちょっとお得サポーター3ヶ月プラン ¥966</span><span class="i18n-en">Supporter Plan (1 month) $11, 3-Month Supporter Plan $5.94</span></span></td><td><span class="i18n-ja">¥2,940</span><span class="i18n-en">$18</span></td><td>960</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">サポータープラン(1ヶ月) ¥1,720、ちょっとお得サポーター3ヶ月プラン ¥966</span><span class="i18n-en">Supporter Plan (1 month) $11, 3-Month Supporter Plan $5.94</span></td></tr>
+                    <tr><td><span class="i18n-ja">バスだまり</span><span class="i18n-en">Bus Lineup: Parking Jam Puzzle</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥2,805</span><span class="i18n-en">$17</span></td><td>11</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>ShellLens - Seashell AI Guide<span class="product-inline"><span class="i18n-ja">週間プラン ¥2,756</span><span class="i18n-en">Weekly Plan $17</span></span></td><td><span class="i18n-ja">¥2,756</span><span class="i18n-en">$17</span></td><td>8</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">週間プラン ¥2,756</span><span class="i18n-en">Weekly Plan $17</span></td></tr>
+                    <tr><td>5 Year Journal: Line a Day<span class="product-inline"></span></td><td><span class="i18n-ja">¥2,586</span><span class="i18n-en">$16</span></td><td>5</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Japanese Law Drill: Red Sheet<span class="product-inline"></span></td><td><span class="i18n-ja">¥2,556</span><span class="i18n-en">$16</span></td><td>12</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>CosmeFresh: Makeup Expiry<span class="product-inline"><span class="i18n-ja">CosmeFresh Premium Lifetime ¥2,477</span><span class="i18n-en">CosmeFresh Premium Lifetime $15</span></span></td><td><span class="i18n-ja">¥2,477</span><span class="i18n-en">$15</span></td><td>8</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">CosmeFresh Premium Lifetime ¥2,477</span><span class="i18n-en">CosmeFresh Premium Lifetime $15</span></td></tr>
+                    <tr><td><span class="i18n-ja">猫背改善と姿勢リマインダー：猫背は猫だけで充分にゃ。</span><span class="i18n-en">Posture Reminder: Cat Coach</span><span class="product-inline"><span class="i18n-ja">週間プラン ¥2,244</span><span class="i18n-en">Weekly Plan $14</span></span></td><td><span class="i18n-ja">¥2,244</span><span class="i18n-en">$14</span></td><td>12</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">週間プラン ¥2,244</span><span class="i18n-en">Weekly Plan $14</span></td></tr>
+                    <tr><td>Novel Writing: Vertical Editor<span class="product-inline"></span></td><td><span class="i18n-ja">¥2,141</span><span class="i18n-en">$13</span></td><td>7</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">ぽんだし - 効果音とBGMの出し</span><span class="i18n-en">Pondashi - Sound Cue Pads</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥2,125</span><span class="i18n-en">$13</span></td><td>5</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Button Badge Maker: Tinround<span class="product-inline"></span></td><td><span class="i18n-ja">¥2,121</span><span class="i18n-en">$13</span></td><td>8</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Video Teleprompter: Cue Cards<span class="product-inline"></span></td><td><span class="i18n-ja">¥2,098</span><span class="i18n-en">$13</span></td><td>5</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Conduit Bending: Marks &amp; Level<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,870</span><span class="i18n-en">$12</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Audio Flashcards: Study by Ear<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,811</span><span class="i18n-en">$11</span></td><td>7</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Himekuri - Day Countdown<span class="product-inline"><span class="i18n-ja">Himekuri Premium Weekly ¥1,700</span><span class="i18n-en">Himekuri Premium Weekly $10</span></span></td><td><span class="i18n-ja">¥1,700</span><span class="i18n-en">$10</span></td><td>83</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">Himekuri Premium Weekly ¥1,700</span><span class="i18n-en">Himekuri Premium Weekly $10</span></td></tr>
+                    <tr><td><span class="i18n-ja">フチドリ！ ~背景透過と縁取り~</span><span class="i18n-en">Fuchidori! - Outline Stickers</span><span class="product-inline"><span class="i18n-ja">アプリ買い切り！ ¥1,661</span><span class="i18n-en">One-Time App Purchase $10</span></span></td><td><span class="i18n-ja">¥1,661</span><span class="i18n-en">$10</span></td><td>143</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">アプリ買い切り！ ¥1,661</span><span class="i18n-en">One-Time App Purchase $10</span></td></tr>
+                    <tr><td><span class="i18n-ja">まちがいさがし - 間違い探し 広告なし</span><span class="i18n-en">Spot the Difference: No Ads</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥1,599</span><span class="i18n-en">$9.83</span></td><td>6</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Dance Formation Maker &amp; Stage<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,598</span><span class="i18n-en">$9.83</span></td><td>5</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Kanji Strokes: Learn Writing<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,530</span><span class="i18n-en">$9.41</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Punch List: Site Photo Report<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,503</span><span class="i18n-en">$9.24</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Jikka: Local LLM Chat<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,448</span><span class="i18n-en">$8.91</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Rubikake: Furigana Camera<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,411</span><span class="i18n-en">$8.68</span></td><td>11</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Model Train Layout: Endgap<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,374</span><span class="i18n-en">$8.45</span></td><td>5</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Height Comparison: Tallrow<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,370</span><span class="i18n-en">$8.43</span></td><td>5</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Shitatame: Tategaki Editor<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,360</span><span class="i18n-en">$8.36</span></td><td>4</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Room Layout Planner: Furniture<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,359</span><span class="i18n-en">$8.36</span></td><td>5</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>PictIn<span class="product-inline"><span class="i18n-ja">サポーター買い切り ¥1,275</span><span class="i18n-en">Lifetime Supporter $7.84</span></span></td><td><span class="i18n-ja">¥1,275</span><span class="i18n-en">$7.84</span></td><td>130</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">サポーター買い切り ¥1,275</span><span class="i18n-en">Lifetime Supporter $7.84</span></td></tr>
+                    <tr><td>Kikioboe: Audio Flashcards<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,264</span><span class="i18n-en">$7.77</span></td><td>5</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Health Data Export to CSV<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,236</span><span class="i18n-en">$7.60</span></td><td>4</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Introbell: Guess the Song<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,214</span><span class="i18n-en">$7.47</span></td><td>4</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>FocusDrive - Focus Timer<span class="product-inline"><span class="i18n-ja">月額プラン ¥1,194</span><span class="i18n-en">Monthly Plan $7.34</span></span></td><td><span class="i18n-ja">¥1,194</span><span class="i18n-en">$7.34</span></td><td>28</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">月額プラン ¥1,194</span><span class="i18n-en">Monthly Plan $7.34</span></td></tr>
+                    <tr><td>Time Lapse Camera &amp; Maker<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,168</span><span class="i18n-en">$7.18</span></td><td>5</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Video Stabilizer: Hensteady<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,127</span><span class="i18n-en">$6.93</span></td><td>4</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">くみうち - フリックキーボード</span><span class="i18n-en">Japanese Keyboard: Flick Maker</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥1,105</span><span class="i18n-en">$6.80</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>AAC Talk Board: Speak by Touch<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,060</span><span class="i18n-en">$6.52</span></td><td>4</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Shift Pay Planner: Night Pay<span class="product-inline"></span></td><td><span class="i18n-ja">¥1,020</span><span class="i18n-en">$6.27</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Bucket List: 100 Life Goals<span class="product-inline"></span></td><td><span class="i18n-ja">¥993</span><span class="i18n-en">$6.11</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Walk Route Planner: Loop Maps<span class="product-inline"></span></td><td><span class="i18n-ja">¥975</span><span class="i18n-en">$6.00</span></td><td>9</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Kuraire: Photo Backup to Drive<span class="product-inline"></span></td><td><span class="i18n-ja">¥966</span><span class="i18n-en">$5.94</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Tenarai: Cursive Practice<span class="product-inline"></span></td><td><span class="i18n-ja">¥955</span><span class="i18n-en">$5.87</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Film Negative Scanner: Negalux<span class="product-inline"></span></td><td><span class="i18n-ja">¥955</span><span class="i18n-en">$5.87</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Waitlist &amp; Queue: QueueBell<span class="product-inline"></span></td><td><span class="i18n-ja">¥893</span><span class="i18n-en">$5.49</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">スワイポン - スワイプで写真と動画を簡単整理</span><span class="i18n-en">Swipon - Photo &amp; Video Cleaner</span><span class="product-inline"><span class="i18n-ja">とりあえずの1週間だけプレミアムプラン ¥774、便利な1ヶ月プレミアムプラン ¥102</span><span class="i18n-en">Just-a-Week Premium Plan $4.76, Handy 1-Month Premium Plan $0.63</span></span></td><td><span class="i18n-ja">¥876</span><span class="i18n-en">$5.39</span></td><td>5</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">とりあえずの1週間だけプレミアムプラン ¥774、便利な1ヶ月プレミアムプラン ¥102</span><span class="i18n-en">Just-a-Week Premium Plan $4.76, Handy 1-Month Premium Plan $0.63</span></td></tr>
+                    <tr><td><span class="i18n-ja">でんぱまき - 電波時計を合わせる</span><span class="i18n-en">Japan Radio Clock Sync: JJY</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥855</span><span class="i18n-en">$5.26</span></td><td>6</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Bead Pattern Maker: Pegtrace<span class="product-inline"></span></td><td><span class="i18n-ja">¥850</span><span class="i18n-en">$5.23</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">かさねぎ - 切り抜いて写真に重ねる合成</span><span class="i18n-en">Kasanegi - Cutout Collage</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥834</span><span class="i18n-en">$5.13</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Hitottobi - Vertical Jump Test<span class="product-inline"></span></td><td><span class="i18n-ja">¥827</span><span class="i18n-en">$5.09</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Newspaper Maker: Latecity<span class="product-inline"></span></td><td><span class="i18n-ja">¥824</span><span class="i18n-en">$5.07</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Temperature Blanket: Skyskein<span class="product-inline"></span></td><td><span class="i18n-ja">¥824</span><span class="i18n-en">$5.07</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>AnatomyTouch: Japanese Anatomy<span class="product-inline"></span></td><td><span class="i18n-ja">¥816</span><span class="i18n-en">$5.02</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Quilting Calculator: Quiltbolt<span class="product-inline"></span></td><td><span class="i18n-ja">¥806</span><span class="i18n-en">$4.96</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Hashirigaki: Fuel Log &amp; MPG<span class="product-inline"></span></td><td><span class="i18n-ja">¥802</span><span class="i18n-en">$4.93</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Auto Refresh: Web Page Monitor<span class="product-inline"></span></td><td><span class="i18n-ja">¥796</span><span class="i18n-en">$4.90</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">おえかきあてっこ</span><span class="i18n-en">Draw &amp; Guess Party</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥782</span><span class="i18n-en">$4.81</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Dog Clicker: Yesmark Training<span class="product-inline"></span></td><td><span class="i18n-ja">¥775</span><span class="i18n-en">$4.77</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Tumbao: Salsa Rhythm Trainer<span class="product-inline"></span></td><td><span class="i18n-ja">¥756</span><span class="i18n-en">$4.65</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Medicine Reminder &amp; Tracker<span class="product-inline"><span class="i18n-ja">週間プラン ¥751</span><span class="i18n-en">Weekly Plan $4.62</span></span></td><td><span class="i18n-ja">¥751</span><span class="i18n-en">$4.62</span></td><td>9</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">週間プラン ¥751</span><span class="i18n-en">Weekly Plan $4.62</span></td></tr>
+                    <tr><td>Medicine Timer: Doseclock<span class="product-inline"></span></td><td><span class="i18n-ja">¥736</span><span class="i18n-en">$4.53</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Receipt Tape Calculator Log<span class="product-inline"></span></td><td><span class="i18n-ja">¥733</span><span class="i18n-en">$4.51</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Drawing Grid: Trace &amp; Sketch<span class="product-inline"></span></td><td><span class="i18n-ja">¥730</span><span class="i18n-en">$4.49</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Eye Drop Reminder - EyeDrop<span class="product-inline"><span class="i18n-ja">週間プラン ¥683</span><span class="i18n-en">Weekly Plan $4.20</span></span></td><td><span class="i18n-ja">¥683</span><span class="i18n-en">$4.20</span></td><td>50</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">週間プラン ¥683</span><span class="i18n-en">Weekly Plan $4.20</span></td></tr>
+                    <tr><td>Shift Schedule Maker &amp; Rota<span class="product-inline"></span></td><td><span class="i18n-ja">¥680</span><span class="i18n-en">$4.18</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">タテヨコ - 広告なしのクロスワードパズル</span><span class="i18n-en">Tateyoko: Japanese Crossword</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥674</span><span class="i18n-en">$4.15</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Maruami: Amigurumi Designer<span class="product-inline"></span></td><td><span class="i18n-ja">¥664</span><span class="i18n-en">$4.08</span></td><td>5</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Bytebeat: Make Music with Code<span class="product-inline"></span></td><td><span class="i18n-ja">¥657</span><span class="i18n-en">$4.04</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Hariawase: Poster Tile Print<span class="product-inline"></span></td><td><span class="i18n-ja">¥657</span><span class="i18n-en">$4.04</span></td><td>5</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>AkaSheet: Japanese Law Drill<span class="product-inline"></span></td><td><span class="i18n-ja">¥639</span><span class="i18n-en">$3.93</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Job Site Photos: PDF Reports<span class="product-inline"></span></td><td><span class="i18n-ja">¥639</span><span class="i18n-en">$3.93</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>English Speaking Drill: Daily<span class="product-inline"></span></td><td><span class="i18n-ja">¥632</span><span class="i18n-en">$3.89</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Slow Down Music: Speed &amp; Pitch<span class="product-inline"></span></td><td><span class="i18n-ja">¥615</span><span class="i18n-en">$3.78</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Photo to Painting: Loosegrip<span class="product-inline"></span></td><td><span class="i18n-ja">¥595</span><span class="i18n-en">$3.66</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Flipbook Animation Maker: Draw<span class="product-inline"></span></td><td><span class="i18n-ja">¥585</span><span class="i18n-en">$3.60</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Yomigoe: Text to Audio File<span class="product-inline"></span></td><td><span class="i18n-ja">¥581</span><span class="i18n-en">$3.57</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Volleyball Score Keeper &amp; Sets<span class="product-inline"></span></td><td><span class="i18n-ja">¥579</span><span class="i18n-en">$3.56</span></td><td>5</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">ながろく - 星の軌跡・光の軌跡の長時間露光</span><span class="i18n-en">Nagaroku - Star Trails Camera</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥575</span><span class="i18n-en">$3.54</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Kirikuchi: 3D Solid Slicer<span class="product-inline"></span></td><td><span class="i18n-ja">¥573</span><span class="i18n-en">$3.52</span></td><td>4</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Org Chart Maker: Swaywire<span class="product-inline"></span></td><td><span class="i18n-ja">¥572</span><span class="i18n-en">$3.52</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Fantasy Map Maker: Coastquill<span class="product-inline"></span></td><td><span class="i18n-ja">¥550</span><span class="i18n-en">$3.38</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Flash Cards Maker: Farslot<span class="product-inline"></span></td><td><span class="i18n-ja">¥550</span><span class="i18n-en">$3.38</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Photo Mosaic Maker: Smaltwell<span class="product-inline"></span></td><td><span class="i18n-ja">¥537</span><span class="i18n-en">$3.30</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Kamicho: Handwriting Notes<span class="product-inline"></span></td><td><span class="i18n-ja">¥535</span><span class="i18n-en">$3.29</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Unit Converter: Boxrule<span class="product-inline"></span></td><td><span class="i18n-ja">¥530</span><span class="i18n-en">$3.26</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">バースデームーン</span><span class="i18n-en">Birthday Moon</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥529</span><span class="i18n-en">$3.25</span></td><td>92</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Hagire: Quilt Block Designer<span class="product-inline"></span></td><td><span class="i18n-ja">¥529</span><span class="i18n-en">$3.25</span></td><td>4</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Surveying Level Book &amp; Notes<span class="product-inline"></span></td><td><span class="i18n-ja">¥512</span><span class="i18n-en">$3.15</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Video Volume Up: Sound Booster<span class="product-inline"></span></td><td><span class="i18n-ja">¥512</span><span class="i18n-en">$3.15</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">すいとうちょう - 現金出納帳</span><span class="i18n-en">Suitocho - Cash Book</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥510</span><span class="i18n-en">$3.14</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">せきがえちょう - 席替えと座席表</span><span class="i18n-en">Sekigaecho - Seating Chart</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥510</span><span class="i18n-en">$3.14</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Japan Aptitude Test: GAB Prep<span class="product-inline"></span></td><td><span class="i18n-ja">¥510</span><span class="i18n-en">$3.14</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Breathing Exercises: Glasslow<span class="product-inline"></span></td><td><span class="i18n-ja">¥510</span><span class="i18n-en">$3.14</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Mind Map Maker: Inkfern<span class="product-inline"></span></td><td><span class="i18n-ja">¥507</span><span class="i18n-en">$3.12</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Fashion Design Sketch: Hemdart<span class="product-inline"></span></td><td><span class="i18n-ja">¥496</span><span class="i18n-en">$3.05</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Supplement Tracker: Capline<span class="product-inline"></span></td><td><span class="i18n-ja">¥491</span><span class="i18n-en">$3.02</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Sober Day Counter: Quit Habits<span class="product-inline"></span></td><td><span class="i18n-ja">¥489</span><span class="i18n-en">$3.01</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">つながりみ - 家のネット診断・機器一覧</span><span class="i18n-en">Network Scanner: Wi-Fi Check</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥489</span><span class="i18n-en">$3.01</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">ととのえ - 楽器チューナー</span><span class="i18n-en">Instrument Tuner: Guitar &amp; Uke</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥480</span><span class="i18n-en">$2.95</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Client Book: Salon Bookings<span class="product-inline"></span></td><td><span class="i18n-ja">¥470</span><span class="i18n-en">$2.89</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Bracelet Maker: Strungwell<span class="product-inline"></span></td><td><span class="i18n-ja">¥467</span><span class="i18n-en">$2.87</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Maskcycle: CPAP Night Log<span class="product-inline"></span></td><td><span class="i18n-ja">¥454</span><span class="i18n-en">$2.79</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Hakaridoki: BP &amp; Weight Log<span class="product-inline"></span></td><td><span class="i18n-ja">¥426</span><span class="i18n-en">$2.62</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Mahjong Scorer: Riichi Points<span class="product-inline"></span></td><td><span class="i18n-ja">¥426</span><span class="i18n-en">$2.62</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Vocal Range Finder: Sing Pitch<span class="product-inline"></span></td><td><span class="i18n-ja">¥426</span><span class="i18n-en">$2.62</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Tojishiro: Comic Reader<span class="product-inline"></span></td><td><span class="i18n-ja">¥425</span><span class="i18n-en">$2.61</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Blink Anzan: Flash Mental Math<span class="product-inline"></span></td><td><span class="i18n-ja">¥425</span><span class="i18n-en">$2.61</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Rock Tumbler Log: Roughshine<span class="product-inline"></span></td><td><span class="i18n-ja">¥425</span><span class="i18n-en">$2.61</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Nearfar: Depth of Field Calc<span class="product-inline"></span></td><td><span class="i18n-ja">¥422</span><span class="i18n-en">$2.60</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Placefold: Wedding Seating<span class="product-inline"></span></td><td><span class="i18n-ja">¥413</span><span class="i18n-en">$2.54</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Year in Review: Yearfold<span class="product-inline"></span></td><td><span class="i18n-ja">¥413</span><span class="i18n-en">$2.54</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">ちょいなおし - Safari拡張</span><span class="i18n-en">Safari Extension: Hide Shorts</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥413</span><span class="i18n-en">$2.54</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Cleaning Schedule: Dustmap<span class="product-inline"></span></td><td><span class="i18n-ja">¥413</span><span class="i18n-en">$2.54</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Sowline: Seed Starting Planner<span class="product-inline"></span></td><td><span class="i18n-ja">¥413</span><span class="i18n-en">$2.54</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Factlog: Incident Log<span class="product-inline"></span></td><td><span class="i18n-ja">¥413</span><span class="i18n-en">$2.54</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Warifuri: Shift Schedule Maker<span class="product-inline"></span></td><td><span class="i18n-ja">¥408</span><span class="i18n-en">$2.51</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">ますめ - 9×9の目標達成シート</span><span class="i18n-en">Masume - 9x9 Goal Chart</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥393</span><span class="i18n-en">$2.42</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Mekulun - Daily Calendar<span class="product-inline"><span class="i18n-ja">週間プラン ¥384</span><span class="i18n-en">Weekly Plan $2.36</span></span></td><td><span class="i18n-ja">¥384</span><span class="i18n-en">$2.36</span></td><td>93</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">週間プラン ¥384</span><span class="i18n-en">Weekly Plan $2.36</span></td></tr>
+                    <tr><td>Programmer Calculator: Hex Bit<span class="product-inline"></span></td><td><span class="i18n-ja">¥374</span><span class="i18n-en">$2.30</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Recipe Cost Calculator: Menu<span class="product-inline"></span></td><td><span class="i18n-ja">¥356</span><span class="i18n-en">$2.19</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Frostdrawer: Freezer Inventory<span class="product-inline"></span></td><td><span class="i18n-ja">¥349</span><span class="i18n-en">$2.15</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Sleep &amp; Rain Sounds: Nightsill<span class="product-inline"></span></td><td><span class="i18n-ja">¥349</span><span class="i18n-en">$2.15</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">ひとつなぎ - 画像を手でぴったりつなぐ</span><span class="i18n-en">Photo Stitcher: Combine Images</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥340</span><span class="i18n-en">$2.09</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Dandori: Manga &amp; Comic Planner<span class="product-inline"></span></td><td><span class="i18n-ja">¥340</span><span class="i18n-en">$2.09</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Hikaeme: Quit &amp; Cut Back<span class="product-inline"></span></td><td><span class="i18n-ja">¥340</span><span class="i18n-en">$2.09</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Bamiri: Dance Formations Maker<span class="product-inline"></span></td><td><span class="i18n-ja">¥340</span><span class="i18n-en">$2.09</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Kaime: Horse Racing Bet Log<span class="product-inline"></span></td><td><span class="i18n-ja">¥340</span><span class="i18n-en">$2.09</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Okidokoro: Room Layout Planner<span class="product-inline"></span></td><td><span class="i18n-ja">¥340</span><span class="i18n-en">$2.09</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">三本ぞろえ - 深視力の練習</span><span class="i18n-en">Rod Align - Depth Drill</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥340</span><span class="i18n-en">$2.09</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Film Light Meter &amp; Exposure<span class="product-inline"></span></td><td><span class="i18n-ja">¥340</span><span class="i18n-en">$2.09</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Video Frame Extractor to Photo<span class="product-inline"></span></td><td><span class="i18n-ja">¥340</span><span class="i18n-en">$2.09</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Soccer Tactics Board &amp; Lineup<span class="product-inline"></span></td><td><span class="i18n-ja">¥340</span><span class="i18n-en">$2.09</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Text to Speech: Audio Maker<span class="product-inline"></span></td><td><span class="i18n-ja">¥340</span><span class="i18n-en">$2.09</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Japanese Reader with Furigana<span class="product-inline"></span></td><td><span class="i18n-ja">¥320</span><span class="i18n-en">$1.97</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Basketball Scorebook &amp; Fouls<span class="product-inline"></span></td><td><span class="i18n-ja">¥320</span><span class="i18n-en">$1.97</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Storyboard Creator: Pencilreel<span class="product-inline"></span></td><td><span class="i18n-ja">¥320</span><span class="i18n-en">$1.97</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Tossa: Japanese to English<span class="product-inline"></span></td><td><span class="i18n-ja">¥312</span><span class="i18n-en">$1.92</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Japanese Resume Maker: CV PDF<span class="product-inline"></span></td><td><span class="i18n-ja">¥306</span><span class="i18n-en">$1.88</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>IV Drip Rate Calculator: Nurse<span class="product-inline"></span></td><td><span class="i18n-ja">¥302</span><span class="i18n-en">$1.86</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Sticky Notes Widget: Curlpad<span class="product-inline"></span></td><td><span class="i18n-ja">¥302</span><span class="i18n-en">$1.86</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Fumibako: Japanese Address<span class="product-inline"></span></td><td><span class="i18n-ja">¥301</span><span class="i18n-en">$1.85</span></td><td>7</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Passport Photo Maker: Chinrest<span class="product-inline"></span></td><td><span class="i18n-ja">¥297</span><span class="i18n-en">$1.83</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Sober Day Counter - Hikaeme<span class="product-inline"></span></td><td><span class="i18n-ja">¥294</span><span class="i18n-en">$1.81</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Digital Address Book: Tabspin<span class="product-inline"></span></td><td><span class="i18n-ja">¥291</span><span class="i18n-en">$1.79</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Bouquet Builder: Stemturn<span class="product-inline"></span></td><td><span class="i18n-ja">¥291</span><span class="i18n-en">$1.79</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Dream Journal: Foldmoor<span class="product-inline"></span></td><td><span class="i18n-ja">¥291</span><span class="i18n-en">$1.79</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Jisoku: GPS Speedometer<span class="product-inline"></span></td><td><span class="i18n-ja">¥287</span><span class="i18n-en">$1.77</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Island Tower: Air Traffic<span class="product-inline"></span></td><td><span class="i18n-ja">¥286</span><span class="i18n-en">$1.76</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Stair Calculator: Stairsaw<span class="product-inline"></span></td><td><span class="i18n-ja">¥286</span><span class="i18n-en">$1.76</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Diamond Painting Log: Waxpen<span class="product-inline"></span></td><td><span class="i18n-ja">¥286</span><span class="i18n-en">$1.76</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Tinytick: Baby Feeding Tracker<span class="product-inline"></span></td><td><span class="i18n-ja">¥283</span><span class="i18n-en">$1.74</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Kumade: Zen Garden Sand Rake<span class="product-inline"></span></td><td><span class="i18n-ja">¥281</span><span class="i18n-en">$1.73</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Utakagami: Singing Pitch Graph<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Mizumori: Surveying Level Book<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Video Delay Cam: Sports Replay<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Stained Glass Pattern: Grozer<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Wood Joints 3D: Joinery Guide<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Circle of Fifths: Keyrivet<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Coloring Page Maker: Waxlift<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Birdhouse Plans: Wrenplank<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Baseball Scorebook: Sixfour<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Dilution Calculator: Mistfill<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Garden Planner: Underplant<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Lash Map: Lashfan Client Cards<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Trumpet Fingering: Lyreclip<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Sheet Metal Calculator: Hemly<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Video Speed Editor: Taffyreel<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Color Analysis: Halfdrape<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Piano Chords: Thimblehop<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Lithophane Maker: Lumaslab<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Cooking Timer: Dinner Timeline<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Pizza Dough Calculator Panetto<span class="product-inline"></span></td><td><span class="i18n-ja">¥275</span><span class="i18n-en">$1.69</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">馬券ジェネレーター</span><span class="i18n-en">Betting Ticket Generator</span><span class="product-inline"><span class="i18n-ja">プレミアムチケット ¥272</span><span class="i18n-en">Premium Ticket $1.67</span></span></td><td><span class="i18n-ja">¥272</span><span class="i18n-en">$1.67</span></td><td>71</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">プレミアムチケット ¥272</span><span class="i18n-en">Premium Ticket $1.67</span></td></tr>
+                    <tr><td>G Force Meter: Smooth Driving<span class="product-inline"></span></td><td><span class="i18n-ja">¥272</span><span class="i18n-en">$1.67</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">コインゲームコレクション：レトロゲーセン</span><span class="i18n-en">Coin Game Collection: Arcade</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥272</span><span class="i18n-en">$1.67</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Kourin: 72 Seasons Calendar<span class="product-inline"></span></td><td><span class="i18n-ja">¥269</span><span class="i18n-en">$1.65</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">電光掲示板 - LEDバナー・流れる文字・応援ボード</span><span class="i18n-en">LED Scroller: Scrolling Text</span><span class="product-inline"><span class="i18n-ja">Plus Weekly ¥267</span><span class="i18n-en">Plus Weekly $1.64</span></span></td><td><span class="i18n-ja">¥267</span><span class="i18n-en">$1.64</span></td><td>77</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">Plus Weekly ¥267</span><span class="i18n-en">Plus Weekly $1.64</span></td></tr>
+                    <tr><td>Baby Names Match: Flipfawn<span class="product-inline"></span></td><td><span class="i18n-ja">¥267</span><span class="i18n-en">$1.64</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Gift Card Wallet: Oddchange<span class="product-inline"></span></td><td><span class="i18n-ja">¥262</span><span class="i18n-en">$1.61</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>IPA Chart &amp; Sounds: Schwaside<span class="product-inline"></span></td><td><span class="i18n-ja">¥262</span><span class="i18n-en">$1.61</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Room Recall: Memory Game<span class="product-inline"></span></td><td><span class="i18n-ja">¥257</span><span class="i18n-en">$1.58</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Nurigoyomi: Time Log by Color<span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Time Tracker: Color Day Log<span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">けっかつづり - 健診と血液検査の手帳</span><span class="i18n-en">Kekkatsuzuri - Lab Result Log</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">うごかし - コマ撮りアニメ</span><span class="i18n-en">Ugokashi - Stop Motion Maker</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Recipe Keeper: Linenbowl<span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Laundry Weather: Linehour<span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">速鈴 - GPSスピードメーター</span><span class="i18n-en">Hayasuzu - GPS Speedometer</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Chess Clock &amp; Timer: Flagtip<span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">わりせん - 線を引いてコマを割る</span><span class="i18n-en">Warisen - Manga Storyboard</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">めかぞえ - 刺繍とビーズの図案帳</span><span class="i18n-en">Mekazoe - Stitch &amp; Bead Charts</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">すんがき - 写真に寸法を書きこむ</span><span class="i18n-en">Sungaki - Measure on Photos</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">おもいだしび - 忘却曲線の復習予定</span><span class="i18n-en">Omoidashibi - Review Dates</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Japan Horse Racing Bet Log<span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">うできき - Watchで聴くプレーヤー</span><span class="i18n-en">Udekiki - Watch Audio Player</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">うたがみ - 描くと曲になる楽器</span><span class="i18n-en">Tonepaper: Draw Music Maker</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Address Label Maker: Peelrow<span class="product-inline"></span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Kakizan: Tape Calculator<span class="product-inline"></span></td><td><span class="i18n-ja">¥253</span><span class="i18n-en">$1.56</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>QueueBell: Queue &amp; Waitlist<span class="product-inline"></span></td><td><span class="i18n-ja">¥253</span><span class="i18n-en">$1.56</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Pruning Guide: Fruit &amp; Roses<span class="product-inline"></span></td><td><span class="i18n-ja">¥249</span><span class="i18n-en">$1.53</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">ほどきばこ - ZIP解凍・圧縮</span><span class="i18n-en">Unzip &amp; Zip: File Extractor</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥246</span><span class="i18n-en">$1.51</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">たてごよみ - 縦型カレンダー</span><span class="i18n-en">Tategoyomi - Day List Calendar</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥244</span><span class="i18n-en">$1.50</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">いえぶら - NAS・SMB・FTP</span><span class="i18n-en">Iebura - NAS, SMB &amp; FTP</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥244</span><span class="i18n-en">$1.50</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Age Calculator: Kithreel<span class="product-inline"></span></td><td><span class="i18n-ja">¥244</span><span class="i18n-en">$1.50</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Kikiutsushi: Slow Down Music<span class="product-inline"></span></td><td><span class="i18n-ja">¥243</span><span class="i18n-en">$1.49</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Track Starting Gun: Cinderclap<span class="product-inline"></span></td><td><span class="i18n-ja">¥243</span><span class="i18n-en">$1.49</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Teacher Grader: Penpile<span class="product-inline"></span></td><td><span class="i18n-ja">¥242</span><span class="i18n-en">$1.49</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Flyer Maker: Fringepost<span class="product-inline"></span></td><td><span class="i18n-ja">¥241</span><span class="i18n-en">$1.48</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Metronome &amp; Tap Tempo: Tockpeg<span class="product-inline"></span></td><td><span class="i18n-ja">¥241</span><span class="i18n-en">$1.48</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Book Folding Pattern: Foretome<span class="product-inline"></span></td><td><span class="i18n-ja">¥241</span><span class="i18n-en">$1.48</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Puppy Potty Log: Latchlawn<span class="product-inline"></span></td><td><span class="i18n-ja">¥241</span><span class="i18n-en">$1.48</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Random Name Picker: Hatpluck<span class="product-inline"></span></td><td><span class="i18n-ja">¥241</span><span class="i18n-en">$1.48</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">かくしだな - 写真を隠す鍵つきアルバム</span><span class="i18n-en">Photo Vault: Hide Pictures</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥240</span><span class="i18n-en">$1.48</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Photo Stitcher: Combine Images<span class="product-inline"></span></td><td><span class="i18n-ja">¥239</span><span class="i18n-en">$1.47</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Menu Maker: Daychalk<span class="product-inline"></span></td><td><span class="i18n-ja">¥239</span><span class="i18n-en">$1.47</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Music Note Reading Trainer<span class="product-inline"></span></td><td><span class="i18n-ja">¥239</span><span class="i18n-en">$1.47</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Sous Vide Time: Yudama<span class="product-inline"></span></td><td><span class="i18n-ja">¥238</span><span class="i18n-en">$1.46</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Tilt Shift Camera: Bellowtown<span class="product-inline"></span></td><td><span class="i18n-ja">¥238</span><span class="i18n-en">$1.46</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Speed Reader: Pageshutter<span class="product-inline"></span></td><td><span class="i18n-ja">¥238</span><span class="i18n-en">$1.46</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Swing Video Compare: Golf Form<span class="product-inline"></span></td><td><span class="i18n-ja">¥235</span><span class="i18n-en">$1.45</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Beetle Wars<span class="product-inline"></span></td><td><span class="i18n-ja">¥235</span><span class="i18n-en">$1.45</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Baby Milestone: Toddlestack<span class="product-inline"></span></td><td><span class="i18n-ja">¥235</span><span class="i18n-en">$1.45</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Anauta: Music Box Maker<span class="product-inline"></span></td><td><span class="i18n-ja">¥232</span><span class="i18n-en">$1.43</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Comic Strip Maker: Balloontail<span class="product-inline"></span></td><td><span class="i18n-ja">¥232</span><span class="i18n-en">$1.43</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Mandala Maker: Dotorbit<span class="product-inline"></span></td><td><span class="i18n-ja">¥229</span><span class="i18n-en">$1.41</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Composition Camera: Grid Guide<span class="product-inline"></span></td><td><span class="i18n-ja">¥226</span><span class="i18n-en">$1.39</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Authenticator App 2FA: Sixleaf<span class="product-inline"></span></td><td><span class="i18n-ja">¥226</span><span class="i18n-en">$1.39</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Protractor &amp; Angle: Tangerule<span class="product-inline"></span></td><td><span class="i18n-ja">¥226</span><span class="i18n-en">$1.39</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Interview Practice: Seatacross<span class="product-inline"></span></td><td><span class="i18n-ja">¥225</span><span class="i18n-en">$1.38</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Pawscale: Pet Weight Tracker<span class="product-inline"></span></td><td><span class="i18n-ja">¥223</span><span class="i18n-en">$1.37</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">赤シート六法 条文穴埋め・憲法 民法 行政法 刑法</span><span class="i18n-en">AkaSheet: Japanese Law Drill</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥213</span><span class="i18n-en">$1.31</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Oridoki: Japan Train GPS Alarm<span class="product-inline"></span></td><td><span class="i18n-ja">¥213</span><span class="i18n-en">$1.31</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">幹事の旗 - ゴルフコンペの組み合わせと順位</span><span class="i18n-en">Kanjinohata - Golf Outing Host</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥213</span><span class="i18n-en">$1.31</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Slideshow Maker: Kachunk<span class="product-inline"></span></td><td><span class="i18n-ja">¥209</span><span class="i18n-en">$1.29</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>PIPMP<span class="product-inline"><span class="i18n-ja">自動更新型　サポータープラン(1ヶ月) ¥204</span><span class="i18n-en">Auto-Renewing Supporter Plan (1 month) $1.25</span></span></td><td><span class="i18n-ja">¥204</span><span class="i18n-en">$1.25</span></td><td>39</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">自動更新型　サポータープラン(1ヶ月) ¥204</span><span class="i18n-en">Auto-Renewing Supporter Plan (1 month) $1.25</span></td></tr>
+                    <tr><td><span class="i18n-ja">集中電鉄</span><span class="i18n-en">Focus Railway</span><span class="product-inline"><span class="i18n-ja">Premium Monthly ¥204</span><span class="i18n-en">Premium Monthly $1.25</span></span></td><td><span class="i18n-ja">¥204</span><span class="i18n-en">$1.25</span></td><td>23</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">Premium Monthly ¥204</span><span class="i18n-en">Premium Monthly $1.25</span></td></tr>
+                    <tr><td>Hitomeguri: Walk Route Planner<span class="product-inline"></span></td><td><span class="i18n-ja">¥204</span><span class="i18n-en">$1.25</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">けんばん - 広告なしの鍵盤</span><span class="i18n-en">Simple Piano No Ads: Keyboard</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥170</span><span class="i18n-en">$1.05</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>PDF Stamp Maker: Seal &amp; Sign<span class="product-inline"></span></td><td><span class="i18n-ja">¥170</span><span class="i18n-en">$1.05</span></td><td>4</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Art Reference Board: Sketching<span class="product-inline"></span></td><td><span class="i18n-ja">¥170</span><span class="i18n-en">$1.05</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Hourwheel: Visual Day Planner<span class="product-inline"></span></td><td><span class="i18n-ja">¥170</span><span class="i18n-en">$1.05</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">名乗り幕 - スタメン発表の動画作成</span><span class="i18n-en">Nanorimaku - Lineup Videos</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥170</span><span class="i18n-en">$1.05</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">とびだしえ - 立体視の絵あそび</span><span class="i18n-en">Tobidashie - Stereograms</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥170</span><span class="i18n-en">$1.05</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Hakumi: BPM &amp; Key Finder<span class="product-inline"></span></td><td><span class="i18n-ja">¥148</span><span class="i18n-en">$0.91</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Itokake: String Art Maker<span class="product-inline"></span></td><td><span class="i18n-ja">¥148</span><span class="i18n-en">$0.91</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>BeautyMed - Treatment Reminder<span class="product-inline"><span class="i18n-ja">週間プラン ¥137</span><span class="i18n-en">Weekly Plan $0.84</span></span></td><td><span class="i18n-ja">¥137</span><span class="i18n-en">$0.84</span></td><td>5</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">週間プラン ¥137</span><span class="i18n-en">Weekly Plan $0.84</span></td></tr>
+                    <tr><td>Tasuhiku: Time Calculator<span class="product-inline"></span></td><td><span class="i18n-ja">¥137</span><span class="i18n-en">$0.84</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Puttbox: Mini Golf Offline<span class="product-inline"></span></td><td><span class="i18n-ja">¥137</span><span class="i18n-en">$0.84</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Nanakire: Tangram Puzzle<span class="product-inline"></span></td><td><span class="i18n-ja">¥137</span><span class="i18n-en">$0.84</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Traffic Lights: Signal Town<span class="product-inline"></span></td><td><span class="i18n-ja">¥137</span><span class="i18n-en">$0.84</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Shuniku: Japanese Hanko Stamp<span class="product-inline"></span></td><td><span class="i18n-ja">¥129</span><span class="i18n-en">$0.79</span></td><td>3</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Dokomade: Character Counter<span class="product-inline"></span></td><td><span class="i18n-ja">¥128</span><span class="i18n-en">$0.79</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Tenbo: Mahjong Score Keeper<span class="product-inline"></span></td><td><span class="i18n-ja">¥128</span><span class="i18n-en">$0.79</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Tanikake: Bridge Builder<span class="product-inline"></span></td><td><span class="i18n-ja">¥128</span><span class="i18n-en">$0.79</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Karamu: CSV Viewer &amp; Editor<span class="product-inline"></span></td><td><span class="i18n-ja">¥119</span><span class="i18n-en">$0.73</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Yoyuu: FIRE Calculator<span class="product-inline"></span></td><td><span class="i18n-ja">¥117</span><span class="i18n-en">$0.72</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Kamazu: Tongue Twisters<span class="product-inline"></span></td><td><span class="i18n-ja">¥110</span><span class="i18n-en">$0.68</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>AlwaysOnTimer<span class="product-inline"><span class="i18n-ja">サポータープラン１ヶ月 ¥102</span><span class="i18n-en">Supporter Plan (1 month) $0.63</span></span></td><td><span class="i18n-ja">¥102</span><span class="i18n-en">$0.63</span></td><td>36</td><td class="product-col" style="text-align: left;"><span class="i18n-ja">サポータープラン１ヶ月 ¥102</span><span class="i18n-en">Supporter Plan (1 month) $0.63</span></td></tr>
+                    <tr><td>Hitomeguri: Loop Walk Routes<span class="product-inline"></span></td><td><span class="i18n-ja">¥102</span><span class="i18n-en">$0.63</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Yomiate: Green Reading Drill<span class="product-inline"></span></td><td><span class="i18n-ja">¥102</span><span class="i18n-en">$0.63</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Ichioshi: Best Shot Picker<span class="product-inline"></span></td><td><span class="i18n-ja">¥95</span><span class="i18n-en">$0.58</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Setbook: Workout Log<span class="product-inline"></span></td><td><span class="i18n-ja">¥94</span><span class="i18n-en">$0.58</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td><span class="i18n-ja">しゅにく - 電子印鑑・PDF押印・角印・日付印</span><span class="i18n-en">Shuniku: Japanese Hanko Stamp</span><span class="product-inline"></span></td><td><span class="i18n-ja">¥86</span><span class="i18n-en">$0.53</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Cups to Grams: Baking Convert<span class="product-inline"></span></td><td><span class="i18n-ja">¥85</span><span class="i18n-en">$0.52</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Headphone Alarm: Nap Timer<span class="product-inline"></span></td><td><span class="i18n-ja">¥82</span><span class="i18n-en">$0.50</span></td><td>2</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr><td>Hayarase: Viral Trend Strategy<span class="product-inline"></span></td><td><span class="i18n-ja">¥68</span><span class="i18n-en">$0.42</span></td><td>1</td><td class="product-col" style="text-align: left;">—</td></tr>
+                    <tr class="total-row"><td><span class="i18n-ja">合計</span><span class="i18n-en">Total</span></td><td><span class="i18n-ja">¥595,384</span><span class="i18n-en">$3,662</span></td><td>27,389</td><td class="product-col" style="text-align: left;"></td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p style="font-size: 13px; color: var(--color-text-light);"><span class="i18n-ja">ダウンロード数は無料のものも含みます。合計の行は課金のなかったアプリの分も足した全体の数です。</span><span class="i18n-en">Download counts include free downloads. The total row is the overall figure, including apps that had no purchases.</span></p>
+
+            <h2><span class="i18n-ja">AdMob（広告）</span><span class="i18n-en">AdMob (ads)</span></h2>
+            <div style="overflow-x: auto;">
+            <table class="platform-table detail">
+                <thead>
+                    <tr><th><span class="i18n-ja">アプリ</span><span class="i18n-en">App</span></th><th><span class="i18n-ja">収益</span><span class="i18n-en">Revenue</span></th><th>eCPM</th><th><span class="i18n-ja">表示回数</span><span class="i18n-en">Impressions</span></th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="i18n-ja">うんちくん：友達や家族とうんち記録をシェア</span><span class="i18n-en">UNCHIKUN: Poop Tracker+Friends</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥63,217</span><span class="i18n-en">$389</span></td><td><span class="i18n-ja">¥159</span><span class="i18n-en">$0.98</span></td><td>396,835</td></tr>
+                    <tr><td><span class="i18n-ja">うんちくん - うんち記録と排便カレンダー</span><span class="i18n-en">UNCHIKUN - Poop Log &amp; Calendar</span><span class="i18n-ja">（Android）</span><span class="i18n-en"> (Android)</span></td><td><span class="i18n-ja">¥10,227</span><span class="i18n-en">$63</span></td><td><span class="i18n-ja">¥309</span><span class="i18n-en">$1.90</span></td><td>33,068</td></tr>
+                    <tr><td><span class="i18n-ja">推しアイランド</span><span class="i18n-en">Oshi Island - Pixel Art Widget</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥9,680</span><span class="i18n-en">$60</span></td><td><span class="i18n-ja">¥129</span><span class="i18n-en">$0.79</span></td><td>75,060</td></tr>
+                    <tr><td><span class="i18n-ja">旅行思い出マップ - 旅の記憶を、地図に描く</span><span class="i18n-en">TravelMemoryMap</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥5,808</span><span class="i18n-en">$36</span></td><td><span class="i18n-ja">¥1,015</span><span class="i18n-en">$6.24</span></td><td>5,720</td></tr>
+                    <tr><td><span class="i18n-ja">流れるメモ帳</span><span class="i18n-en">Floating Notepad -Overlay-</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥5,478</span><span class="i18n-en">$34</span></td><td><span class="i18n-ja">¥288</span><span class="i18n-en">$1.77</span></td><td>18,995</td></tr>
+                    <tr><td><span class="i18n-ja">旅行思い出マップ - 旅の記憶を、地図に描く</span><span class="i18n-en">TravelMemoryMap</span><span class="i18n-ja">（Android）</span><span class="i18n-en"> (Android)</span></td><td><span class="i18n-ja">¥2,042</span><span class="i18n-en">$13</span></td><td><span class="i18n-ja">¥632</span><span class="i18n-en">$3.89</span></td><td>3,230</td></tr>
+                    <tr><td><span class="i18n-ja">フチドリ！ ~背景透過と縁取り~</span><span class="i18n-en">Fuchidori! - Outline Stickers</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥1,435</span><span class="i18n-en">$8.83</span></td><td><span class="i18n-ja">¥1,774</span><span class="i18n-en">$11</span></td><td>809</td></tr>
+                    <tr><td><span class="i18n-ja">ゼリーセイムパズル</span><span class="i18n-en">Jelly Same Puzzle</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥1,025</span><span class="i18n-en">$6.30</span></td><td><span class="i18n-ja">¥321</span><span class="i18n-en">$1.97</span></td><td>3,198</td></tr>
+                    <tr><td>PictIn<span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥907</span><span class="i18n-en">$5.58</span></td><td><span class="i18n-ja">¥226</span><span class="i18n-en">$1.39</span></td><td>4,006</td></tr>
+                    <tr><td><span class="i18n-ja">めくるん - 日めくりカレンダー</span><span class="i18n-en">Mekulun - Daily Calendar</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥868</span><span class="i18n-en">$5.34</span></td><td><span class="i18n-ja">¥468</span><span class="i18n-en">$2.88</span></td><td>1,855</td></tr>
+                    <tr><td><span class="i18n-ja">あなたレシート レシート作成＆記録</span><span class="i18n-en">YOU Receipt: Receipt Maker</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥603</span><span class="i18n-en">$3.71</span></td><td><span class="i18n-ja">¥261</span><span class="i18n-en">$1.61</span></td><td>2,312</td></tr>
+                    <tr><td><span class="i18n-ja">ClockWidget ~個性豊かな時計ウィジェットアプリ~</span><span class="i18n-en">ClockWidget - Quirky Clock Widgets</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥294</span><span class="i18n-en">$1.81</span></td><td><span class="i18n-ja">¥3,419</span><span class="i18n-en">$21</span></td><td>86</td></tr>
+                    <tr><td>Floating Notepad (Android)<span class="i18n-ja">（Android）</span><span class="i18n-en"> (Android)</span></td><td><span class="i18n-ja">¥273</span><span class="i18n-en">$1.68</span></td><td><span class="i18n-ja">¥239</span><span class="i18n-en">$1.47</span></td><td>1,139</td></tr>
+                    <tr><td><span class="i18n-ja">あなたレシート レシート作成＆記録</span><span class="i18n-en">YOU Receipt: Receipt Maker</span><span class="i18n-ja">（Android）</span><span class="i18n-en"> (Android)</span></td><td><span class="i18n-ja">¥228</span><span class="i18n-en">$1.40</span></td><td><span class="i18n-ja">¥80</span><span class="i18n-en">$0.49</span></td><td>2,853</td></tr>
+                    <tr><td><span class="i18n-ja">Himekuri｜記念日カウント・あと何日・付き合って何日目</span><span class="i18n-en">Himekuri - Day Countdown</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥159</span><span class="i18n-en">$0.98</span></td><td><span class="i18n-ja">¥115</span><span class="i18n-en">$0.71</span></td><td>1,376</td></tr>
+                    <tr><td><span class="i18n-ja">集中電鉄 - 勉強タイマー・集中タイマー 電車の車窓</span><span class="i18n-en">Shuchu Railway - Focus Timer</span><span class="i18n-ja">（Android）</span><span class="i18n-en"> (Android)</span></td><td><span class="i18n-ja">¥144</span><span class="i18n-en">$0.89</span></td><td><span class="i18n-ja">¥245</span><span class="i18n-en">$1.51</span></td><td>590</td></tr>
+                    <tr><td><span class="i18n-ja">推しアイランド - 推しのドット絵を画面の上に</span><span class="i18n-en">Oshi Island - Pixel Art Widget</span><span class="i18n-ja">（Android）</span><span class="i18n-en"> (Android)</span></td><td><span class="i18n-ja">¥136</span><span class="i18n-en">$0.84</span></td><td><span class="i18n-ja">¥182</span><span class="i18n-en">$1.12</span></td><td>749</td></tr>
+                    <tr><td><span class="i18n-ja">π ~ Pi 円周率を楽しむアプリ</span><span class="i18n-en">π ~ Pi: Enjoy the Digits</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥91</span><span class="i18n-en">$0.56</span></td><td><span class="i18n-ja">¥1,688</span><span class="i18n-en">$10</span></td><td>54</td></tr>
+                    <tr><td><span class="i18n-ja">馬券ジェネレーター</span><span class="i18n-en">Betting Ticket Generator</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥82</span><span class="i18n-en">$0.50</span></td><td><span class="i18n-ja">¥300</span><span class="i18n-en">$1.85</span></td><td>273</td></tr>
+                    <tr><td><span class="i18n-ja">猫背改善と姿勢リマインダー：猫背は猫だけで充分にゃ。</span><span class="i18n-en">Posture Reminder: Cat Coach</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥72</span><span class="i18n-en">$0.44</span></td><td><span class="i18n-ja">¥237</span><span class="i18n-en">$1.46</span></td><td>306</td></tr>
+                    <tr><td><span class="i18n-ja">FocusDrive - 集中タイマー</span><span class="i18n-en">FocusDrive - Focus Timer</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥63</span><span class="i18n-en">$0.39</span></td><td><span class="i18n-ja">¥499</span><span class="i18n-en">$3.07</span></td><td>127</td></tr>
+                    <tr><td>Qiita Book<span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥62</span><span class="i18n-en">$0.38</span></td><td><span class="i18n-ja">¥330</span><span class="i18n-en">$2.03</span></td><td>188</td></tr>
+                    <tr><td><span class="i18n-ja">集中電鉄</span><span class="i18n-en">Focus Railway</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥54</span><span class="i18n-en">$0.33</span></td><td><span class="i18n-ja">¥105</span><span class="i18n-en">$0.65</span></td><td>515</td></tr>
+                    <tr><td><span class="i18n-ja">フィルター交換 HomeKeep</span><span class="i18n-en">HomeKeep - Filter Reminder</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥52</span><span class="i18n-en">$0.32</span></td><td><span class="i18n-ja">¥872</span><span class="i18n-en">$5.36</span></td><td>60</td></tr>
+                    <tr><td><span class="i18n-ja">ながらカウンター ~別のアプリを使っていてもカウントできる~</span><span class="i18n-en">Nagara Counter - Count While Using Other Apps</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥51</span><span class="i18n-en">$0.31</span></td><td><span class="i18n-ja">¥417</span><span class="i18n-en">$2.56</span></td><td>122</td></tr>
+                    <tr><td><span class="i18n-ja">記念日リマインダー - メモリア</span><span class="i18n-en">Anniversary Reminder - Memoria</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥51</span><span class="i18n-en">$0.31</span></td><td><span class="i18n-ja">¥473</span><span class="i18n-en">$2.91</span></td><td>107</td></tr>
+                    <tr><td><span class="i18n-ja">EyeMole 視線でモグラたたき</span><span class="i18n-en">EyeMole - Eye Whack-a-Mole</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥39</span><span class="i18n-en">$0.24</span></td><td><span class="i18n-ja">¥129</span><span class="i18n-en">$0.79</span></td><td>303</td></tr>
+                    <tr><td><span class="i18n-ja">フォトガード</span><span class="i18n-en">PhotoGuards</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥37</span><span class="i18n-en">$0.23</span></td><td><span class="i18n-ja">¥693</span><span class="i18n-en">$4.26</span></td><td>54</td></tr>
+                    <tr><td><span class="i18n-ja">らくタグ</span><span class="i18n-en">RakuTag - Hashtag Keyboard</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥34</span><span class="i18n-en">$0.21</span></td><td><span class="i18n-ja">¥1,134</span><span class="i18n-en">$6.97</span></td><td>30</td></tr>
+                    <tr><td>SkyCode<span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥27</span><span class="i18n-en">$0.17</span></td><td><span class="i18n-ja">¥1,018</span><span class="i18n-en">$6.26</span></td><td>27</td></tr>
+                    <tr><td><span class="i18n-ja">GeoLens - 岩石・鉱物AI図鑑</span><span class="i18n-en">GeoLens - Rock &amp; Mineral AI</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥24</span><span class="i18n-en">$0.15</span></td><td><span class="i18n-ja">¥325</span><span class="i18n-en">$2.00</span></td><td>75</td></tr>
+                    <tr><td>PIPMP<span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥22</span><span class="i18n-en">$0.14</span></td><td><span class="i18n-ja">¥341</span><span class="i18n-en">$2.10</span></td><td>65</td></tr>
+                    <tr><td><span class="i18n-ja">電光掲示板 - LEDバナー・流れる文字・応援ボード</span><span class="i18n-en">LED Scroller: Scrolling Text</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥19</span><span class="i18n-en">$0.12</span></td><td><span class="i18n-ja">¥236</span><span class="i18n-en">$1.45</span></td><td>80</td></tr>
+                    <tr><td>TicketMania<span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥18</span><span class="i18n-en">$0.11</span></td><td><span class="i18n-ja">¥1,806</span><span class="i18n-en">$11</span></td><td>10</td></tr>
+                    <tr><td>WidgetZenn<span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥17</span><span class="i18n-en">$0.10</span></td><td><span class="i18n-ja">¥206</span><span class="i18n-en">$1.27</span></td><td>80</td></tr>
+                    <tr><td><span class="i18n-ja">猫背改善と姿勢リマインダー：猫背は猫だけで充分にゃ</span><span class="i18n-en">Posture Reminder: Cat Coach</span><span class="i18n-ja">（Android）</span><span class="i18n-en"> (Android)</span></td><td><span class="i18n-ja">¥14</span><span class="i18n-en">$0.09</span></td><td><span class="i18n-ja">¥128</span><span class="i18n-en">$0.79</span></td><td>110</td></tr>
+                    <tr><td><span class="i18n-ja">BirdLens - 野鳥AI図鑑</span><span class="i18n-en">BirdLens - Bird AI Guide</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥14</span><span class="i18n-en">$0.09</span></td><td><span class="i18n-ja">¥1,378</span><span class="i18n-en">$8.47</span></td><td>10</td></tr>
+                    <tr><td><span class="i18n-ja">Monivo 声で起こし合うアラーム</span><span class="i18n-en">Monivo: Wake Up by Voice</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥13</span><span class="i18n-en">$0.08</span></td><td><span class="i18n-ja">¥127</span><span class="i18n-en">$0.78</span></td><td>105</td></tr>
+                    <tr><td><span class="i18n-ja">ずんだもんの部屋 - ずんだもんに話を聴いてもらう</span><span class="i18n-en">Zundamon&#x27;s Room - Talk to Zundamon</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥13</span><span class="i18n-en">$0.08</span></td><td><span class="i18n-ja">¥163</span><span class="i18n-en">$1.00</span></td><td>79</td></tr>
+                    <tr><td><span class="i18n-ja">AI Gemini(ジェミニ)</span><span class="i18n-en">AI Gemini</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥12</span><span class="i18n-en">$0.07</span></td><td><span class="i18n-ja">¥4,119</span><span class="i18n-en">$25</span></td><td>3</td></tr>
+                    <tr><td><span class="i18n-ja">マッチボックス 集中タイマー＆習慣</span><span class="i18n-en">Matchbox: Focus Timer &amp; Habits</span><span class="i18n-ja">（Android）</span><span class="i18n-en"> (Android)</span></td><td><span class="i18n-ja">¥11</span><span class="i18n-en">$0.07</span></td><td><span class="i18n-ja">¥115</span><span class="i18n-en">$0.71</span></td><td>97</td></tr>
+                    <tr><td><span class="i18n-ja">ShellLens - 貝殻AI図鑑</span><span class="i18n-en">ShellLens - Seashell AI Guide</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥10</span><span class="i18n-en">$0.06</span></td><td><span class="i18n-ja">¥308</span><span class="i18n-en">$1.89</span></td><td>34</td></tr>
+                    <tr><td><span class="i18n-ja">ikaQR ~QRコードを爆速で読み込もう~</span><span class="i18n-en">ikaQR - Lightning-Fast QR Scanner</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥10</span><span class="i18n-en">$0.06</span></td><td><span class="i18n-ja">¥75</span><span class="i18n-en">$0.46</span></td><td>135</td></tr>
+                    <tr><td><span class="i18n-ja">思い出カレンダー - 1日1枚フォト日記</span><span class="i18n-en">DailySnap - Photo Calendar</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥10</span><span class="i18n-en">$0.06</span></td><td><span class="i18n-ja">¥200</span><span class="i18n-en">$1.23</span></td><td>50</td></tr>
+                    <tr><td><span class="i18n-ja">パタパタ推し時計 - 推し活の置き時計ウィジェット</span><span class="i18n-en">Oshi Clock: Flip Photo Widget</span><span class="i18n-ja">（Android）</span><span class="i18n-en"> (Android)</span></td><td><span class="i18n-ja">¥10</span><span class="i18n-en">$0.06</span></td><td><span class="i18n-ja">¥214</span><span class="i18n-en">$1.32</span></td><td>46</td></tr>
+                    <tr><td><span class="i18n-ja">コンタクト交換リマインダー LensLog</span><span class="i18n-en">LensLog: Contact Lens Reminder</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥10</span><span class="i18n-en">$0.06</span></td><td><span class="i18n-ja">¥99</span><span class="i18n-en">$0.61</span></td><td>98</td></tr>
+                    <tr><td><span class="i18n-ja">パタパタ推し時計 - 推し活の置き時計ウィジェット</span><span class="i18n-en">Oshi Clock: Flip Photo Widget</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥10</span><span class="i18n-en">$0.06</span></td><td><span class="i18n-ja">¥180</span><span class="i18n-en">$1.11</span></td><td>53</td></tr>
+                    <tr><td><span class="i18n-ja">RelayChat-オフライン匿名Bluetoothチャット</span><span class="i18n-en">RelayChat-Bluetooth Mesh Chat</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥9</span><span class="i18n-en">$0.06</span></td><td><span class="i18n-ja">¥229</span><span class="i18n-en">$1.41</span></td><td>40</td></tr>
+                    <tr><td><span class="i18n-ja">水槽管理・水替え通知 TankMinder</span><span class="i18n-en">Aquarium Care - TankMinder</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥9</span><span class="i18n-en">$0.06</span></td><td><span class="i18n-ja">¥91</span><span class="i18n-en">$0.56</span></td><td>100</td></tr>
+                    <tr><td><span class="i18n-ja">バースデームーン</span><span class="i18n-en">Birthday Moon</span><span class="i18n-ja">（iOS）</span><span class="i18n-en"> (iOS)</span></td><td><span class="i18n-ja">¥9</span><span class="i18n-en">$0.06</span></td><td><span class="i18n-ja">¥2,225</span><span class="i18n-en">$14</span></td><td>4</td></tr>
+                    <tr class="total-row"><td><span class="i18n-ja">合計</span><span class="i18n-en">Total</span></td><td><span class="i18n-ja">¥103,570</span><span class="i18n-en">$637</span></td><td></td><td></td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p style="font-size: 13px; color: var(--color-text-light);"><span class="i18n-ja">合計には、表に出ていない収益の小さいアプリの分も入っています。</span><span class="i18n-en">The total also includes smaller-earning apps that aren't listed in the table.</span></p>
+
+            <h2><span class="i18n-ja">Google Play（課金）</span><span class="i18n-en">Google Play (in-app purchases)</span></h2>
+            <div style="overflow-x: auto;">
+            <table class="platform-table detail">
+                <thead>
+                    <tr><th><span class="i18n-ja">アプリ</span><span class="i18n-en">App</span></th><th><span class="i18n-ja">収益</span><span class="i18n-en">Revenue</span></th><th><span class="i18n-ja">件数</span><span class="i18n-en">Transactions</span></th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="i18n-ja">もくもく - 読書銀行・読んだ本が貯まる読書記録</span><span class="i18n-en">Mokumoku - Reading Bank &amp; Book Log</span></td><td><span class="i18n-ja">¥26,886</span><span class="i18n-en">$165</span></td><td>9</td></tr>
+                    <tr><td>YOU Receipt: Receipt Maker</td><td><span class="i18n-ja">¥23,208</span><span class="i18n-en">$143</span></td><td>43</td></tr>
+                    <tr><td><span class="i18n-ja">旅行思い出マップ - 旅の記憶を、地図に描く</span><span class="i18n-en">TravelMemoryMap</span></td><td><span class="i18n-ja">¥8,551</span><span class="i18n-en">$53</span></td><td>7</td></tr>
+                    <tr><td><span class="i18n-ja">ZennChat: 禅の日々</span><span class="i18n-en">ZennChat: Daily Practice</span></td><td><span class="i18n-ja">¥2,975</span><span class="i18n-en">$18</span></td><td>5</td></tr>
+                    <tr><td>UNCHIKUN Poop Tracker</td><td><span class="i18n-ja">¥2,964</span><span class="i18n-en">$18</span></td><td>12</td></tr>
+                    <tr><td><span class="i18n-ja">ふみばこ - 宛名印刷・はがき・封筒・年賀状・住所録</span><span class="i18n-en">Fumibako: Japanese Address</span></td><td><span class="i18n-ja">¥2,845</span><span class="i18n-en">$17</span></td><td>79</td></tr>
+                    <tr><td><span class="i18n-ja">まいとし - 5年日記・10年日記・連用日記</span><span class="i18n-en">5 Year Journal: Line a Day</span></td><td><span class="i18n-ja">¥1,878</span><span class="i18n-en">$12</span></td><td>4</td></tr>
+                    <tr><td><span class="i18n-ja">したため - 縦書き小説エディタ・原稿用紙</span><span class="i18n-en">Shitatame: Tategaki Editor</span></td><td><span class="i18n-ja">¥1,870</span><span class="i18n-en">$12</span></td><td>6</td></tr>
+                    <tr><td>BingoDrum: Caller &amp; Card Maker</td><td><span class="i18n-ja">¥1,525</span><span class="i18n-en">$9.38</span></td><td>5</td></tr>
+                    <tr><td><span class="i18n-ja">あかりめ - 露出計（フィルムカメラ用）</span><span class="i18n-en">Film Light Meter &amp; Exposure</span></td><td><span class="i18n-ja">¥1,279</span><span class="i18n-en">$7.87</span></td><td>4</td></tr>
+                    <tr><td>Komanuki - Video Frame Grabber</td><td><span class="i18n-ja">¥849</span><span class="i18n-en">$5.22</span></td><td>7</td></tr>
+                    <tr><td><span class="i18n-ja">書き順しらべ - 漢字の筆順・手書き検索</span><span class="i18n-en">Kanji Strokes: Draw &amp; Look Up</span></td><td><span class="i18n-ja">¥765</span><span class="i18n-en">$4.70</span></td><td>1</td></tr>
+                    <tr><td><span class="i18n-ja">とじしろ - 自炊の漫画ビューア（zip・pdf）</span><span class="i18n-en">Tojishiro: CBZ Comic Reader</span></td><td><span class="i18n-ja">¥686</span><span class="i18n-en">$4.22</span></td><td>2</td></tr>
+                    <tr><td><span class="i18n-ja">ゆびごえ - 声が出ない時の会話・筆談・読み上げ</span><span class="i18n-en">AAC Talk Board: Speak by Touch</span></td><td><span class="i18n-ja">¥680</span><span class="i18n-en">$4.18</span></td><td>2</td></tr>
+                    <tr><td><span class="i18n-ja">さわる人体図 筋肉・骨・経穴 解剖学の暗記</span><span class="i18n-en">AnatomyTouch: Japanese Anatomy</span></td><td><span class="i18n-ja">¥663</span><span class="i18n-en">$4.08</span></td><td>2</td></tr>
+                    <tr><td>Yomigoe: Text to Audio File</td><td><span class="i18n-ja">¥598</span><span class="i18n-en">$3.68</span></td><td>2</td></tr>
+                    <tr><td><span class="i18n-ja">けっせん 複線図 第二種電気工事士 技能試験</span><span class="i18n-en">Kessen - Wiring Diagram Exam Practice</span></td><td><span class="i18n-ja">¥595</span><span class="i18n-en">$3.66</span></td><td>1</td></tr>
+                    <tr><td><span class="i18n-ja">かいめ - 馬券の収支と点数・印の成績</span><span class="i18n-en">Kaime - Horse Racing Bet Log</span></td><td><span class="i18n-ja">¥595</span><span class="i18n-en">$3.66</span></td><td>2</td></tr>
+                    <tr><td>Yomikake: Japanese Classics</td><td><span class="i18n-ja">¥525</span><span class="i18n-en">$3.23</span></td><td>2</td></tr>
+                    <tr><td>Baby Touch - Sensory Baby Toy</td><td><span class="i18n-ja">¥509</span><span class="i18n-en">$3.13</span></td><td>2</td></tr>
+                    <tr><td><span class="i18n-ja">つぎめなし - 長いスクショを繋げる</span><span class="i18n-en">Scrolling Screenshot Stitch</span></td><td><span class="i18n-ja">¥502</span><span class="i18n-en">$3.09</span></td><td>2</td></tr>
+                    <tr><td>Lot Size Calculator for Forex</td><td><span class="i18n-ja">¥495</span><span class="i18n-en">$3.04</span></td><td>4</td></tr>
+                    <tr><td><span class="i18n-ja">赤シート六法 条文穴埋め・憲法 民法 行政法 刑法</span><span class="i18n-en">AkaSheet: Japanese Law Drill</span></td><td><span class="i18n-ja">¥425</span><span class="i18n-en">$2.61</span></td><td>2</td></tr>
+                    <tr><td><span class="i18n-ja">こくばんどり - 工事黒板つき現場写真と台帳PDF</span><span class="i18n-en">Kokubandori: Site Photo Board</span></td><td><span class="i18n-ja">¥425</span><span class="i18n-en">$2.61</span></td><td>2</td></tr>
+                    <tr><td>Gorukiri: Video Sprint Timer</td><td><span class="i18n-ja">¥341</span><span class="i18n-en">$2.10</span></td><td>1</td></tr>
+                    <tr><td>QueueBell: Queue &amp; Waitlist</td><td><span class="i18n-ja">¥339</span><span class="i18n-en">$2.08</span></td><td>1</td></tr>
+                    <tr><td><span class="i18n-ja">しゅにく - 電子印鑑・PDF押印・角印・日付印</span><span class="i18n-en">Shuniku: Japanese Hanko Stamp</span></td><td><span class="i18n-ja">¥295</span><span class="i18n-en">$1.81</span></td><td>7</td></tr>
+                    <tr><td>암기카드·나만의 단어장: Kikioboe</td><td><span class="i18n-ja">¥265</span><span class="i18n-en">$1.63</span></td><td>1</td></tr>
+                    <tr><td>Parapara: Flipbook Animation</td><td><span class="i18n-ja">¥257</span><span class="i18n-en">$1.58</span></td><td>1</td></tr>
+                    <tr><td><span class="i18n-ja">nokki - 音楽ジャーナル</span><span class="i18n-en">nokki - Music Journal</span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td></tr>
+                    <tr><td><span class="i18n-ja">ふくわらい - みんなで遊べる福笑いゲーム</span><span class="i18n-en">Fukuwarai: New Year Face Game</span></td><td><span class="i18n-ja">¥255</span><span class="i18n-en">$1.57</span></td><td>1</td></tr>
+                    <tr><td>Floating Notepad -Overlay-</td><td><span class="i18n-ja">¥238</span><span class="i18n-en">$1.46</span></td><td>1</td></tr>
+                    <tr><td><span class="i18n-ja">ひかえぶくろ - 医療費控除と医療費集計</span><span class="i18n-en">Medical Expenses Log for Japan</span></td><td><span class="i18n-ja">¥212</span><span class="i18n-en">$1.30</span></td><td>1</td></tr>
+                    <tr class="total-row"><td><span class="i18n-ja">合計</span><span class="i18n-en">Total</span></td><td><span class="i18n-ja">¥84,750</span><span class="i18n-en">$521</span></td><td></td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p style="font-size: 13px; color: var(--color-text-light);"><span class="i18n-ja">合計には返金と税の調整が入るので、各行を足した額とは一致しません。</span><span class="i18n-en">The total includes refunds and tax adjustments, so it won't match the sum of the rows.</span></p>
+
+            <div class="notice-box i18n-ja">
+                数値について。AdMobは管理画面の推定収益額で、確定額とは数％ずれることがあります。App Storeは手数料を引いた開発者受取額で、外貨分は月末レートで円に換算した概算を含みます。Google Playはこの号だけ、確定前の売上レポートから手数料15%を引いて出した概算です。3つとも暦月の1日から末日で区切っています。App Store Connectの財務報告はAppleの会計月で締めるので、同じ月でも対象期間がずれ、画面に出る金額とは一致しません。締め日の関係で、実際の振込額とも一致しません。
+            </div>
+            <div class="notice-box i18n-en">
+                About the numbers. AdMob figures are the estimated earnings shown in the dashboard and can differ from the finalized amount by a few percent. App Store figures are developer proceeds after Apple's commission, and include estimates where foreign-currency sales were converted to yen at the month-end rate. For this issue only, Google Play is an estimate: the pre-final sales report minus a 15% fee. All three are cut by calendar month, from the 1st to the last day. App Store Connect's financial reports close on Apple's fiscal months, so the period covered shifts even for the same month, and the amounts won't match what's shown there. Because of payment cutoff dates, they won't match the actual payouts either. Dollar amounts are converted from yen at the ECB month-end rate (¥162.60 per US dollar on 2026-12-31), and every figure in this issue, including last month's, uses that same rate.
+            </div>
+        </div>
+
+        <nav class="post-navigation">
+            <img class="tk-char tk-char--post" src="/assets/images/character-hang.png" alt="" width="381" height="208">
+            <a href="/blog/posts/income-report-2026-11.html" class="nav-link-wrapper"><span>&larr; <span class="i18n-ja">2026年11月号</span><span class="i18n-en">November 2026 issue</span></span></a>
+            <a href="/blog/income-report/" class="nav-link-wrapper"><span><span class="i18n-ja">シリーズ一覧</span><span class="i18n-en">All issues</span></span></a>
+            
+        </nav>
+    </article>
+
+    <!-- Footer -->
+    <footer class="g-foot">
+            <img class="g-foot-peek" src="/assets/images/character-peek.png" alt="" width="320" height="364" loading="lazy">
+            <div class="g-wrap">
+                <div><a href="/" class="g-foot-logo"><img src="/assets/images/logo/tsuzukit-wordmark-white.svg" alt="TsuzuKit" width="110" height="34"></a>
+                <p class="g-foot-tag"><span class="i18n-ja">誰も作らないものを、まじめに作る。</span><span class="i18n-en">Making what nobody else will, seriously.</span><br>Seriously Silly since 2016.</p></div>
+                <div class="g-foot-sns"><a href="https://x.com/tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="/assets/images/sns/x.png" alt="" width="22" height="22"></a><a href="https://www.instagram.com/tsuzuki817/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/sns/instagram.png" alt="" width="22" height="22"></a><a href="https://www.tiktok.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/assets/images/sns/tiktok.png" alt="" width="22" height="22"></a><a href="https://www.youtube.com/@tsuzuki817" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/assets/images/sns/youtube.png" alt="" width="22" height="22"></a><a href="https://github.com/tsuzukihashi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/sns/github.png" alt="" width="22" height="22"></a></div>
+                <div class="g-foot-links"><a href="/contact/"><span class="i18n-ja">お問い合わせ</span><span class="i18n-en">Contact</span></a><a href="/legal/privacy-policy.html"><span class="i18n-ja">プライバシーポリシー</span><span class="i18n-en">Privacy Policy</span></a><a href="/legal/terms-of-service.html"><span class="i18n-ja">利用規約</span><span class="i18n-en">Terms of Service</span></a><a href="/legal/commercial-law.html"><span class="i18n-ja">特定商取引法</span><span class="i18n-en">Specified Commercial Transactions Act</span></a><a href="/legal/disclaimer.html"><span class="i18n-ja">免責事項</span><span class="i18n-en">Disclaimer</span></a></div>
+                <p class="g-foot-copy">© 2026 Ryo Tsuzukihashi / TsuzuKit</p>
+            </div>
+        </footer>
+</body>
+</html>
